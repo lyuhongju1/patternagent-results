@@ -1,0 +1,153 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fee918bc76f870a3",
+    "explore_hash": "323e4f1d7665eeca",
+    "heldout_hash": "4f9f14ae58e22b2d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549953.561
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Student status and income are strongly dependent: students and non-students occupy clearly different income ranges."
+    },
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by student status makes the income column compress much better than for shuffled student labels, confirming that income is organised by student status."
+    }
+  ],
+  "nomination_reason": "Student-income dependence is the only real structure; D9 is the direct test and S10 the compression confirmation.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Student status and income are strongly dependent: students and non-students occupy clearly different income ranges."
+    },
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by student status makes the income column compress much better than for shuffled student labels, confirming that income is organised by student status."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect default~balance strong, student~income negative, student~balance mild, joint default~(balance,student,income) with confounding; no row-order structure.",
+    "survey": "Real: student-income dependence (very strong, dcor 0.79; income separates by student status). Row order and the other pairs look like noise; default~balance is surprisingly null. Focused search: joint dcor of default on (balance,student,income) and pairs, balance on (student,income), plus a check on student-income shape. Test for interactions that pairwise tests miss.",
+    "focused": "Only student-income structure is real; default and balance appear independent of everything.",
+    "nomination": "Student status and income are strongly linked; nothing else is.",
+    "report": "The data shows one real structure: student status and income are strongly linked. It shows no detectable link of default to balance, student, income or any combination of them. Balance is unrelated to the other columns. There is no row-order structure. The tests are not able to detect effects that are too small or too rare for this sample, so these are absences of detected evidence, not proof of independence."
+  },
+  "summary": "The data shows one real structure: student status and income are strongly linked. It shows no detectable link of default to balance, student, income or any combination of them. Balance is unrelated to the other columns. There is no row-order structure. The tests are not able to detect effects that are too small or too rare for this sample, so these are absences of detected evidence, not proof of independence."
+}

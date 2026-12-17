@@ -1,0 +1,210 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6ee742b5406b1127",
+    "explore_hash": "3ea05f56a62ef09c",
+    "heldout_hash": "30da148f28dcffda",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797549082.172
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(area_worst, concave_points_worst, texture_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "area_worst",
+          "concave_points_worst",
+          "texture_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 3.123501425432014e-248,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 22.931098166432385,
+      "heldout_effect": 0.661910496722032,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint diagnosis dependence",
+      "description": "Whether a sample is benign or malignant depends jointly on worst-case area, worst-case concave points and worst-case texture. Together these three columns track the diagnosis strongly."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(compactness_worst, concave_points_worst, concavity_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "compactness_worst",
+          "concave_points_worst",
+          "concavity_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 6.438308492966631e-216,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 18.508034717720278,
+      "heldout_effect": 0.6050424046620602,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "shape triple vs diagnosis",
+      "description": "Diagnosis also depends strongly on the worst-case shape-irregularity measures taken together: compactness, concavity and concave points. Malignant samples tend to have higher values on all three."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "select(cols=['diagnosis']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "diagnosis"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2709275985449272e-31,
+      "confirmed": false,
+      "heldout_p": 0.0037476577139287947,
+      "heldout_z": 4.672931389067346,
+      "heldout_effect": 5.036998237581713,
+      "threshold": 0.0025,
+      "n_null": 763,
+      "rationale": "diagnosis sequence along row order",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(compactness_mean, concave_points_mean, radius_mean ; concavity_mean)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "compactness_mean",
+          "concave_points_mean",
+          "radius_mean"
+        ],
+        "y": "concavity_mean"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 23.303766153415566,
+      "heldout_effect": 0.4795988886352194,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint concavity",
+      "description": "Mean concavity is tied jointly to mean compactness, mean concave points and mean radius. The shape-irregularity measures move together."
+    }
+  ],
+  "nomination_reason": "Joint diagnosis dependence on size/texture and shape triples, diagnosis row-order structure, joint concavity dependence.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(area_worst, concave_points_worst, texture_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "area_worst",
+          "concave_points_worst",
+          "texture_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 3.123501425432014e-248,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 22.931098166432385,
+      "heldout_effect": 0.661910496722032,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint diagnosis dependence",
+      "description": "Whether a sample is benign or malignant depends jointly on worst-case area, worst-case concave points and worst-case texture. Together these three columns track the diagnosis strongly."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(compactness_worst, concave_points_worst, concavity_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "compactness_worst",
+          "concave_points_worst",
+          "concavity_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 6.438308492966631e-216,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 18.508034717720278,
+      "heldout_effect": 0.6050424046620602,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "shape triple vs diagnosis",
+      "description": "Diagnosis also depends strongly on the worst-case shape-irregularity measures taken together: compactness, concavity and concave points. Malignant samples tend to have higher values on all three."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(compactness_mean, concave_points_mean, radius_mean ; concavity_mean)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "compactness_mean",
+          "concave_points_mean",
+          "radius_mean"
+        ],
+        "y": "concavity_mean"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 23.303766153415566,
+      "heldout_effect": 0.4795988886352194,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint concavity",
+      "description": "Mean concavity is tied jointly to mean compactness, mean concave points and mean radius. The shape-irregularity measures move together."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong redundancy among radius/perimeter/area, mean-worst pairing, shape-column clusters (compactness/concavity/concave points), and diagnosis dependent on size and concavity features; no row-order structure. Will test joint dependence of diagnosis on a few columns and nominate few, complete tests.",
+    "survey": "Strong real structure: redundant size/shape families, mean-worst pairing, diagnosis driven by concave_points_worst/area_worst/concavity_worst. Weak/doubtful: row order (S1), texture/fractal/se columns. Focused tests: joint dcor of diagnosis on (concave_points_worst, area_worst, texture_worst) and with smoothness_worst; row-position dependence; joint concavity_mean on compactness_mean+concave_points_mean; interaction signal in texture/smoothness/fractal columns.",
+    "focused": "Diagnosis depends jointly on shape/size columns (F1 strong, F10 comparable); diagnosis also has row-order structure (F4, F8), with weaker drift in concavity_mean and area_worst. Radius/area/perimeter columns are oddly unrelated to each other. Nominate F1, F4/F8, and perhaps F3.",
+    "nomination": "Nominated joint diagnosis dependence, row-order structure of diagnosis, and joint concavity dependence.",
+    "report": "Confirmed: diagnosis is strongly tied to the combined worst-case size, texture and shape-irregularity measures, and the mean shape measures (concavity, compactness, concave points) are tied to each other. Not confirmed: any ordering of diagnosis along the row order, which missed the corrected threshold. The survey and screen also pointed to links among the size measures, but these were not nominated or confirmed."
+  },
+  "summary": "Confirmed: diagnosis is strongly tied to the combined worst-case size, texture and shape-irregularity measures, and the mean shape measures (concavity, compactness, concave points) are tied to each other. Not confirmed: any ordering of diagnosis along the row order, which missed the corrected threshold. The survey and screen also pointed to links among the size measures, but these were not nominated or confirmed."
+}

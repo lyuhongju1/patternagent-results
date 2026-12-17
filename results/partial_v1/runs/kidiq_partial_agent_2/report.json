@@ -1,0 +1,143 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0996a3b17c260374",
+    "explore_hash": "97187f22404dea54",
+    "heldout_hash": "90e68feca3b591c8",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797550169.723
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.431653233542395,
+      "heldout_effect": 0.3145373940535929,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mothers' IQ. Higher maternal IQ goes with higher kid scores. The link held up on held-out data."
+    },
+    {
+      "id": "D3",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.3046355511761146e-25,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 3.741230946537689,
+      "heldout_effect": 0.1231809112730578,
+      "threshold": 0.0033333333333333335,
+      "n_null": 191,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 5.184662827357496e-20,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.511017200244788,
+      "heldout_effect": 0.17427494431075216,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Kid scores are not scattered randomly down the table. They change systematically with row position, so the rows appear to be ordered in a way that relates to score. The data do not say why."
+    }
+  ],
+  "nomination_reason": "kid_score~mom_iq, plus row-order drift in mom_iq and kid_score",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.431653233542395,
+      "heldout_effect": 0.3145373940535929,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mothers' IQ. Higher maternal IQ goes with higher kid scores. The link held up on held-out data."
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 5.184662827357496e-20,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.511017200244788,
+      "heldout_effect": 0.17427494431075216,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Kid scores are not scattered randomly down the table. They change systematically with row position, so the rows appear to be ordered in a way that relates to score. The data do not say why."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "kid_score rises with mom_iq (strong, roughly linear) and with mom_hs (partly via mom_iq); possible mom_iq x mom_hs interaction; mom_work and mom_age likely weak or null; no row-order structure expected.",
+    "survey": "Real: kid_score depends on mom_iq (strong). The row position also relates to mom_iq, kid_score and mom_age, so the rows look ordered or drifting. The small identity/permute_rows saving is consistent with this. This may be one underlying cause: row order tracks mom_iq, which drives kid_score. mom_hs shows no pairwise link to kid_score here, and mom_work looks null. Likely chance: the weak mom_iq\u2013mom_age link, and the mom_hs sorting results. Pairwise tests cannot see joint structure. Focused search should test: (1) kid_score on mom_iq + mom_hs jointly, for an interaction where the slope differs by mom_hs; (2) kid_score on mom_iq + mom_age, and on mom_iq + mom_work; (3) mom_iq on row position + mom_age; (4) whether row-order structure in kid_score remains after accounting for mom_iq, e.g. sort by mom_iq and then test the kid_score residual structure with permute_column; (5) joint dcor of kid_score on three columns, mom_iq, mom_hs and mom_work. Then nominate the most complete, best-supported tests.",
+    "focused": "Main lead: kid_score depends on mom_iq. Joint tests with mom_hs, mom_age and mom_work add no excess over the pairwise mom_iq test, so mom_iq carries the signal. Secondary leads: row position vs mom_iq and kid_score (row-order drift).",
+    "nomination": "kid_score depends on mom_iq; row order drifts with mom_iq and kid_score.",
+    "report": "Confirmed: kid_score is linked to mom_iq, and kid_score varies with row position. Not confirmed: the link between row position and mom_iq (it did not pass the stricter held-out threshold). No support in these data for effects of mom_hs, mom_work or mom_age. The joint tests did not add anything beyond mom_iq. The row-position finding shows the table's order is not random, but not why."
+  },
+  "summary": "Confirmed: kid_score is linked to mom_iq, and kid_score varies with row position. Not confirmed: the link between row position and mom_iq (it did not pass the stricter held-out threshold). No support in these data for effects of mom_hs, mom_work or mom_age. The joint tests did not add anything beyond mom_iq. The row-position finding shows the table's order is not random, but not why."
+}

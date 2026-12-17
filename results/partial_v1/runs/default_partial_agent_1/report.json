@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fee918bc76f870a3",
+    "explore_hash": "323e4f1d7665eeca",
+    "heldout_hash": "4f9f14ae58e22b2d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549936.181
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(income ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "income"
+        ],
+        "y": "student"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 38.01852683561873,
+      "heldout_effect": 0.7065788626393376,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "student-income link",
+      "description": "Whether a person is a student is strongly tied to their income. The two columns are clearly dependent, and the link held up on the held-out rows. Students sit in a distinctly different income range from non-students."
+    }
+  ],
+  "nomination_reason": "Only strong, complete test of the student-income link.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(income ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "income"
+        ],
+        "y": "student"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 38.01852683561873,
+      "heldout_effect": 0.7065788626393376,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "student-income link",
+      "description": "Whether a person is a student is strongly tied to their income. The two columns are clearly dependent, and the link held up on the held-out rows. Students sit in a distinctly different income range from non-students."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Default credit-card dataset. I expect: default depends strongly on balance (higher balance means more defaults); student is linked to income (students earn less); student is linked to balance, and probably to default only through balance. Row order is probably random, so I expect no order structure. Plan: run the survey, then dependence tests for default vs balance, student vs income, and a joint test of default on balance, income and student. I'll nominate only the few strongest and most complete tests.",
+    "survey": "Real: student and income are strongly linked (students have lower income, with a strong dcor). The compression results S3, S5 and S10 reflect the same link. Default vs balance is surprisingly null in this sample, probably because there are few defaults (35). Everything else looks like chance. Focused search: joint dependence of default on balance, income and student (dcor with several x), and default on balance and student jointly. Also a rank or linear test of default on balance. Nominate the student\u2013income test, or the most complete version of it, plus any joint default result that holds up.",
+    "focused": "Only the student\u2013income link is real. Default shows no dependence on anything here. I'll nominate F3 (or S10).",
+    "nomination": "Student and income are linked.",
+    "report": "Confirmed: student status and income are strongly linked. Not found: any dependence of default on balance, income or student, in pairs or jointly. Default is rare in this sample, so such links may be too weak to detect here. Row order showed no structure, and balance was unrelated to the other columns."
+  },
+  "summary": "Confirmed: student status and income are strongly linked. Not found: any dependence of default on balance, income or student, in pairs or jointly. Default is rare in this sample, so such links may be too weak to detect here. Row order showed no structure, and balance was unrelated to the other columns."
+}

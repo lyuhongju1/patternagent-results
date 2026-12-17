@@ -1,0 +1,319 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "96f4c308af2d0d35",
+    "explore_hash": "525a2df9e5a33a69",
+    "heldout_hash": "922abc1ef1fd6bde",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797548803.846
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint temp+yr on cnt",
+      "description": "Daily rental count depends jointly on temperature and year: warmer days and the later year have higher counts."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The row order carries structure: the table is a time series, and shuffling whole rows destroys a lot of regularity."
+    },
+    {
+      "id": "D69",
+      "origin": "screen",
+      "test": "dcor(temp ; atemp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "atemp"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and apparent temperature are almost the same measurement, so one is redundant."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(mnth, yr ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mnth",
+          "yr"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 7.936432459768857e-83,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "temp seasonal",
+      "description": "Temperature follows the month of the year (seasonal cycle) together with the year."
+    },
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The year indicator is tied to row position: the first part of the table is one year and the rest the other, which confirms chronological ordering."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(temp, windspeed, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "windspeed",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "windspeed adds?",
+      "description": "Rental count depends jointly on temperature, windspeed and year; this mostly restates the temperature and year effect, with windspeed adding little."
+    }
+  ],
+  "nomination_reason": "Joint temp+yr on cnt; row-order structure; temp~atemp; month+yr on temp; yr vs row; temp+windspeed+yr on cnt.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint temp+yr on cnt",
+      "description": "Daily rental count depends jointly on temperature and year: warmer days and the later year have higher counts."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The row order carries structure: the table is a time series, and shuffling whole rows destroys a lot of regularity."
+    },
+    {
+      "id": "D69",
+      "origin": "screen",
+      "test": "dcor(temp ; atemp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "atemp"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and apparent temperature are almost the same measurement, so one is redundant."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(mnth, yr ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mnth",
+          "yr"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 7.936432459768857e-83,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "temp seasonal",
+      "description": "Temperature follows the month of the year (seasonal cycle) together with the year."
+    },
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The year indicator is tied to row position: the first part of the table is one year and the rest the other, which confirms chronological ordering."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(temp, windspeed, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "windspeed",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "windspeed adds?",
+      "description": "Rental count depends jointly on temperature, windspeed and year; this mostly restates the temperature and year effect, with windspeed adding little."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Bike-share daily data: expect trivial redundancies (season/mnth, temp/atemp, workingday from weekday/holiday), time-ordered rows, and cnt depending on temp, yr, weathersit, hum jointly. Will test joint dependence of cnt on 2-3 columns and row-order structure.",
+    "survey": "Real structure: rows are time-ordered (yr vs row, mnth/temp/cnt vs row); temp~atemp redundancy; cnt depends on temp, yr, mnth (trend plus seasonal). Weak or chance: most categorical pairs (weekday, holiday, workingday, weathersit, windspeed, hum), and season-mnth, which is oddly weak. Pairwise tests cannot see joint effects. Focused search: cnt on (temp, yr), (temp, yr, row), (temp, hum, weathersit), (temp, hum, windspeed); workingday on (weekday, holiday); hum on (weathersit, temp, season); weathersit on (hum, windspeed); season on (mnth, row) to check the oddly weak link. Also check whether cnt dependence on temp is beyond yr and row.",
+    "focused": "cnt depends jointly on temp and yr (best: temp+yr, then with windspeed), plus row-order trend and monthly seasonality in temp. Categorical columns (season, weekday, workingday, holiday, weathersit) appear unrelated to the others; hum and windspeed add little.",
+    "nomination": "Nominated the strongest, most complete tests.",
+    "report": "The data is a chronological daily bike-rental series. Rental count rises with temperature and in the later year. Temperature follows the seasonal cycle, and temp and atemp are near duplicates. The calendar and weather categories (weekday, holiday, workingday, weathersit, season) and humidity showed no detectable links to other columns. Windspeed added little to the joint tests."
+  },
+  "summary": "The data is a chronological daily bike-rental series. Rental count rises with temperature and in the later year. Temperature follows the seasonal cycle, and temp and atemp are near duplicates. The calendar and weather categories (weekday, holiday, workingday, weathersit, season) and humidity showed no detectable links to other columns. Windspeed added little to the joint tests."
+}

@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ed85f0df344de8cd",
+    "explore_hash": "b3ef4cc60e1216eb",
+    "heldout_hash": "4b76773c9dad39b9",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797549833.829
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Population, US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Population",
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 1.4669247631418493e-178,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 16.582563670161015,
+      "heldout_effect": 0.5570084189760306,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Advertising jointly on US and Population",
+      "description": "Advertising spend depends jointly on whether the store is in the US and on the local population. In the exploration data the US indicator carried most of the signal. Stores in the US and outside it clearly differ in advertising levels."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Advertising, CompPrice, Income ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "CompPrice",
+          "Income"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 4.902058853482624e-53,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.786229240549613,
+      "heldout_effect": 0.24203093162554457,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Price jointly",
+      "description": "A store's own price is tied to the competitor's price, with advertising and income also included in the joint test. The exploration data suggests that the competitor price carries most of the link, and that the company's price follows the competitor's."
+    }
+  ],
+  "nomination_reason": "F4 is the most complete Advertising test (US and Population jointly). F5 is the most complete Price test (CompPrice, Income and Advertising jointly), and it covers the pairwise CompPrice\u2013Price link.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Population, US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Population",
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 1.4669247631418493e-178,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 16.582563670161015,
+      "heldout_effect": 0.5570084189760306,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Advertising jointly on US and Population",
+      "description": "Advertising spend depends jointly on whether the store is in the US and on the local population. In the exploration data the US indicator carried most of the signal. Stores in the US and outside it clearly differ in advertising levels."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Advertising, CompPrice, Income ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "CompPrice",
+          "Income"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 4.902058853482624e-53,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.786229240549613,
+      "heldout_effect": 0.24203093162554457,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Price jointly",
+      "description": "A store's own price is tied to the competitor's price, with advertising and income also included in the joint test. The exploration data suggests that the competitor price carries most of the link, and that the company's price follows the competitor's."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Carseats-like data. I expect Sales to fall with Price and to rise with Advertising and with a Good ShelveLoc. I expect CompPrice to correlate with Price, and Advertising to be linked to US. Age and Income may have weak effects. Other columns are probably noise, and row order is probably random. Plan: joint dependence tests on Sales, then nominate a few strong, complete tests.",
+    "survey": "Real: Advertising depends on US (strong), CompPrice and Price are linked, and Advertising is linked to Population (possibly via US). The weak p\u22480.06-0.12 results are likely chance. Sales\u2013Price and Sales\u2013ShelveLoc are surprisingly absent from the pairwise screen. Focused search should test Sales jointly against Price, Advertising, CompPrice, Income and Age. It should also test Advertising jointly against US and Population, and Price jointly against CompPrice and one other column.",
+    "focused": "Real: Advertising depends on US, and the joint test with Population is a little weaker than US alone. CompPrice drives Price. Advertising is also linked to Population, and the joint Advertising\u2013Population\u2013Price\u2013Age test is significant, but this may be mediated by US. Sales shows no robust dependence on anything tested. Nominate D45 (Advertising\u2013US), the joint Price~CompPrice,Income,Advertising test (F5) or the simpler D25 (CompPrice\u2013Price), and possibly the joint Advertising~US,Population test (F4).",
+    "nomination": "Advertising is driven by US and Population. Price is tied to CompPrice and related columns.",
+    "report": "Two structures were confirmed. Advertising depends on US status and Population. Price is linked to CompPrice, and the joint test also included Advertising and Income. Sales showed no reliable dependence on any column or combination I tried. The weak pairwise results were consistent with chance, and row order showed no structure."
+  },
+  "summary": "Two structures were confirmed. Advertising depends on US status and Population. Price is linked to CompPrice, and the joint test also included Advertising and Income. Sales showed no reliable dependence on any column or combination I tried. The weak pairwise results were consistent with chance, and row order showed no structure."
+}

@@ -1,0 +1,201 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "941aeb416860cd95",
+    "explore_hash": "93918cadb47ee55a",
+    "heldout_hash": "043d7ced01dc4799",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549716.249
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(age, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 5.2168432574580756e-294,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 24.626170848609846,
+      "heldout_effect": 0.3383792552310453,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "two-column core wage model",
+      "description": "Wage depends jointly on age and health insurance status. Wages differ by age, and insured workers are paid differently from uninsured ones. Together the two columns predict wage much better than chance."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age, health ; health_ins)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "health"
+        ],
+        "y": "health_ins"
+      },
+      "explore_p": 1.8200304146374215e-17,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.926773783756352,
+      "heldout_effect": 0.11241087482116252,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "insurance on age and health",
+      "description": "Whether a worker has health insurance depends jointly on age and self-reported health. Insurance status varies with both columns."
+    },
+    {
+      "id": "S46",
+      "origin": "survey",
+      "test": "sort_by(by=['health_ins'],keep=['wage']) | permute_column(col=health_ins)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "health_ins"
+                ],
+                "keep": [
+                  "wage"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "health_ins"
+          }
+        }
+      },
+      "explore_p": 5.287777283269453e-43,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 9.161031315232039,
+      "heldout_effect": 44.56622484117179,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Grouping rows by insurance status makes the wage column compress better than in shuffled data. Wages differ systematically between insured and uninsured workers."
+    }
+  ],
+  "nomination_reason": "F8 is the joint wage on age and insurance. F7 is insurance on age and health. S46 is a compression test of wage by insurance.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(age, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 5.2168432574580756e-294,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 24.626170848609846,
+      "heldout_effect": 0.3383792552310453,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "two-column core wage model",
+      "description": "Wage depends jointly on age and health insurance status. Wages differ by age, and insured workers are paid differently from uninsured ones. Together the two columns predict wage much better than chance."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age, health ; health_ins)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "health"
+        ],
+        "y": "health_ins"
+      },
+      "explore_p": 1.8200304146374215e-17,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.926773783756352,
+      "heldout_effect": 0.11241087482116252,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "insurance on age and health",
+      "description": "Whether a worker has health insurance depends jointly on age and self-reported health. Insurance status varies with both columns."
+    },
+    {
+      "id": "S46",
+      "origin": "survey",
+      "test": "sort_by(by=['health_ins'],keep=['wage']) | permute_column(col=health_ins)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "health_ins"
+                ],
+                "keep": [
+                  "wage"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "health_ins"
+          }
+        }
+      },
+      "explore_p": 5.287777283269453e-43,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 9.161031315232039,
+      "heldout_effect": 44.56622484117179,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Grouping rows by insurance status makes the wage column compress better than in shuffled data. Wages differ systematically between insured and uninsured workers."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins and maritl. Married status should be linked to age. I expect little or no dependence on row order or year, apart from a small year trend. I will look for these pairwise links first. Then I will test joint dependence of wage on age with education, and on age with maritl, since interactions and nonlinear effects are likely. I will nominate only the strongest, most complete tests.",
+    "survey": "Real structure looks strong in these links: health_ins with wage, age with wage, health with wage, age with health, age with health_ins, and health with health_ins. Weaker leads are maritl with health_ins, jobclass with wage, and year with wage. The survey has an oddity: education with wage is not significant in the survey (S40), which is surprising because education should drive wage. The pairwise screen also did not list education with wage among the top 30, so the effect may be hidden or the screen may be dominated by other effects. Row-order links look like chance (the row-position tests, S1 and D5 are weak). Neither battery can see joint dependence. The focused search should test: (1) wage on education with age and jobclass jointly, with dcor; (2) wage on age with health_ins and health; (3) wage on age with maritl, since marriage tracks age; (4) health_ins on age with maritl and race; (5) education with wage alone, linear and dcor, to settle the discrepancy; (6) wage on year with age and education. I will nominate the most complete joint tests that hold up, and avoid redundant pairwise ones.",
+    "focused": "Wage depends jointly on age and health insurance (F8 strongest, and adding other columns does not add much). Health and year add little beyond that. Insurance also depends on age and health, and weakly on marital status and race. Education does not relate to wage here. Nominate F8 first, then possibly F7 or F4.",
+    "nomination": "Wage depends on age and health insurance. Insurance depends on age and health.",
+    "report": "Confirmed: wage is linked to health insurance and age, and insurance status is linked to age and health. Not found: any link between education and wage, which is surprising. Row order and year showed nothing reliable. Weaker leads such as marital status, race and jobclass were not confirmed and should be treated as unproven."
+  },
+  "summary": "Confirmed: wage is linked to health insurance and age, and insurance status is linked to age and health. Not found: any link between education and wage, which is surprising. Row order and year showed nothing reliable. Weaker leads such as marital status, race and jobclass were not confirmed and should be treated as unproven."
+}

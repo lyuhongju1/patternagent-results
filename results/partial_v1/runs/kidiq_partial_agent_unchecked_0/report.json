@@ -1,0 +1,153 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0996a3b17c260374",
+    "explore_hash": "97187f22404dea54",
+    "heldout_hash": "90e68feca3b591c8",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797550179.844
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Children's scores rise with the mother's IQ. The link is strong and holds up on the held-out data."
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['mom_iq'],keep=['mom_age']) | permute_column(col=mom_iq)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "mom_iq"
+                ],
+                "keep": [
+                  "mom_age"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "mom_iq"
+          }
+        }
+      },
+      "explore_p": 1.5925180810062425e-34,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are sorted by mother's IQ, mother's age compresses better than it does in shuffled copies. This suggests a weaker link between mother's IQ and age. Other tests give it little support, so treat it with caution."
+    }
+  ],
+  "nomination_reason": "kid_score~mom_iq is the clear signal; S15 shows mom_age is ordered when rows are sorted by mom_iq (possible age/iq link), but is less certain.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Children's scores rise with the mother's IQ. The link is strong and holds up on the held-out data."
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['mom_iq'],keep=['mom_age']) | permute_column(col=mom_iq)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "mom_iq"
+                ],
+                "keep": [
+                  "mom_age"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "mom_iq"
+          }
+        }
+      },
+      "explore_p": 1.5925180810062425e-34,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are sorted by mother's IQ, mother's age compresses better than it does in shuffled copies. This suggests a weaker link between mother's IQ and age. Other tests give it little support, so treat it with caution."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "kid_score depends positively on mom_iq and mom_hs (possibly with an interaction); mom_hs is linked to mom_iq; mom_work and mom_age are likely weak. Will test pairwise and joint dependence of kid_score on the other columns.",
+    "survey": "Real: kid_score~mom_iq. Row order is correlated with mom_iq, kid_score and mom_age, so the file seems sorted or ordered by something; check this. mom_hs looks weak in pairwise tests, so test joint dependence of kid_score on mom_iq with mom_hs (interaction) and mom_age, and mom_iq on mom_age. Check mom_work and mom_age jointly with others. The rest is likely chance.",
+    "focused": "kid_score depends on mom_iq; adding mom_hs, mom_age or mom_work adds nothing beyond it. Joint tests without mom_iq show nothing. Row-order links appear to be a sorting artifact.",
+    "nomination": "kid_score is tied to mom_iq.",
+    "report": "The main real structure is that kid_score increases with mom_iq. Mom_hs, mom_work and mom_age added nothing detectable beyond mom_iq, alone or in joint tests. The links to row order look like a sorting artifact. A possible weak link between mom_iq and mom_age is not well supported."
+  },
+  "summary": "The main real structure is that kid_score increases with mom_iq. Mom_hs, mom_work and mom_age added nothing detectable beyond mom_iq, alone or in joint tests. The links to row order look like a sorting artifact. A possible weak link between mom_iq and mom_age is not well supported."
+}

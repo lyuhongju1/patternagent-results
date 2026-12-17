@@ -1,0 +1,375 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "04f97525fa20963e",
+    "explore_hash": "2c98c005553b6930",
+    "heldout_hash": "f63ba3a998953fdc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549417.919
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "bike count without temperature",
+      "description": "Bike rentals depend jointly on hour of day, humidity and rainfall: demand follows the daily cycle and drops in wet, humid conditions."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Visibility_10m ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Visibility_10m"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "bikes from hour, functioning, visibility",
+      "description": "Bike rentals depend jointly on hour, whether the system is functioning, and visibility. This captures the daily cycle plus the near-absence of rentals on non-functioning days."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "visibility from humidity and rain",
+      "description": "Visibility is tied to humidity and rainfall together: humid and rainy hours have lower visibility."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "visibility triple",
+      "description": "Visibility depends jointly on hour, humidity and rainfall, which is a fuller account than humidity and rainfall alone."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm ; Humidity_pct)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm"
+        ],
+        "y": "Humidity_pct"
+      },
+      "explore_p": 4.531663081508954e-176,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "humidity joint",
+      "description": "Humidity depends on hour of day and rainfall jointly: it follows a daily pattern and rises when it rains."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0525837492748974e-291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table has strong structure along its row order, so neighbouring rows resemble each other. It looks like a time series, with bike counts, humidity, snowfall and functioning status drifting over the rows."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(Humidity_pct, Rainfall_mm, Snowfall_cm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Humidity_pct",
+          "Rainfall_mm",
+          "Snowfall_cm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 9.417673590464942e-90,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "precipitation and bikes",
+      "description": "Bike rentals also depend jointly on humidity, rainfall and snowfall: precipitation and damp weather go with lower rentals."
+    }
+  ],
+  "nomination_reason": "Most complete joint tests of the real block (bikes, visibility, humidity, precipitation) plus row-order structure.",
+  "confirmed": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "bike count without temperature",
+      "description": "Bike rentals depend jointly on hour of day, humidity and rainfall: demand follows the daily cycle and drops in wet, humid conditions."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Visibility_10m ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Visibility_10m"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "bikes from hour, functioning, visibility",
+      "description": "Bike rentals depend jointly on hour, whether the system is functioning, and visibility. This captures the daily cycle plus the near-absence of rentals on non-functioning days."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "visibility from humidity and rain",
+      "description": "Visibility is tied to humidity and rainfall together: humid and rainy hours have lower visibility."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "visibility triple",
+      "description": "Visibility depends jointly on hour, humidity and rainfall, which is a fuller account than humidity and rainfall alone."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm ; Humidity_pct)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm"
+        ],
+        "y": "Humidity_pct"
+      },
+      "explore_p": 4.531663081508954e-176,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "humidity joint",
+      "description": "Humidity depends on hour of day and rainfall jointly: it follows a daily pattern and rises when it rains."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0525837492748974e-291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table has strong structure along its row order, so neighbouring rows resemble each other. It looks like a time series, with bike counts, humidity, snowfall and functioning status drifting over the rows."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(Humidity_pct, Rainfall_mm, Snowfall_cm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Humidity_pct",
+          "Rainfall_mm",
+          "Snowfall_cm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 9.417673590464942e-90,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "precipitation and bikes",
+      "description": "Bike rentals also depend jointly on humidity, rainfall and snowfall: precipitation and damp weather go with lower rentals."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect hour-of-day and temperature/season effects on bike count, a near-deterministic dew point from temperature and humidity, zero bikes on non-functioning days, and weather and radiation links. I'll check row order too. I'll prefer joint tests over pairwise ones.",
+    "survey": "Row order carries a lot of structure, so the data looks like a time series. Bike count depends on Hour, weather and Functioning_Day. Humidity, Visibility and Rainfall are linked. Temperature and Dew point look oddly independent pairwise. Focused tests: joint dependence of Bike count on Hour, Temperature and Humidity; Dew point on Temperature and Humidity; Solar radiation on Hour and Temperature; Visibility on Humidity and Rainfall; and row-position shapes.",
+    "focused": "Real structure sits in a block of columns: Bike count, Hour, Humidity, Visibility, Rainfall, Snowfall, Functioning_Day, and row order. Temperature, Dew point, Solar radiation, Seasons and Wind look independent of everything, even of each other, so they are probably shuffled or noise. The strongest joint findings are Visibility from Humidity and Rainfall, and Bike count from Hour with Humidity and Rainfall (or Functioning_Day and Visibility). Humidity also depends on Hour and Rainfall.",
+    "nomination": "Nominated joint tests of the real block, plus row-order structure.",
+    "report": "The data shows a connected block: bike rentals, hour of day, humidity, visibility, rainfall, snowfall and functioning status are linked, and the rows have a time-like order. Temperature, dew point, solar radiation, wind and season showed no detectable links to anything. That is surprising for weather data, so they may have been scrambled. Nothing about them can be claimed."
+  },
+  "summary": "The data shows a connected block: bike rentals, hour of day, humidity, visibility, rainfall, snowfall and functioning status are linked, and the rows have a time-like order. Temperature, dew point, solar radiation, wind and season showed no detectable links to anything. That is surprising for weather data, so they may have been scrambled. Nothing about them can be claimed."
+}

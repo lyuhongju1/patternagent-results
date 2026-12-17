@@ -1,0 +1,339 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dae618ac1336ff1e",
+    "explore_hash": "e0fe35aee31b2ae2",
+    "heldout_hash": "2f5712e70cdf7146",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797549051.736
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 3.469052539555918e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of Ozone on Temp, Wind, Solar_R",
+      "description": "Ozone depends jointly on Solar_R, Temp and Wind. Taken together they explain Ozone better than any single one does."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 2.4214603818899547e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint Temp, Solar_R",
+      "description": "Ozone depends jointly on Solar_R and Temp. This is a subset of the three-way structure, so it is a narrower description of the same pattern."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "select(cols=['Ozone']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "Ozone"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.0437314117882555e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does Ozone alone carry row-order structure",
+      "description": "Ozone values are ordered along the rows: neighbouring days resemble each other, a time trend or persistence."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.150842788691237e-17,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table as a whole compresses better in its given row order than with rows shuffled, so there is structure along the time order. Ozone appears to carry most of it."
+    },
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Solar_R)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Solar_R"
+      },
+      "explore_p": 4.116731018415239e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone and Solar_R are related: ozone tends to differ systematically with sunlight, in a not necessarily linear way."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 3.1609213413661236e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Recheck Ozone row trend",
+      "description": "Ozone changes with row position (time), which is consistent with a seasonal trend."
+    }
+  ],
+  "nomination_reason": "Joint Ozone dependence on Solar_R/Temp/Wind; Ozone row-order structure; whole-table row-order structure; pairwise Ozone-Solar_R.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 3.469052539555918e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of Ozone on Temp, Wind, Solar_R",
+      "description": "Ozone depends jointly on Solar_R, Temp and Wind. Taken together they explain Ozone better than any single one does."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 2.4214603818899547e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint Temp, Solar_R",
+      "description": "Ozone depends jointly on Solar_R and Temp. This is a subset of the three-way structure, so it is a narrower description of the same pattern."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "select(cols=['Ozone']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "Ozone"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.0437314117882555e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does Ozone alone carry row-order structure",
+      "description": "Ozone values are ordered along the rows: neighbouring days resemble each other, a time trend or persistence."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.150842788691237e-17,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table as a whole compresses better in its given row order than with rows shuffled, so there is structure along the time order. Ozone appears to carry most of it."
+    },
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Solar_R)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Solar_R"
+      },
+      "explore_p": 4.116731018415239e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone and Solar_R are related: ozone tends to differ systematically with sunlight, in a not necessarily linear way."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 3.1609213413661236e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Recheck Ozone row trend",
+      "description": "Ozone changes with row position (time), which is consistent with a seasonal trend."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (positive) and Wind (negative), with a weaker Solar_R link; Wind and Temp negatively related; seasonal and serial structure along row order (Temp, Ozone). Plan: joint dependence tests of Ozone on Temp, Wind and Solar_R, and row-order tests for Temp and Ozone. Month and Day are calendar labels, not findings.",
+    "survey": "Real: strong row-order structure (S1), with Ozone trending along the row order (D1), and Ozone related to Solar_R (D7) and Temp (D9). Solar_R vs Day (D15) is plausibly seasonal. The Ozone-Wind pairwise result is odd (the dcor excess is negative) but physically Wind should matter, so it may be nonlinear or joint. To test in the focused search: joint dcor of Ozone on (Temp, Wind, Solar_R) and on (Temp, Wind); Ozone on (Temp, Month); Wind on row position; linear and rank checks of Ozone vs Temp and Ozone vs Wind; Solar_R on (Month, Day); permute_rows tests on Ozone, Temp and Wind to see which columns carry the row-order structure.",
+    "focused": "Ozone is the structured column. It depends jointly on Solar_R, Temp and Wind (F1 strongest joint, F9 Temp+Solar_R, F10 Wind+Solar_R), with a monotone link to Temp. Ozone also has row-order structure (F12, D1/F11), i.e. a time trend. Solar_R vs date is weak (F6 marginal). Temp and Wind row order show nothing alone. Wind adds only in combination with the others.",
+    "nomination": "Ozone depends jointly on Solar_R, Temp and Wind, and has structure along row order.",
+    "report": "Ozone is the structured variable. It depends jointly on sunlight, temperature and wind, and it drifts along the time order. Wind alone shows no clear pairwise link to Ozone, and it matters only in combination with the others. Temp and Wind show no clear row-order structure on their own. Month and Day carry little independent signal."
+  },
+  "summary": "Ozone is the structured variable. It depends jointly on sunlight, temperature and wind, and it drifts along the time order. Wind alone shows no clear pairwise link to Ozone, and it matters only in combination with the others. Temp and Wind show no clear row-order structure on their own. Month and Day carry little independent signal."
+}

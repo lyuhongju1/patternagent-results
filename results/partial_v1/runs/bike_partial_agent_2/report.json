@@ -1,0 +1,181 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "96f4c308af2d0d35",
+    "explore_hash": "525a2df9e5a33a69",
+    "heldout_hash": "922abc1ef1fd6bde",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797548732.883
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 25.181295087762255,
+      "heldout_effect": 0.5930624581381797,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint temp+yr on cnt",
+      "description": "Daily rental count depends jointly on temperature and year. Warmer days have higher counts, and the second year is higher than the first. Together the two columns explain the count better than either does alone."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 28.259611275538028,
+      "heldout_effect": 1107.0235135766134,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The row order carries structure: the table is a time series, and neighbouring rows resemble each other. Shuffling the rows destroys this, so the data compresses much better in its given order."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 23.953570677562755,
+      "heldout_effect": 0.8074414743761249,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "time order",
+      "description": "Row position strongly predicts the year indicator. The rows run in time order, with the first year at one end and the second year at the other."
+    }
+  ],
+  "nomination_reason": "Joint temp+yr -> cnt; row-order structure; row->yr time ordering.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 25.181295087762255,
+      "heldout_effect": 0.5930624581381797,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint temp+yr on cnt",
+      "description": "Daily rental count depends jointly on temperature and year. Warmer days have higher counts, and the second year is higher than the first. Together the two columns explain the count better than either does alone."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 28.259611275538028,
+      "heldout_effect": 1107.0235135766134,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The row order carries structure: the table is a time series, and neighbouring rows resemble each other. Shuffling the rows destroys this, so the data compresses much better in its given order."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 23.953570677562755,
+      "heldout_effect": 0.8074414743761249,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "time order",
+      "description": "Row position strongly predicts the year indicator. The rows run in time order, with the first year at one end and the second year at the other."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect time-ordered rows (row order structure), cnt depending on temp, yr, weathersit jointly (growth plus seasonal effect), temp~atemp, season~mnth, and workingday determined by weekday/holiday. Plan: row-order test, joint dependence tests of cnt on temp/yr/hum/windspeed, then nominate a few complete tests.",
+    "survey": "Real: time-ordered rows (yr step, cnt growth), temp~atemp, temp/cnt seasonal by month, cnt rising with temp and yr. Weak/chance: weathersit, hum, windspeed, holiday, workingday, weekday marginals. To test: joint cnt ~ (temp, yr), (temp, yr, hum), (temp, weathersit, windspeed), (mnth, yr); calendar trio -> cnt; hum ~ weathersit/season/windspeed jointly; row order -> cnt.",
+    "focused": "cnt depends jointly on temp and yr (strongest, F1); adding weathersit/windspeed/hum doesn't improve. Calendar trio and hum joint show nothing. Rows time-ordered (yr vs row, S1).",
+    "nomination": "cnt depends jointly on temp and yr; rows are time ordered.",
+    "report": "Summary: the rows are in time order. Rental counts rise with temperature and are higher in the second year than the first. The calendar columns (weekday, workingday, holiday) did not jointly predict counts. Humidity was not predicted by weather situation, season and windspeed. Adding humidity, weather situation or windspeed to temperature and year did not improve the prediction of counts, though this was not tested in a confirmed finding."
+  },
+  "summary": "Summary: the rows are in time order. Rental counts rise with temperature and are higher in the second year than the first. The calendar columns (weekday, workingday, holiday) did not jointly predict counts. Humidity was not predicted by weather situation, season and windspeed. Adding humidity, weather situation or windspeed to temperature and year did not improve the prediction of counts, though this was not tested in a confirmed finding."
+}

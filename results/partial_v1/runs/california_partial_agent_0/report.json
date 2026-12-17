@@ -1,0 +1,203 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d96be3be184ab656",
+    "explore_hash": "27d39ec9dfe13c0f",
+    "heldout_hash": "9615a4ac4fb86571",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549448.789
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "select(cols=['housing_median_age', 'median_income', 'total_rooms', 'total_bedrooms', 'population']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "housing_median_age",
+                  "median_income",
+                  "total_rooms",
+                  "total_bedrooms",
+                  "population"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.8028227035333126e-135,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 4.048330781966926,
+      "heldout_effect": 69.84916018644799,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "row-order structure in the age/size/income columns",
+      "description": "The rows are not in random order. Housing age, income and the room, bedroom and population counts drift or cluster along the row sequence, so neighbouring rows resemble each other more than shuffled rows do."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, population, total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "population",
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 59.879907824809784,
+      "heldout_effect": 0.7023597594255928,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "triad plus age",
+      "description": "The number of bedrooms in a district is closely tied to its total rooms, its population and its housing age taken together. Bigger districts have proportionally more bedrooms."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, total_bedrooms, total_rooms ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 2.47913110800829e-54,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.547693160085416,
+      "heldout_effect": 0.12987659711285504,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "income joint",
+      "description": "Median income is jointly related to housing age and to the room and bedroom counts. The link is real but modest."
+    }
+  ],
+  "nomination_reason": "Most complete strong tests: joint row-order structure, the joint triad+age dependence, and the joint dependence of income on age and size.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "select(cols=['housing_median_age', 'median_income', 'total_rooms', 'total_bedrooms', 'population']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "housing_median_age",
+                  "median_income",
+                  "total_rooms",
+                  "total_bedrooms",
+                  "population"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.8028227035333126e-135,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 4.048330781966926,
+      "heldout_effect": 69.84916018644799,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "row-order structure in the age/size/income columns",
+      "description": "The rows are not in random order. Housing age, income and the room, bedroom and population counts drift or cluster along the row sequence, so neighbouring rows resemble each other more than shuffled rows do."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, population, total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "population",
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 59.879907824809784,
+      "heldout_effect": 0.7023597594255928,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "triad plus age",
+      "description": "The number of bedrooms in a district is closely tied to its total rooms, its population and its housing age taken together. Bigger districts have proportionally more bedrooms."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, total_bedrooms, total_rooms ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 2.47913110800829e-54,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.547693160085416,
+      "heldout_effect": 0.12987659711285504,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "income joint",
+      "description": "Median income is jointly related to housing age and to the room and bedroom counts. The link is real but modest."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "This looks like the California housing data. I expect these structures:\n- Strong dependence of median_house_value on median_income.\n- Dependence of house value on location (longitude and latitude jointly) and on ocean_proximity.\n- Near-deterministic links among total_rooms, total_bedrooms, population and households.\n- A link between ocean_proximity and the coordinates.\n- Possibly a row-order effect if the rows are sorted, though they are probably shuffled.\n\nPlan:\n- Use the survey and the pairwise screen to confirm the obvious links.\n- Run joint dependence tests of house value on (longitude, latitude), on (longitude, latitude, income), and on income with age.\n- Run a test of row order.\n- Nominate only a few of the most complete and strongest tests.",
+    "survey": "Focused search should test:\n1. median_house_value on (longitude, latitude), and on (longitude, latitude, median_income), jointly.\n2. households on (total_rooms, total_bedrooms, population) jointly.\n3. total_rooms or total_bedrooms on (housing_median_age, median_income, population) jointly.\n4. housing_median_age and median_income against row position.\n5. total_bedrooms on (total_rooms, population), as the most complete description of the size triad.\n6. ocean_proximity against the coordinates.",
+    "focused": "Real structure:\n1. Row order is non-random. Housing_median_age shows the strongest row-order signal, median_income shows a moderate one, and the size triad a weaker one. This is the most complete description, so I would nominate the joint row-order test on age, income and the three size columns (F8).\n2. total_bedrooms depends strongly on total_rooms, population and age jointly (F4).\n3. median_income depends jointly on age, rooms and bedrooms (F6).\nNot supported: house value on location (borderline only), households on the triad, and age on location.",
+    "nomination": "Nominated F8, F4 and F6 for confirmation.",
+    "report": "Three findings were confirmed on held-out data. First, the row order carries structure. Second, bedrooms track rooms, population and housing age. Third, income is modestly related to housing age and to room and bedroom counts. The data did not show clear links between house value and income or location. It also did not show a link between households and the other size columns, or between ocean proximity and the coordinates. These links are absent here, or too weak to detect with this sample."
+  },
+  "summary": "Three findings were confirmed on held-out data. First, the row order carries structure. Second, bedrooms track rooms, population and housing age. Third, income is modestly related to housing age and to room and bedroom counts. The data did not show clear links between house value and income or location. It also did not show a link between households and the other size columns, or between ocean proximity and the coordinates. These links are absent here, or too weak to detect with this sample."
+}

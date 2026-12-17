@@ -1,0 +1,197 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4f322980b3dda346",
+    "explore_hash": "234e8a970c85b327",
+    "heldout_hash": "1d7b5067d1922ba7",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797549652.388
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 13,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 5.815917717673508e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "replicate Own row trend",
+      "description": "Home ownership is not spread evenly along the row order. Whether a person owns a home depends on where their row sits in the table."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 0.00013425137568492848,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "monotone Own trend?",
+      "description": "The row-position effect on home ownership is steady rather than patchy. The share of owners moves in one direction as you go down the table."
+    },
+    {
+      "id": "S36",
+      "origin": "survey",
+      "test": "sort_by(by=['Rating'],keep=['Student']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Student"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 4.307425961301486e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weaker lead: when rows are ordered by credit rating, student status compresses slightly better than in shuffles. This suggests a link between rating and student status. Pairwise dependence did not support it, so treat it with caution."
+    }
+  ],
+  "nomination_reason": "Own trends with row position (dcor, rank); Rating-Student compression lead as a weaker candidate.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 5.815917717673508e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "replicate Own row trend",
+      "description": "Home ownership is not spread evenly along the row order. Whether a person owns a home depends on where their row sits in the table."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 0.00013425137568492848,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "monotone Own trend?",
+      "description": "The row-position effect on home ownership is steady rather than patchy. The share of owners moves in one direction as you go down the table."
+    },
+    {
+      "id": "S36",
+      "origin": "survey",
+      "test": "sort_by(by=['Rating'],keep=['Student']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Student"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 4.307425961301486e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weaker lead: when rows are ordered by credit rating, student status compresses slightly better than in shuffles. This suggests a link between rating and student status. Pairwise dependence did not support it, so treat it with caution."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Credit-like data: expect strong Limit-Rating-Income dependence, Balance depending on Limit/Rating/Student (jointly), other columns (Age, Education, Own, Married, Region) mostly noise, no row-order structure. Plan: confirm strong links, test joint dependence of Balance on 2-3 columns, check row order.",
+    "survey": "Real leads: Own varies with row position (D7); Rating-Student link (S36). Others look like chance. Test joint dependence: Balance on (Limit,Rating,Student), (Income,Limit,Student), (Cards,Income,Rating); Rating on (Income,Limit,Age); Own on (row, Student, Married); and confirm Own row trend and Rating/Student.",
+    "focused": "Own drifts monotonically along row order (dcor and rank both significant). Rating-Student compression lead (S36) is reproducible but not backed by dcor, so it is weaker. Joint tests of Balance, Rating, Student and Age on other columns found nothing solid; the rest is noise.",
+    "nomination": "Own drifts along row order; Rating-Student is a weak lead.",
+    "report": "The clearest structure is that home ownership drifts along the row order. A weak, unconfirmed lead links rating and student status. The data did not show the strong links normally expected between limit, rating, income and balance. Joint tests of balance, rating, student status and age on other columns found nothing solid. The remaining columns look like noise."
+  },
+  "summary": "The clearest structure is that home ownership drifts along the row order. A weak, unconfirmed lead links rating and student status. The data did not show the strong links normally expected between limit, rating, income and balance. Joint tests of balance, rating, student status and age on other columns found nothing solid. The remaining columns look like noise."
+}

@@ -1,0 +1,115 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4f322980b3dda346",
+    "explore_hash": "234e8a970c85b327",
+    "heldout_hash": "1d7b5067d1922ba7",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797549605.958
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 5.815917717673508e-10,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.9536215202843974,
+      "heldout_effect": -0.036572758017348855,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Re-check Own vs row position",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Age, Cards ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Age",
+          "Cards"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 9.31285157520108e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5101281629032968,
+      "heldout_effect": -0.03234518283801474,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Which pair drives Rating",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "sort_by(by=['Rating'],keep=['Student']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Student"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 4.307425961301486e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.7071067811865219,
+      "heldout_effect": -0.196392346215859,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Re-run Rating-Student lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: Own vs row order, joint Rating on Age and Cards, Rating-Student compression.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect Credit-like data. Limit and Rating are near-collinear, and Income is linked to both. Balance depends jointly on Limit/Rating, Income and Student, with a point mass at 0. The other columns are likely noise. Row order is likely random.",
+    "survey": "Own varies systematically along row order (D7, very strong). Rating\u2013Student (S36) is a weaker lead. The rest of the survey and screen is consistent with chance. Focused search: sharpen the Own/row-order structure, test Rating\u2013Student, and run joint 2\u20133 column dependence tests, such as Balance on Income, Limit and Student, and Rating on Limit, Cards and Age. Pairwise tests would miss these.",
+    "focused": "Candidates: F1 (Own drifts along row order; F2 rank agrees), F8 (Rating depends jointly on Age and Cards, though neither is strong alone), F6 (Rating\u2013Student compression lead, weaker). Balance joint, Own-Student-Rating and Student joint tests were null.",
+    "nomination": "Own drifts with row order; Rating depends jointly on Age and Cards; Rating-Student link is possible.",
+    "report": "Nothing was confirmed. Three leads from the exploration part were Own against row order, Rating jointly on Age and Cards, and Rating with Student. Each came close on the held-out part but missed the corrected threshold. They are suggestive and may be real but weak, so they are not established. The data shows no confirmed structure. It also does not rule these effects out, because the held-out part is small."
+  },
+  "summary": "Nothing was confirmed. Three leads from the exploration part were Own against row order, Rating jointly on Age and Cards, and Rating with Student. Each came close on the held-out part but missed the corrected threshold. They are suggestive and may be real but weak, so they are not established. The data shows no confirmed structure. It also does not rule these effects out, because the held-out part is small."
+}

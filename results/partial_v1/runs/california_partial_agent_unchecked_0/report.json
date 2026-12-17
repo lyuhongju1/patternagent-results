@@ -1,0 +1,405 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d96be3be184ab656",
+    "explore_hash": "27d39ec9dfe13c0f",
+    "heldout_hash": "9615a4ac4fb86571",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549519.534
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(population, total_bedrooms, total_rooms ; housing_median_age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "housing_median_age"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "age joint",
+      "description": "Housing age depends jointly on total rooms, bedrooms and population: older and newer blocks differ in size, and the three together explain more than any single one."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, total_rooms ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "total_rooms"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 1.8517100346230887e-59,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "income joint",
+      "description": "Median income depends jointly on housing age and total rooms."
+    },
+    {
+      "id": "D41",
+      "origin": "screen",
+      "test": "dcor(total_bedrooms ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_bedrooms"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total bedrooms and population are strongly linked: bigger blocks have more of both."
+    },
+    {
+      "id": "D36",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total rooms and population are strongly linked."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total rooms and total bedrooms are very strongly linked."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.6811802702662097e-51,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table has structure along its row order: shuffling whole rows destroys some regularity, so neighbouring rows resemble each other."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; housing_median_age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "housing_median_age"
+      },
+      "explore_p": 1.1345980507278597e-59,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row drift",
+      "description": "Housing age drifts or clusters along the row order."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(__row__ ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 6.763427946917584e-16,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Median income varies with row position, a weaker order effect."
+    }
+  ],
+  "nomination_reason": "Core real structure: size triad, age joint on triad, income on age+rooms, row-order structure.",
+  "confirmed": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(population, total_bedrooms, total_rooms ; housing_median_age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "housing_median_age"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "age joint",
+      "description": "Housing age depends jointly on total rooms, bedrooms and population: older and newer blocks differ in size, and the three together explain more than any single one."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(housing_median_age, total_rooms ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing_median_age",
+          "total_rooms"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 1.8517100346230887e-59,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "income joint",
+      "description": "Median income depends jointly on housing age and total rooms."
+    },
+    {
+      "id": "D41",
+      "origin": "screen",
+      "test": "dcor(total_bedrooms ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_bedrooms"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total bedrooms and population are strongly linked: bigger blocks have more of both."
+    },
+    {
+      "id": "D36",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total rooms and population are strongly linked."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total rooms and total bedrooms are very strongly linked."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.6811802702662097e-51,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The table has structure along its row order: shuffling whole rows destroys some regularity, so neighbouring rows resemble each other."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; housing_median_age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "housing_median_age"
+      },
+      "explore_p": 1.1345980507278597e-59,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row drift",
+      "description": "Housing age drifts or clusters along the row order."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(__row__ ; median_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "median_income"
+      },
+      "explore_p": 6.763427946917584e-16,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Median income varies with row position, a weaker order effect."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect geography (lon/lat/ocean_proximity) to drive house value, income to correlate with value, strong collinearity among rooms/bedrooms/population/households, joint lon+lat+income dependence for value, and no row-order structure.",
+    "survey": "Real: rooms/bedrooms/population triad, housing_median_age tied to them, income weakly tied to rooms/age, row-order drift in age/income/rooms. Test joint dependence: value on lon+lat+income, households on rooms+pop+bedrooms, ocean_proximity on lon+lat, income on age+rooms, and characterize row-order effects.",
+    "focused": "Real: rooms/bedrooms/population triad; age jointly depends on them (F5); income depends on age+rooms (F4); row-order drift in age, income, rooms. Geo/value/households/ocean links absent or marginal (F1, F6 ~chance).",
+    "nomination": "Nominated the size triad, joint age and income dependences, and row-order effects.",
+    "report": "The data shows a tightly linked group of block-size columns (rooms, bedrooms, population). Housing age depends on that group, and income depends on age and rooms. Age and income also vary along the row order. The data does not show the expected links between location, ocean proximity, house value and income. Households also looks unrelated to the other size columns. Those links are absent or at chance level."
+  },
+  "summary": "The data shows a tightly linked group of block-size columns (rooms, bedrooms, population). Housing age depends on that group, and income depends on age and rooms. Age and income also vary along the row order. The data does not show the expected links between location, ocean proximity, house value and income. Households also looks unrelated to the other size columns. Those links are absent or at chance level."
+}

@@ -1,0 +1,231 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "04f97525fa20963e",
+    "explore_hash": "2c98c005553b6930",
+    "heldout_hash": "f63ba3a998953fdc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549351.236
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0525837492748974e-291,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 14.414757330055869,
+      "heldout_effect": 794.3290837279274,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, which is what you would expect from a time-ordered series of hourly records."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 31.36595323882762,
+      "heldout_effect": 0.405471634457524,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint bikes on hour humidity rain",
+      "description": "Bike rentals depend jointly on hour of day, humidity and rainfall. This fits a daily commuting rhythm that is suppressed in humid or rainy conditions."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 24.205775340259148,
+      "heldout_effect": 0.32311331191215276,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint visibility drivers",
+      "description": "Visibility depends jointly on humidity, rainfall and hour of day. Humidity is the main driver, and rain and time of day add to it."
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.526012492028553,
+      "heldout_effect": 0.3154837609143081,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Bike rental counts change systematically along the row order. This is a drift or cycle over time, such as seasonal change or the weekday and hour pattern, rather than independent draws."
+    }
+  ],
+  "nomination_reason": "Strongest, most complete tests: row-order structure, joint bike dependence, joint visibility dependence, bike vs row position.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0525837492748974e-291,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 14.414757330055869,
+      "heldout_effect": 794.3290837279274,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, which is what you would expect from a time-ordered series of hourly records."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 31.36595323882762,
+      "heldout_effect": 0.405471634457524,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint bikes on hour humidity rain",
+      "description": "Bike rentals depend jointly on hour of day, humidity and rainfall. This fits a daily commuting rhythm that is suppressed in humid or rainy conditions."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Rainfall_mm ; Visibility_10m)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Rainfall_mm"
+        ],
+        "y": "Visibility_10m"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 24.205775340259148,
+      "heldout_effect": 0.32311331191215276,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint visibility drivers",
+      "description": "Visibility depends jointly on humidity, rainfall and hour of day. Humidity is the main driver, and rain and time of day add to it."
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.526012492028553,
+      "heldout_effect": 0.3154837609143081,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Bike rental counts change systematically along the row order. This is a drift or cycle over time, such as seasonal change or the weekday and hour pattern, rather than independent draws."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Seoul bike-sharing data, so I expect these structures:\n- Rented_Bike_Count depends strongly on Hour. The dependence is non-linear, with commute peaks in the morning and evening.\n- Rented_Bike_Count depends on Temperature_C, Seasons, Rainfall_mm and Solar_Radiation_MJm2.\n- Rented_Bike_Count is 0 whenever Functioning_Day is No.\n- Temperature_C and Dew_point_temperature_C are nearly collinear.\n- Humidity, Dew_point and Temperature are linked.\n- Visibility and Humidity are linked.\n- Solar_Radiation follows Hour.\n- Rows may be in time order, which would give structure along the row order and autocorrelation in Temperature and Seasons.\n\nPlan:\n1. Run the survey and look at the pairwise dependence screen.\n2. Test joint dependence of Rented_Bike_Count on Hour with Temperature, and on Hour with Seasons or Functioning_Day. The pairwise tests would miss the interaction.\n3. Test row-order structure with permute_rows.\n4. Nominate a few strong, complete tests.",
+    "survey": "Observations from the survey and screen:\n- Rows are not shuffled. They appear to be a subsample of a time series: row position depends on bike count, snowfall, humidity, visibility and functioning day. The permute_rows test on identity is hugely significant.\n- Temperature and Seasons show weak row-order dependence in the screen. That is surprising, and may be because the subsample is sparse or sorted by time at coarse resolution.\n- Real pairwise links are Humidity-Visibility, Bike count-Hour, Hour-Humidity, Humidity-Rainfall, Rainfall-Visibility, and Bike count with Functioning_Day, Rainfall, Humidity, Visibility and Snowfall.\n- Temperature-Dew point is not detected by dcor. That is odd, since the two are normally strongly correlated. The dcor result may be diluted by the time-ordering, so I will check it with a rank or linear test.\n\nFocused tests to run:\n1. Joint dependence of Rented_Bike_Count on Hour, Temperature_C and Seasons, and on Hour with Functioning_Day. The Hour-by-temperature interaction is the key one.\n2. Joint dependence of Humidity on Temperature and Dew_point, since humidity is a function of the two.\n3. Joint dependence of Visibility on Humidity and Rainfall.\n4. Row-order tests: Temperature against __row__, and Rented_Bike_Count against __row__ with a rank statistic, to see whether the order is a time trend or a seasonal cycle.\n5. Linear and rank tests of Temperature against Dew_point.\n6. Compression tests of the row-order structure with sort_by(Hour), and of Solar_Radiation against Hour.\n\nNominate the most complete joint test plus the row-order test.",
+    "focused": "Leads to nominate:\n1. Rented_Bike_Count against row position. Rows keep a time order, and this was the strongest signal.\n2. Humidity-Visibility joint structure. Visibility depends on Humidity, Rainfall and Hour jointly.\n3. The permute_rows compression test on the identity transform.\n4. Rented_Bike_Count against Hour, Humidity and Rainfall jointly.\n\nTemperature and Dew_point are essentially unrelated here, which is unexpected. Temperature, Dew_point and Seasons look decoupled from the rest, so I will not nominate them.",
+    "nomination": "Row-order structure plus joint dependences of bike count and visibility.",
+    "report": "Four findings were confirmed on the held-out rows:\n- The table is time-ordered.\n- Bike rentals vary along that order.\n- Bike rentals depend on hour, humidity and rainfall together.\n- Visibility depends on humidity, rainfall and hour together.\n\nThe data did not show a link between temperature and dew point, which is surprising for weather data. It also did not show clear dependence on wind or holidays. Those were not confirmed, so no claim is made about them."
+  },
+  "summary": "Four findings were confirmed on the held-out rows:\n- The table is time-ordered.\n- Bike rentals vary along that order.\n- Bike rentals depend on hour, humidity and rainfall together.\n- Visibility depends on humidity, rainfall and hour together.\n\nThe data did not show a link between temperature and dew point, which is surprising for weather data. It also did not show clear dependence on wind or holidays. Those were not confirmed, so no claim is made about them."
+}

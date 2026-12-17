@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4f322980b3dda346",
+    "explore_hash": "234e8a970c85b327",
+    "heldout_hash": "1d7b5067d1922ba7",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797549628.086
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 5.815917717673508e-10,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9536215202843974,
+      "heldout_effect": -0.036572758017348855,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "sharpen Own drift",
+      "description": null
+    },
+    {
+      "id": "S36",
+      "origin": "survey",
+      "test": "sort_by(by=['Rating'],keep=['Student']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Student"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 4.307425961301486e-05,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.7071067811865219,
+      "heldout_effect": -0.196392346215859,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two leads are strong: Own's dependence on row position, and the Rating\u2013Student compression link. Joint tests found nothing.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Credit-like data: expect Limit/Rating near-collinear, both strongly tied to Income; Balance depends on Limit/Rating/Income and Student (many zero balances), possibly via interactions; Age, Education, Cards, Region, Own, Married mostly noise; no row-order structure. Plan: pairwise dcor screen, joint dcor tests of Balance on 2-3 columns, then nominate a few strong, complete tests.",
+    "survey": "Real: Own is non-random along row order (D7, very strong). Possible: Rating-Student link (S36). Rest looks like chance; expected Limit/Rating/Income/Balance links are surprisingly absent pairwise, so test joint dependence: Balance on [Limit,Rating,Income], [Income,Student,Limit], [Cards,Rating,Student]; Rating on [Limit,Income]; Student on [Rating,Income,Balance]; Own on row plus other columns; sharpen S36.",
+    "focused": "Nominate D7/F4 (Own vs row position) and S36 (Rating sorted, Student kept). Joint tests found nothing else.",
+    "nomination": "Own varies systematically with row position; Student status is related to Rating.",
+    "report": "Nothing was confirmed. Two leads (Own varying along row order; a Rating\u2013Student link) were suggestive on held-out rows but missed the corrected threshold. Joint-dependence searches found nothing else. No confirmed structure beyond chance."
+  },
+  "summary": "Nothing was confirmed. Two leads (Own varying along row order; a Rating\u2013Student link) were suggestive on held-out rows but missed the corrected threshold. Joint-dependence searches found nothing else. No confirmed structure beyond chance."
+}

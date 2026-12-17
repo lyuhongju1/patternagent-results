@@ -1,0 +1,143 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "50574ae7720b2925",
+    "explore_hash": "093fe52e23327b65",
+    "heldout_hash": "e043de6101bd00c3",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797550118.866
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.287006052154766,
+      "heldout_effect": 0.5131207480299375,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Auction total price depends strongly on the number of wheels included. Listings with more wheels sell for systematically different, generally higher, total prices. The link is not a simple straight line."
+    },
+    {
+      "id": "D34",
+      "origin": "screen",
+      "test": "dcor(cond ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.1961463744018656e-17,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.992038773411524,
+      "heldout_effect": 0.23245450624488984,
+      "threshold": 0.0033333333333333335,
+      "n_null": 132,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D52",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.7138014481896225e-15,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.9990249960465283,
+      "heldout_effect": 0.20421090795484304,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The shipping speed chosen is associated with the number of wheels in the listing. Some shipping methods tend to go with particular wheel counts, perhaps because bundles with more wheels are bulkier or are sold by different kinds of sellers."
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible structure: total_pr~wheels, cond~wheels, ship_sp~wheels. Joint tests added nothing beyond wheels alone.",
+  "confirmed": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.287006052154766,
+      "heldout_effect": 0.5131207480299375,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Auction total price depends strongly on the number of wheels included. Listings with more wheels sell for systematically different, generally higher, total prices. The link is not a simple straight line."
+    },
+    {
+      "id": "D52",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.7138014481896225e-15,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.9990249960465283,
+      "heldout_effect": 0.20421090795484304,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The shipping speed chosen is associated with the number of wheels in the listing. Some shipping methods tend to go with particular wheel counts, perhaps because bundles with more wheels are bulkier or are sold by different kinds of sellers."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and ship_pr (possibly jointly); ship_pr on ship_sp; n_bids on start_pr/duration. No row-order structure expected. Will test these with dependence tests, including joint ones, and nominate few.",
+    "survey": "Strong real structure: total_pr depends on wheels (S50, D49), and cond is linked to total_pr and wheels (new items come with more wheels). Probably ship_sp links to wheels, total_pr and cond, and start_pr links to total_pr and ship_sp. Nothing in row order. Weak or chance: stock_photo, seller_rate, duration and n_bids links. Pairwise tests can't see joint effects. Focused search: total_pr on (wheels, cond), (wheels, ship_sp), (wheels, cond, ship_pr), (wheels, start_pr); ship_sp on (wheels, cond); n_bids on (start_pr, duration, ship_pr). Then nominate the most complete joint test for total_pr plus the cond/wheels and ship_sp/wheels structure, keeping the list short.",
+    "focused": "total_pr depends strongly on wheels; adding other columns doesn't beat the wheels-only test (D49/S50). Candidates: D49 (or S50), D30/D34 for cond, D52 or F4 for ship_sp~wheels. n_bids shows nothing.",
+    "nomination": "wheels drives total price; cond and ship_sp relate to wheels.",
+    "report": "Confirmed: total price depends on wheels, and shipping method is associated with wheels. The condition and wheels link did not pass the stricter held-out threshold, so it is unconfirmed. Joint tests added nothing beyond wheels alone. No evidence of row-order structure, or of bid count, duration, seller rating or stock photo effects."
+  },
+  "summary": "Confirmed: total price depends on wheels, and shipping method is associated with wheels. The condition and wheels link did not pass the stricter held-out threshold, so it is unconfirmed. Joint tests added nothing beyond wheels alone. No evidence of row-order structure, or of bid count, duration, seller rating or stock photo effects."
+}

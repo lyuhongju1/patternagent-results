@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "50574ae7720b2925",
+    "explore_hash": "093fe52e23327b65",
+    "heldout_hash": "e043de6101bd00c3",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797550105.979
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.287006052154766,
+      "heldout_effect": 0.5131207480299375,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Total price rises strongly with the number of wheels included in the auction. Wheels is the clearest driver of price in this table."
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(cond ; total_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond"
+        ],
+        "y": "total_pr"
+      },
+      "explore_p": 2.0085201991610006e-19,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.620570573659452,
+      "heldout_effect": 0.4708341157326034,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Total price differs between new and used game listings. The two conditions sit at different price levels."
+    },
+    {
+      "id": "D52",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.7138014481896225e-15,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.9990249960465283,
+      "heldout_effect": 0.20421090795484304,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The shipping method chosen is linked to how many wheels are included. Auctions with different wheel counts tend to use different shipping methods."
+    }
+  ],
+  "nomination_reason": "Strongest, mechanistically plausible links: total_pr~wheels, cond~total_pr, ship_sp~wheels.",
+  "confirmed": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.287006052154766,
+      "heldout_effect": 0.5131207480299375,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Total price rises strongly with the number of wheels included in the auction. Wheels is the clearest driver of price in this table."
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(cond ; total_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond"
+        ],
+        "y": "total_pr"
+      },
+      "explore_p": 2.0085201991610006e-19,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.620570573659452,
+      "heldout_effect": 0.4708341157326034,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Total price differs between new and used game listings. The two conditions sit at different price levels."
+    },
+    {
+      "id": "D52",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.7138014481896225e-15,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.9990249960465283,
+      "heldout_effect": 0.20421090795484304,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The shipping method chosen is linked to how many wheels are included. Auctions with different wheel counts tend to use different shipping methods."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and ship_pr (possibly jointly), start_pr to relate to n_bids/total_pr nonlinearly, and ship_sp to relate to ship_pr. Probably no row-order structure. Will test with dcor/rank pairwise and joint tests, then nominate few.",
+    "survey": "Strong real structure: total_pr ~ wheels (D49, S50), cond ~ total_pr and cond ~ wheels (new games bundled with more wheels), ship_sp ~ wheels/total_pr/cond/start_pr. Probably one hub: wheels/cond/ship_sp jointly drive total_pr. Row order shows nothing; duration, n_bids, seller_rate, stock_photo look like noise. Focused search: joint dcor of total_pr on (wheels, cond-as-available, ship_sp not numeric?) e.g. total_pr ~ wheels+start_pr+ship_pr; total_pr ~ wheels+ship_pr; whether cond adds beyond wheels (compression of total_pr sorted by wheels with permute_column of cond); n_bids on start_pr+duration+seller_rate joint; start_pr ~ ship_sp. Nominate few: total_pr~wheels (or joint) and perhaps cond/ship_sp links.",
+    "focused": "total_pr is driven mainly by wheels (strong monotone link); extra columns add nothing beyond it. n_bids is not explained by anything. Nominate dcor(total_pr;wheels), possibly cond~total_pr and ship_sp~wheels.",
+    "nomination": "Wheels drive total price; cond and ship_sp relate to them.",
+    "report": "Confirmed: total price depends on wheels, price differs by condition, and shipping method is linked to wheels. Wheels appears to be the main driver; the link of condition and shipping method to price probably runs partly through it, though I did not test that directly. Number of bids, duration, seller rating, stock photo and row order showed no reliable structure. These are associations, not causal effects."
+  },
+  "summary": "Confirmed: total price depends on wheels, price differs by condition, and shipping method is linked to wheels. Wheels appears to be the main driver; the link of condition and shipping method to price probably runs partly through it, though I did not test that directly. Number of bids, duration, seller rating, stock photo and row order showed no reliable structure. These are associations, not causal effects."
+}

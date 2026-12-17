@@ -1,0 +1,317 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b808c485ec52bc61",
+    "explore_hash": "ac5eb211d8ad5941",
+    "heldout_hash": "4942fb7d8aa4810d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549150.666
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 4.226397006563312e-43,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 8.781881383657426,
+      "heldout_effect": 544.7801786017008,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The table is not in random row order. Neighbouring rows resemble each other more than shuffled rows would, so the data compresses better in its given order. This is probably because the rows are ordered or clustered in some way."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, education ; job)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education"
+        ],
+        "y": "job"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 31.35535486544354,
+      "heldout_effect": 0.33565246532482473,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint job dependence",
+      "description": "Job type depends jointly on age and education. Some occupations, such as retired or management, go with particular age ranges and education levels."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, housing, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "housing",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.043413205879876e-39,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 5.833489580309575,
+      "heldout_effect": 0.09805184874912651,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint y",
+      "description": "Whether a customer subscribed depends jointly on age, housing loan status and the number of earlier contacts. The three together are more informative than any one of them alone."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "select(cols=['housing']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "housing"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 47.69370606978128,
+      "heldout_effect": 47.78804432325535,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "row order structure in housing",
+      "description": "Housing loan status comes in runs along the row order. Rows with the same status sit near each other, which is much more than chance."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "select(cols=['previous']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "previous"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0683665718509416e-152,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 10.566494519309794,
+      "heldout_effect": 63.38383553930532,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "row order structure in previous",
+      "description": "The number of previous contacts varies in a systematic way along the row order. Similar values sit near each other, so the column drifts or comes in blocks."
+    }
+  ],
+  "nomination_reason": "Whole-table row-order structure; joint job on age and education; joint y on age, housing and previous; row-order structure in housing and in previous.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 4.226397006563312e-43,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 8.781881383657426,
+      "heldout_effect": 544.7801786017008,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The table is not in random row order. Neighbouring rows resemble each other more than shuffled rows would, so the data compresses better in its given order. This is probably because the rows are ordered or clustered in some way."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, education ; job)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education"
+        ],
+        "y": "job"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 31.35535486544354,
+      "heldout_effect": 0.33565246532482473,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint job dependence",
+      "description": "Job type depends jointly on age and education. Some occupations, such as retired or management, go with particular age ranges and education levels."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, housing, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "housing",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.043413205879876e-39,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 5.833489580309575,
+      "heldout_effect": 0.09805184874912651,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint y",
+      "description": "Whether a customer subscribed depends jointly on age, housing loan status and the number of earlier contacts. The three together are more informative than any one of them alone."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "select(cols=['housing']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "housing"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 47.69370606978128,
+      "heldout_effect": 47.78804432325535,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "row order structure in housing",
+      "description": "Housing loan status comes in runs along the row order. Rows with the same status sit near each other, which is much more than chance."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "select(cols=['previous']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "previous"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.0683665718509416e-152,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 10.566494519309794,
+      "heldout_effect": 63.38383553930532,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "row order structure in previous",
+      "description": "The number of previous contacts varies in a systematic way along the row order. Similar values sit near each other, so the column drifts or comes in blocks."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect y to depend on duration, poutcome, month and contact. Expect pdays, previous and poutcome to be redundant with each other. Expect contact to be linked to month, and age, job, education and marital to be linked. Expect no row-order structure. Plan to test joint dependence of y on 2-3 columns, then nominate a few strong, distinct leads.",
+    "survey": "Row order carries structure (S1 permute_rows, and row-position dcor with previous, y, housing, loan, campaign, job). The data may be sorted or drifting along rows, for example in blocks or with a trend. The sort_by tests on job, education, housing, age and y probably reflect the same row-order or association structure, not separate effects. Likely real: job-education, age-job, age-housing, job-housing and age-education (demographic associations), and previous-y and housing-y. Possibly chance: the weak loan, default and campaign links.\n\nFocused search should do four things:\n1. Characterise the row-order structure: dcor of __row__ against previous, y, housing, and a compression test with sort_by or permute_rows on a subset of columns.\n2. Run joint dependence tests: y on (previous, housing, age), y on (duration, poutcome, month), and job on (age, education).\n3. Check whether the row drift in y is explained by previous.\n4. Nominate a few distinct leads, preferring the more complete joint tests.",
+    "focused": "Three real structures. (1) Row-order structure: previous, y, housing, campaign and the job/education/age block are non-random along the row order, while month and duration are not. The whole-table permute_rows test is the most complete summary. (2) The demographic block: job depends jointly on age and education (F1), and age on job, education and housing (F14). (3) y depends jointly on age, housing and previous (F2), which is stronger than any of its pairs. The duration, month and poutcome joint test on y was null (F3).",
+    "nomination": "Row-order structure, the demographic block, and joint dependence of y on age, housing and previous.",
+    "report": "The confirmed structure is of two kinds. First, the rows are not in random order: the whole table, housing status and previous contacts all show clear order-dependent structure. Second, there are real associations between columns. Job depends on age and education together. Subscription depends jointly on age, housing loan and previous contacts. The data does not show a confirmed link between subscription and call duration, month or earlier outcome. Several weaker pairwise links from the screen were not confirmed, because they were not nominated."
+  },
+  "summary": "The confirmed structure is of two kinds. First, the rows are not in random order: the whole table, housing status and previous contacts all show clear order-dependent structure. Second, there are real associations between columns. Job depends on age and education together. Subscription depends jointly on age, housing loan and previous contacts. The data does not show a confirmed link between subscription and call duration, month or earlier outcome. Several weaker pairwise links from the screen were not confirmed, because they were not nominated."
+}

@@ -24,6 +24,8 @@ full transcript, the test ledger and the report.
 | `real_v1`, `confirm_pick` | real-table study and comparator pilot |
 | `confirm_v1`, `confirm_m2` | confirmatory study, first and second model |
 | `rescore_pairwise.jsonl` | pairwise rescoring of the confirmatory runs |
+| `reconfirm_fresh.jsonl`, `reconfirm_fresh_seed.json` | fresh-seed rerun of the held-out check |
+| `partial_v1`, `partial_screen_cache` | partial-null controls on the confirmatory tables |
 | `necessity_pilot`, `necessity_pilot2`, `necessity_pilot3` | pilots with unlogged summaries |
 | `*_screen_cache` | cached pairwise screens (recomputable) |
 | `*_analysis.txt`, `*_stdout.log` | analysis outputs and run logs |

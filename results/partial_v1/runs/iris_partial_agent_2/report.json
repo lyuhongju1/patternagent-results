@@ -1,0 +1,143 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "23588d87de03cf2c",
+    "explore_hash": "342b690f8e1a4366",
+    "heldout_hash": "ae5aa8668e08e76b",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797548878.764
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(petal_length ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "petal_length"
+        ],
+        "y": "species"
+      },
+      "explore_p": 2.671292481508578e-68,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.624246428594633,
+      "heldout_effect": 0.6457435243491043,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length differs strongly between species. Knowing the species tells you a lot about how long the petal is."
+    },
+    {
+      "id": "D3",
+      "origin": "screen",
+      "test": "dcor(__row__ ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 4.279779477237307e-115,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.35153973895288,
+      "heldout_effect": 0.6326063864970127,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length changes systematically with row position. The rows are ordered, apparently grouped by species, so petal length shifts in blocks as you go down the table."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(sepal_width ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sepal_width"
+        ],
+        "y": "species"
+      },
+      "explore_p": 1.0765089750833723e-24,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 3.4963594816760946,
+      "heldout_effect": 0.21787250132360642,
+      "threshold": 0.0033333333333333335,
+      "n_null": 330,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest distinct structures: petal_length-species, row order of petal_length, sepal_width-species.",
+  "confirmed": [
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(petal_length ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "petal_length"
+        ],
+        "y": "species"
+      },
+      "explore_p": 2.671292481508578e-68,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.624246428594633,
+      "heldout_effect": 0.6457435243491043,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length differs strongly between species. Knowing the species tells you a lot about how long the petal is."
+    },
+    {
+      "id": "D3",
+      "origin": "screen",
+      "test": "dcor(__row__ ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 4.279779477237307e-115,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.35153973895288,
+      "heldout_effect": 0.6326063864970127,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length changes systematically with row position. The rows are ordered, apparently grouped by species, so petal length shifts in blocks as you go down the table."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Iris-like data: species strongly determines petal length/width (and sepal length); petal length and width are strongly correlated; sepal width is weaker but separates setosa. Rows may be ordered by species. Plan: joint dependence tests of the petal measurements and species, row-order tests, and cluster compression.",
+    "survey": "Real: row order sorted by species; petal_length strongly tied to species/row; sepal_width tied to species/petal_length. Unexplained: petal_width and sepal_length look independent pairwise, so test joint dependence (e.g. petal_width, sepal_length on multiple columns; species on petal_length+sepal_width+petal_width) and within-species structure.",
+    "focused": "Robust: row order sorted by species, petal_length strongly tied to species, sepal_width tied to species/petal_length. No joint dependence found for petal_width or sepal_length. Nominate petal_length-species dependence, row-order test, and sepal_width links.",
+    "nomination": "Petal length separates species; rows ordered by species; sepal width differs by species.",
+    "report": "Two findings held up on the held-out rows. Petal length differs strongly by species, and the rows are ordered so that petal length varies with row position. The link between sepal width and species was strong in exploration but missed the confirmation threshold, so I don't count it as established. I found no joint dependence for petal width or sepal length. Those two columns looked unrelated to the other columns in this data."
+  },
+  "summary": "Two findings held up on the held-out rows. Petal length differs strongly by species, and the rows are ordered so that petal length varies with row position. The link between sepal width and species was strong in exploration but missed the confirmation threshold, so I don't count it as established. I found no joint dependence for petal width or sepal length. Those two columns looked unrelated to the other columns in this data."
+}

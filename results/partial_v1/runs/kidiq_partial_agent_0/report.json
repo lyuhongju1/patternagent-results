@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0996a3b17c260374",
+    "explore_hash": "97187f22404dea54",
+    "heldout_hash": "90e68feca3b591c8",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797550144.871
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.509105811965425,
+      "heldout_effect": 0.3141761681054488,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mothers' IQ. Higher maternal IQ goes with higher child scores. The link held on data that had not been looked at before. It is a statistical association, not proof of cause."
+    }
+  ],
+  "nomination_reason": "Strongest, cleanest signal: kid_score depends on mom_iq. Joint tests add nothing.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.509105811965425,
+      "heldout_effect": 0.3141761681054488,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mothers' IQ. Higher maternal IQ goes with higher child scores. The link held on data that had not been looked at before. It is a statistical association, not proof of cause."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the child cognitive test score data (kid_score with mother's high-school status, IQ, work status, age). I expect kid_score to depend positively on mom_iq, the strongest and roughly linear effect. I expect a weaker positive link with mom_hs, and mom_hs to be related to mom_iq. There may be an interaction, where the mom_iq slope differs by mom_hs. mom_work and mom_age are likely weak or null. Plan: run the survey, then dependence tests of kid_score on mom_iq, then on mom_iq and mom_hs jointly to catch the interaction. Then nominate a few tests, preferring the joint one over its pairwise parts.",
+    "survey": "Real: kid_score depends on mom_iq (D7). The row-order links (D1, D3, D5) suggest the rows are ordered, perhaps sorted by mom_iq or by kid_score, which is a data artifact. S15 and S4 reflect that mom_age and the other columns are smoother when sorted by mom_iq. Likely chance: the mom_hs, mom_work and mom_age pairs. To test in the focused search: (1) joint dcor of kid_score on mom_iq and mom_hs, for an interaction that the pairwise test misses; (2) joint kid_score on mom_iq, mom_age and mom_work; (3) the row-order dependence of mom_iq and kid_score; (4) mom_age against mom_iq and row position. I will nominate few tests: the kid_score~mom_iq relation, or its joint version if stronger, and possibly the row-order one.",
+    "focused": "kid_score depends on mom_iq. Adding mom_hs, mom_age or mom_work does not strengthen the dependence, since the joint dcor is lower than the pairwise one. The main finding is D7, with F4 as the linear version.",
+    "nomination": "kid_score depends on mom_iq.",
+    "report": "The one confirmed pattern is that kid_score is associated with mom_iq. Combining mom_iq with mom_hs, mom_age or mom_work did not strengthen it. I found no confirmed links involving mom_hs, mom_work or mom_age. Weak leads in the exploration part, such as the row-order effects, were not nominated and are not confirmed. This does not show that those columns are unrelated to kid_score, only that this analysis found no reliable evidence of it."
+  },
+  "summary": "The one confirmed pattern is that kid_score is associated with mom_iq. Combining mom_iq with mom_hs, mom_age or mom_work did not strengthen it. I found no confirmed links involving mom_hs, mom_work or mom_age. Weak leads in the exploration part, such as the row-order effects, were not nominated and are not confirmed. This does not show that those columns are unrelated to kid_score, only that this analysis found no reliable evidence of it."
+}

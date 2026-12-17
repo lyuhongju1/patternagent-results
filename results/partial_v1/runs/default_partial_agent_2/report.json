@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fee918bc76f870a3",
+    "explore_hash": "323e4f1d7665eeca",
+    "heldout_hash": "4f9f14ae58e22b2d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549937.773
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 38.499540610416474,
+      "heldout_effect": 0.7063324458648187,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Student status and income are strongly linked. Students and non-students sit at clearly different income levels, so knowing one tells you a lot about the other. The link held on the held-out rows."
+    }
+  ],
+  "nomination_reason": "Only strong structure: student vs income.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 38.499540610416474,
+      "heldout_effect": 0.7063324458648187,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Student status and income are strongly linked. Students and non-students sit at clearly different income levels, so knowing one tells you a lot about the other. The link held on the held-out rows."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like the Default credit-card data: four columns (default, student, balance, income). I expect these links: default depends strongly on balance, since defaulters have high balances. Student and income should be strongly linked, with students earning less. Student may also relate to balance, and default to student, though the default\u2013student link probably runs mostly through balance. Row order should carry nothing. Joint dependence is possible, for example default on balance together with student or income. Plan: run the survey, then use dependence tests (dcor) for default~balance, income~student, and balance~student. In the focused search I will test joint dependence of default on balance, income and student, and check row-order structure with permute_rows. I will nominate only a few strong, complete tests.",
+    "survey": "The one clear structure is student with income. The dcor is large, and sorting by student compresses income (S10, S3, S5 are the same link seen from different sides). Everything else looks like chance. This includes row order, and default with balance, which is surprisingly absent in this sample. Default has only 35 Yes cases, so power is low. The pairwise screen cannot see joint or interaction effects. Focused search should test: (1) default against balance, income and student jointly (dcor, three x columns); (2) default against balance and student jointly, since the student effect on default may appear only given balance; (3) balance against student and income jointly; (4) income against student and balance jointly; (5) a rank or linear test of default on balance as a sharper check. I will also run a student-sorted compression test on income. Then I will nominate only student with income, plus any joint test that holds up.",
+    "focused": "Only student with income is real. The joint tests for default, and for balance on student and income, found nothing. The joint test of income on student and balance is driven by student alone. I will nominate the student-income dcor (D9), or S10.",
+    "nomination": "Student status is strongly linked to income.",
+    "report": "Summary: the only confirmed structure is the strong link between student status and income. Default, balance and row order showed no detectable structure, alone or in joint tests. Default has few positive cases, so weak effects on it could have gone undetected."
+  },
+  "summary": "Summary: the only confirmed structure is the strong link between student status and income. Default, balance and row order showed no detectable structure, alone or in joint tests. Default has few positive cases, so weak effects on it could have gone undetected."
+}

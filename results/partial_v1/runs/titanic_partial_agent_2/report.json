@@ -1,0 +1,144 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "73963f77d8553179",
+    "explore_hash": "81fd44ead54cd5db",
+    "heldout_hash": "2147b621e4a725b4",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797548967.928
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.7096464993466694e-111,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.856457355415209,
+      "heldout_effect": 0.5328323096732271,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Survival is strongly linked to sex: women survived at a much higher rate than men."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(parch, sibsp ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "parch",
+          "sibsp"
+        ],
+        "y": "age"
+      },
+      "explore_p": 2.5424099228872075e-47,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 4.228911468380481,
+      "heldout_effect": 0.10018226113800108,
+      "threshold": 0.0033333333333333335,
+      "n_null": 438,
+      "rationale": "family and age",
+      "description": null
+    },
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(sex ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sex"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 1.8236548783867865e-23,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.01239750910813,
+      "heldout_effect": 0.19461623515006715,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Sex is linked to the number of parents or children aboard (parch): men and women differ in their typical parch values."
+    }
+  ],
+  "nomination_reason": "Strongest robust leads: survived~sex, age~(parch,sibsp) joint, sex~parch.",
+  "confirmed": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.7096464993466694e-111,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.856457355415209,
+      "heldout_effect": 0.5328323096732271,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Survival is strongly linked to sex: women survived at a much higher rate than men."
+    },
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(sex ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sex"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 1.8236548783867865e-23,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.01239750910813,
+      "heldout_effect": 0.19461623515006715,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Sex is linked to the number of parents or children aboard (parch): men and women differ in their typical parch values."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data: survival driven by sex and pclass (with interaction), fare tied to pclass/deck, sibsp-parch correlated, deck missingness tied to class. Plan: joint dcor tests of survived on sex/pclass/age/fare, pairwise checks of fare/pclass and sibsp/parch, row-order check.",
+    "survey": "Real: survived~sex, age~parch, sex~parch (maybe via age). Possible: row order vs embarked. Test joint: survived ~ (sex,pclass,fare), (sex,age,parch); fare ~ (pclass,embarked,deck); age ~ (pclass,parch,sibsp); row order vs embarked.",
+    "focused": "Survival depends on sex (strongest, D11); joint versions add nothing over sex alone. Age depends on family size (parch, sibsp jointly F7 stronger than parch alone D32).",
+    "nomination": "Survival~sex; age~family size; sex~parch.",
+    "report": "Two findings held up on the held-out data: survival depends strongly on sex, and sex is linked to the number of parents or children aboard. The link between age and family size (sibsp and parch together) was strong in exploration but missed the stricter held-out threshold, so it is unconfirmed. The joint tests with class, fare and age added nothing beyond sex. Class showed no link to fare or survival here. I found no row-order structure."
+  },
+  "summary": "Two findings held up on the held-out data: survival depends strongly on sex, and sex is linked to the number of parents or children aboard. The link between age and family size (sibsp and parch together) was strong in exploration but missed the stricter held-out threshold, so it is unconfirmed. The joint tests with class, fare and age added nothing beyond sex. Class showed no link to fare or survival here. I found no row-order structure."
+}

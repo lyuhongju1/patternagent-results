@@ -1,0 +1,181 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8010c3314212354",
+    "explore_hash": "19e1ac5fa9c8f0de",
+    "heldout_hash": "34df4faa6d11915a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797547329.933
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 42.72411776655944,
+      "heldout_effect": 1177.0896989578396,
+      "threshold": 0.005,
+      "n_null": 800,
+      "rationale": "overall dependence of sex plus core block",
+      "description": "Sex, length, height, shucked weight and shell weight are linked to one another. The four measurements rise and fall together, and the sex groups differ in them. Infants are smaller than the others. Together they compress much better than they do once each column is shuffled independently."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 25.778715495911037,
+      "heldout_effect": 1144.7086924572322,
+      "threshold": 0.005,
+      "n_null": 800,
+      "rationale": "row order structure of sex plus core block jointly",
+      "description": "The same five columns (sex, length, height, shucked weight and shell weight) also have structure in the order of the rows. Neighbouring rows resemble each other more than randomly reordered rows would, which suggests the table is grouped or drifts along its length. This is not just the relationships between the columns."
+    }
+  ],
+  "nomination_reason": "Most complete tests: dependence among sex and the core block (F14) and row-order structure of the same set (F12). Other leads are subsets of these.",
+  "confirmed": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 42.72411776655944,
+      "heldout_effect": 1177.0896989578396,
+      "threshold": 0.005,
+      "n_null": 800,
+      "rationale": "overall dependence of sex plus core block",
+      "description": "Sex, length, height, shucked weight and shell weight are linked to one another. The four measurements rise and fall together, and the sex groups differ in them. Infants are smaller than the others. Together they compress much better than they do once each column is shuffled independently."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 25.778715495911037,
+      "heldout_effect": 1144.7086924572322,
+      "threshold": 0.005,
+      "n_null": 800,
+      "rationale": "row order structure of sex plus core block jointly",
+      "description": "The same five columns (sex, length, height, shucked weight and shell weight) also have structure in the order of the rows. Neighbouring rows resemble each other more than randomly reordered rows would, which suggests the table is grouped or drifts along its length. This is not just the relationships between the columns."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Abalone-like data. Expect strong nonlinear dependence among size and weight columns, moderate nonlinear dependence of rings on size and weight (joint tests stronger than pairwise), infants differing from M/F while M and F are similar, and no row-order structure. Height has outliers (0 and 1.13). I'll test joint dependence of rings, sex effects, and row order, and nominate a few complete tests.",
+    "survey": "Real: strong nonlinear dependence among length, height, shucked_weight, shell_weight; sex depends on that block (not on diameter, whole_weight, viscera_weight or rings); row-order structure (S1, weak row-position link to length and shucked_weight). Diameter, whole_weight, viscera_weight and rings look independent pairwise, which is odd, so the focused search tests joint dependence of each on pairs or triples of the other columns (including sex interactions), and sharpens the row-order drift. Nominate the most complete tests only.",
+    "focused": "Joint dependence of diameter, whole_weight, viscera_weight and rings on the other columns is absent. Those four columns are noise with no row-order structure. Real structure: (1) strong dependence among sex, length, height, shucked_weight, shell_weight (F14 is the most complete test); (2) row-order structure in length, shucked_weight and sex, and in the core block (F12, F7, F13), which the weak row-position correlation understates, so it looks like local runs or clustering rather than a trend. Rings has no row-order structure.",
+    "nomination": "Core block plus sex is dependent; row order carries structure in that block. Other columns are noise.",
+    "report": "Confirmed: sex, length, height, shucked weight and shell weight form a dependent group, and their row order is non-random. Not found: any link of diameter, whole weight, viscera weight or rings to the other columns, singly or jointly (pairs and triples). No row-order structure in those four columns either. Absence of evidence here covers only the tests run. It is not proof that no dependence exists."
+  },
+  "summary": "Confirmed: sex, length, height, shucked weight and shell weight form a dependent group, and their row order is non-random. Not found: any link of diameter, whole weight, viscera weight or rings to the other columns, singly or jointly (pairs and triples). No row-order structure in those four columns either. Absence of evidence here covers only the tests run. It is not proof that no dependence exists."
+}

@@ -1,0 +1,145 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "73963f77d8553179",
+    "explore_hash": "81fd44ead54cd5db",
+    "heldout_hash": "2147b621e4a725b4",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797548908.185
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.7096464993466694e-111,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.856457355415209,
+      "heldout_effect": 0.5328323096732271,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Survival is strongly tied to sex: women and men had clearly different survival rates, and this was the clearest pattern in the data."
+    },
+    {
+      "id": "D32",
+      "origin": "screen",
+      "test": "dcor(age ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 3.1427632694089e-64,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.298398136998205,
+      "heldout_effect": 0.14275525806075162,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Passenger age is related to the number of parents or children traveling with them. The link is not a simple straight line: passengers with different parch counts tend to sit in different age ranges, which is consistent with children travelling with parents."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(parch, pclass, sibsp ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "parch",
+          "pclass",
+          "sibsp"
+        ],
+        "y": "age"
+      },
+      "explore_p": 5.652873449803608e-35,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.479199982056106,
+      "heldout_effect": 0.05839521354239258,
+      "threshold": 0.0033333333333333335,
+      "n_null": 192,
+      "rationale": "age from family and class",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest: survived-sex, age-parch, and the fuller joint age model with parch, sibsp, pclass.",
+  "confirmed": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.7096464993466694e-111,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.856457355415209,
+      "heldout_effect": 0.5328323096732271,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Survival is strongly tied to sex: women and men had clearly different survival rates, and this was the clearest pattern in the data."
+    },
+    {
+      "id": "D32",
+      "origin": "screen",
+      "test": "dcor(age ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 3.1427632694089e-64,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 5.298398136998205,
+      "heldout_effect": 0.14275525806075162,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Passenger age is related to the number of parents or children traveling with them. The link is not a simple straight line: passengers with different parch counts tend to sit in different age ranges, which is consistent with children travelling with parents."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Titanic-like structure: survival depends strongly on sex, and on pclass (with a sex x class interaction) and age; fare tracks pclass and deck; deck is missing mostly for lower classes; sibsp and parch are correlated. Plan: review survey and screen, then run joint dependence tests (survived on sex, pclass, age) and a few sharpening tests, and nominate a few strong ones.",
+    "survey": "Real: survived-sex (very strong). Age-parch (children have parch>0) and sex-parch look real. Survived-parch is probably a weaker echo of sex/age. Pclass-age plausible. Surprising: pclass shows little link to survived or fare here, so this may not be plain Titanic, or the effects are joint. Row order vs embarked is a possible ordering artifact. Focused search: joint survived ~ sex+pclass+age; survived ~ sex+parch+age; survived ~ pclass+fare+sex (interaction); age ~ parch+sibsp+pclass; fare ~ pclass+embarked+deck; and a check of the embarked row-order effect. Pairwise tests miss these interactions.",
+    "focused": "Survival depends overwhelmingly on sex; adding class, age or fare adds nothing beyond sex (joint excess lower than sex alone). Age depends on parch (and sibsp/class); sex-parch link also. Fare is unrelated to class/port/deck here. Nominate survived~sex, age~parch (plus perhaps age~parch,sibsp,pclass).",
+    "nomination": "Sex drives survival; age relates to family columns.",
+    "report": "Confirmed: survival depends on sex, and age is linked to parents/children aboard. Not confirmed: the broader model of age from parch, sibsp and class. Class, fare, port and deck showed no reliable links in this data. Joint tests found nothing beyond the single-column links, so there was no evidence of interactions."
+  },
+  "summary": "Confirmed: survival depends on sex, and age is linked to parents/children aboard. Not confirmed: the broader model of age from parch, sibsp and class. Class, fare, port and deck showed no reliable links in this data. Joint tests found nothing beyond the single-column links, so there was no evidence of interactions."
+}

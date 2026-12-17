@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0996a3b17c260374",
+    "explore_hash": "97187f22404dea54",
+    "heldout_hash": "90e68feca3b591c8",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797550162.631
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.509105811965425,
+      "heldout_effect": 0.3141761681054488,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mother's IQ. Mothers with higher IQ tend to have children with higher scores. The link held on data that had not been looked at before. In the exploration part it was mostly a straight-line trend."
+    }
+  ],
+  "nomination_reason": "Strong, robust kid_score-mom_iq dependence; joint tests added nothing.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 1.0508355575319081e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.509105811965425,
+      "heldout_effect": 0.3141761681054488,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Children's test scores are linked to their mother's IQ. Mothers with higher IQ tend to have children with higher scores. The link held on data that had not been looked at before. In the exploration part it was mostly a straight-line trend."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the child cognitive test score data (kid_score with mother's high school status, IQ, work, age). I expect kid_score to depend positively on mom_iq, the strongest and roughly linear link, and probably on mom_hs, which is itself correlated with mom_iq. mom_work and mom_age are likely weak. A possible interaction is that the mom_iq slope differs by mom_hs. Plan: run the survey, then dependence tests of kid_score on mom_iq alone and on mom_iq with mom_hs jointly. Then check mom_age and mom_work, and nominate only a few strong tests, preferring the joint one over its pairs.",
+    "survey": "Real: kid_score depends on mom_iq (strong dcor). The row-order links (row with mom_iq and kid_score) suggest the table is sorted or ordered along mom_iq/kid_score, so there is structure along the row order. The S15 result (mom_age compresses once sorted by mom_iq) is odd, and may reflect mom_iq's link to mom_age, which is weak. Probably chance: mom_work, mom_hs marginals, mom_age pairs. Not visible to the batteries: joint dependence of kid_score on mom_iq with mom_hs (an interaction in slope), or on mom_iq with mom_age or mom_work. Focused tests: dcor of kid_score on [mom_iq, mom_hs]; on [mom_iq, mom_hs, mom_age]; on [mom_iq, mom_work]; mom_age on [mom_iq, row]; and a linear test of kid_score on mom_iq. Nominate the most complete joint test if it holds up, plus the row-order test.",
+    "focused": "kid_score depends on mom_iq, and the dependence is mostly linear. Adding mom_hs, mom_age or mom_work adds nothing beyond mom_iq. I'll nominate the dcor(kid_score; mom_iq) test, and possibly the linear one.",
+    "nomination": "kid_score depends on mom_iq.",
+    "report": "One finding was confirmed: kid_score rises with mom_iq. The exploration part showed no sign that mother's education, work status or age add to this link. Those were not nominated, so they were not tested on held-out data. The table's row order seemed to follow mom_iq and kid_score, but I did not confirm that. Weak or small effects of the other columns cannot be ruled out with this sample size."
+  },
+  "summary": "One finding was confirmed: kid_score rises with mom_iq. The exploration part showed no sign that mother's education, work status or age add to this link. Those were not nominated, so they were not tested on held-out data. The table's row order seemed to follow mom_iq and kid_score, but I did not confirm that. Weak or small effects of the other columns cannot be ruled out with this sample size."
+}

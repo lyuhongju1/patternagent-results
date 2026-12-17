@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ed85f0df344de8cd",
+    "explore_hash": "b3ef4cc60e1216eb",
+    "heldout_hash": "4b76773c9dad39b9",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797549874.348
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "D45",
+      "origin": "screen",
+      "test": "dcor(Advertising ; US)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising"
+        ],
+        "y": "US"
+      },
+      "explore_p": 7.234620821385622e-116,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.792215466733714,
+      "heldout_effect": 0.6343831156510189,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Advertising spend is strongly tied to whether the store is in the US. Advertising levels differ markedly between US and non-US stores. Population added nothing beyond the US link."
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 1.0451600983357368e-103,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 13.271300058703032,
+      "heldout_effect": 0.4168012867826697,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "A store's own price moves together with the price charged by its competitors. Higher competitor prices go with higher own prices."
+    }
+  ],
+  "nomination_reason": "Two strong, replicated leads: Advertising~US and CompPrice~Price. Others are weak or likely chance.",
+  "confirmed": [
+    {
+      "id": "D45",
+      "origin": "screen",
+      "test": "dcor(Advertising ; US)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising"
+        ],
+        "y": "US"
+      },
+      "explore_p": 7.234620821385622e-116,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.792215466733714,
+      "heldout_effect": 0.6343831156510189,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Advertising spend is strongly tied to whether the store is in the US. Advertising levels differ markedly between US and non-US stores. Population added nothing beyond the US link."
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 1.0451600983357368e-103,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 13.271300058703032,
+      "heldout_effect": 0.4168012867826697,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "A store's own price moves together with the price charged by its competitors. Higher competitor prices go with higher own prices."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Carseats-like structure: Sales strongly negative with Price, higher with Good ShelveLoc, positive with Advertising, negative with Age, weakly positive with Income; CompPrice positively linked to Price. Likely noise: Education, Urban, Population, row order. Plan: pairwise and joint dcor tests of Sales on Price/Advertising/Age/Income/CompPrice, then nominate a few most complete ones.",
+    "survey": "Real: Advertising~US, CompPrice~Price (Advertising~Population likely via US). Sales pairwise surprisingly null; test joint dependence of Sales on (Price,CompPrice), (Price,Advertising,Age), (Price,Income,CompPrice), and Advertising on (US,Population); Sales~Price alone as a check.",
+    "focused": "Two solid leads: Advertising depends on US (Population adds nothing beyond US), and CompPrice depends on Price. Sales shows no convincing dependence on anything, pairwise or jointly (the Price/CompPrice/Income joint result is weak). Nominate Advertising~US and CompPrice~Price.",
+    "nomination": "Advertising differs by US; CompPrice tracks Price.",
+    "report": "Confirmed: Advertising differs by US versus non-US, and own Price tracks competitor price. Not found: any reliable dependence of Sales on other columns, alone or jointly. No row-order structure. Weak leads were not nominated and remain unconfirmed."
+  },
+  "summary": "Confirmed: Advertising differs by US versus non-US, and own Price tracks competitor price. Not found: any reliable dependence of Sales on other columns, alone or jointly. No row-order structure. Weak leads were not nominated and remain unconfirmed."
+}

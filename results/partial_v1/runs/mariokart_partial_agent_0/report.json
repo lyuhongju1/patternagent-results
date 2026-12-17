@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "50574ae7720b2925",
+    "explore_hash": "093fe52e23327b65",
+    "heldout_hash": "e043de6101bd00c3",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797550083.64
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.16653993616006,
+      "heldout_effect": 0.51308152272373,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Total auction price is strongly tied to the number of wheels in the listing. Auctions that include more wheels tend to end at higher prices. The link held up on the held-out rows."
+    },
+    {
+      "id": "D34",
+      "origin": "screen",
+      "test": "dcor(cond ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 4.1961463744018656e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 2.992038773411524,
+      "heldout_effect": 0.23245450624488984,
+      "threshold": 0.005,
+      "n_null": 132,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "total_pr~wheels is the strongest lead; cond~wheels is a distinct secondary lead.",
+  "confirmed": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 6.459647859957776e-70,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.16653993616006,
+      "heldout_effect": 0.51308152272373,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Total auction price is strongly tied to the number of wheels in the listing. Auctions that include more wheels tend to end at higher prices. The link held up on the held-out rows."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like Mario Kart auction data, with 99 rows and 10 columns. I expect these links:\n- total_pr rises with wheels, since more controllers mean a higher price.\n- total_pr rises with ship_pr, and may differ by cond and by stock_photo.\n- n_bids and duration may relate to each other and to start_pr.\n- start_pr may be negatively related to n_bids.\n- ship_sp may relate to ship_pr.\n\nRows are probably unordered, so I expect no row-order structure.\n\nPlan: run the survey, then dependence tests with total_pr as y against wheels, ship_pr and cond. I will also test joint dependence of total_pr on wheels, start_pr and ship_pr, and of n_bids on duration and start_pr. I will nominate only a few of the strongest and most complete tests.",
+    "survey": "Strong leads: total_pr depends on wheels (S50, D49). cond is linked to total_pr and wheels, and ship_sp is linked to wheels, total_pr, cond and start_pr. These may be one mediated structure, where wheels drives price and the item bundle differs by cond and shipping method. Weaker or chance: the row-position results, seller_rate, duration and n_bids. Focused search: joint dcor of total_pr on wheels with cond, and with ship_sp, to check whether cond adds anything beyond wheels. Also test wheels on cond and ship_sp, total_pr on start_pr and ship_pr, and n_bids on start_pr, duration and total_pr. Nominate the joint total_pr test plus the best compression test only if they hold up.",
+    "focused": "The one clear finding is that total_pr depends on wheels. Adding cond, ship_sp or start_pr does not improve on wheels alone. n_bids shows no dependence on duration, start_pr or total_pr. I will nominate dcor(total_pr; wheels) and possibly the compression test S50.",
+    "nomination": "total_pr depends on wheels, and cond is linked to wheels.",
+    "report": "Only one finding was confirmed: total price depends on the number of wheels. The link between condition and wheels was suggestive but did not pass the held-out threshold. Adding condition, shipping method or starting price did not explain price any better than wheels alone. I found no support for dependence of bid count on duration, starting price or total price. I found no support for row-order structure or seller rating effects."
+  },
+  "summary": "Only one finding was confirmed: total price depends on the number of wheels. The link between condition and wheels was suggestive but did not pass the held-out threshold. Adding condition, shipping method or starting price did not explain price any better than wheels alone. I found no support for dependence of bid count on duration, starting price or total price. I found no support for row-order structure or seller rating effects."
+}

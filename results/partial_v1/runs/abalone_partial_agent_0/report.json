@@ -1,0 +1,221 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8010c3314212354",
+    "explore_hash": "19e1ac5fa9c8f0de",
+    "heldout_hash": "34df4faa6d11915a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797547329.933
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 17,
+  "nominated": [
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 25.40419960201046,
+      "heldout_effect": 1143.3087175908113,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "complete core row-order test",
+      "description": "Row order is not random for sex, length, height, shucked weight and shell weight. Neighbouring rows resemble each other, as if the table were arranged in runs or blocks of similar animals. This is a property of the table's layout, not a biological relationship."
+    },
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(length ; shucked_weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "length"
+        ],
+        "y": "shucked_weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 59.54975874787466,
+      "heldout_effect": 0.8580729508821379,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Length and shucked weight are very strongly linked. Longer animals have heavier meat, and the relationship is clearly nonlinear."
+    },
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['sex']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 17.172608771495266,
+      "heldout_effect": 146.47318661016834,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Sex is related to the other columns. Sorting rows by sex groups similar rows together, which fits infants differing in size from adult males and females."
+    }
+  ],
+  "nomination_reason": "F15: row-order structure in the five core columns (most complete). D21: strong length-shucked link. S2: sex relates to size columns.",
+  "confirmed": [
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "select(cols=['sex', 'length', 'height', 'shucked_weight', 'shell_weight']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "sex",
+                  "length",
+                  "height",
+                  "shucked_weight",
+                  "shell_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 25.40419960201046,
+      "heldout_effect": 1143.3087175908113,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "complete core row-order test",
+      "description": "Row order is not random for sex, length, height, shucked weight and shell weight. Neighbouring rows resemble each other, as if the table were arranged in runs or blocks of similar animals. This is a property of the table's layout, not a biological relationship."
+    },
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(length ; shucked_weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "length"
+        ],
+        "y": "shucked_weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 59.54975874787466,
+      "heldout_effect": 0.8580729508821379,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Length and shucked weight are very strongly linked. Longer animals have heavier meat, and the relationship is clearly nonlinear."
+    },
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['sex']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 17.172608771495266,
+      "heldout_effect": 146.47318661016834,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Sex is related to the other columns. Sorting rows by sex groups similar rows together, which fits infants differing in size from adult males and females."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Abalone-like data. Expect strong nonlinear monotone dependence among the size and weight columns. Whole weight should be roughly the sum of the other three weights, which is a joint dependence. Rings should depend moderately on size, especially shell weight, with spread growing with size. Infants should be smaller with fewer rings than M and F, which should be similar to each other. Expect no row-order structure. Height has outliers (0 and 1.13).",
+    "survey": "Core group (length, height, shucked_weight, shell_weight, sex) is strongly interdependent. Row order carries structure (S1; weak drift in length and shucked_weight). Diameter, whole_weight, viscera_weight and rings look pairwise independent of everything, which is odd, so they may depend jointly on 2-3 other columns (interaction or sum). Focused search: joint dcor of each of those four columns on triples from the core group and on each other; also row-order structure.",
+    "focused": "Joint tests found no hidden dependence for diameter, whole_weight, viscera_weight or rings; they look independent of everything. The real finding is row-order structure (local autocorrelation or blocks) in sex, length, height, shucked_weight and shell_weight. It is strong in each column alone, and the five-column row-order test is the most complete description. The four decoupled columns have no row-order structure. Nominate F15 (core five-column permute_rows), plus the sex-by-size link S2 or the strongest pairwise link, e.g. D21.",
+    "nomination": "Row-order structure in the core columns, strong dependence among size columns, and sex linked to size.",
+    "report": "Confirmed: the size-related columns (length, height, shucked weight, shell weight) are strongly interdependent. Sex is tied to them. Rows are arranged non-randomly in those columns. Not found: diameter, whole weight, viscera weight and rings showed no dependence on any other column, singly or jointly (in the joint tests I tried), and no row-order structure. This is unlike typical abalone data. I tested only a limited set of joint combinations, so other hidden structure in those columns cannot be ruled out."
+  },
+  "summary": "Confirmed: the size-related columns (length, height, shucked weight, shell weight) are strongly interdependent. Sex is tied to them. Rows are arranged non-randomly in those columns. Not found: diameter, whole weight, viscera weight and rings showed no dependence on any other column, singly or jointly (in the joint tests I tried), and no row-order structure. This is unlike typical abalone data. I tested only a limited set of joint combinations, so other hidden structure in those columns cannot be ruled out."
+}

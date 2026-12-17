@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "23588d87de03cf2c",
+    "explore_hash": "342b690f8e1a4366",
+    "heldout_hash": "ae5aa8668e08e76b",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797548862.568
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(petal_length ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "petal_length"
+        ],
+        "y": "species"
+      },
+      "explore_p": 2.671292481508578e-68,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.624246428594633,
+      "heldout_effect": 0.6457435243491043,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length depends strongly on species. The three species have clearly different typical petal lengths."
+    },
+    {
+      "id": "D3",
+      "origin": "screen",
+      "test": "dcor(__row__ ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 4.279779477237307e-115,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.35153973895288,
+      "heldout_effect": 0.6326063864970127,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length changes systematically along the row order. The rows are grouped by species, so petal length shifts in blocks as you move down the table."
+    },
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(sepal_width ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sepal_width"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 1.537674407834521e-32,
+      "confirmed": true,
+      "heldout_p": 0.0033277870216306157,
+      "heldout_z": 4.0440520299809295,
+      "heldout_effect": 0.20963970922363215,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Sepal width and petal length are linked, though not in a simple way. The link probably comes from species differences, because the species with the shortest petals has comparatively wide sepals."
+    }
+  ],
+  "nomination_reason": "Strongest, non-redundant leads: petal_length-species, row order-petal_length, sepal_width-petal_length.",
+  "confirmed": [
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(petal_length ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "petal_length"
+        ],
+        "y": "species"
+      },
+      "explore_p": 2.671292481508578e-68,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.624246428594633,
+      "heldout_effect": 0.6457435243491043,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length depends strongly on species. The three species have clearly different typical petal lengths."
+    },
+    {
+      "id": "D3",
+      "origin": "screen",
+      "test": "dcor(__row__ ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 4.279779477237307e-115,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 10.35153973895288,
+      "heldout_effect": 0.6326063864970127,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Petal length changes systematically along the row order. The rows are grouped by species, so petal length shifts in blocks as you move down the table."
+    },
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(sepal_width ; petal_length)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sepal_width"
+        ],
+        "y": "petal_length"
+      },
+      "explore_p": 1.537674407834521e-32,
+      "confirmed": true,
+      "heldout_p": 0.0033277870216306157,
+      "heldout_z": 4.0440520299809295,
+      "heldout_effect": 0.20963970922363215,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Sepal width and petal length are linked, though not in a simple way. The link probably comes from species differences, because the species with the shortest petals has comparatively wide sepals."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Iris data. I expect strong dependence between the petal measurements and species, and between petal_length and petal_width. I also expect sepal_length to correlate with the petal measurements. Sepal_width should correlate more weakly and may be negatively related within species. Row order may be sorted by species, so I'll check for structure along row position. Plan: run dependence tests of each measurement against species and against the other measurements. Add a joint test, such as petal_length and petal_width together against species. Then nominate a few of the strongest, most complete tests.",
+    "survey": "Real structure: rows are ordered by species, and petal_length tracks both species and row position very strongly. Sepal_width links to species and petal_length, probably because setosa has wide sepals. Several results look odd. Petal_width shows no dependence in the screen, even though it should track species and petal_length. Sepal_length is also flat. I suspect the exploration split is unusual, or the rows are shuffled in a way that hides these links, so I treat the nulls with caution. Weak or chance results: the sepal_length tests, the petal_width tests, and the borderline sepal_width compression tests. Focused tests: (1) joint dcor of petal_length and sepal_width against species. (2) Joint dcor of sepal_length, petal_length and petal_width against species, to find any joint structure the pairs miss. (3) Joint dcor of sepal_length and sepal_width against petal_width. (4) Linear and rank dependence of petal_width on petal_length and sepal_length, to recheck the expected links. (5) Joint dependence of row position on petal_length and sepal_width. I will nominate the most complete confirmed-looking tests: petal_length against species or row position, and one joint test.",
+    "focused": "Species is determined by petal_length, alone or with sepal_width. The data is ordered by species along the row position. Petal_width and sepal_length show no extra joint structure here. I will nominate petal_length with species (D14), petal_length against row position (D3) and the survey test S15.",
+    "nomination": "Petal length separates species, rows are ordered by species, and sepal_width relates to petal_length.",
+    "report": "Confirmed: petal length separates the species, the rows are ordered by species, and sepal width is linked to petal length, probably through species. Not confirmed: the exploration data showed no dependence involving sepal length or petal width. I did not test either one on the held-out part, so I can't say whether the dependence exists. The sepal width link may only reflect species differences, and I did not test that."
+  },
+  "summary": "Confirmed: petal length separates the species, the rows are ordered by species, and sepal width is linked to petal length, probably through species. Not confirmed: the exploration data showed no dependence involving sepal length or petal width. I did not test either one on the held-out part, so I can't say whether the dependence exists. The sepal width link may only reflect species differences, and I did not test that."
+}

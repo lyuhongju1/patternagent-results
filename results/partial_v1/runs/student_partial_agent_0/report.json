@@ -1,0 +1,173 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37fe01d60a683ab3",
+    "explore_hash": "496fb0e948fd0f2c",
+    "heldout_hash": "8a465d655f5941fe",
+    "n_explore": 277,
+    "n_heldout": 118,
+    "created": 1797547600.229
+  },
+  "n_survey": 36,
+  "n_screen": 561,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(G1, G2, failures ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "G1",
+          "G2",
+          "failures"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 19.837805312394067,
+      "heldout_effect": 0.5280848018172496,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint G3 on G1,G2,failures",
+      "description": "The final grade (G3) depends jointly on the first- and second-period grades and on past failures. The second-period grade carries most of the link. Students with similar earlier grades and failure counts have similar final grades."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; school)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "school"
+      },
+      "explore_p": 1.832487338804247e-88,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 12.017613157068133,
+      "heldout_effect": 0.5176101091358011,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "row order vs school",
+      "description": "The school column is not random along the row order. Rows from the same school sit together in blocks, so the table is ordered by school. This is a property of how the file is arranged, not of the students."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Fedu, Medu, guardian ; failures)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Fedu",
+          "Medu",
+          "guardian"
+        ],
+        "y": "failures"
+      },
+      "explore_p": 9.89875091623918e-28,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 2.0400075504230086,
+      "heldout_effect": 0.06762433134917334,
+      "threshold": 0.0025,
+      "n_null": 54,
+      "rationale": "joint failures",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(goout, sex, studytime ; Dalc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "goout",
+          "sex",
+          "studytime"
+        ],
+        "y": "Dalc"
+      },
+      "explore_p": 1.1361857393132248e-10,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.4964360530781604,
+      "heldout_effect": 0.048159653479004444,
+      "threshold": 0.0025,
+      "n_null": 24,
+      "rationale": "joint Dalc",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint and row-order findings; F1 subsumes G2-G3 pair.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(G1, G2, failures ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "G1",
+          "G2",
+          "failures"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 19.837805312394067,
+      "heldout_effect": 0.5280848018172496,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint G3 on G1,G2,failures",
+      "description": "The final grade (G3) depends jointly on the first- and second-period grades and on past failures. The second-period grade carries most of the link. Students with similar earlier grades and failure counts have similar final grades."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; school)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "school"
+      },
+      "explore_p": 1.832487338804247e-88,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 12.017613157068133,
+      "heldout_effect": 0.5176101091358011,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "row order vs school",
+      "description": "The school column is not random along the row order. Rows from the same school sit together in blocks, so the table is ordered by school. This is a property of how the file is arranged, not of the students."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong G1-G2-G3 dependence, Dalc-Walc-goout-sex links, Medu-Fedu-job links, failures vs grades. Possible joint dependences (G3 on G2+absences+failures; Walc on goout+sex+Dalc). Likely no row-order structure.",
+    "survey": "Real: G2-G3 (very strong), G2/G3 sorted compression. Row order is non-random: the data is ordered by school (GP then MS), so row-position links to school, schoolsup, famsup, romantic, G1 are likely one artifact of that ordering. Real-looking: failures with G2/G3, Fedu with Fjob, goout with freetime and Dalc, famsup with paid. Untested by the pairwise screen: joint dependence, e.g. G3 on G2+G1+failures, G3 on G2+absences+failures, Walc on goout+sex+Dalc, Dalc on goout+studytime+sex, failures on Fedu+Medu+guardian. Focused search will test these joint dependences with dcor and a few row-order checks. I'll nominate only the most complete, confirmed-strong ones.",
+    "focused": "Strong: G3 jointly on G1, G2, failures (dominated by G2); school ordered in rows; failures jointly on Medu, Fedu, guardian; Dalc on goout, sex, studytime. Walc joint not supported.",
+    "nomination": "G3 depends on G1,G2,failures; rows ordered by school; failures depends on parental education and guardian; Dalc on goout, sex, studytime.",
+    "report": "Confirmed: final grades follow earlier grades and failures, and the rows are grouped by school. Not confirmed: failures depending on parental education and guardian, and alcohol use depending on going out, sex and study time. Both fell just short of the confirmation threshold, so they remain possible but unproven. Joint dependence of weekend alcohol use on going out, sex and weekday alcohol use was not supported."
+  },
+  "summary": "Confirmed: final grades follow earlier grades and failures, and the rows are grouped by school. Not confirmed: failures depending on parental education and guardian, and alcohol use depending on going out, sex and study time. Both fell just short of the confirmation threshold, so they remain possible but unproven. Joint dependence of weekend alcohol use on going out, sex and weekday alcohol use was not supported."
+}

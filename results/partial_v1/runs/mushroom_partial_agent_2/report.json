@@ -1,0 +1,371 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d61b525818f5e3b",
+    "explore_hash": "e7c7d06a91795f09",
+    "heldout_hash": "3c4ede6576680a95",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797548179.242
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 63.94904510834076,
+      "heldout_effect": 1657.517600885738,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The table's row order is not random. Neighbouring rows resemble each other, so the rows look grouped or sorted in some way."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "select(cols=['spore_print_color', 'gill_color', 'odor']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "spore_print_color",
+                  "gill_color",
+                  "odor"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 157.96055572113252,
+      "heldout_effect": 994.8602750660375,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Row-order structure in the spore/gill/odor columns.",
+      "description": "Spore print color, gill color and odor change together along the row order. Runs of similar values show up in these three columns."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "select(cols=['habitat', 'population', 'stalk_root']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "habitat",
+                  "population",
+                  "stalk_root"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 68.76017041848343,
+      "heldout_effect": 833.46318941439,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Row-order structure in habitat/population/stalk_root.",
+      "description": "Habitat, population and stalk root also show strong order structure. Similar combinations of values sit in nearby rows."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(gill_color, habitat, odor ; spore_print_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_color",
+          "habitat",
+          "odor"
+        ],
+        "y": "spore_print_color"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 50.31009036717359,
+      "heldout_effect": 0.4162370982939228,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Three-way joint for spore color.",
+      "description": "Spore print color depends jointly on gill color, habitat and odor. Knowing those three columns tells you a lot about spore color."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(habitat, odor, population ; stalk_root)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "habitat",
+          "odor",
+          "population"
+        ],
+        "y": "stalk_root"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 38.03504378378178,
+      "heldout_effect": 0.5330617263937326,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does odor add to stalk_root prediction.",
+      "description": "Stalk root depends jointly on habitat, odor and population. Which root type a mushroom has, or whether it is missing, is strongly tied to where and how it grows."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(habitat ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "habitat"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 27.090648832384158,
+      "heldout_effect": 0.377953359980483,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Pairwise habitat-population.",
+      "description": "Habitat and population are linked. Certain population types tend to occur in certain habitats."
+    }
+  ],
+  "nomination_reason": "Strongest, most complete tests: whole-table row order, row order in two column groups, joint dependences of spore color and stalk_root, and habitat-population.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 63.94904510834076,
+      "heldout_effect": 1657.517600885738,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The table's row order is not random. Neighbouring rows resemble each other, so the rows look grouped or sorted in some way."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "select(cols=['spore_print_color', 'gill_color', 'odor']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "spore_print_color",
+                  "gill_color",
+                  "odor"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 157.96055572113252,
+      "heldout_effect": 994.8602750660375,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Row-order structure in the spore/gill/odor columns.",
+      "description": "Spore print color, gill color and odor change together along the row order. Runs of similar values show up in these three columns."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "select(cols=['habitat', 'population', 'stalk_root']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "habitat",
+                  "population",
+                  "stalk_root"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 68.76017041848343,
+      "heldout_effect": 833.46318941439,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Row-order structure in habitat/population/stalk_root.",
+      "description": "Habitat, population and stalk root also show strong order structure. Similar combinations of values sit in nearby rows."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(gill_color, habitat, odor ; spore_print_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_color",
+          "habitat",
+          "odor"
+        ],
+        "y": "spore_print_color"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 50.31009036717359,
+      "heldout_effect": 0.4162370982939228,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Three-way joint for spore color.",
+      "description": "Spore print color depends jointly on gill color, habitat and odor. Knowing those three columns tells you a lot about spore color."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(habitat, odor, population ; stalk_root)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "habitat",
+          "odor",
+          "population"
+        ],
+        "y": "stalk_root"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 38.03504378378178,
+      "heldout_effect": 0.5330617263937326,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does odor add to stalk_root prediction.",
+      "description": "Stalk root depends jointly on habitat, odor and population. Which root type a mushroom has, or whether it is missing, is strongly tied to where and how it grows."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(habitat ; population)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "habitat"
+        ],
+        "y": "population"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 27.090648832384158,
+      "heldout_effect": 0.377953359980483,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Pairwise habitat-population.",
+      "description": "Habitat and population are linked. Certain population types tend to occur in certain habitats."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Mushroom-like data. Expect class strongly tied to odor, spore_print_color, gill_size, gill_color, ring_type and bruises. Expect redundancy between the stalk above/below ring columns, and between veil_color and gill_attachment. stalk_root missingness may depend on other columns. Expect no row-order structure. Plan: dependence tests of class on single columns and on joint triples, plus a few compression tests with permute_column and permute_columns. Nominate a few complete tests.",
+    "survey": "Row order carries strong structure: S1 and the many dcor(__row__; X) hits (spore_print_color, stalk_root, gill_color, odor, habitat, population) suggest the rows are not shuffled. They may be sorted or blocked, or drift along position. The permute_column sort_by results (odor, spore_print_color, stalk_root and others) mostly reflect that row-order structure and column links together. Real column-column links are also likely: gill_color with spore_print_color and odor, population with habitat, stalk_root with habitat and population, odor with stalk_color. Some of the pairwise results may just be row-order drift that both columns share, so I should check them. Focused tests: (1) permute_rows compression of single columns or small column sets, to find which columns carry the order structure. (2) Links between columns after row order is accounted for, for example permute_columns of a column group compared with the rest. (3) Joint dependence tests of class on 2\u20133 columns (odor with spore_print_color and gill_size), because class does not show up in the pairwise top 30. (4) A check of whether stalk_root missingness follows row position. Weak or null results (veil_color, class sort, gill_size, ring_type) are probably chance.",
+    "focused": "Strong row-order structure (whole table, and in the spore/gill/odor and habitat/population/stalk_root groups). Real column links: spore_print_color with gill_color and odor, stalk_root with habitat and population, habitat with population. Class is only weakly linked to odor or the other columns here. Nominate: S1 (whole-table row order), F9, F10, F5 or F7 (joint spore-color dependence), F6 or F4 (joint stalk_root dependence).",
+    "nomination": "Row-order structure plus column links among spore color, gill color, odor, habitat, population and stalk_root.",
+    "report": "The data is mushroom-like categorical data. It has real order structure along the rows. It also has real links among spore color, gill color, odor, habitat, population and stalk root. In this sample, class showed no clear dependence on the other columns. Several column links may partly come from the shared row-order structure, so they are not separated from it."
+  },
+  "summary": "The data is mushroom-like categorical data. It has real order structure along the rows. It also has real links among spore color, gill color, odor, habitat, population and stalk root. In this sample, class showed no clear dependence on the other columns. Several column links may partly come from the shared row-order structure, so they are not separated from it."
+}

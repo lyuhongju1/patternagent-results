@@ -1,0 +1,138 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dae618ac1336ff1e",
+    "explore_hash": "e0fe35aee31b2ae2",
+    "heldout_hash": "2f5712e70cdf7146",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797549024.653
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.150842788691237e-17,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 3.5839708417016096,
+      "heldout_effect": 42.6771044218533,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table's row order carries real structure. Shuffling whole rows makes the table compress worse, so neighbouring rows resemble each other. This fits daily measurements in time order, where one day's weather and ozone look like the previous day's. The test doesn't say which columns drive this."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 3.469052539555918e-10,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3741012246914346,
+      "heldout_effect": 0.06258744165003238,
+      "threshold": 0.0033333333333333335,
+      "n_null": 19,
+      "rationale": "Joint dependence of Ozone on the three weather variables",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 2.4214603818899547e-11,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.736041878147299,
+      "heldout_effect": 0.08048455062515486,
+      "threshold": 0.0033333333333333335,
+      "n_null": 31,
+      "rationale": "Ozone on Solar_R and Temp",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Row-order structure, plus the joint Ozone dependence tests. F1 is the most complete description (three columns). F3 is the strongest by z.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 2.150842788691237e-17,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 3.5839708417016096,
+      "heldout_effect": 42.6771044218533,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table's row order carries real structure. Shuffling whole rows makes the table compress worse, so neighbouring rows resemble each other. This fits daily measurements in time order, where one day's weather and ozone look like the previous day's. The test doesn't say which columns drive this."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (positive) and Wind (negative), perhaps jointly and nonlinearly, with a weaker Solar_R effect. Expect Temp to follow Month (seasonal) and the row order to show time autocorrelation. Plan: dcor tests of Ozone on Temp, Wind, and Solar_R jointly, tests of Temp on Month and row position, and a permute_rows compression test for serial structure.",
+    "survey": "Real: strong row-order structure (S1; rows are in time order, so there is serial dependence and Ozone drifts with row position, D1). Ozone-Solar_R (D7) and Ozone-Temp (D9) look real. Solar_R-Day (D15) is plausible, probably a seasonal pattern. Ozone-Wind is odd: the pairwise dcor is below the shuffles, which is surprising given known physics, and the missing Ozone values may hide it. Likely chance: the weak sort_by results and Month/Day pairs. Not visible to either battery: joint dependence of Ozone on Temp, Wind and Solar_R together (Wind and Temp interaction), and autocorrelation within single columns. Focused plan: (1) dcor of Ozone on [Temp, Wind, Solar_R] jointly; (2) dcor of Ozone on [Temp, Wind]; (3) dcor of Ozone on [Solar_R, Temp]; (4) Temp on [Month, Day] jointly, for seasonal structure; (5) Solar_R on [Month, Day]; (6) Ozone and Wind against row position; (7) compression tests with permute_rows on selected columns, e.g. select Temp, Wind, Ozone, to localise the serial structure. Nominate the best joint Ozone test and the row-order test.",
+    "focused": "Strongest leads: row-order structure (S1), Ozone on Solar_R (D7), and Ozone jointly on Solar_R, Temp and Wind (F1) or Solar_R and Temp (F3). Wind adds little in the exploration part. Date-based tests are weak.",
+    "nomination": "Rows are time-ordered with serial structure. Ozone depends jointly on Solar_R, Temp and Wind.",
+    "report": "Only the row-order (time) structure was confirmed on held-out data. The joint dependence of Ozone on Solar_R, Temp and Wind, and the one on Solar_R and Temp, looked strong in exploration. On the held-out part their p-values were small but missed the strict threshold, so they are suggestive and not confirmed. Date-based and other pairwise effects were weak, and I found no evidence for them."
+  },
+  "summary": "Only the row-order (time) structure was confirmed on held-out data. The joint dependence of Ozone on Solar_R, Temp and Wind, and the one on Solar_R and Temp, looked strong in exploration. On the held-out part their p-values were small but missed the strict threshold, so they are suggestive and not confirmed. Date-based and other pairwise effects were weak, and I found no evidence for them."
+}

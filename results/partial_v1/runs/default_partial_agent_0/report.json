@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fee918bc76f870a3",
+    "explore_hash": "323e4f1d7665eeca",
+    "heldout_hash": "4f9f14ae58e22b2d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549916.201
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.003992015968063872,
+      "heldout_z": 49.36183722692216,
+      "heldout_effect": 206.21519630529792,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Student status and income are strongly linked. When rows are grouped by student status, the income column compresses much better than when student labels are shuffled. This fits students having systematically different (lower) income than non-students."
+    }
+  ],
+  "nomination_reason": "Student-income link is the only real structure; S10 captures it.",
+  "confirmed": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.003992015968063872,
+      "heldout_z": 49.36183722692216,
+      "heldout_effect": 206.21519630529792,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Student status and income are strongly linked. When rows are grouped by student status, the income column compresses much better than when student labels are shuffled. This fits students having systematically different (lower) income than non-students."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like the Default credit-card data. I expect default to depend strongly on balance, so defaulters should have higher balances. Student status should be linked to income: students have lower income. Student should also relate to balance, with students slightly higher. Default may depend on student only through balance (a confounded pattern). Row order is probably random. Plan: run the survey, then dependence tests of default on balance, income on student, and a joint test of default on balance, income and student. Nominate only the few strongest and most complete tests.",
+    "survey": "The real structure is the student-income link (S10, D9, S3, S5 all agree). Students have much lower income. Default is unrelated to balance in this sample, which is surprising, and it is unrelated to the other columns in the pairwise tests. The other survey results look like chance. The focused search should test joint dependence of default on balance, income and student together, since an interaction would be invisible to pairwise tests. It should also test default against balance within students and non-students, and a rank or linear test of income on student. I will nominate the student-income test, probably S10 as the most complete, plus any joint test that turns out significant.",
+    "focused": "Only the student-income link is real. Joint tests of default on the other columns found nothing. I will nominate S10 (or D9).",
+    "nomination": "Student status and income are strongly linked; nothing else.",
+    "report": "The data shows a confirmed link between student status and income. It shows no detectable link of default with balance, income or student, in pairs or jointly. It also shows no row-order structure. Default is rare, so weak effects on it could go undetected."
+  },
+  "summary": "The data shows a confirmed link between student status and income. It shows no detectable link of default with balance, income or student, in pairs or jointly. It also shows no row-order structure. Default is rare, so weak effects on it could go undetected."
+}

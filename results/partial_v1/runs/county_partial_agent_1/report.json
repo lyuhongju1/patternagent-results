@@ -1,0 +1,319 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0f4ca80865ace841",
+    "explore_hash": "5e2a0de9c377e662",
+    "heldout_hash": "c5d6b6262ba6e3b6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797549979.405
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, pop2010, unemployment_rate ; per_capita_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "pop2010",
+          "unemployment_rate"
+        ],
+        "y": "per_capita_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 55.10822772252802,
+      "heldout_effect": 0.6551231387530716,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "income joint",
+      "description": "Per capita income is jointly predicted by median household income, county population in 2010 and the unemployment rate. Median household income carries most of this."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(median_edu, metro, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_edu",
+          "metro",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 36.31693991012066,
+      "heldout_effect": 0.4597804766012661,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "income drivers joint",
+      "description": "Median household income depends jointly on the median education level, metro status and the unemployment rate. Better-educated, metro and low-unemployment counties tend to have higher income."
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; state)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "state"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 45.12855944650164,
+      "heldout_effect": 0.39389544125873127,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Row position is strongly tied to state. Rows are grouped by state rather than shuffled."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 25.45575924906099,
+      "heldout_effect": 1096.4770289266307,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows resemble each other, which is consistent with counties being listed state by state."
+    },
+    {
+      "id": "D46",
+      "origin": "screen",
+      "test": "dcor(pop2010 ; metro)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pop2010"
+        ],
+        "y": "metro"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.730684596377525,
+      "heldout_effect": 0.48379090237498795,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Metro status is linked to 2010 population size. Metro counties are the more populous ones."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(state ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "state"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 1.8458844029505723e-266,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 18.566949747901017,
+      "heldout_effect": 0.1501876720734498,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The unemployment rate varies by state. Counties in the same state have more similar unemployment than counties in different states."
+    }
+  ],
+  "nomination_reason": "Most complete strong tests: joint income dependence, income vs education/metro/unemployment, state row ordering, metro-population, state-unemployment.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, pop2010, unemployment_rate ; per_capita_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "pop2010",
+          "unemployment_rate"
+        ],
+        "y": "per_capita_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 55.10822772252802,
+      "heldout_effect": 0.6551231387530716,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "income joint",
+      "description": "Per capita income is jointly predicted by median household income, county population in 2010 and the unemployment rate. Median household income carries most of this."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(median_edu, metro, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_edu",
+          "metro",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 36.31693991012066,
+      "heldout_effect": 0.4597804766012661,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "income drivers joint",
+      "description": "Median household income depends jointly on the median education level, metro status and the unemployment rate. Better-educated, metro and low-unemployment counties tend to have higher income."
+    },
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; state)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "state"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 45.12855944650164,
+      "heldout_effect": 0.39389544125873127,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Row position is strongly tied to state. Rows are grouped by state rather than shuffled."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 25.45575924906099,
+      "heldout_effect": 1096.4770289266307,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows resemble each other, which is consistent with counties being listed state by state."
+    },
+    {
+      "id": "D46",
+      "origin": "screen",
+      "test": "dcor(pop2010 ; metro)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pop2010"
+        ],
+        "y": "metro"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.730684596377525,
+      "heldout_effect": 0.48379090237498795,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Metro status is linked to 2010 population size. Metro counties are the more populous ones."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(state ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "state"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 1.8458844029505723e-266,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 18.566949747901017,
+      "heldout_effect": 0.1501876720734498,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The unemployment rate varies by state. Counties in the same state have more similar unemployment than counties in different states."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "The table looks like US county data. I expect strong pairwise links among the economic columns: poverty, median household income, per capita income, unemployment and homeownership. I expect the three population columns to move together, and pop_change to follow from pop2010 and pop2017. Multi-unit housing, metro status and median_edu should also relate to income and poverty. Smoking_ban is missing for 260 rows, and that missingness may depend on state. Rows may be ordered by state, so I will check row-order structure with permute_rows. I will look for joint dependence, for example median household income on poverty and per-capita income together, or pop_change on the population columns. I will nominate only a few complete tests.",
+    "survey": "Real structure: (1) Rows are ordered by state (row position vs state, and row-order shuffles). (2) The income cluster: per_capita_income and median_hh_income are very tightly linked, and both depend on unemployment, median_edu, metro and pop2010. Metro status goes with pop2010. State also matters for unemployment and income. Surprising gaps: poverty and homeownership show almost no pairwise links, which is odd given that poverty normally tracks income. pop2000, pop2017 and pop_change also show little, so population-size links may be weak or nonlinear. Poverty may depend on a joint or interaction effect that pairwise tests miss. Focused tests: (a) poverty against joint sets such as per_capita_income, median_hh_income and unemployment_rate; (b) homeownership against multi_unit and metro, or against pop2010; (c) pop_change against pop2000 and pop2017, or pop2010 and pop2017; (d) per_capita_income against median_edu and metro jointly; (e) smoking_ban against state and metro. I will nominate the most complete tests, such as the joint dependence of income on its drivers and the row ordering by state, and skip the redundant pairwise ones.",
+    "focused": "Real: income measures are tightly linked to each other and to education, metro, unemployment and pop2010. State ordering of rows is real, and state also relates to unemployment. Poverty, homeownership, the population columns and pop_change look independent of everything. Nominate the joint income test (F4), the state row-order structure, and a few of the strongest survey tests.",
+    "nomination": "Income, education, metro, unemployment and pop2010 are linked; rows are ordered by state.",
+    "report": "Confirmed: the income measures, education, metro status, unemployment and population size move together. Rows are grouped by state, and unemployment differs by state. Not found: poverty, homeownership, the other population columns, pop_change, multi-unit housing and smoking bans showed no detectable links in this data. That is surprising for poverty and the population columns, and it is not evidence that no links exist."
+  },
+  "summary": "Confirmed: the income measures, education, metro status, unemployment and population size move together. Rows are grouped by state, and unemployment differs by state. Not found: poverty, homeownership, the other population columns, pop_change, multi-unit housing and smoking bans showed no detectable links in this data. That is surprising for poverty and the population columns, and it is not evidence that no links exist."
+}
