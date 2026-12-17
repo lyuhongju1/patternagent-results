@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0621c3a867d22d88",
+    "explore_hash": "64ac29d9caeeb72c",
+    "heldout_hash": "4eeb8510e1b8963f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942414.173
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows, 6 columns (three Gaussian-like g1,g2,g3; categorical cat with 4 levels; heavy-tailed positive logn; small integer int 0-4), about 10% missing in each column. I expect g1, g2, g3 may be correlated with each other, g2 looks heavier-tailed or larger in scale. cat may shift means of numeric columns, and int may relate to logn or cat. Row order may carry no structure (rows probably i.i.d.), but I'll check for drift or autocorrelation with permute_rows. I'll look for cross-column links with permute_all and sort_by/cluster on cat or on g columns, tested against column-wise shuffles. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant after correction. The strongest hint is g3 linked to g2 (sorting by g3 then keeping g2). It is weak, and could be a nonlinear link, such as a variance or scale relation, rather than a linear one. Weaker hints involve logn with g2, cat and itself. Row order shows no structure. In the focused search I'll run a few targeted tests: g3 against g2 using permute_column on g2 or permute_columns, g2 against logn, and cat against logn. I'll keep the test count low to protect the threshold. If nothing clears the bar, the likely conclusion is that the data is mostly independent noise.",
+    "focused": "The only candidate is a weak g3\u2013g2 link (p about 0.01), which is probably not below the corrected threshold. The cat/g2/logn test found nothing. I'm stopping to avoid raising the bar further.",
+    "report": "No pattern was confirmed. The survey and the few follow-up tests found only a weak, uncorroborated hint of a link between two of the Gaussian-like columns. It did not pass the corrected threshold, so no candidates reached confirmation. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests lacked the power to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the few follow-up tests found only a weak, uncorroborated hint of a link between two of the Gaussian-like columns. It did not pass the corrected threshold, so no candidates reached confirmation. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests lacked the power to detect."
+}

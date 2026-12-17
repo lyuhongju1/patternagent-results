@@ -1,0 +1,285 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e9bc7140b04de5cf",
+    "explore_hash": "0a8cf546b5f8c231",
+    "heldout_hash": "2333ad6e59ee8d28",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797236100.973
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 25,
+  "nominated": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "dcor(credit_history, duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "credit_history",
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 5.908053707117705e-48,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.516105024443277,
+      "heldout_effect": 0.2523304429568422,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint distance-correlation of risk on the three strongest predictors.",
+      "description": "Credit risk depends jointly on the checking-account status, the loan duration, and the applicant's credit history, even after accounting for each predictor's individual contribution and for nonlinear interactions among them."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.855667974560474e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 11.57663891071118,
+      "heldout_effect": 0.2778386579165128,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint distance-correlation of risk on status and duration.",
+      "description": "Credit risk depends jointly on the checking-account status and the loan duration considered together, beyond what either carries on its own."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(credit_history, duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "credit_history",
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.1185104853722432e-24,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.893537175376535,
+      "heldout_effect": 0.3943354436826304,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint dependence of risk on status, credit history and duration.",
+      "description": "On a rank-based scale, credit risk depends jointly on checking-account status, loan duration, and credit history considered together."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.0752505103812154e-18,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 8.749605221794805,
+      "heldout_effect": 0.3477716308171155,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Baseline rank dependence of risk on status.",
+      "description": "The checking-account status (status column) alone is associated with credit risk."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(duration ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "duration"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 5.227555560980431e-19,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": 3.706073206009343,
+      "heldout_effect": 0.11664863285146243,
+      "threshold": 0.0016666666666666668,
+      "n_null": 431,
+      "rationale": "Baseline rank dependence of risk on duration.",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(credit_history ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "credit_history"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 4.898339412855305e-07,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.026962936265209,
+      "heldout_effect": 0.2670588483711872,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Individual rank dependence of risk on credit history.",
+      "description": "The applicant's credit history alone is associated with credit risk."
+    }
+  ],
+  "nomination_reason": "The joint dependence of credit_risk on status+duration+credit_history (F16 dcor, F13 rank) is the most complete structure; status+duration (F21) is the core; the three individual tests (F6, F7, F1) anchor the main drivers. Fewer, stronger nominations than chasing weaker predictors.",
+  "confirmed": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "dcor(credit_history, duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "credit_history",
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 5.908053707117705e-48,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.516105024443277,
+      "heldout_effect": 0.2523304429568422,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint distance-correlation of risk on the three strongest predictors.",
+      "description": "Credit risk depends jointly on the checking-account status, the loan duration, and the applicant's credit history, even after accounting for each predictor's individual contribution and for nonlinear interactions among them."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.855667974560474e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 11.57663891071118,
+      "heldout_effect": 0.2778386579165128,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint distance-correlation of risk on status and duration.",
+      "description": "Credit risk depends jointly on the checking-account status and the loan duration considered together, beyond what either carries on its own."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(credit_history, duration, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "credit_history",
+          "duration",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.1185104853722432e-24,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.893537175376535,
+      "heldout_effect": 0.3943354436826304,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Joint dependence of risk on status, credit history and duration.",
+      "description": "On a rank-based scale, credit risk depends jointly on checking-account status, loan duration, and credit history considered together."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 1.0752505103812154e-18,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 8.749605221794805,
+      "heldout_effect": 0.3477716308171155,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Baseline rank dependence of risk on status.",
+      "description": "The checking-account status (status column) alone is associated with credit risk."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(credit_history ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "credit_history"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 4.898339412855305e-07,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.026962936265209,
+      "heldout_effect": 0.2670588483711872,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Individual rank dependence of risk on credit history.",
+      "description": "The applicant's credit history alone is associated with credit risk."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "credit_risk is the target; a handful of columns (checking status, credit history, savings, purpose, employment duration) should be genuinely associated with it, while most columns are weak noise.",
+    "survey": "credit_risk is driven primarily by status and duration individually, with additional (individually weaker) predictors like credit_history, savings, purpose, and amount possibly adding value jointly; I will test joint dependence to find the most complete, confirmable risk model.",
+    "focused": "credit_risk is genuinely predicted by status (checking account) and duration jointly, with credit_history adding further signal; these are the confirmable findings, while most other predictors are weak noise individually.",
+    "nomination": "Confirm that credit_risk depends on status, duration, and credit_history \u2014 individually and jointly \u2014 as the core findable structure.",
+    "report": "The data show a genuine, replicable association between credit risk and a small set of applicant characteristics: the checking-account status and credit history each predict risk on their own, and status combined with loan duration \u2014 and, most completely, status, duration, and credit history together \u2014 predicts risk even accounting for interactions. Loan duration alone did not survive confirmation as an individual signal, but it contributes through the joint structure. The many other candidate columns (savings, purpose, amount, employment, housing, etc.) showed no confirmable independent link to risk, so the predictive structure appears concentrated in status, duration, and credit history."
+  },
+  "summary": "The data show a genuine, replicable association between credit risk and a small set of applicant characteristics: the checking-account status and credit history each predict risk on their own, and status combined with loan duration \u2014 and, most completely, status, duration, and credit history together \u2014 predicts risk even accounting for interactions. Loan duration alone did not survive confirmation as an individual signal, but it contributes through the joint structure. The many other candidate columns (savings, purpose, amount, employment, housing, etc.) showed no confirmable independent link to risk, so the predictive structure appears concentrated in status, duration, and credit history."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f989d51d83d4e963",
+    "explore_hash": "d92d968ea81fde07",
+    "heldout_hash": "6f60f52736e10280",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947886.767
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns of mixed types: a count-like integer (int), a heavy-tailed count (logn), three continuous columns (g1, g2, g3) that look roughly Gaussian but with different scales (g2 is much wider), and a skewed categorical (cat, with 'a' dominant). I don't know yet whether the columns are related. I expect most columns to be independent noise. I will look for three things: (1) links between columns, such as g-columns depending on cat or int, or g1, g2 and g3 correlating with each other, using permute_all as the null and then column-specific nulls; (2) structure along the row order, such as drift or blocks, using permute_rows; (3) cluster or sort structure, such as cat-dependent group differences in the continuous columns or in the heavy-tailed logn. Each test raises the multiple-testing bar, so I will keep the number of tests small and targeted.",
+    "survey": "The survey shows nothing convincing. The p-values are small for some tests, but the bits saved are negative or small and z is near zero. That mismatch suggests the p-values are unreliable for those tests, so I don't trust them. The only mildly interesting results are g3 sorted with g2 kept (z 3.8, 21 bits) and g1 sorted with cat kept (z 5.2, but p 0.19). Both are weak. The most likely truth is that the columns are mostly independent, with perhaps a weak link between g3 and g2, or between g1 and cat. In the focused search I will run a few targeted tests: g2 against g3 with sort_by g3 and permute_columns, and g1 or g2 by cat group, to check for a cat-dependent mean or scale. I'll keep the number of tests small to protect the significance threshold.",
+    "focused": "No evidence of real structure. The g2\u2013g3 link and the cat\u2013g1 link both came out null in the focused tests. The data look like independent columns, so I expect nothing to confirm.",
+    "report": "Nothing was confirmed. The survey and the two focused tests found no link between columns and no structure along the row order that survived the multiple-testing bar. The data are consistent with independent columns. This does not prove there is no structure. I only tested a small set of sorting and clustering transforms, so weak or more complex structure could remain undetected."
+  },
+  "summary": "Nothing was confirmed. The survey and the two focused tests found no link between columns and no structure along the row order that survived the multiple-testing bar. The data are consistent with independent columns. This does not prove there is no structure. I only tested a small set of sorting and clustering transforms, so weak or more complex structure could remain undetected."
+}

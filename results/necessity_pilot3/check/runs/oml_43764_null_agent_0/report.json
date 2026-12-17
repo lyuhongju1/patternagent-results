@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797394836.654
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(population ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 4.924614891689346e-10,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.3628942624402292,
+      "heldout_effect": 0.005689354070914768,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "Screen lead D934.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.005,
+      "n_null": 55,
+      "rationale": "Time lead D43.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest well-populated leads: population vs new_deaths_per_million, and row-position trend in people_fully_vaccinated_per_hundred. F9 (adding aged_65_older) is not clearly more complete than F4, so I leave it out to keep the threshold lower.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "OWID COVID panel: expect strong country-level static covariate block (age, HDI, GDP, life expectancy), trivial deterministic links among totals/per-million columns, date-dependent missingness and vaccination. Look for non-trivial joint dependence (deaths per million on age/GDP/diabetes, vaccination on HDI and date) and for clustering by country/continent.",
+    "survey": "Survey shows nothing significant after correction; screen top hits mostly involve very sparse columns (inflated). Test in focused search well-populated columns: joint dependence of new_deaths_per_million on age/gdp/diabetes, vaccination per hundred on row/date with HDI/GDP, life_expectancy on median_age/HDI/gdp, gdp on handwashing/poverty.",
+    "focused": "Leads: new_deaths_per_million depends on population (nonlinear, likely outlier-driven since rank test is null; the joint with aged_65_older is no stronger than population alone). people_fully_vaccinated_per_hundred varies along row position, but the sibling column people_vaccinated_per_hundred does not, so this is weaker. The country-level covariate block (life expectancy, HDI, GDP, median age) showed no joint dependence, and joint models with age/GDP/diabetes added nothing.",
+    "nomination": "Nominated two modest leads; expect possibly neither to confirm.",
+    "report": "No finding was confirmed on the held-out data. The two nominated leads were a link between country population and death rate, and a trend in full-vaccination rate along row position. Both came close to the threshold but did not pass it, so they remain suggestive and unproven. The exploration survey was unremarkable, and the strongest pairwise hits mostly involved very sparse columns. Joint tests of the country-level covariates (age, wealth, diabetes, life expectancy, HDI) found nothing. The data does not support any claim of real structure here."
+  },
+  "summary": "No finding was confirmed on the held-out data. The two nominated leads were a link between country population and death rate, and a trend in full-vaccination rate along row position. Both came close to the threshold but did not pass it, so they remain suggestive and unproven. The exploration survey was unremarkable, and the strongest pairwise hits mostly involved very sparse columns. Joint tests of the country-level covariates (age, wealth, diabetes, life expectancy, HDI) found nothing. The data does not support any claim of real structure here."
+}

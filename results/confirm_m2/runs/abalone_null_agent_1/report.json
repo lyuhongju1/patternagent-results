@@ -1,0 +1,93 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797233605.166
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "sort_by(bins=3,by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "bins": 3,
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.00036530594134465307,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.5858115505162858,
+      "heldout_effect": 10.81200212820886,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "Reproduce the top survey hit: is shucked weight more compressible when grouped by sex?",
+      "description": null
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "rank(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.997398968255357,
+      "heldout_effect": -0.029084976096314257,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Confirm height-rings monotone relation on ranks.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two robust, replicated structures survived the focused search: F9 (sex predicts shucked/meat weight via compression, while not total size) and F26 (height predicts rings, confirmed across three statistics). Nominating only two keeps the confirmation threshold low and targets the only effects that reproduced consistently.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Physical size measurements are strongly inter-correlated and nearly additive in weight (whole \u2248 shucked + viscera + shell); rings (age) increases with size; infants are smaller/younger; sex may shift weight-at-size.",
+    "survey": "Sex shifts internal composition (component-weight shares) rather than total weight; rings tracks a specific subset of size measures (height, shucked weight); whole_weight is near-additively determined by its components. Most classic size-correlations appear absent.",
+    "focused": "Two real structures survive: (1) sex categories predict shucked (meat) weight but not total size; (2) height and ring count share a strong linear age-size relationship. The expected additive weight composition and general size correlations are absent.",
+    "nomination": "Confirming the two surviving effects: sex predicts shucked (meat) weight, and height predicts ring count.",
+    "report": "No structure was confirmed on held-out data. The exploration part showed a relationship between sex and shucked (meat) weight, and between height and ring count, but neither held up under confirmation, indicating these were sample-specific rather than genuine stable structure in the data. The expected physical correlations (additive weight composition, size-dimension dependence) were absent throughout."
+  },
+  "summary": "No structure was confirmed on held-out data. The exploration part showed a relationship between sex and shucked (meat) weight, and between height and ring count, but neither held up under confirmation, indicating these were sample-specific rather than genuine stable structure in the data. The expected physical correlations (additive weight composition, size-dimension dependence) were absent throughout."
+}

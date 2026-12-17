@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400244.589
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(weekly_hosp_admissions ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weekly_hosp_admissions"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 1.1395018678047554e-08,
+      "confirmed": false,
+      "heldout_p": 1.0,
+      "heldout_z": 0.0,
+      "heldout_effect": 0.0,
+      "threshold": 0.0033333333333333335,
+      "n_null": 0,
+      "untestable": "only 13 rows without missing values",
+      "rationale": "Top screen lead re-check.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(hosp_patients ; new_vaccinations_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hosp_patients"
+        ],
+        "y": "new_vaccinations_smoothed"
+      },
+      "explore_p": 6.482555252077704e-08,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 4.087101109992565,
+      "heldout_effect": 0.2508231598635107,
+      "threshold": 0.0033333333333333335,
+      "n_null": 88,
+      "rationale": "Second screen lead.",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(new_cases_per_million ; new_tests_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases_per_million"
+        ],
+        "y": "new_tests_smoothed"
+      },
+      "explore_p": 3.0367342402181697e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.017514365002955,
+      "heldout_effect": 0.00034519857754604366,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Third lead, better populated.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest reproducible leads; F3 also supported by rank test.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect country-level socio-demographic covariates (life expectancy, HDI, median age, GDP) to be strongly interrelated, plus trivial rescaling links among count/per-million columns. Time-related dependence (date vs vaccination, stringency) is also expected. I will test joint dependence on a few columns and nominate only a few complete tests.",
+    "survey": "Survey is null; screen hits mostly come from sparse columns and are likely chance. Test directly: country-level covariate links (life_expectancy~HDI/median_age, gdp~HDI), the top sparse leads (vaccination vs hospital admissions), and joint dependence on well-populated columns. Nominate few or none.",
+    "focused": "Covariate and epidemic-count links are null. Candidates with consistent leads: weekly_hosp_admissions~people_fully_vaccinated_per_hundred (also rank-robust), hosp_patients~new_vaccinations_smoothed, new_cases_per_million~new_tests_smoothed. Nominate these few.",
+    "nomination": "Three weak-to-moderate pairwise dependencies may be real; the rest is null.",
+    "report": "Nothing was confirmed. Three leads were nominated and none met the held-out threshold. Two came close, hospital patients against smoothed new vaccinations and new cases per million against smoothed new tests, but close does not count as confirmation. The compression survey found no structure in row order, column order or clustering. Expected links between country-level covariates and between epidemic counts did not appear in the exploration data. The pairwise dependencies seen during exploration most likely came from sparse columns with few overlapping rows and from selecting the best of many tests. This data shows no reliable structure here."
+  },
+  "summary": "Nothing was confirmed. Three leads were nominated and none met the held-out threshold. Two came close, hospital patients against smoothed new vaccinations and new cases per million against smoothed new tests, but close does not count as confirmation. The compression survey found no structure in row order, column order or clustering. Expected links between country-level covariates and between epidemic counts did not appear in the exploration data. The pairwise dependencies seen during exploration most likely came from sparse columns with few overlapping rows and from selecting the best of many tests. This data shows no reliable structure here."
+}

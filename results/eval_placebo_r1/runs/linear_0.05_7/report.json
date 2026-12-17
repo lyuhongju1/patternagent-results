@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ecbfc086f1ec4f7c",
+    "explore_hash": "0e46b136cb4d3636",
+    "heldout_hash": "3e28f769521a7054",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947997.984
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table with 4-level categorical 'cat', three roughly Gaussian columns (g1, g2, g3; g2 has a much wider scale), a small-integer column 'int' (0-4) and a skewed lognormal-like 'logn'. Likely structure: dependence between columns, e.g. g1/g3 correlated, g2 scale or mean varying by cat, int related to cat or a Gaussian column, logn's scale linked to another column. Row order may also carry structure (drift or blocks), though rows look i.i.d. I'll look first for cross-column links using permute_all as null, then check whether cat-grouped (sort_by cat) tables compress better than under column shuffles, and test row order with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little that is convincing. The p-values look inconsistent with the z and bits: S21 has negative bits but a tiny p, so the p-values are unreliable guides. The only result with a sizeable z and positive bits is S19, which sorts by g1 and keeps logn (z 3.8, 61 bits saved). That suggests logn's level or scale depends on g1. S15 (g3 -> int) and S12 (cat -> logn) are weaker hints. S20 (g2 -> int, z 5.2) has a high p and is probably noise. Row order (S1) shows nothing.\n\nFocused search plan, few tests: (1) g1 -> logn with permute_column(g1), using sort_by with a few bins, and perhaps a variant that keeps both logn and g2 to catch a scale effect. (2) cat -> logn, to see if logn differs by category. (3) maybe g2 -> int. I expect the data to be mostly independent columns with at most one or two weak links.",
+    "focused": "Follow-up tests did not support a g1-to-logn link or a joint cat and g1 effect on logn. The data look mostly like independent columns with no reliable structure.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that held up. A possible dependence of logn on g1 looked suggestive in the survey but weakened under a coarser follow-up test, and nothing reached confirmation. The data are consistent with mostly independent columns. Weak effects below what this sample can detect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that held up. A possible dependence of logn on g1 looked suggestive in the survey but weakened under a coarser follow-up test, and nothing reached confirmation. The data are consistent with mostly independent columns. Weak effects below what this sample can detect cannot be ruled out."
+}

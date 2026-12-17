@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "844f6f4b4e35bd63",
+    "explore_hash": "0b84d4e1ad1a56e5",
+    "heldout_hash": "5e1e8acee2f9f17d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957881.884
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g1']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00010956327999042708,
+      "explore_bits_saved": 51.09789964170068,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9846719880954735,
+      "heldout_bits_saved": 15.4157834543621,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely mostly independent columns (3 Gaussian, 1 lognormal, 1 int, 1 categorical). Possible structure: dependence among g1/g2/g3, group-dependent means or scale by cat/int, row-order drift, or clusters. Will test cross-column links against permute_all, then isolate with column-level nulls, and check row order with permute_rows.",
+    "survey": "Main lead: g1 depends on cat (S19, sorted by cat, g1 compresses better than under shuffled cat). Other pairs look null. Row-order structure is weak (S1, p about 0.06). Focused search: (1) test cat vs g1 with variants, e.g. select g1 and cat with permute_column on cat, or sort_by cat then g1 under permute_columns; check whether it is a mean shift or a variance difference by group; (2) check int vs g1 and cat vs g3 only if cheap; (3) a single row-order test on g1 alone. Keep the number of tests small to protect the threshold.",
+    "focused": "g1 varies with cat (replicated in F27); no evidence cat links to g2, g3 or logn. Other structure appears null.",
+    "report": "No pattern was confirmed. The one candidate was a possible link between the category column and g1. It did not hold on the held-out data, so it may be chance. The rest of the exploration showed nothing clear: no solid links between columns, no clear row-order structure, and no clear clusters. The data is consistent with mostly independent columns. A weak link between category and g1 cannot be ruled out, but this data does not support it."
+  },
+  "summary": "No pattern was confirmed. The one candidate was a possible link between the category column and g1. It did not hold on the held-out data, so it may be chance. The rest of the exploration showed nothing clear: no solid links between columns, no clear row-order structure, and no clear clusters. The data is consistent with mostly independent columns. A weak link between category and g1 cannot be ruled out, but this data does not support it."
+}

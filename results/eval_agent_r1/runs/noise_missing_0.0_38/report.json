@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "18aa60760eceec5e",
+    "explore_hash": "0e88e91c52da14ad",
+    "heldout_hash": "1f45fad9834391a8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942469.072
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns with about 10% missing in each column: an integer-valued column (int, 0-4), a categorical (cat, 4 levels), a heavy-tailed positive column (logn, likely lognormal), and three roughly Gaussian columns (g1, g2, g3). I expect the main structure to be links between columns, such as correlations among the Gaussians, dependence of the Gaussians or logn on cat or int, and possibly clusters. Row order is probably random, so I expect no row-order structure. g2 has a wider range and may depend on other columns. I'd test cross-column links with permute_all and column-level nulls, using sort_by on cat or int and cluster on the Gaussians. I'd also run a few permute_rows tests for order effects. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only strong signal is that logn depends on int (S11: sorting by int makes logn compress better than under permuting int). Everything else looks like noise. For the focused search I would test the int-logn link with a few variants: sort_by int with keep logn under permute_columns, a select of int and logn, and perhaps a finer sort by int then logn. I would also check whether the dependence is a shift in level or in spread by group. A weak hint is that g2 relates to cat (S14, p about 0.09), so I'd make one follow-up there. I'll keep the test count low.",
+    "focused": "The int-logn link is the one real candidate. It holds up with a different null, but with a weaker p. The g2-cat hint is weak and not significant.",
+    "report": "No pattern was confirmed. In exploration, the most promising hint was a link between the integer column and the lognormal-like column. It did not pass the corrected threshold, so it went no further. A weak hint linking g2 to cat was also not significant. The data show no reliable structure in row order, in column-to-column links, or in clusters. I can't tell a weak real effect from chance here."
+  },
+  "summary": "No pattern was confirmed. In exploration, the most promising hint was a link between the integer column and the lognormal-like column. It did not pass the corrected threshold, so it went no further. A weak hint linking g2 to cat was also not significant. The data show no reliable structure in row order, in column-to-column links, or in clusters. I can't tell a weak real effect from chance here."
+}

@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797124899.899
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D233",
+      "origin": "screen",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean, concavity_mean, fractal_dimension_se ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean",
+          "concavity_mean",
+          "fractal_dimension_se"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 1.0317662205681326e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.33299070835972905,
+      "heldout_effect": -0.007621572393318149,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "joint on smoothness_se",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(radius_mean, symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "radius_mean",
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 2.7956203465986177e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.24409626044490879,
+      "heldout_effect": 0.0061352684388788215,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "joint texture_se",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads. F3 is the joint version of D250 and covers smoothness_se; F4 is the joint version of D268; D233 is the strongest pair.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong redundancy among radius/perimeter/area and among concavity/compactness/concave points, and diagnosis driven jointly by size, concave points and texture. No row-order structure expected. Plan: survey, then joint dependence tests of diagnosis on 2-3 columns, then nominate few strong tests.",
+    "survey": "Top pairwise dcor hits (concavity_mean~fractal_dimension_se, concave_points_mean~smoothness_se, symmetry_mean~texture_se, radius_mean~fractal_dimension_mean, smoothness_se~fractal_dimension_se, compactness_se~concavity_worst) look real but weak; the compression survey is mostly chance (concavity_se/worst borderline). Test joint dependence of fractal_dimension_se, smoothness_se, texture_se, fractal_dimension_mean on triples of the implicated columns, joint dependence of diagnosis on a few columns, and rank vs linear for the top pairs.",
+    "focused": "Candidates: D233 (concavity_mean~fractal_dimension_se), D250 (concave_points_mean~smoothness_se), D268 (symmetry_mean~texture_se), and joint F3 (smoothness_se on concave_points_mean, concavity_mean, fractal_dimension_se) and F4 (texture_se on radius_mean, symmetry_mean). Joint diagnosis dependence is not supported.",
+    "nomination": "Weak dependences link mean shape columns to se columns.",
+    "report": "Nothing was confirmed. All three nominated tests had held-out p-values just above the corrected threshold, so they are suggestive but not established. The leads were weak dependences between the mean shape columns (concavity, concave points, symmetry, radius) and the se columns (fractal dimension, smoothness, texture). There was no reliable evidence of row-order structure, of joint dependence of diagnosis on several columns, or of compression gains beyond chance. The data does not show strong structure beyond these faint, unconfirmed links."
+  },
+  "summary": "Nothing was confirmed. All three nominated tests had held-out p-values just above the corrected threshold, so they are suggestive but not established. The leads were weak dependences between the mean shape columns (concavity, concave points, symmetry, radius) and the se columns (fractal dimension, smoothness, texture). There was no reliable evidence of row-order structure, of joint dependence of diagnosis on several columns, or of compression gains beyond chance. The data does not show strong structure beyond these faint, unconfirmed links."
+}

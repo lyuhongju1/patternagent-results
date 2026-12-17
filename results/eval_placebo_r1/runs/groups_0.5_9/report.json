@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08e6cdfb2c1cb358",
+    "explore_hash": "51fd2a0a423d1903",
+    "heldout_hash": "d5172b85ca67c3df",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949784.608
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three Gaussian-like numeric columns (g1, g2, g3; g2 has a much larger scale), a heavy-tailed positive column (logn, likely lognormal), a small integer column (int, 0-4) and a categorical column (cat, 4 levels with unequal frequencies). I expect the row order to be mostly arbitrary, so permute_rows tests are likely null. I would look for dependence between columns: correlations among g1/g2/g3, and whether cat or int shifts the numeric columns (for example logn or g2 by cat). I would also check for clusters in the rank-transformed numeric columns. Tests that use permute_all or permute_columns as the null, with sort_by or cluster transforms, are the most promising. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are very small while bits_saved is negative or z is near zero (S21, S13). That pattern suggests the compression-based p-values are poorly calibrated, so I distrust them. The results with real positive savings and decent z are weak: sort by logn keeping g1 (z 3.8), sort by int keeping g2 (z 2.5), and sort by g3 keeping g1 (z 2.9, p only 0.04). Possible weak links are logn with g1, int with g2, and g3 with g1. Row order looks unstructured (permute_rows saves nothing). For the focused search I will run a few targeted tests: g1 against g3 and g2 under permute_columns, logn and g2 by cat or int, and a cluster on the numeric columns, with a permute_all or permute_columns null. I will keep the count small, and expect that this may be mostly noise.",
+    "focused": "No pattern found. Targeted tests of g1 against logn and g3, and of g2 against int, showed nothing significant. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out part. The survey and the few follow-up tests found no reliable links between columns and no structure in row order. The data looks like independent columns in arbitrary row order. Weak hints involving logn, int and g1 were not supported by follow-up tests. This does not rule out small effects that these tests lacked the power to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out part. The survey and the few follow-up tests found no reliable links between columns and no structure in row order. The data looks like independent columns in arbitrary row order. Weak hints involving logn, int and g1 were not supported by follow-up tests. This does not rule out small effects that these tests lacked the power to detect."
+}

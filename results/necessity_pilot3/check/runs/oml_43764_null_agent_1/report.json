@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389065.699
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(population ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 4.924614891689346e-10,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.3628942624402292,
+      "heldout_effect": 0.005689354070914768,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(gdp_per_capita ; handwashing_facilities)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gdp_per_capita"
+        ],
+        "y": "handwashing_facilities"
+      },
+      "explore_p": 9.769992531850717e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.9740534596123319,
+      "heldout_effect": -0.032098679648681364,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.0033333333333333335,
+      "n_null": 55,
+      "rationale": "screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest dense-column leads with plausible mechanisms.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "COVID country-day panel: expect redundant column families, country-constant covariates (age, HDI, life expectancy, GDP) strongly interrelated, time-dependent vaccination/stringency, and informative missingness. Will look for non-trivial joint dependence beyond the redundancy.",
+    "survey": "The survey has no significant results, and the screen's top hits are mostly small-n artifacts. Those pairs involve columns that are mostly missing (hosp, icu, weekly admissions), so the dcor values rest on a handful of rows. The profile's joint effects are similarly inflated by sparse columns. The likeliest real structure is the dense, plausible pairs: population vs new_deaths_per_million, new_deaths_per_million vs total_tests, gdp_per_capita vs handwashing_facilities, people_fully_vaccinated_per_hundred vs row position (time trend), and vaccination vs aged_70_older. I will test those with dependence tests, plus a few joint tests on dense columns such as deaths per million against median_age, gdp and vaccination rate. I will nominate only the few that look robust.",
+    "focused": "Leads: population vs new_deaths_per_million (strongest), gdp vs handwashing, row position vs vaccination rate. The joint deaths test found nothing.",
+    "nomination": "Population\u2013deaths, GDP\u2013handwashing, and vaccination\u2013row position dependences.",
+    "report": "Nothing was confirmed. The three nominated dependence leads were population vs deaths per million, GDP vs handwashing, and vaccination rate vs row position. Each fell short of the held-out threshold. The held-out p-values were all near the smallest value the test can return, so they may point to weak real effects. They did not meet the corrected bar, so the data does not establish any of them. The compression survey found no significant results, and the joint test of deaths per million on age, GDP and vaccination found nothing. Many top screen hits involved mostly-missing columns and are unreliable."
+  },
+  "summary": "Nothing was confirmed. The three nominated dependence leads were population vs deaths per million, GDP vs handwashing, and vaccination rate vs row position. Each fell short of the held-out threshold. The held-out p-values were all near the smallest value the test can return, so they may point to weak real effects. They did not meet the corrected bar, so the data does not establish any of them. The compression survey found no significant results, and the joint test of deaths per million on age, GDP and vaccination found nothing. Many top screen hits involved mostly-missing columns and are unreliable."
+}

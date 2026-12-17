@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418615.709
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of race on year and age.",
+      "description": "A person's race is weakly but detectably linked to survey year and age taken together. The joint link is stronger than the link with year alone."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage shows a weak dependence on row position, so the wage level changes somewhat along the order of the table. It is not a simple steady trend."
+    }
+  ],
+  "nomination_reason": "Strongest candidates: race depends jointly on year and age, and wage depends on row position. F1 covers the year-race link more completely than F5 or D12 do.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of race on year and age.",
+      "description": "A person's race is weakly but detectably linked to survey year and age taken together. The joint link is stronger than the link with year alone."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage shows a weak dependence on row position, so the wage level changes somewhat along the order of the table. It is not a simple steady trend."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Wage data: expect wage to depend on education, a nonlinear age effect, marital status, job class, health and insurance. Year should have a small effect. Age should be linked to marital status. Row order should show nothing. I will test joint dependence of wage on age with education or marital status, and look for the most complete descriptions.",
+    "survey": "Marginal links that one would expect, such as wage with education or age, are absent, so the columns look mostly shuffled. Candidates for real structure: (1) wage depends on row position (D9, strongest), which could be a drift or local blocks. (2) year and race are linked (D12), and age sorted with race compresses (S20). Other results look like chance. I will test the row-position effect on wage with dependence and permute_rows tests. I will test the year-race and age-race links. I will also test joint dependence of wage on pairs and triples, such as (year, education), (age, education, maritl) and (row, year), plus joint dependence of race on (year, age). Pairwise tests would miss those.",
+    "focused": "Best leads: race depends jointly on year and age (F1), which is stronger than year alone. Wage versus row position (D9) is a dcor signal, but the monotone and compression checks did not support it. Everything else looks like chance.",
+    "nomination": "Race depends on year and age jointly. Wage may depend on row position.",
+    "report": "The table shows only weak structure. Race is weakly linked to year and age together, and wage varies weakly with row position. The relationships you would expect, such as wage with education, age or marital status, did not show up. Most other results look like chance. The tests could not look at higher-order interactions beyond the few I tried."
+  },
+  "summary": "The table shows only weak structure. Race is weakly linked to year and age together, and wage varies weakly with row position. The relationships you would expect, such as wage with education, age or marital status, did not show up. Most other results look like chance. The tests could not look at higher-order interactions beyond the few I tried."
+}

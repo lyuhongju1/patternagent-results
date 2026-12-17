@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797304466.469
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1913875625563575,
+      "heldout_effect": -0.00704001699606286,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "which pair drives F2",
+      "description": null
+    },
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "loan drift",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint lead (y on age, campaign), strongest pairwise (default-housing), and loan drift along row order.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect y to depend on duration, poutcome, month and contact. Expect deterministic links among pdays, previous and poutcome. Expect links between housing and loan, between age and job, and between contact, month and day. Expect little row-order structure. Check joint dependence with the focused tests and nominate few, complete tests.",
+    "survey": "Only default-housing is clearly real (small effect). Weak leads: loan drifting with row position, campaign-y, loan-previous, marital-campaign. Focused search should test joint dependence: y on (campaign, age, duration), y on (duration, poutcome, month), loan on (previous, month, duration), campaign on (marital, housing, age), default on (housing, loan), plus loan vs row order, to find interactions invisible pairwise.",
+    "focused": "y depends jointly on age and campaign (F6, strongest; adding duration or balance does not improve). default-housing association (D77) is the clearest pairwise. loan drift with row order (F4) is a weaker lead.",
+    "nomination": "y depends jointly on age and campaign; default is linked to housing; loan may drift along row order.",
+    "report": "Nothing was confirmed. The three nominated leads were the dependence of y on age and campaign, the link between default and housing, and a drift of loan along row order. Each had a held-out p-value just above the threshold, so none passed. They may be weak real effects that the held-out sample was too small to confirm, or they may be chance. The data gives no firm evidence of structure beyond noise."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were the dependence of y on age and campaign, the link between default and housing, and a drift of loan along row order. Each had a held-out p-value just above the threshold, so none passed. They may be weak real effects that the held-out sample was too small to confirm, or they may be chance. The data gives no firm evidence of structure beyond noise."
+}

@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797418695.785
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US yes/no column compresses slightly better than after shuffling Population. This suggests a small link between a store's population figure and whether it is in the US. The effect is small in size."
+    }
+  ],
+  "nomination_reason": "Only result that clears the multiple-testing threshold; F4 is an identical repeat of it.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US yes/no column compresses slightly better than after shuffling Population. This suggests a small link between a store's population figure and whether it is in the US. The effect is small in size."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Carseats-like data. Expect Sales to decrease with Price, increase with Advertising and with a Good ShelveLoc, and decrease with Age. Expect CompPrice to track Price. Possible joint dependence of Sales on Price and CompPrice. Expect little or no structure in Education, Urban, Population or the row order. Plan: use the survey and pairwise screen first, then a few joint dependence tests on Sales.",
+    "survey": "Mostly null data. Only S52 (Population sorted, with US kept) looks real. Focused search: confirm the US/Population link, and test joint dependence of Sales on Price, CompPrice, ShelveLoc, Advertising and Age, plus Population on US and Urban. Everything else is probably chance.",
+    "focused": "Only the Population-sorted, US-kept compression test shows structure. The joint dependence tests on Sales found nothing.",
+    "nomination": "Population ordering is linked to US membership; everything else looks like chance.",
+    "report": "Summary: one small but statistically solid link between Population and US membership. The expected Carseats relationships (Sales with Price, Advertising, ShelveLoc and Age) did not show up in the pairwise or joint tests. Joint tests of Sales on several columns found nothing, and the other leads look like chance. I did not look at the structure of the Population\u2013US link beyond the compression test, so its form is unexplored."
+  },
+  "summary": "Summary: one small but statistically solid link between Population and US membership. The expected Carseats relationships (Sales with Price, Advertising, ShelveLoc and Age) did not show up in the pairwise or joint tests. Joint tests of Sales on several columns found nothing, and the other leads look like chance. I did not look at the structure of the Population\u2013US link beyond the compression test, so its form is unexplored."
+}

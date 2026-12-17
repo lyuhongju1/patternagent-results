@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ba1b1efe811d74a5",
+    "explore_hash": "7f78b1b385cae9b6",
+    "heldout_hash": "45cb95ead71d6277",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949567.696
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns to be mostly independent noise, with possible links: logn is a heavy-tailed positive (lognormal-like) variable and may relate to the categorical cat or to the scale of g1/g3. g2 has a wide range (min -17), so it may be a function of g1/g3 (e.g. a nonlinear or heteroscedastic dependence) or have outliers. int (0-4) and cat may be linked to each other or to the continuous columns. Row order is likely random, but I'll check for drift. Plan: use permute_all-style nulls to find any column links, then permute_column/permute_columns to test specific pairs (g2 vs g1/g3, logn vs cat), and sort_by or cluster on cat/int to look for group structure.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: some tiny p-values go with negative bits saved and z near zero, so they are not real savings. The only mildly supportive hits are S19 (g2 sorted by g1, z 3.8) and S15 (int sorted by g3, z 2.5). S20 (int sorted by cat, z 5.2) is weak on p. Most likely the data is mostly independent noise, with a possible g1-g2 link, perhaps nonlinear or in scale. In the focused search I will run a few targeted tests: g2 against g1 with finer sorting (bins), g2 against g3, cat against int, and logn against g2. I will keep the number of tests small to protect the multiple-testing bar.",
+    "focused": "No supported structure found. Targeted tests of g2 against g1 and int against cat gave nothing significant. The data looks like independent noise.",
+    "report": "Nothing was confirmed. The tests found no reliable link between any columns and no structure in the row order beyond what shuffling produces. The data is consistent with independent columns. The targeted follow-ups on g2 against g1 and int against cat showed nothing. Weaker hints in the survey did not survive the multiple-testing correction. This does not rule out weak or subtle structure that these tests could not detect with this amount of data."
+  },
+  "summary": "Nothing was confirmed. The tests found no reliable link between any columns and no structure in the row order beyond what shuffling produces. The data is consistent with independent columns. The targeted follow-ups on g2 against g1 and int against cat showed nothing. Weaker hints in the survey did not survive the multiple-testing correction. This does not rule out weak or subtle structure that these tests could not detect with this amount of data."
+}

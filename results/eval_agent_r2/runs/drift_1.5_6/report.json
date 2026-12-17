@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "417fbc5c7df2935b",
+    "explore_hash": "a5b2dd9597d6176c",
+    "heldout_hash": "0ba4a49390b1e1b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953375.869
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 7.511265616414669e-10,
+      "explore_bits_saved": 170.79083236711085,
+      "heldout_p": 8.023651571096554e-06,
+      "heldout_z": 4.464551853316484,
+      "heldout_bits_saved": 88.05983166477927,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than with whole rows shuffled, so the row order carries structure. The follow-up single-column tests locate it in g3."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.0058507430158093e-88,
+      "explore_bits_saved": 113.69116267318896,
+      "heldout_p": 1.646567923350795e-14,
+      "heldout_z": 7.675591717273504,
+      "heldout_bits_saved": 49.1872759604903,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?",
+      "description": "The g3 column on its own compresses much better in its given order than when shuffled. Neighbouring values are related, as with a slow drift or serial correlation. This held on the held-out data. The other columns showed no such order effect."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect cross-column dependence (g2 scale or mean tied to cat/int/logn; possible g1-g3 correlation), little row-order structure. Plan: a few targeted sort_by/cluster tests with permute_all or permute_column nulls.",
+    "survey": "Row-order structure exists (S1 strong); cross-column links are weak. Focused search: select single columns (g2, logn, g1, g3, cat, int) with identity order vs permute_rows to localise which column carries the sequential structure (drift/autocorrelation/regimes), and optionally a pair test. Skip further column-link tests.",
+    "focused": "g3 has strong sequential structure (autocorrelation/drift) in row order; other columns show none.",
+    "report": "The data's one confirmed pattern is sequential structure in g3: its values depend on their neighbours in row order. The table-wide row-order result comes from this column. No links between columns were found, and there was no order structure in the other columns. The tests did not characterise the form of the g3 dependence, such as drift, autocorrelation or regimes."
+  },
+  "summary": "The data's one confirmed pattern is sequential structure in g3: its values depend on their neighbours in row order. The table-wide row-order result comes from this column. No links between columns were found, and there was no order structure in the other columns. The tests did not characterise the form of the g3 dependence, such as drift, autocorrelation or regimes."
+}

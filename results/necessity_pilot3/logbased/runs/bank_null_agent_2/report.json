@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389669.774
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a client has credit in default is weakly linked to whether they have a housing loan. The link is small, and it is the only pairwise dependence that stood out."
+    }
+  ],
+  "nomination_reason": "Only candidate: default with housing, p = 0.00019. This is borderline against the Bonferroni threshold.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a client has credit in default is weakly linked to whether they have a housing loan. The link is small, and it is the only pairwise dependence that stood out."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing data. I expect these structures: (1) pdays, previous and poutcome are tightly linked, since pdays = -1 goes with previous = 0 and poutcome = unknown. (2) Month, day and contact are linked, and contact = unknown is concentrated in May and June. (3) Job, age, education and marital status are linked pairwise. (4) Housing and loan are linked to balance and age. (5) The target y depends on duration, poutcome and month. I will check these with the survey and the pairwise screen. In the focused search I will test joint dependence, for example y on duration, poutcome and month together, and contact on month and day. I will also test whether row order carries any structure. I will keep the number of tests small because of the Bonferroni correction.",
+    "survey": "Little here looks real. The survey has nothing significant, and the screen has one hit, default with housing, which is nominal and weak. The exploratory profile is dominated by job with month, which is probably a selection artifact from many categorical levels. The classic links I expected, such as pdays with previous and poutcome, and contact with month, are not showing up. This may be shuffled or synthetic data with little real structure. In the focused search I will run a few targeted tests: default with housing, y on duration, poutcome and month jointly, and housing on age and campaign. I will keep the number of tests small and will report nothing unless it is clearly significant.",
+    "focused": "Nothing strong. The only candidate is default with housing from the screen. The joint tests of housing on age and campaign, and of y on housing and poutcome, were not significant.",
+    "nomination": "Only the default and housing link is nominated.",
+    "report": "The data shows at most one weak link, between credit default and having a housing loan. The compression survey, the row-order tests, and the joint-dependence tests I ran found nothing reliable. I ran only two focused tests, so most joint effects of two or three columns were not tested. The job and month pattern in the exploratory profile was not followed up and may be a selection artifact. Small effects could also be below the power of these tests."
+  },
+  "summary": "The data shows at most one weak link, between credit default and having a housing loan. The compression survey, the row-order tests, and the joint-dependence tests I ran found nothing reliable. I ran only two focused tests, so most joint effects of two or three columns were not tested. The job and month pattern in the exploratory profile was not followed up and may be a selection artifact. Small effects could also be below the power of these tests."
+}

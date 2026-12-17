@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e6de5a7b87f762b9",
+    "explore_hash": "3e90c685a3dbcd32",
+    "heldout_hash": "4d22968f52624915",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952878.005
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types. logn looks log-normal (heavy right skew), g1 and g3 look roughly Gaussian, and g2 looks wider and possibly heavy-tailed. cat has 4 levels and int has 5 levels. I expect row order to be mostly uninformative, so permute_rows tests will probably be null. The more likely signal is dependence between columns. Candidates are cat or int shifting the distribution of logn, g2, g1 or g3, and correlations among the Gaussian columns, possibly with g2 depending on g1 or g3. Cluster structure is also possible. Plan: run the survey, then follow up with targeted tests. These would sort by cat or int with permute_column or permute_columns nulls, and cluster on the continuous columns. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The only notable survey result is that logn links to g1 (S10, p about 0.001). Sorting by logn makes g1 more compressible than a shuffled logn does. This is below the 0.01 level but may not clear the corrected threshold of 0.01 divided by the total test count. The weaker hints involve logn with g2 and g2 sorted against itself. These could be a heavy-tailed g2 or a variance link, not a link in the mean. The link may be non-monotonic, for example g1's variance changing with logn. Focused tests: (1) repeat logn -> g1 with a finer or coarser sort, such as sort_by logn with keep g1 and different bins, under permute_column(logn); (2) sort_by logn with keep g1 and g2 together; (3) a cluster test on logn and g1. Most other pairs look null, and row order looks uninformative. I will run few tests to keep the multiple-testing bar low.",
+    "focused": "The logn\u2013g1 link from the survey (S10) is the only candidate. Adding g2 gave a weaker result, and clustering on logn and g1 found nothing. I do not expect other structure.",
+    "report": "Nothing was confirmed. The survey and focused search found no pattern that passed the corrected threshold, so no candidates reached the held-out check. The one weak lead was a possible link between logn and g1. It did not hold up as a confirmed finding. Row order, the category and integer columns, and clustering showed no reliable structure. The data are consistent with mostly independent columns. A small real effect cannot be ruled out, but this analysis found no evidence for one."
+  },
+  "summary": "Nothing was confirmed. The survey and focused search found no pattern that passed the corrected threshold, so no candidates reached the held-out check. The one weak lead was a possible link between logn and g1. It did not hold up as a confirmed finding. Row order, the category and integer columns, and clustering showed no reliable structure. The data are consistent with mostly independent columns. A small real effect cannot be ruled out, but this analysis found no evidence for one."
+}

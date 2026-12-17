@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "678d8cc215d92a1e",
+    "explore_hash": "345f360a571fc6a9",
+    "heldout_hash": "7cd7247193b260ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946575.228
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: three continuous numeric columns (g1, g2, g3), a 4-level categorical column (cat), a small integer column (int, 5 levels) and a positive skewed column (logn, probably log-normal). I expect most columns to be roughly independent noise. I will look for these things: (1) links between cat or int and the continuous columns, such as group-dependent means or spreads; (2) correlations among g1, g2 and g3, and a possible nonlinear or heavy-tailed link, since g2 has a long left tail; (3) row-order structure such as drift or blocks, which I would test by sorting rows or shuffling whole rows; (4) cluster structure across the continuous columns. I will use column-wise permutation nulls to separate between-column links from per-column distribution effects, and keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows nothing convincing. The smallest p-values come with negative or tiny bits saved and z near zero, so they are artefacts of the p-value calculation. The positive results have small z, and the large z values (S20, S19, S12) have weak or inconsistent p. I read the data as mostly independent columns with no row-order structure. Still, a few things are worth testing, each with a few targeted tests. First, the S19 hint that g2 sorted next to logn gives some saving, which could be a link between g2 and logn. Second, the S15 hint of a link between cat and int. Third, possible dependence between the continuous columns, such as g1-g2 or g1-g3, tested with permute_columns or permute_all on a select of those columns. I will keep the number of tests small to avoid raising the bar, and I expect a null result overall.",
+    "focused": "Nothing found. The targeted tests of g2 against logn and cat against int show no link. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The tests covered links between columns, row-order structure and cluster structure, and none held up beyond what shuffled data gives. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The tests covered links between columns, row-order structure and cluster structure, and none held up beyond what shuffled data gives. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited tests could not detect."
+}

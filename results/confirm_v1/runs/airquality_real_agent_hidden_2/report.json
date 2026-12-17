@@ -1,0 +1,161 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c6a790ce5a7e930e",
+    "explore_hash": "a3912cfebbdde1a8",
+    "heldout_hash": "d918b197c572e97a",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124611.053
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02, c05, c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c05",
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 7.485295964748734e-67,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.175631152642636,
+      "heldout_effect": 0.4092548974705579,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint wind+temp+solar for ozone",
+      "description": "The ozone-like column c01 depends jointly on c02, c05 and c06. In the likely reading of the columns, ozone goes with wind, solar radiation and temperature. The dependence is clearly nonrandom. This test doesn't show which of the three drives it, or how."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2940811961398214e-88,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.288094003846277,
+      "heldout_effect": 85.56801798680203,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Row order carries structure. Neighbouring rows resemble each other much more than shuffled rows do, which fits a time-ordered record. The month column increases along the rows, and other columns drift with it."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 1.964391012424652e-25,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.0551366312592045,
+      "heldout_effect": 0.11767623687367823,
+      "threshold": 0.0033333333333333335,
+      "n_null": 60,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint ozone dependence on wind, temp, solar; row-order structure; temperature trend along rows.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02, c05, c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c05",
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 7.485295964748734e-67,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.175631152642636,
+      "heldout_effect": 0.4092548974705579,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint wind+temp+solar for ozone",
+      "description": "The ozone-like column c01 depends jointly on c02, c05 and c06. In the likely reading of the columns, ozone goes with wind, solar radiation and temperature. The dependence is clearly nonrandom. This test doesn't show which of the three drives it, or how."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2940811961398214e-88,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.288094003846277,
+      "heldout_effect": 85.56801798680203,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Row order carries structure. Neighbouring rows resemble each other much more than shuffled rows do, which fits a time-ordered record. The month column increases along the rows, and other columns drift with it."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely air-quality data. I expect c01 (ozone) to rise with c06 (temperature) and fall with c02 (wind), possibly with solar c05 and an interaction. I also expect c06 to vary with month c04 and with row order. c03 (day) is likely noise. I'll check with joint dcor tests and a few compression tests.",
+    "survey": "Real: row order is chronological (month is nearly monotone in row; S1, D4). Temperature c06 follows month and row order. Ozone c01 depends strongly on temperature c06, wind c02, and solar c05 (D11, D7, D10). Wind and temperature are also linked (D15). The day-of-month results (S17, S4) probably reflect the row/month cycle rather than a real day effect. Pairwise tests can't see joint structure, so the focused search should test: c01 on (c02, c06) jointly; c01 on (c02, c06, c05); c01 on (c06, c04) to check whether month adds anything beyond temperature; c06 on (c04, row) for seasonal trend; and c05 on (c06, c01) as a weaker lead. I'll nominate the most complete joint tests, not their pairs.",
+    "focused": "Ozone c01 depends jointly on wind, temperature, and solar (F2 strongest by z; F1 similar). Row order is chronological with month (S1, D4), and temperature follows it (D6). Nominate F2 (or F1), S1, and possibly D4 or D11.",
+    "nomination": "Ozone depends jointly on wind, temperature and solar; the rows are in chronological order, and temperature follows that order.",
+    "report": "Two findings were confirmed. First, c01 depends jointly on c02, c05 and c06. Second, the rows are ordered in time, so neighbouring rows are similar. The temperature trend along the rows was not confirmed on held-out data. The data does not settle the direction or form of the individual relationships, or whether day of month matters."
+  },
+  "summary": "Two findings were confirmed. First, c01 depends jointly on c02, c05 and c06. Second, the rows are ordered in time, so neighbouring rows are similar. The temperature trend along the rows was not confirmed on held-out data. The data does not settle the direction or form of the individual relationships, or whether day of month matters."
+}

@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7fc51d0b76be7a11",
+    "explore_hash": "effbb7968d60470a",
+    "heldout_hash": "398540ad5ac519e1",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797127512.116
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "rank(__row__ ; c14)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "c14"
+      },
+      "explore_p": 1.586443713371912e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7127315331928815,
+      "heldout_effect": -0.06833135681626051,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "monotone trend in c14",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(c05 ; c18)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "c05"
+        ],
+        "y": "c18"
+      },
+      "explore_p": 0.001194029179917973,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.1594609280973118,
+      "heldout_effect": 0.07846115352365486,
+      "threshold": 0.0033333333333333335,
+      "n_null": 17,
+      "rationale": "monotone c05-c18",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c01 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 9.691857610903652e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.759747687458265,
+      "heldout_effect": -0.01379351788875699,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "recheck c01-c06",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, simplest leads: c14 trend with row, c05-c18 monotone, c01 vs c06.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect mostly count-like numeric columns with skewed distributions, likely correlated through a shared size/scale factor (e.g. c04, c05, c08, c14, c16, c18). Possible links between the categorical columns (c06, c10, c12) and the numerics, and some joint or interaction dependence among 2-3 columns. c20 has missing values, which may relate to other columns. Row order probably carries little structure. Plan: run the survey, check strongest pairwise links, then use joint dependence tests (dcor with 2-3 x columns) and categorical-vs-numeric checks. Nominate only a few robust leads.",
+    "survey": "Survey is weak: no compression result is significant. Strongest pairwise leads: c05-c18, c01-c06, row position-c14 (a drift or trend in c14), c02-c11, c16-c17. These could be partly chance given 210 tests. Focused search should test: (1) c14 against row position with rank/linear stats, to see if it is a trend or a regime change; (2) c05-c18 with rank/linear stats; (3) c01 vs c06 (E/W) group difference; (4) joint dependence of c18 on c05 plus c11 or c03; (5) joint dependence of c16 on c17, c12, c06, c14; (6) joint dependence of c10 or c12 on numeric columns (c08, c11, c19), since c10 had the best compression lead; (7) interactions among 2-3 columns that pairwise tests miss, such as c14 on row and c01. Nominate only the few that look strongest and most complete.",
+    "focused": "Leads: c14 trends with row position (rank F2 strongest), c05-c18 monotone link, c01 differs by c06 group, c02-c11. Joint c18 test (F3) is not clearly better than the pair. Nominate F2, F4, F5, maybe F7.",
+    "nomination": "c14 drifts with row order; c05 and c18 monotonically related; c01 differs between c06 groups.",
+    "report": "Summary: No finding was confirmed. Three leads were nominated: a trend of c14 along row order, a monotone link between c05 and c18, and a difference in c01 between the c06 groups. Each looked promising on the exploration part. On the held-out part each was suggestive but did not pass the corrected threshold. These may be weak real effects that this sample size cannot settle, or they may be chance. The data gives no firm evidence of structure. Larger samples would be needed to resolve these leads."
+  },
+  "summary": "Summary: No finding was confirmed. Three leads were nominated: a trend of c14 along row order, a monotone link between c05 and c18, and a difference in c01 between the c06 groups. Each looked promising on the exploration part. On the held-out part each was suggestive but did not pass the corrected threshold. These may be weak real effects that this sample size cannot settle, or they may be chance. The data gives no firm evidence of structure. Larger samples would be needed to resolve these leads."
+}

@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "97d3298a783ee995",
+    "explore_hash": "e16dfdd0e8e12cfa",
+    "heldout_hash": "4cb979388efeb144",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948724.456
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.506222821616231e-06,
+      "explore_bits_saved": 99.56431326059464,
+      "heldout_p": 0.0007155364140453678,
+      "heldout_z": 3.3835558935157666,
+      "heldout_bits_saved": 42.152971264658845,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "Sorting the rows by g3 made the table compress slightly better than it did after shuffling g3. This is a weak effect, and it is not clearly separate from g3's own distribution. The held-out part showed a similar direction of savings, but with weak evidence, so it should be read cautiously. It does not show that g3 is linked to any other column."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.4715853097373092e-09,
+      "explore_bits_saved": 40.01797906888805,
+      "heldout_p": 0.12934575015387523,
+      "heldout_z": 1.5166869124477635,
+      "heldout_bits_saved": 8.564827026245439,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns, with possible dependence of g1/g2/g3/logn on cat or int (mean or variance shifts), correlations among the gaussian columns, and possibly row-order structure. Will test sorting by cat/int and clustering with column-level shuffles, using few tests.",
+    "survey": "The survey shows no convincing structure. The tiny p-values pair with negative or tiny bits saved and small z, so they look like artifacts of the compression comparison and not real patterns. The only moderately consistent hints are g2 and g3 with cat or g1 (S19 z 3.8, S15 z 2.53), and int with cat (S12), but the bits saved are small. For the focused search I will run a few tests: g2 sorted with cat and with g1 kept under permute_columns, cat-grouped sorts that keep the continuous columns, and a permute_all check of overall cross-column structure. I will keep the number of tests low.",
+    "focused": "No evidence of real structure: both focused tests were null. The data looks like independent columns, so I'm stopping to avoid raising the threshold.",
+    "report": "Overall the data looks close to independent columns. One weak finding was confirmed: sorting by g3 gives a small compression gain. It is probably a simple effect of g3's own distribution and not a link to other columns. No convincing dependence was found between cat or int and the continuous columns, among g1, g2 and g3, or in row order. The follow-up tests found nothing. Weak effects below the detection threshold cannot be ruled out."
+  },
+  "summary": "Overall the data looks close to independent columns. One weak finding was confirmed: sorting by g3 gives a small compression gain. It is probably a simple effect of g3's own distribution and not a link to other columns. No convincing dependence was found between cat or int and the continuous columns, among g1, g2 and g3, or in row order. The follow-up tests found nothing. Weak effects below the detection threshold cannot be ruled out."
+}

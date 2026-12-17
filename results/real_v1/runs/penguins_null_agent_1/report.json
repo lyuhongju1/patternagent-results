@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea80961669b905bf",
+    "explore_hash": "1543041331324a4e",
+    "heldout_hash": "03c4dc7ccefe7204",
+    "n_explore": 241,
+    "n_heldout": 103,
+    "created": 1797048901.147
+  },
+  "n_survey": 31,
+  "n_screen": 28,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D4",
+      "origin": "screen",
+      "test": "dcor(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 8.344245880142574e-06,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.7129066685198867,
+      "heldout_effect": 0.020126076934654985,
+      "threshold": 0.01,
+      "n_null": 27,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, consistent lead: bill depth against row position. It is significant under dcor, linear and rank. Nominating one test keeps the confirmation threshold as lenient as possible.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Penguin-like data: species drives the size and bill measurements, island is tied to species, flipper length and body mass are strongly correlated, and sex adds a within-species size effect. Bill depth vs bill length may show a Simpson reversal within species. I expect no row-order structure.",
+    "survey": "Main lead: bill_depth depends on row position (D4, S1), likely a drift or block structure in the row order. Test it with linear and rank statistics and with select(bill_depth) under permute_rows. Then test joint dependences that the pairwise screen cannot see: bill_depth on bill_length plus species, body_mass on flipper_length plus sex or species, bill_length on species plus sex, and island plus row position. Everything else in the survey looks like chance.",
+    "focused": "Bill depth drifts monotonically with row position. The linear, rank and dcor statistics all agree, with p around 1e-5. The joint tests found nothing else. The compression test on bill_depth alone did not pick the drift up. Nominate the dcor or linear row-vs-bill_depth test.",
+    "nomination": "Bill depth varies systematically with row position.",
+    "report": "Nothing was confirmed. The one lead, a link between bill depth and row position, was strong in the exploration part. On the held-out part it was suggestive but did not pass the required threshold, so I cannot call it real. The survey and the focused joint tests found no other structure. Expected links such as species with body measurements did not show up in this exploration part. The data neither supports nor rules out a row-order trend in bill depth. A larger sample would be needed to settle it."
+  },
+  "summary": "Nothing was confirmed. The one lead, a link between bill depth and row position, was strong in the exploration part. On the held-out part it was suggestive but did not pass the required threshold, so I cannot call it real. The survey and the focused joint tests found no other structure. Expected links such as species with body measurements did not show up in this exploration part. The data neither supports nor rules out a row-order trend in bill depth. A larger sample would be needed to settle it."
+}

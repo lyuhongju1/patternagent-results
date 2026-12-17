@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384440.8
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "row drift in age",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "maritl-race link",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest leads, row position vs age and maritl vs race. Both are far below the other results.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic workers). I expect wage to depend on education, age (non-linear: rises then falls), jobclass, health, health_ins and maritl (married earn more, partly via age). Year should have a weak effect on wage. Education should link to jobclass, and age to marital status. I'll check pairwise dependence with wage as y, then joint tests such as wage on age with education, and wage on age with maritl. Row order is likely uninformative, so I'll test it only sparingly. I'll nominate a few of the strongest and most complete joint tests.",
+    "survey": "The data looks weak or shuffled: wage barely depends on education or age, which is odd for real wage data. Leads: row position vs age (D2) and maritl vs race (D25) are the only screen results that stand out. The survey leads (year sorted vs wage, age vs race) are weak and probably chance. Focused search plan: (1) joint dcor of wage on age, education and health_ins, and on age, maritl and education; (2) confirm row-order drift in age with a rank or linear test on __row__ vs age; (3) maritl vs race dependence; (4) a compression test of wage sorted by year. Nominate only the few that stay strong.",
+    "focused": "Two leads stand out: age varies with row position (D2/F2) and maritl is linked to race (D25/F4). Joint wage tests found nothing. The rest looks like chance.",
+    "nomination": "Age drifts with row order, and marital status is linked to race.",
+    "report": "Nothing was confirmed. Two leads, age varying with row order and marital status linked to race, looked strong in exploration. On held-out data both came close but missed the stricter threshold set by nominating two tests. They stay suggestive and unproven. The joint tests of wage on age, education, health insurance and marital status found nothing. The rest of the survey and screen looked like chance. I make no claim of real structure."
+  },
+  "summary": "Nothing was confirmed. Two leads, age varying with row order and marital status linked to race, looked strong in exploration. On held-out data both came close but missed the stricter threshold set by nominating two tests. They stay suggestive and unproven. The joint tests of wage on age, education, health insurance and marital status found nothing. The rest of the survey and screen looked like chance. I make no claim of real structure."
+}

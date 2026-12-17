@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2e928202dab27d2f",
+    "explore_hash": "e6921b4fa73b440b",
+    "heldout_hash": "3b401dbcdd70efcd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943065.246
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with mixed types: logn (positive, right-skewed, likely lognormal), g1, g2, g3 (Gaussian-like numerics, g2 with a wider spread), cat (4 categories) and int (5 levels). Row order is probably arbitrary, so I expect no row-order structure. I'd look for dependence between columns: correlations among g1, g2 and g3 (g2 may be a combination of the others plus noise), differences in numeric columns across cat or int groups, and a link between logn and the other columns, possibly through scale (heteroscedasticity). Cluster structure may also exist. I'll use column-linking nulls (permute_all, and permute_columns to preserve within-group structure) and avoid many tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant. The smallest p is 0.09, and that is far above the corrected threshold. The data look like independent columns with no row-order structure and no obvious dependence between columns. The only faint hints are that g3 and g1 may relate to int, but that is likely noise. Possible gaps in the survey are non-monotone or scale-type links (for example g2 variance depending on cat or int, or logn depending on cat) and links among g1, g2 and g3 that sorting by one column would not capture. I will run only a few targeted tests: sort by cat with keep g2, g3 and logn under permute_column; permute_columns tests of the g columns against each other; and the int-to-g3 link. I will stop if nothing shows up, to keep the multiple-testing bar low.",
+    "focused": "Nothing found. The two extra targeted tests were also null, so the columns look independent with no row-order structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. None of the survey tests or the extra targeted tests beat the shuffles by more than chance would allow once the multiple-testing correction was applied, so no candidates went to confirmation. The data look like independent columns with no detectable row-order structure and no link between columns. This does not rule out weak or unusual structure that these tests could not see. It only shows that nothing detectable was found here."
+  },
+  "summary": "No pattern was confirmed. None of the survey tests or the extra targeted tests beat the shuffles by more than chance would allow once the multiple-testing correction was applied, so no candidates went to confirmation. The data look like independent columns with no detectable row-order structure and no link between columns. This does not rule out weak or unusual structure that these tests could not see. It only shows that nothing detectable was found here."
+}

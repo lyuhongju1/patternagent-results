@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d0e798be30802ef0",
+    "explore_hash": "8ead0b504bfc7d2f",
+    "heldout_hash": "9775703ab8a95e0c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948120.627
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['cat']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018984137498955617,
+      "explore_bits_saved": 10.904851071462417,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.7931941963775542,
+      "heldout_bits_saved": 5.99687305935322,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: three continuous (g1, g2, g3, with g2 wider-spread and possibly heavy-tailed), one skewed positive (logn, likely log-normal), one small integer (int, 5 levels) and one categorical (cat, 4 levels). I don't know the row order, so I'll check for order or drift along rows with permute_rows. I'll look for dependence between columns, e.g. g1/g2/g3 correlations, and for cat or int shifting the continuous columns or logn. I'll use permute_all as the baseline for column links, and permute_column or permute_columns to separate individual links. Possible clusters or subgroups defined by cat/int could also show up. I'll keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: several have tiny p with negative or small bits saved and low z, so I don't trust them. The only results with both decent z and positive savings are S19 (g1 sorted, cat kept), S15 (int sorted, g3 kept) and S20 (logn sorted, g3 kept). S20 has a high z but a large p. These are weak and may be noise. The identity/permute_rows test shows no row-order structure. My hypothesis is that the columns are mostly independent, with at most a weak link between cat and g1/g2/g3, or between int/logn and g3. In the focused search I'll run a few targeted tests with permute_all or permute_columns as the null. One is sort_by cat keeping g1, g2, g3. Another is sort_by int keeping g3. A third is a cluster on g1/g2/g3 with the other columns kept. I'll keep the number of tests small.",
+    "focused": "No evidence of structure. The two targeted tests (cat vs the continuous columns, int vs g3 and logn) were not significant. The columns look mostly independent, so I expect no confirmed findings.",
+    "report": "No pattern was confirmed. One candidate, a link between g1 and cat, passed the exploration threshold but did not hold on the held-out data. My follow-up tests found nothing either: cat against the continuous columns, and int against g3 and logn. The data looks like mostly independent columns with no row-order structure. I can't rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. One candidate, a link between g1 and cat, passed the exploration threshold but did not hold on the held-out data. My follow-up tests found nothing either: cat against the continuous columns, and int against g3 and logn. The data looks like mostly independent columns with no row-order structure. I can't rule out weak effects that these tests were too few or too coarse to detect."
+}

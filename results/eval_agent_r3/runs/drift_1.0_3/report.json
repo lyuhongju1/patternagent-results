@@ -1,0 +1,85 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c065913e8705735d",
+    "explore_hash": "56e46c7b1a144b01",
+    "heldout_hash": "f0d82f4b36284c46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959745.153
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00014507780175287068,
+      "explore_bits_saved": 101.36921361843633,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.6246885321364952,
+      "heldout_bits_saved": 48.352556698433546,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.1187887402935737e-20,
+      "explore_bits_saved": 45.90286369970818,
+      "heldout_p": 0.034148177779232645,
+      "heldout_z": 2.1183176152242513,
+      "heldout_bits_saved": 9.897731892765933,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian and possibly correlated with each other. g2 looks heavy-tailed or scaled, possibly depending on g1/g3 or on cat. logn is skewed (log-normal-like), possibly differing by cat. int has 5 levels and may relate to cat or to the continuous columns. I'll look for dependence between columns (correlations, group-mean differences by cat/int) using permute_column or permute_columns nulls. Row order structure is probably absent, but I'll check with permute_rows after sorting. Budget tests sparingly because each one raises the bar.",
+    "survey": "The only strong signal is row-order structure (identity vs permute_rows), which suggests adjacent rows are similar: autocorrelation, drift, or regimes along the row order. Cross-column dependence looks weak or absent. Focused search should find which columns carry the order dependence, using select on single columns (e.g. g2, logn, g1, g3, int, cat) with permute_rows. It should also check whether the structure is a trend or short-range serial dependence. Few tests, to keep the correction small.",
+    "focused": "g3 has strong row-order structure (serial dependence or drift). g1 shows weaker order structure that did not clear the threshold. The other columns show none.",
+    "report": "No pattern was confirmed. The exploration part suggested that row order matters, mainly through g3, where neighbouring values seem to be related. On the held-out part, both candidates saved bits in the same direction, but neither passed the significance threshold. The order structure may be real but weak, and these data cannot establish it. No link between columns, and no link between cat or int and the other columns, was found."
+  },
+  "summary": "No pattern was confirmed. The exploration part suggested that row order matters, mainly through g3, where neighbouring values seem to be related. On the held-out part, both candidates saved bits in the same direction, but neither passed the significance threshold. The order structure may be real but weak, and these data cannot establish it. No link between columns, and no link between cat or int and the other columns, was found."
+}

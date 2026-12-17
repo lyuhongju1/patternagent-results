@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413029.492
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 1,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead; the rest is consistent with chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Seoul bike-sharing data, probably with rows sampled from an hourly series. I expect these structures:\n- Rented_Bike_Count depends strongly on Hour, with commute peaks.\n- Rented_Bike_Count depends on Temperature_C, Seasons, Rainfall_mm and Solar_Radiation_MJm2.\n- Rented_Bike_Count is 0 whenever Functioning_Day is No.\n- Temperature_C and Dew_point_temperature_C are strongly collinear, and Humidity_pct also links to dew point.\n- Solar radiation follows Hour.\n- Seasons drives temperature.\n- Rows may keep time order, so there may be structure along row position.\n\nPlan:\n- Run the survey and the pairwise screen.\n- Run joint dependence tests of bike count on Hour together with Temperature_C, and on Hour together with Seasons or Rainfall.\n- Check the row-order structure.\n- Nominate a few strong, non-redundant tests, preferring the more complete joint ones.",
+    "survey": "The only strong lead is Rented_Bike_Count against row position (D1, p about 1e-5). That suggests a drift, trend or seasonal cycle along the row order. The survey's permute_rows test did not detect it, so the structure is probably smooth and low-dimensional rather than a local pattern.\n\nEverything else looks like chance or very weak. That includes the Humidity_pct sort in S5 at p 0.035, which would not survive correction. The pairwise dcor values are tiny, and the joint-triple gains are all about 0.02, which is the size I'd expect from selecting the best of many triples. The expected links (Hour with bike count, Temperature_C with Dew_point_temperature_C, Hour with Solar_Radiation_MJm2) are absent. The rows may therefore be heavily mixed or subsampled.\n\nFocused search plan:\n1. Characterise the row-position dependence of Rented_Bike_Count with dcor, linear and rank tests, to see whether it is monotonic or cyclical.\n2. Run joint tests of Rented_Bike_Count on Hour with Seasons or Temperature_C.\n3. Run a joint test of Rented_Bike_Count on row position with Temperature_C.\n4. Nominate only the row-position test, plus perhaps one or two others if they come out strong.",
+    "focused": "Rented_Bike_Count depends on row position. The dcor test is strong and the rank test is weaker but still supportive. The dependence is probably a trend or drift along the row order. Nominate dcor(__row__; Rented_Bike_Count), which is D1.",
+    "nomination": "Bike count varies with row position.",
+    "report": "Nothing was confirmed. The one lead was a link between Rented_Bike_Count and row position. On the held-out part it was suggestive but missed the corrected threshold, so I can't call it real. The survey, the pairwise screen and the joint-dependence profile showed nothing else beyond what chance would produce. The relationships I expected, such as bike count with hour, season or temperature, did not show up in this sample. This data does not support any firm claim about structure."
+  },
+  "summary": "Nothing was confirmed. The one lead was a link between Rented_Bike_Count and row position. On the held-out part it was suggestive but missed the corrected threshold, so I can't call it real. The survey, the pairwise screen and the joint-dependence profile showed nothing else beyond what chance would produce. The relationships I expected, such as bike count with hour, season or temperature, did not show up in this sample. This data does not support any firm claim about structure."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797424027.622
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rate varies with the median education level of a county. The link is weak and not a simple straight line, but it is more than chance."
+    }
+  ],
+  "nomination_reason": "Only result likely to survive the correction. F2 adds little beyond D81 and is weaker.",
+  "confirmed": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rate varies with the median education level of a county. The link is weak and not a simple straight line, but it is more than chance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "US county table. Expect strong links among the population columns, among income, poverty and unemployment, and between metro, multi_unit and homeownership. Expect state to predict smoking_ban and the regional columns. Possible row-order structure by state. Plan to test joint dependence with a few multi-column dcor tests.",
+    "survey": "The data looks like a county table with the columns largely decoupled. Obvious links, such as pop2010 with pop2017 or income with poverty, are near zero. Most survey and screen results are consistent with chance. The one result that stands out is the pairwise link of homeownership with median_edu (p about 0.0001). Homeownership with unemployment_rate is weaker. Both involve homeownership, so homeownership may depend jointly on several columns. The row-order result (S1) is marginal. The profile's top triples have small gains and may be selection noise. Focused tests: (1) dcor of homeownership on median_edu, unemployment_rate and multi_unit jointly; (2) dcor of homeownership on median_edu and unemployment_rate; (3) homeownership on pop_change and median_hh_income, as in the profile; (4) metro and smoking_ban, with smoking_ban's missingness possibly related to state; (5) a few multi-column tests with state as y or x. I will keep the number of tests small and nominate only results that are strong and complete.",
+    "focused": "Homeownership is the only column with a credible link. The pairwise link with median_edu is the strongest result. The joint test with unemployment_rate is weaker, and adding multi_unit does not help. I will nominate D81 and possibly F2.",
+    "nomination": "Homeownership depends on median_edu.",
+    "report": "The one finding I reported is a weak link between homeownership and median education level. Most other pairs showed nothing beyond chance. That includes pairs I expected to be linked, such as the three population columns and income with poverty. I found no reliable row-order structure and no reliable joint dependence on several columns. The marginal results, such as homeownership with unemployment, did not clear the multiple-testing bar. The focused search was small, so weak structure may remain undetected."
+  },
+  "summary": "The one finding I reported is a weak link between homeownership and median education level. Most other pairs showed nothing beyond chance. That includes pairs I expected to be linked, such as the three population columns and income with poverty. I found no reliable row-order structure and no reliable joint dependence on several columns. The marginal results, such as homeownership with unemployment, did not clear the multiple-testing bar. The focused search was small, so weak structure may remain undetected."
+}

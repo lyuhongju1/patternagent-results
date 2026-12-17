@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2cd6cfa67a73a643",
+    "explore_hash": "2e7e195dc3770e65",
+    "heldout_hash": "0580792fde438582",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953168.534
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type (three continuous Gaussian-like g1, g2, g3; an integer 0-4 column; a 4-level categorical; a right-skewed lognormal-like column). I expect possible dependence between continuous columns (g1/g2/g3 correlation, g2 has heavy tails), and possibly categorical or integer groups shifting the means or variances of the continuous columns. Row order may be exchangeable, so I would test row-order structure only lightly. I'd look for column-to-column links using permute_all as null, then use column-wise nulls to check whether cat/int predict the continuous columns, and clustering/sorting by cat or int to expose group-specific structure. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Survey is weak overall. The only notable result is S24, a 2-cluster split on int, g2 and logn that makes g3, cat and g1 compress better (p about 0.008). That is above the corrected bar for 26 tests, so it is probably noise. The weaker hint is that int relates to g2 (S14), and g3 may relate to int (S8). Row order shows nothing (S1). Focused search will be small. I'll test int against g2 with a sort and permute_column null, then g2 and logn against int and cat with a cluster-based test. I'll also look for variance or heavy-tail effects of int and cat on g2. Each test raises the bar, so I will run only a few.",
+    "focused": "Re-runs gave identical results to the survey. The int-g2 link is weak and the 2-cluster result is marginal. Neither clears the corrected threshold. I found no reliable structure beyond this, and I'm stopping to avoid raising the bar further.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The best hints were a possible link between the integer column and g2, and a two-group split that seemed to help compress the other columns. Both were weak and are consistent with chance. Row order showed no structure. The data is compatible with independent columns, but the tests could not rule out small effects."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The best hints were a possible link between the integer column and g2, and a two-group split that seemed to help compress the other columns. Both were weak and are consistent with chance. Row order showed no structure. The data is compatible with independent columns, but the tests could not rule out small effects."
+}

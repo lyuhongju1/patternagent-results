@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c9c34246580f66de",
+    "explore_hash": "e62c8952e9c61121",
+    "heldout_hash": "93170463c001d6b9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944250.568
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: categorical cat (4 levels), small-integer int (0-4), three Gaussian-like columns g1, g2, g3 (g2 has wide spread, possibly heavy tails or scale differing by group), and logn, which is skewed and positive (log-normal-like). I'd look for: (1) dependence of the numeric columns on cat (group mean or variance differences), (2) correlations among g1/g2/g3, possibly nonlinear or via clusters, (3) link between int and logn or the g columns, (4) any row-order structure (drift or blocks), which permute_rows would test. I'll prefer targeted tests, such as sort_by cat or cluster, against permute_column or permute_columns nulls, and keep the number of tests small because of the multiple-testing correction.",
+    "survey": "Nothing in the survey is significant. The best result, cat versus int (p about 0.06), is weak and could be chance. There is no evidence of row-order structure, and no clear pairwise link between the columns. The data looks mostly like independent columns. I'll run only a few targeted follow-ups. First, cat against int, with a different sort setup. Second, a possible variance (not mean) dependence of g2 on cat or int, which sort and compress may miss. I'll stop if those show nothing, to keep the multiple-testing bar low.",
+    "focused": "No pattern found. The cat-int link stays weak (p about 0.06), well above the corrected threshold. The data looks like independent columns.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The weak hint of a link between the category column and the small-integer column did not reach significance when I re-ran it, so it is probably chance. There was no sign of row-order structure or of links among the numeric columns. This does not prove the columns are independent. Weak effects, or effects the few tests I ran could not see, may exist."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The weak hint of a link between the category column and the small-integer column did not reach significance when I re-ran it, so it is probably chance. There was no sign of row-order structure or of links among the numeric columns. This does not prove the columns are independent. Weak effects, or effects the few tests I ran could not see, may exist."
+}

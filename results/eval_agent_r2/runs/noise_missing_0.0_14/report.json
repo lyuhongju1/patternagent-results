@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "de5465166bb826c2",
+    "explore_hash": "abec29576943b825",
+    "heldout_hash": "911c0ea7408662d9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951003.496
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns with about 10% missing values in each. These are three Gaussian-like columns (g1, g2, g3), one small-integer column (int, 0-4), one heavy-tailed positive column (logn, probably lognormal), and one categorical column (cat, 4 levels). I expect most columns to be independent noise. Possible structure to check: dependence between columns, such as g1 with g3 or g2 (g2 has a wider spread, which could mean it is a scaled mix of the others). I will also check whether cat or int shifts the other columns, whether logn depends on anything, and whether row order matters (drift or runs). I will test column links with permute_columns/permute_column nulls, and row order with permute_rows. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The only lead is a link between int and logn. Sorting by int and keeping logn saved bits (p about 0.004), and sorting by int with all columns kept was weaker. That is not below the survey-wide bar, so it may be noise. Nothing else stands out. There is no sign of row-order structure, and I see no links involving g1, g2, g3 or cat. In the focused search I will run a few targeted tests on int and logn. First, sort by int with logn kept, using permute_column on int or logn. Then I will try a finer variant, such as a different number of bins, or sorting by logn and keeping int. I will keep the number of tests small. If the int-logn link doesn't hold up, I'll conclude the data is mostly independent noise.",
+    "focused": "The int-logn link is suggestive but weak. It gave p of about 0.003 when sorting by int, and it was absent in the reverse direction. This is well above the corrected threshold, so it is probably noise. I found nothing else.",
+    "report": "No pattern was confirmed. The only lead was a possible link between the integer column and the heavy-tailed logn column. It was weak and did not appear when the direction was reversed. It did not pass the corrected threshold, so no candidate went to confirmation. The data looks like independent columns with no row-order structure. This does not rule out small effects that the tests could not detect with this much data."
+  },
+  "summary": "No pattern was confirmed. The only lead was a possible link between the integer column and the heavy-tailed logn column. It was weak and did not appear when the direction was reversed. It did not pass the corrected threshold, so no candidate went to confirmation. The data looks like independent columns with no row-order structure. This does not rule out small effects that the tests could not detect with this much data."
+}

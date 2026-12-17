@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "97855f10e88aa2f7",
+    "explore_hash": "bb04f183262c59ef",
+    "heldout_hash": "d577ebea3f1a7cc7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958985.55
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 3 Gaussian-like columns (g1, g2, g3), a small integer (int, 0-4), a categorical (cat, 4 levels), and a skewed positive column (logn, likely lognormal). I expect possible correlations among the continuous columns (g1, g2, g3), possible dependence of g2 or logn on cat or int (group-level shifts or variance differences), and possibly row-order structure (drift or autocorrelation) if the rows are time-ordered. Plan: use permute_all to look for any cross-column links, then sort_by or cluster on cat/int to test group structure with permute_columns, and permute_rows to test row-order structure. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant. The best result, S23, has p of about 0.04, which is far above the corrected threshold. Its clustering on g1, cat and g3 showed a weak hint that int, g2 or logn depend on those columns. S7 (logn sorted) and S15 (int sorted, kept g3) are weak hints. Row order shows nothing, so rows look exchangeable. The data may be mostly noise. Focused search should be small: (1) test whether g2 and logn variance or level depend on cat, using sort_by cat with keep on g2 or logn and permute_column cat. The survey already did this with p about 0.7, so low priority. (2) Check logn's relation to g1 and g3 by sorting by logn with keep on g1 or g3, which the survey did not cover. (3) Check the int-g3 link by repeating S15 with a different keep. I will run only a few tests to keep the multiple-testing bar low.",
+    "focused": "No evidence of structure. Checks of logn against g1 and g3 were not significant, and the survey found nothing either. The data looks like independent columns with no row-order structure. I expect nothing to be confirmed.",
+    "report": "Nothing was confirmed. No test passed the corrected significance threshold, so there were no candidates for the held-out check. The survey and the few follow-up tests showed no reliable links between columns, no group differences by the categorical or integer columns, and no row-order structure. The strongest hints were weak and are consistent with chance. The data looks like independent columns in exchangeable rows. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected significance threshold, so there were no candidates for the held-out check. The survey and the few follow-up tests showed no reliable links between columns, no group differences by the categorical or integer columns, and no row-order structure. The strongest hints were weak and are consistent with chance. The data looks like independent columns in exchangeable rows. This does not rule out small effects that these tests were too weak to detect."
+}

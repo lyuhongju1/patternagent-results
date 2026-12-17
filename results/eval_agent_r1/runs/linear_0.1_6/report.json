@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "df1b56afd66ec8df",
+    "explore_hash": "f0a9600e1b15dfe5",
+    "heldout_hash": "2f26b9b63ca8d9b0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942812.197
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with a few possible links. g1, g2 and g3 look like Gaussian-type variables, and g2 has a heavy right tail. logn looks like a positive, skewed variable. int has 5 levels and cat has 4 levels. I would look for dependence between columns: whether cat or int shifts the location or scale of the numeric columns, whether g1, g2 and g3 are correlated or nonlinearly related, and whether logn's scale depends on another column. I would also check row-order structure such as drift or blocks, using permute_rows. I'll test links with column-wise nulls and avoid many tests, since each one raises the bar.",
+    "survey": "Nothing in the survey is significant after correction. The strongest hint is a g3-to-g1 link (p about 0.025), with a weaker one from logn to g1. It could be nonlinear or a variance link, since g1 is the kept column in the top results. S23 is a weak cluster signal on g3, g2 and int. There is no row-order structure. Focused search should be small: sort_by g3 and keep g1, with a permute_column null on g1 or g3. I might also try g1 against logn, and a cluster on g3, g2 and int keeping g1. Otherwise I expect the data to be null.",
+    "focused": "The g3-to-g1 link is weak (p about 0.06) and does not survive correction. I found no convincing structure, so I'm stopping to avoid raising the threshold.",
+    "report": "No pattern was confirmed. The survey and the one focused test found no result that passed the corrected threshold. The only hint was a weak link between g3 and g1, and it did not reach significance. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and a small effect could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the one focused test found no result that passed the corrected threshold. The only hint was a weak link between g3 and g1, and it did not reach significance. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and a small effect could be missed."
+}

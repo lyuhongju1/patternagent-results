@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797412179.809
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.2156769315768648e-11,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3041684284515622,
+      "heldout_effect": -0.016735145231820542,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Sharpen strongest pair",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 7.221554308233163e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7832992730306602,
+      "heldout_effect": -0.043796245493207035,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Check trivial pair",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(cardiovasc_death_rate, extreme_poverty, median_age ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cardiovasc_death_rate",
+          "extreme_poverty",
+          "median_age"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 0.0003149005239771505,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.195991365369198,
+      "heldout_effect": 0.0021478309374760585,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Joint country covariates on deaths",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest non-sparse leads; F3 is the joint version of the poverty/deaths pair.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "OWID COVID data: expect strong country-constant covariate clusters (development/age), trivial per-million/smoothed redundancies, date-driven totals and stringency, and structured missingness. Look for non-trivial joint dependencies (e.g. deaths on age, diabetes, development; reproduction rate on stringency and date) and nominate few, complete tests.",
+    "survey": "Survey is essentially null (no row-order structure; extreme_poverty sort weak). Screen: tests_per_case~population_density is the only strong non-trivial pair; death/case rates vs poverty/cardiovascular may be real country-level effects but could reflect country clustering; sparse-column dcors (icu, hosp, vaccination) and identifier triples are likely artefacts. Focused search: joint tests of tests_per_case on density+cases/positive_rate; new_deaths_per_million on extreme_poverty, median_age, cardiovasc; reproduction_rate on stringency+date; total_cases_per_million on development covariates.",
+    "focused": "Leads: tests_per_case~population_density (F1), total_cases~total_deaths (F6), country covariates on deaths/cases per million (F3, F5, weaker). Reproduction rate on stringency+date null.",
+    "nomination": "Nominated F1, F6, F3.",
+    "report": "Nothing was confirmed on the held-out part. Three leads were nominated: tests per case against population density, total cases against total deaths, and a joint test of deaths per million on poverty, age and cardiovascular death rate. Each came close to the threshold but missed it. That is suggestive but not conclusive. No structure can be reported as established. The row-order tests and the sorting tests found nothing, and the time-dynamics test of reproduction rate on stringency and date was null. Several screen results came from columns that are mostly missing, so they are likely artefacts."
+  },
+  "summary": "Nothing was confirmed on the held-out part. Three leads were nominated: tests per case against population density, total cases against total deaths, and a joint test of deaths per million on poverty, age and cardiovascular death rate. Each came close to the threshold but missed it. That is suggestive but not conclusive. No structure can be reported as established. The row-order tests and the sorting tests found nothing, and the time-dynamics test of reproduction rate on stringency and date was null. Several screen results came from columns that are mostly missing, so they are likely artefacts."
+}

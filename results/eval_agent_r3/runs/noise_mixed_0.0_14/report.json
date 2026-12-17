@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "678d8cc215d92a1e",
+    "explore_hash": "345f360a571fc6a9",
+    "heldout_hash": "7cd7247193b260ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953572.464
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three continuous (g1, g2, g3, roughly Gaussian-like; g2 has a wider spread and a long left tail), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, likely log-normal). I expect most columns to be independent noise. Things to look for: (1) dependence between columns, such as cat or int shifting the mean or variance of the continuous columns, or correlations among g1, g2, g3 and logn; (2) row-order structure (drift, runs, blocks) if rows are in time order; (3) cluster structure in the continuous columns. Tests: sort_by cat or int and cluster, against permute_all and permute_columns nulls, plus permute_rows for order effects. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant; the smallest p is 0.09 and the multiple-testing threshold is far lower. The data looks like independent columns with no row-order structure. The only weak hints are cat linked to logn (S16) and g1 to cat (S8), and both are probably noise. I will run only a few targeted tests that the survey did not cover: logn grouped by cat (sorting by cat and keeping logn, under permute_columns), and a possible variance or heavy-tail dependence of g2 or logn on cat or int. If these come back null, I will conclude there is no real pattern.",
+    "focused": "The one focused test, cat grouping logn and g2 together, was null. No evidence of any real pattern; the data looks like independent columns.",
+    "report": "No pattern was confirmed. Across the survey and the one focused test, no result came close to the multiple-testing threshold, so nothing went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect. I only looked at links between cat and the other columns, at sorting and clustering, and at row order."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the one focused test, no result came close to the multiple-testing threshold, so nothing went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect. I only looked at links between cat and the other columns, at sorting and clustering, and at row order."
+}

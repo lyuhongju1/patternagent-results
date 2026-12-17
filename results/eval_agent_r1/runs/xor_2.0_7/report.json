@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d877d53ef3e1661",
+    "explore_hash": "7acf0fb36e46b071",
+    "heldout_hash": "928992cf10636a77",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945562.409
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type (categorical cat with 4 levels, small integer int 0-4, heavy-tailed positive logn, and three continuous g1, g2, g3). I'll look for dependence between columns (e.g. g2 or logn varying by cat or int, correlations among g1/g2/g3), and for row-order structure (drift or blocks) by comparing against row-permutation shuffles. Clusters in the continuous columns are also possible. I'll keep the number of tests small to keep the significance bar low, using column-permutation nulls to isolate specific links.",
+    "survey": "Only S7 (sort by g1, with the other columns following) stands out. It suggests g1 is linked to some other column, though the survey doesn't say which. S7 may not clear the corrected threshold on its own. The int-to-logn link (S17) is weaker and is probably noise. Everything else looks null. In the focused search I would test g1 against each other column individually, using sort_by g1 with a single kept column and a permute_column(g1) null. These tests are not yet covered, since the survey only covered g1 with g3, logn, int and cat via some pairings. I would also try a nonlinear g1 relation, for example sorting by g1 and keeping g2. I'll keep the number of tests small.",
+    "focused": "No pairwise link between g1 and any other column was found. The S7 signal is probably a weak joint effect or chance. I expect nothing to be confirmed.",
+    "report": "Nothing was confirmed. The survey showed one weak hint: sorting by g1 compressed slightly better than shuffled data. Follow-up tests did not reproduce it for any single column paired with g1, and it did not clear the corrected threshold, so no candidates reached confirmation. The data show no reliable structure in row order, no links between columns, and no clusters. This does not rule out small effects or effects involving several columns jointly, which these tests had little power to detect."
+  },
+  "summary": "Nothing was confirmed. The survey showed one weak hint: sorting by g1 compressed slightly better than shuffled data. Follow-up tests did not reproduce it for any single column paired with g1, and it did not clear the corrected threshold, so no candidates reached confirmation. The data show no reliable structure in row order, no links between columns, and no clusters. This does not rule out small effects or effects involving several columns jointly, which these tests had little power to detect."
+}

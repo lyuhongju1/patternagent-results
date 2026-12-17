@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4959f005da0d8d7f",
+    "explore_hash": "5b0afd3276df2e42",
+    "heldout_hash": "3f2552bb5bd027c6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955945.607
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect roughly 10% missing values per column, scattered at random. g1, g3 look like standard normals and g2 like a wider, heavier-tailed variable. logn is positive and skewed, probably log-normal or a scale variable. cat has 4 levels with uneven frequencies. int is a small integer from 0 to 4, with mean near 2, perhaps binomial.\n\nI will look for:\n- dependence between the numeric columns, especially g2's spread or logn tracking g1 or g3 (variance or scale links);\n- cat or int shifting the numeric columns' location or scale;\n- row-order structure, such as drift or blocks, tested with permute_rows;\n- nonlinear links that cluster or sort_by could expose.\n\nI expect much of the table to be independent noise, so I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result, g2 sorted against its own permutation, has p of about 0.09. That is weak and may reflect g2's heavy tails, which only shows up when sorting. There is no row-order structure and no clear link between columns.\n\nFor the focused search I would run a few targeted tests, keeping the count low:\n- Whether g2's spread depends on cat or int (sort_by cat, keep g2, with permute_column on g2).\n- Whether logn relates to g2's magnitude.\n- A permute_all check on the identity table.\n\nThe most likely outcome is that the data is independent noise and nothing is confirmed.",
+    "focused": "Two targeted tests found nothing: g2 sorted against the other numeric columns, and cat against g2 and logn. The data looks like independent noise. I am stopping to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No test, in the fixed survey or in the focused search, passed the corrected significance threshold, so no candidates went to confirmation. The data is consistent with independent columns that have no row-order structure and no detectable links between columns. The weak hint in g2 did not hold up in follow-up tests. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test, in the fixed survey or in the focused search, passed the corrected significance threshold, so no candidates went to confirmation. The data is consistent with independent columns that have no row-order structure and no detectable links between columns. The weak hint in g2 did not hold up in follow-up tests. This does not rule out small effects that these tests were too weak to detect."
+}

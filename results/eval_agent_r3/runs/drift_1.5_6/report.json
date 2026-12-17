@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "417fbc5c7df2935b",
+    "explore_hash": "a5b2dd9597d6176c",
+    "heldout_hash": "0ba4a49390b1e1b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959908.099
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 7.511265616414669e-10,
+      "explore_bits_saved": 170.79083236711085,
+      "heldout_p": 8.023651571096554e-06,
+      "heldout_z": 4.464551853316484,
+      "heldout_bits_saved": 88.05983166477927,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table as a whole compresses better in its given row order than after shuffling whole rows. So the order of the rows carries structure. The follow-up tests trace this to a single column, g3."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.0058507430158093e-88,
+      "explore_bits_saved": 113.69116267318896,
+      "heldout_p": 1.646567923350795e-14,
+      "heldout_z": 7.675591717273504,
+      "heldout_bits_saved": 49.1872759604903,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own compresses better in its given order than when its rows are shuffled. Neighbouring values are related, which fits a slow drift or serial dependence along the row index. This held on the held-out part. The other columns showed no such order effect."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: logn is a skewed positive (log-normal-like) variable, cat is a 4-level categorical, int is a 0-4 ordinal, and g1, g2, g3 are roughly Gaussian (g2 has a much larger scale). Likely structure: dependence between columns, such as g2 scale or mean varying with cat or int, or correlations among g1, g2 and g3. There may be heteroscedasticity, for example g2 spread tied to logn. Row order is probably unstructured, but I'll check it with permute_rows. I'll look at cross-column links by sorting on cat or int, or clustering, against column-wise shuffles. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only strong signal is row-order structure (identity | permute_rows). The data is not exchangeable across rows: there is probably drift, autocorrelation, or regime or block structure along the row index in one or more columns. Cross-column links are weak and not significant in the survey. The focused search should locate which column carries the order dependence. Use select on single columns (logn, g1, g2, g3, int, cat) with permute_rows. Then check whether the order structure is just per-column autocorrelation, or is shared between columns, for example g2 variance changing over time. Keep the number of tests small.",
+    "focused": "The row-order structure sits in g3 alone, with a very strong effect. It is probably smooth drift or autocorrelation along the row index. The other columns show no order structure. I stopped here to keep the multiple-testing bar low.",
+    "report": "The confirmed structure is row-order dependence in g3, where neighbouring rows have similar values. It explains the table-wide row-order result. The data does not show reliable links between columns. It also shows no order structure in logn, g1, g2, int or cat, and no dependence of g2 on the other columns. The survey and focused tests did not detect any of these, but weak effects could still have gone undetected."
+  },
+  "summary": "The confirmed structure is row-order dependence in g3, where neighbouring rows have similar values. It explains the table-wide row-order result. The data does not show reliable links between columns. It also shows no order structure in logn, g1, g2, int or cat, and no dependence of g2 on the other columns. The survey and focused tests did not detect any of these, but weak effects could still have gone undetected."
+}

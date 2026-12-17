@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797421929.524
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(time ; sr_start)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "time"
+        ],
+        "y": "sr_start"
+      },
+      "explore_p": 0.0007017651929692813,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.0661147072297705,
+      "heldout_effect": -0.005724963870430255,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "time of day vs rating",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(result ; psychological_condition)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "result"
+        ],
+        "y": "psychological_condition"
+      },
+      "explore_p": 0.0017782079366125481,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.0329439513041454,
+      "heldout_effect": -0.02159980223460614,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "mood vs result",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest plausible leads; keeping the list short keeps the threshold lenient.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Overwatch support-player match log. Expect result to drive sr_delta and streak_number, team_sr_delta to equal my_team_sr minus enemy_team_sr, map to determine team_role, and serial dependence in row order (rating drift, streaks, seasons). I will test these, plus joint dependence such as result on my_team_sr and enemy_team_sr. I will nominate only a few strong tests.",
+    "survey": "Most screen and survey hits are likely chance or artifacts of high-cardinality name columns and sparse stat columns. To test in focused search: (1) map -> team_role; (2) result vs psychological_condition; (3) result jointly on my_team_sr and enemy_team_sr (and team_sr_delta); (4) result vs sr_delta and streak_number; (5) row position vs time_left, sr_finish and the my_team_1 spelling variants; (6) time vs sr_start; (7) joint dependence of match_length on map and team_role. Ignore the sparse-column triples.",
+    "focused": "Weak leads only: time of day vs sr_start (strongest), result vs psychological_condition, map vs team_role. Joint rating-on-result, result vs sr_delta, and row-order drift in time_left did not hold. Nominate time~sr_start, result~psychological_condition, and possibly map~team_role.",
+    "nomination": "Time of day relates to starting rating, and mood relates to match result.",
+    "report": "Nothing was confirmed. I nominated two leads: time of day against starting rating, and mood against match result. Both had held-out p-values just above the confirmation threshold. That is suggestive but not enough, so I make no claim for either. The survey, the pairwise screen and the focused tests found no other structure that held up. Row order showed no clear serial dependence. Result showed no clear link to rating change, streak, or the two teams' ratings. Many columns are messy strings or mostly missing, which limits what these tests can detect. Some plausible links, such as map to team role, were only weakly supported and were not nominated."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: time of day against starting rating, and mood against match result. Both had held-out p-values just above the confirmation threshold. That is suggestive but not enough, so I make no claim for either. The survey, the pairwise screen and the focused tests found no other structure that held up. Row order showed no clear serial dependence. Result showed no clear link to rating change, streak, or the two teams' ratings. Many columns are messy strings or mostly missing, which limits what these tests can detect. Some plausible links, such as map to team role, were only weakly supported and were not nominated."
+}

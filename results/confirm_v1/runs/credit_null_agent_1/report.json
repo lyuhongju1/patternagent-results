@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2d401e93ed4c25d1",
+    "explore_hash": "af4aaa73bf0b63e6",
+    "heldout_hash": "49db6b040df6530f",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797126878.864
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(Own, Rating, Student ; Region)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Own",
+          "Rating",
+          "Student"
+        ],
+        "y": "Region"
+      },
+      "explore_p": 4.342935070441589e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5877485300121558,
+      "heldout_effect": -0.03139276812892322,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Region joint",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 0.0007430156998896175,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 2.194027241774102,
+      "heldout_effect": 0.12464267188816647,
+      "threshold": 0.005,
+      "n_null": 58,
+      "rationale": "Rating~Region rank",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Region depends jointly on Own, Rating, Student (strongest); Rating~Region rank is the simplest consistent lead.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect Credit-like data: Limit~Rating near-deterministic, Income related to both, Balance depends jointly on Limit/Rating/Income and Student (many zeros). Other columns (Age, Education, Cards, Own, Married, Region) likely noise; row order random. Plan: confirm pairs, test joint dependence of Balance on 2-3 columns, nominate few complete tests.",
+    "survey": "Little pairwise signal; only Rating~Region is a weak lead (likely chance after correction). Possible hidden joint/interaction structure. Focused tests: dcor of Balance on (Income,Limit,Rating), (Income,Limit,Student), (Limit,Rating,Student); Rating on (Region,Own,Student); Limit on (Income,Rating); direct Limit~Rating; Age/Rating joint; sharpen Rating~Region.",
+    "focused": "Region is the only column with detectable dependence: on Rating, Own, Married, Student jointly. Best candidate: dcor(Own, Rating, Student ; Region) (strongest), with rank(Region;Rating) as the simple lead. Balance/Limit/Income structure absent.",
+    "nomination": "Region is weakly associated with Rating and the categorical columns.",
+    "report": "Nothing was confirmed. The only lead was a weak link between Region and Rating, Own and Student. On held-out data it came close to the threshold but did not pass, so it is neither established nor ruled out. The expected Credit-style relations (Limit with Rating, Balance with Limit, Income and Student) did not appear in the exploration data. Joint tests on triples of columns and row-order tests found nothing else. The data shows no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. The only lead was a weak link between Region and Rating, Own and Student. On held-out data it came close to the threshold but did not pass, so it is neither established nor ruled out. The expected Credit-style relations (Limit with Rating, Balance with Limit, Income and Student) did not appear in the exploration data. Joint tests on triples of columns and row-order tests found nothing else. The data shows no confirmed structure."
+}

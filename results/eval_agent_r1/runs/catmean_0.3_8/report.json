@@ -1,0 +1,131 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b368b22430207f0d",
+    "explore_hash": "d5c0685522854161",
+    "heldout_hash": "aef5c10bb2922cdc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944445.8
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.6425892628285554e-05,
+      "explore_bits_saved": 92.41085627484426,
+      "heldout_p": 0.11503124024663758,
+      "heldout_z": 1.5759764083105254,
+      "heldout_bits_saved": 26.850951851616628,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 6.778635124170542e-05,
+      "explore_bits_saved": 25.159059055294165,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.50978954954309,
+      "heldout_bits_saved": 8.92230163266504,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_columns(cols=['g3'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g3"
+          ]
+        }
+      },
+      "explore_p": 0.00016214404710703924,
+      "explore_bits_saved": 23.233571826978732,
+      "heldout_p": 0.5538461538461539,
+      "heldout_z": 0.6794723296377798,
+      "heldout_bits_saved": 3.685513763322888,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g3's values depend on cat beyond g3's own marginal."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly standard-normal; g2 has a heavy right tail (max about 61 against a mean near 0), so it may be a scale mixture or depend on another column. logn looks log-normal and right-skewed. cat has 4 levels and int has 5 levels. I will look for dependence between columns: g2's variance or tail tied to cat or int, and correlation between g1 and g3. I will also look for row-order structure, such as drift or blocks, by comparing permute_rows against the data. Sorting by cat or int and then checking whether the continuous columns compress better should show group effects. Clusters may exist. I'll start with the fixed survey and run only a few targeted follow-ups, because each test raises the multiple-testing bar.",
+    "survey": "Two signals stand out. First, g3 depends on cat (S16): g3's distribution differs by cat level, probably a mean or spread shift. Second, S7 shows g3 compresses better when sorted by itself, with 92 bits saved against a shuffled g3. This is probably a non-normal marginal, such as a mixture or skew, which is consistent with the cat effect. Weaker leads: g1 may depend on int (S17, p about 0.06), and g2's heavy tail may be a marginal shape effect rather than a link to other columns. There is no row-order structure (S1 is null). Focused tests: sort_by cat keeping g3 under permute_column of g3 or cat, to separate the cat\u2192g3 link from the marginal. Also check whether g3 relates to int or to g1 through permute_columns, and check g1 against int once more. Keep the number of tests small.",
+    "focused": "The main finding is that g3 depends on cat, confirmed from both directions. The int to g1 link is weak and not significant. Nothing else was tested.",
+    "report": "No finding was confirmed. The exploration part suggested that g3 differs across cat levels and that g3's marginal distribution is non-normal. Neither held up on the held-out part, so both may be chance. The data show no reliable row-order structure and no reliable link between columns. The weak hint of a link between int and g1 never reached significance."
+  },
+  "summary": "No finding was confirmed. The exploration part suggested that g3 differs across cat levels and that g3's marginal distribution is non-normal. Neither held up on the held-out part, so both may be chance. The data show no reliable row-order structure and no reliable link between columns. The weak hint of a link between int and g1 never reached significance."
+}

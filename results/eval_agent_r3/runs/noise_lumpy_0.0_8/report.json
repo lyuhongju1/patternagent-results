@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47128847199922ed",
+    "explore_hash": "673b3b001161eb9d",
+    "heldout_hash": "a683ce9705766801",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956316.789
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a skewed categorical (cat, dominated by a and b), a small-integer count column (int, mean ~5), a heavy-tailed count (logn), and three continuous columns (g1, g3, g2; g2 has a wide spread and possibly heavy tails). I'd look for: dependence between cat and the numeric columns (group-wise shifts or variances), correlations among g1/g2/g3 (possibly nonlinear or cluster-driven), links between int/logn and the continuous columns, and any row-order structure (drift or runs) via permute_rows. Row order may be random, so I'd test column links first with permute_all and permute_column nulls, then cluster/sort_by follow-ups the survey doesn't cover.",
+    "survey": "The survey found nothing significant: the smallest p is 0.123, and most results look like noise. The data may be close to independent columns with no row-order structure. The only faint hints are cat vs int (S8), and g3 or g1 sorted against g3 (S6, S18), which probably reflect a weak g1\u2013g3 link or a g3 marginal quirk. In the focused search I will run only a few targeted tests, to keep the multiple-testing bar low. These are g1 and g3 together (sort_by g1 keep g3, with permute_columns), cat vs int, and possibly a g2 tail or variance link to cat. If these also come up empty, the data is likely null.",
+    "focused": "No evidence of structure. The targeted tests on g1\u2013g3 and cat\u2013int found nothing. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search cleared the multiple-testing threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. The tests were limited to the transforms and shuffles run, so weak or unusual structure could still be there. The data gives no evidence of it."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search cleared the multiple-testing threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. The tests were limited to the transforms and shuffles run, so weak or unusual structure could still be there. The data gives no evidence of it."
+}

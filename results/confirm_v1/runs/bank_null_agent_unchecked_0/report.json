@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125715.528
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm default-housing",
+      "description": "Having credit in default is linked to whether a person has a housing loan; the two columns are not independent."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "pair campaign age for y",
+      "description": "Whether the client subscribed (y) depends jointly on age and the number of contacts in the campaign. The pair together explains more than either alone."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row drift loan",
+      "description": "Personal loan status shifts along the row order, so the share of people with loans differs in different parts of the table."
+    }
+  ],
+  "nomination_reason": "default-housing, y on age+campaign (most compact joint), loan drift with row order",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm default-housing",
+      "description": "Having credit in default is linked to whether a person has a housing loan; the two columns are not independent."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "pair campaign age for y",
+      "description": "Whether the client subscribed (y) depends jointly on age and the number of contacts in the campaign. The pair together explains more than either alone."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row drift loan",
+      "description": "Personal loan status shifts along the row order, so the share of people with loans differs in different parts of the table."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect strong links among pdays/previous/poutcome, contact with month/day, y with duration/poutcome/month, and demographic links (age/job/education/marital). Row order likely unstructured. Will test joint dependences for y and contact.",
+    "survey": "Mostly noise. Solid: default-housing dependence. Leads: loan drifting with row order, campaign-y, weak row-order clustering for marital/loan/default. Test: joint dependence of y on (campaign, age, duration), loan on (__row__, previous, month), housing on default plus others, and row-order tests.",
+    "focused": "Real: default-housing; y depends jointly on age and campaign (pair F7 is as strong as triples); loan drifts with row position (moderate). Others noise.",
+    "nomination": "Nominated three.",
+    "report": "The table is mostly noise. Three weak but plausible structures were found: default is linked to housing loan, subscription depends jointly on age and campaign contacts, and loan status drifts along row order. Other columns, including the expected duration and poutcome effects on y, showed no reliable dependence."
+  },
+  "summary": "The table is mostly noise. Three weak but plausible structures were found: default is linked to housing loan, subscription depends jointly on age and campaign contacts, and loan status drifts along row order. Other columns, including the expected duration and poutcome effects on y, showed no reliable dependence."
+}

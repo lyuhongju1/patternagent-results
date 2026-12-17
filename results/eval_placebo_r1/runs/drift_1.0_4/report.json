@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f17caaa5898ccf08",
+    "explore_hash": "5e326de6349c2977",
+    "heldout_hash": "9100fea8e8e75398",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950413.093
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't run any tests yet, so this is a prior based on the column summaries. The table has 6 columns: three Gaussian-looking columns (g1, g2, g3), one heavy-tailed positive column (logn, probably lognormal), a small integer column (int, 0-4) and a categorical column (cat, 4 levels with unequal frequencies). The row order may be arbitrary, so I don't expect row-order structure. I would look for these things:\n- Dependence between columns, such as correlation among g1, g2 and g3.\n- Dependence of the numeric columns on cat or int, for example group-dependent means or variances.\n- A link between logn and the other columns, which may be easier to see after sorting by cat or int.\n- Clusters of rows.\n- Any drift or autocorrelation along the row order, tested with permute_rows.\nI will use null models that keep the marginals, so any finding reflects joint structure and not distribution shape.",
+    "survey": "The survey shows nothing convincing. The p-values look odd: some are tiny while bits_saved is negative or z is small, so they seem unreliable. The tests with a sensible z and positive savings are weak:\n- S15: int sorted with g2 kept, z about 2.5.\n- S19: logn sorted with cat kept, z 3.8, but only 12 bits saved.\n- S20: g3 sorted with g2 kept, z 5.2, but p 0.19.\n- S12 and S22 are marginal.\nThe row order shows no structure (S1 is negative). The best guess is that g2 depends on int and/or g3, and that logn depends on cat.\n\nFocused tests to run:\n1. g2 against int, using sort_by int with keep g2 and permute_column on g2 or int.\n2. g2 against g3.\n3. logn against cat, using sort_by cat with keep logn.\n4. g2 variance by cat.\n\nI will keep the number of tests small because every test raises the bar for the rest.",
+    "focused": "I found no supported structure. The three follow-up tests were all non-significant: g2 against g3, logn against cat, and g2 against int. The data looks like independent columns with no row-order structure. I am stopping here to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold in exploration, so no candidates went to the held-out part. The survey and the follow-up tests found no reliable dependence between columns and no structure along the row order. The data is consistent with independent columns in arbitrary row order. Small effects may exist, but this analysis did not have the power to detect them, and it makes no claim that they are absent."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold in exploration, so no candidates went to the held-out part. The survey and the follow-up tests found no reliable dependence between columns and no structure along the row order. The data is consistent with independent columns in arbitrary row order. Small effects may exist, but this analysis did not have the power to detect them, and it makes no claim that they are absent."
+}

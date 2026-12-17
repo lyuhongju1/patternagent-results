@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395869.981
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak but detectable link between a county's homeownership rate and its typical education level. Homeownership differs somewhat across the education categories. The link is small and not simply linear."
+    }
+  ],
+  "nomination_reason": "D81 is the only result that is strong enough to have a chance of surviving the correction. F1 is weaker, and nominating it would raise the bar for D81.",
+  "confirmed": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak but detectable link between a county's homeownership rate and its typical education level. Homeownership differs somewhat across the education categories. The link is small and not simply linear."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong links among the population columns, among income, poverty and unemployment, and between metro, multi_unit and homeownership. Education should track income. State may relate to smoking_ban, and its missingness may too. Row order may be grouped by state. I'll test joint dependences with dcor and row-order structure, and report only the most complete confirmed tests.",
+    "survey": "The data looks mostly like noise. Only D81 (homeownership with median_edu) and perhaps D79 (homeownership with unemployment_rate) look real, and they are weak. The survey's best result, row-order structure (S1), is marginal, and the rest of the screen is unremarkable. The odd part is that the columns are almost independent, with no obvious population, income or poverty links. That suggests the data may be shuffled or synthetic, with a few planted effects. Candidate joint effects for the focused search: homeownership on median_edu together with unemployment_rate, and homeownership on multi_unit together with metro. Also median_hh_income on median_edu together with smoking_ban, and poverty on median_edu together with smoking_ban. I'll run a small number of these, plus the row-order test. Most of the 50 exploratory triples are probably selection noise, so I'll keep the test count low.",
+    "focused": "Homeownership depends on median_edu (D81, the strongest lead). The joint test with unemployment (F1) is no stronger than the pairwise one. Everything else looks like noise.",
+    "nomination": "Only the link between homeownership and median_edu is nominated. It is a weak link.",
+    "report": "The one finding I nominated is a weak link between homeownership and median education level. Apart from that, the table shows little dependence among its columns. The other leads were marginal and likely chance. They were the row-order effect, the state links, and the joint effects with smoking_ban and with unemployment. Adding unemployment to education did not give a stronger result for homeownership than education alone. My search could not see subtle or highly nonlinear structure, or structure in more than three columns."
+  },
+  "summary": "The one finding I nominated is a weak link between homeownership and median education level. Apart from that, the table shows little dependence among its columns. The other leads were marginal and likely chance. They were the row-order effect, the state links, and the joint effects with smoking_ban and with unemployment. Adding unemployment to education did not give a stronger result for homeownership than education alone. My search could not see subtle or highly nonlinear structure, or structure in more than three columns."
+}

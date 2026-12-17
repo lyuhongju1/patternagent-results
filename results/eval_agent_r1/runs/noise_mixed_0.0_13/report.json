@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1030bddbd0719e41",
+    "explore_hash": "fa161811340248e2",
+    "heldout_hash": "d5014ca32b075f85",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941954.272
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous Gaussian-like columns (g1, g2, g3; g2 has a wider scale), one skewed positive column (logn, probably log-normal), one 4-level categorical (cat) and one 5-level integer (int). I expect some cross-column dependence: possible correlations among g1, g2 and g3, and cat or int shifting the means or scales of the continuous columns. I also want to check whether the row order carries structure (drift or blocks), and whether logn depends on cat or on the magnitude of g2. I'll test with permute_columns or permute_column nulls for cross-column links, and permute_rows for order effects. Because every test raises the significance bar, I'll keep the number of tests small.",
+    "survey": "The only notable survey result is a link between cat and int (sorting by cat compresses int better than a shuffled cat does). It is p=0.00155, which is not below the corrected bar of 0.01/26. Everything else looks null. That covers row order, the g1/g2/g3 links, and the links from logn to other columns. The focused search should test the cat-int association directly, for example with select on cat and int plus permute_column on cat, and with sort_by int keeping cat. It could also check whether g2's scale or logn varies with cat or int, using sort_by cat then g2. I'll keep the number of tests small.",
+    "focused": "The cat-int link is weak. The repeat test gave p=0.00155, which is above the corrected threshold of 0.01/28. The reverse direction was not significant. Nothing else shows structure, so I'm stopping with no confirmed-candidate findings.",
+    "report": "Nothing was confirmed. The data looks like largely independent columns with no row-order structure. The one lead was a weak link between the category column and the integer column. It did not clear the corrected significance bar, so it was never taken to the held-out part. The data does not show reliable links among the continuous columns, between the skewed column and the others, or along the row order. Small effects cannot be excluded."
+  },
+  "summary": "Nothing was confirmed. The data looks like largely independent columns with no row-order structure. The one lead was a weak link between the category column and the integer column. It did not clear the corrected significance bar, so it was never taken to the held-out part. The data does not show reliable links among the continuous columns, between the skewed column and the others, or along the row order. Small effects cannot be excluded."
+}

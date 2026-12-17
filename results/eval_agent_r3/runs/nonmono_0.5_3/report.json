@@ -1,0 +1,131 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "125ff8428938b839",
+    "explore_hash": "5bae34707bd79293",
+    "heldout_hash": "a99f698aa4a0b86b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957644.757
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.2128035285476543e-13,
+      "explore_bits_saved": 168.36267600426072,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.4333458711821523,
+      "heldout_bits_saved": 31.81378054900415,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.869100344853433e-31,
+      "explore_bits_saved": 74.1592949598762,
+      "heldout_p": 0.0652949453426183,
+      "heldout_z": 1.8432333654110522,
+      "heldout_bits_saved": 11.32072521098462,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_columns(cols=['g3'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g3"
+          ]
+        }
+      },
+      "explore_p": 1.4894693145792845e-22,
+      "explore_bits_saved": 73.84050002278218,
+      "heldout_p": 0.045158855369663665,
+      "heldout_z": 2.0031717631114003,
+      "heldout_bits_saved": 9.777548821711662,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Test whether g3 is linked to g1 beyond marginals by sorting on g1 and shuffling g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: three Gaussian-like floats (g1, g2, g3), a small integer (int, 5 levels), a positive skewed float (logn, likely log-normal) and a categorical (cat, 4 levels). I expect most columns to be independent noise. The rows may carry no order structure, so I will check permute_rows only as a control. The likeliest real structure is dependence between columns. That could be correlation among g1, g2 and g3, or a link between cat or int and the float scales or means. Wide-ranging g2 hints at a scale shift by group, or at a mixture. I will sort or cluster on cat and int and test against permute_all and permute_columns. I will use few tests to keep the multiple-testing bar low.",
+    "survey": "The g1-g3 link is the clear signal. Sorting by g1 and keeping g3 saved bits against a g1 shuffle (S9), and the g3 sort (S4) is also significant. g1 and g3 are therefore dependent. The dependence is probably a nonlinear or linear relation between the two, and it may be partly mediated by g2. Nothing else stands out. int, logn, cat and g2 look independent of the rest, and row order carries no structure. For the focused search I will test the g1-g3 link more precisely: sort by g1 and keep g3 with a permute_columns null on g1 and g3, to separate a pair-wise link from marginal effects. I will try different bin counts, and I will check whether g2 adds anything beyond g1 and g3. I will keep the number of tests small.",
+    "focused": "g1 and g3 are dependent. Sorting by g1 and keeping g3 beats a g3 shuffle strongly. g2 shows no link to g1. Other columns look independent.",
+    "report": "Nothing was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold up on the held-out part. It pointed the same way there, with weaker and only borderline evidence, so it may be a weak real effect or a chance result. It is not established. No other column pair, group structure or row-order structure showed anything. The data is consistent with mostly independent columns. A larger sample would be needed to settle the g1-g3 question."
+  },
+  "summary": "Nothing was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold up on the held-out part. It pointed the same way there, with weaker and only borderline evidence, so it may be a weak real effect or a chance result. It is not established. No other column pair, group structure or row-order structure showed anything. The data is consistent with mostly independent columns. A larger sample would be needed to settle the g1-g3 question."
+}

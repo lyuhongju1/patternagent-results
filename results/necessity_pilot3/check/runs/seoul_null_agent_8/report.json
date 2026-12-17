@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423788.374
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "Re-check the row-order lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, multiplicity-surviving lead: bike count depends on row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Seoul bike data: expect Bike count driven by Hour (bimodal), Temperature, Rainfall, Seasons, and zero when Functioning_Day=No; Dew point determined by Temperature and Humidity; Solar radiation by Hour/Season; row-order structure (time series). Will test joint dependences with dcor and row-order via permute_rows.",
+    "survey": "Only solid lead: Rented_Bike_Count depends on row position (drift/trend/level shift). Test its form (linear/rank/dcor), whether it combines with Hour/Temperature/Seasons jointly, and row-order compression for local structure. Humidity sort result and joint-gain profile are likely chance; check a couple of joint triples (Solar~Hour+Temp, bike~Hour+Seasons) cheaply.",
+    "focused": "Only Rented_Bike_Count vs row position (dcor) holds up; joint Hour/Temp/Season test shows nothing. Nominate F1.",
+    "nomination": "Bike count varies with row position.",
+    "report": "Nothing was confirmed. The only lead was a dependence of bike count on row position. It was strong in the exploration part but did not pass confirmation on held-out data at the required threshold. It was suggestive there, but I can't call it established. The other survey, screen and joint-dependence results looked like chance. This analysis found no reliable structure in the table."
+  },
+  "summary": "Nothing was confirmed. The only lead was a dependence of bike count on row position. It was strong in the exploration part but did not pass confirmation on held-out data at the required threshold. It was suggestive there, but I can't call it established. The other survey, screen and joint-dependence results looked like chance. This analysis found no reliable structure in the table."
+}

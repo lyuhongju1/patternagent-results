@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b6b7d62dbab49c9f",
+    "explore_hash": "b98acac6f2140d3d",
+    "heldout_hash": "2d3318a2dd235c17",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956874.306
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible dependence between columns: g1, g2, g3 are Gaussian-like (g2 has a heavier tail/larger scale, so g2 may be a function of g1/g3 or of cat/int). logn is heavy-tailed positive (log-normal), possibly scaled by cat or int. Look for: cross-column links (cat/int vs. g2 or logn means or variances, g1-g3-g2 correlations or nonlinear relations) using permute_column/permute_columns nulls. Row-order structure (drift or clustering along row order) is possible but less likely; check with permute_rows on identity. Sorting by cat or int and clustering are the main follow-ups.",
+    "survey": "Weak evidence overall. The best lead is a link between g2 and cat (sorting by g2 makes cat compress better), which may mean the g2 scale or mean differs by category. A secondary lead is clustering on g2, g3 and cat, which carries information about int, logn and g1. Next I'll run a few targeted tests: sort by cat and keep g2, sort by cat and keep logn, and cluster on g2 and cat with permute_columns. I'll keep the number of tests small to limit the multiple-testing penalty. I expect most other columns are independent noise.",
+    "focused": "No supported structure found. The g2\u2013cat lead didn't replicate in the follow-up tests, and logn doesn't depend on cat. The columns look independent.",
+    "report": "No pattern was confirmed. The exploration tests showed nothing strong enough to pass the corrected threshold, so no candidates reached the held-out part. A weak early lead linking g2 and cat did not hold up in follow-up tests. The data are consistent with mostly independent columns and no row-order structure. This does not rule out small effects that my limited set of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The exploration tests showed nothing strong enough to pass the corrected threshold, so no candidates reached the held-out part. A weak early lead linking g2 and cat did not hold up in follow-up tests. The data are consistent with mostly independent columns and no row-order structure. This does not rule out small effects that my limited set of tests could not detect."
+}

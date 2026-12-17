@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a3a889e28793710c",
+    "explore_hash": "82774a75ce535967",
+    "heldout_hash": "0c761f28ac27561d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953354.529
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.9543962049746389e-07,
+      "explore_bits_saved": 83.40659105351006,
+      "heldout_p": 0.0031356961761344194,
+      "heldout_z": 2.9541125550200635,
+      "heldout_bits_saved": 49.22221050765074,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than after the rows are shuffled, so neighbouring rows are related. The follow-up tests trace this to a single column, g3."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 4.2369547964972926e-52,
+      "explore_bits_saved": 112.71169089699742,
+      "heldout_p": 5.209404969245827e-10,
+      "heldout_z": 6.212663138400975,
+      "heldout_bits_saved": 36.54302070432732,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?",
+      "description": "The g3 column on its own has structure along the row order, such as a slow drift or neighbouring values resembling each other. Shuffling the rows destroys it. It held up on the held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Likely i.i.d. rows with possible cross-column links: correlations among g1/g2/g3, g2 scale or location depending on logn or cat, and group differences by cat/int. Row-order structure is unlikely. Plan: check row order, sort by logn and by cat, and cluster the numeric columns, using few tests.",
+    "survey": "Row order carries structure (S1 is the only strong result); cross-column links are not supported. The focused search should find which column(s) carry the order dependence, such as drift, autocorrelation or regime blocks. I would run identity | permute_rows on single-column selections (g1, g2, g3, logn, cat, int), then check whether sorting is needed. A permute_all test on the full table would show whether this is within-column order structure rather than a link between columns.",
+    "focused": "g3 alone has strong row-order dependence (autocorrelation or drift). The other columns show none. Cross-column links are not supported.",
+    "report": "The data shows order structure in g3, and this accounts for the whole-table row-order result. The other columns (g1, g2, logn, cat, int) showed no row-order structure on their own. No links between columns were found. This test does not say whether the g3 pattern is a drift, autocorrelation or blocks."
+  },
+  "summary": "The data shows order structure in g3, and this accounts for the whole-table row-order result. The other columns (g1, g2, logn, cat, int) showed no row-order structure on their own. No links between columns were found. This test does not say whether the g3 pattern is a drift, autocorrelation or blocks."
+}

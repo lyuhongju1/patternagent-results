@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e9abb28406588041",
+    "explore_hash": "63c193c0945252b5",
+    "heldout_hash": "e06409fe0d2bc9d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959533.558
+  },
+  "n_tests": 33,
+  "n_survey": 26,
+  "n_focused": 7,
+  "explore_threshold": 0.00030303030303030303,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['int'],keep=['logn']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "int"
+              ],
+              "keep": [
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 0.0002175190617213097,
+      "explore_bits_saved": 54.36238845107255,
+      "heldout_p": 1.0,
+      "heldout_z": -1.6196384239285664,
+      "heldout_bits_saved": -8.853022129882447,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels), small-integer int (0-4), three Gaussian-like columns g1, g2, g3 (g2 has a wider spread), and a skewed positive logn (log-normal-like). Likely structure: dependence between columns (e.g. g's correlated with each other or shifted by cat/int), possibly row-order structure (drift or blocks) if rows are ordered. I will look for cat- or int-dependent means/variance in the g columns, correlations among g1-g3, and any dependence of logn on other columns, using column-wise nulls to separate these from marginal structure. Row-order effects I would test with permute_rows. Keep the number of tests small to keep the significance bar low.",
+    "survey": "Two leads. (1) int is linked to logn (and maybe g2): the strongest survey result sorts by int and compresses logn better than when int is permuted; a mean or spread shift of logn by int level. (2) Row-order structure: identity vs permute_rows saved bits, suggesting drift or blocks along row order in some column. Focused tests: identify which column carries the row-order effect (permute_rows with select of single columns, e.g. logn, g2, g3), and confirm the int-logn link with a different framing (sort_by int on logn with more bins, or permute_columns). Keep the test count small. Other columns (g1, cat) look like noise.",
+    "focused": "The int\u2013logn link is the robust finding (holds when permuting either column). The row-order signal from the survey is not localized to any single column (all single-column tests are null), so it is likely weak or cross-column; not pursued further.",
+    "report": "No pattern was confirmed. The one candidate, a link between the integer column and the skewed positive column, did not hold on the held-out part, so it is probably chance. The row-order signal in the survey could not be traced to any single column. The data is consistent with mostly independent columns, though weak effects could be missed with this sample size."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between the integer column and the skewed positive column, did not hold on the held-out part, so it is probably chance. The row-order signal in the survey could not be traced to any single column. The data is consistent with mostly independent columns, though weak effects could be missed with this sample size."
+}

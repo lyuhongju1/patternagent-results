@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "530516f985a5ec72",
+    "explore_hash": "16db4d686154065d",
+    "heldout_hash": "f309dc331d4fdf6d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950638.579
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows and 6 columns. logn is positive and right-skewed, probably log-normal. g1, g2 and g3 look Gaussian, and g2 has a wider spread. cat has 4 levels and int has 5 levels. I expect the rows to be unordered, so I don't expect row-order structure. I'll look for links between columns: g1, g2 and g3 may be correlated, and cat or int may shift the mean or variance of the numeric columns. I'll also check whether logn depends on the other columns. Tests would use permute_all as the baseline and permute_column to isolate single-column links. I'll also try sort_by or cluster on the correlated columns. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant. The best result was S25, a cluster on logn, g1 and int with k=4 that kept g3, cat and g2, and its p was about 0.09, which is weak. The other results are consistent with noise. The data may be mostly independent columns. The focused search could test a few targeted links that the survey missed: g2 against cat or int (a variance or mean shift by group), and pairwise links between g1, g2 and g3. These would use sort_by with permute_column or permute_columns. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "Targeted tests found nothing. g2 against int, g2 against cat and g1 against g3 were all non-significant. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey and the few follow-up tests found no link between columns and no structure in row order that held up against shuffles. The data is consistent with independent columns. This does not rule out weak or unusual structure that the tests I ran could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the few follow-up tests found no link between columns and no structure in row order that held up against shuffles. The data is consistent with independent columns. This does not rule out weak or unusual structure that the tests I ran could not detect."
+}

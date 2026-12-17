@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6c8a8557902c32a8",
+    "explore_hash": "af67404a4e96b2d3",
+    "heldout_hash": "16f083e389b013a0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946016.312
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.205260691536887e-11,
+      "explore_bits_saved": 190.33744566775567,
+      "heldout_p": 1.3953614993960258e-05,
+      "heldout_z": 4.344589808400842,
+      "heldout_bits_saved": 81.9011047819422,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table as a whole is not in random row order: shuffling whole rows makes it compress worse. Follow-up tests on single columns trace this to g3 alone."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 9.699924216724382e-71,
+      "explore_bits_saved": 122.3639278553137,
+      "heldout_p": 1.1750534768863688e-10,
+      "heldout_z": 6.442520679288304,
+      "heldout_bits_saved": 33.234428762113566,
+      "heldout_threshold": 0.005,
+      "rationale": "Check whether g3 carries row-order structure.",
+      "description": "The g3 column has structure along the row order, such as drift or neighbouring rows having similar values. It compresses better in its given order than in shuffled order, and this held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 1400 rows, 6 columns of mixed types: an ordinal integer (0-4), a categorical with 4 levels (unequal sizes), three continuous roughly Gaussian columns (g1, g2, g3; g2 has a much wider spread and possible heavy tails), and a positive skewed column (logn, probably log-normal). I'd look for (1) dependence between columns, for example g1, g2 and g3 correlated, or g2 related to the categorical or integer column; (2) differences in the continuous columns' distributions across cat or int levels, which sorting or clustering would expose; (3) possible row-order structure (drift or autocorrelation), which I'd test with row permutation. I have no evidence yet for any of these and will rely on the survey and a small number of targeted tests to keep the multiple-testing bar low.",
+    "survey": "The only strong survey result is row-order structure (identity | permute_rows). Rows are not exchangeable: there is probably drift, autocorrelation or a regime change along the row order in one or more columns. Cross-column links look absent, since every column-permutation test is weak. The nominal p of 0.0275 for g1 against logn is not credible after correction. Focused search: find which column carries the row-order structure. I would run identity | permute_rows on select of single columns (g1, g2, g3, logn, int, cat), likely only a few tests, to localize it. I would not run many cross-column tests.",
+    "focused": "The row-order structure is localized to g3 alone (strong). The other columns show none. Stopping here to keep the correction low.",
+    "report": "The confirmed structure is sequential and sits in g3: its values depend on row position. No other column showed row-order structure. The survey found no reliable links between columns, though the tests were limited. The data does not show what kind of order effect g3 has, such as trend, autocorrelation or a level shift, because the tests only detect that it exists."
+  },
+  "summary": "The confirmed structure is sequential and sits in g3: its values depend on row position. No other column showed row-order structure. The survey found no reliable links between columns, though the tests were limited. The data does not show what kind of order effect g3 has, such as trend, autocorrelation or a level shift, because the tests only detect that it exists."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3397bb21d46876a6",
+    "explore_hash": "71aad2d499090caf",
+    "heldout_hash": "eb1bb0453ddc01d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948247.359
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three numeric Gaussian-like g1, g2, g3; categorical cat with 4 levels; small integer int 0-4; skewed positive logn). Columns g1, g3 look roughly standard normal; g2 has a wider, possibly skewed range, so it may be a nonlinear function of g1/g3 or contain outliers. I'll look for: dependence between columns (e.g. g2 vs g1/g3, possibly nonlinear), cat or int shifting the distribution of the numeric columns, logn related to other columns, and row-order structure (drift or runs) if the rows are ordered. Tests would use permute_all or permute_columns nulls to test cross-column links, and permute_rows for row order. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: some are tiny with negative or near-zero bits saved, so they are probably artifacts of a two-sided test or of the compressor. The most plausible signals are these: (1) cat linked to g2 (S19: 60 bits, z 3.8), meaning the g2 distribution, probably its mean or variance, differs by category. (2) int linked to logn (S20: 85 bits, z 5.2, but p 0.19), which is weak but worth a direct check. (3) g3 or g1 linked to logn (S15 positive, S11 negative), which is ambiguous. Row order looks random (S1 is negative). In the focused search I will test a small number of targeted hypotheses. First, cat vs g2, using select cat and g2 and sort_by cat with permute_column on cat. Second, int vs logn, in the same way. Third, g1 vs g2 and g3 vs g2, which could be nonlinear or heteroscedastic. I will keep the number of tests small.",
+    "focused": "Targeted re-tests of cat vs g2 and int vs logn gave nothing significant. The data looks like independent columns with no row-order structure. I'm stopping to avoid inflating the multiple-testing penalty.",
+    "report": "Nothing was confirmed. The survey and my two follow-up tests found no link between columns and no structure in the row order that held up against shuffles. A few survey results looked interesting, such as category against g2 and the integer column against logn. They did not repeat in the focused tests and were not strong enough to reach confirmation. The data is consistent with independent columns in random row order. This does not rule out weak or unusual structure that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and my two follow-up tests found no link between columns and no structure in the row order that held up against shuffles. A few survey results looked interesting, such as category against g2 and the integer column against logn. They did not repeat in the focused tests and were not strong enough to reach confirmation. The data is consistent with independent columns in random row order. This does not rule out weak or unusual structure that these tests could not detect."
+}

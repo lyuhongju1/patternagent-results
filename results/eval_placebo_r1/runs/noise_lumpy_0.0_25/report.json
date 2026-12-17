@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "209b79018baa7582",
+    "explore_hash": "2569c5d591fd371b",
+    "heldout_hash": "45bd659cfc7f5cc8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947738.102
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table: a skewed categorical (cat, dominated by a and b), three continuous columns (g1, g2, g3; g2 has heavy spread and may be a scaled or mixture variable), a heavy-tailed count-like column (logn) and a bounded integer (int). I expect possible dependence between cat and the numeric columns (e.g. group-specific means or variances), correlations among g1-g3, and possibly links between logn and int. Row order may be arbitrary, so I expect little structure along rows. I will look for cat-conditioned structure by sorting on cat, for correlations among the continuous columns, and for clusters. I will use column-wise nulls to test links and permute_rows to check for row-order structure.",
+    "survey": "The survey shows little. The p-values are odd: several have negative or tiny bits saved yet small p, so I don't trust them. The z-scores are mostly modest. The best-looking signals are g3 sorted with g1 kept (z 3.8, 52 bits saved) and g2 sorted with int kept (z 2.5), plus a weak link between cat and g1 (z 2.9). Nothing clearly clears the multiple-testing bar. Row order looks random. For the focused search I will run a small number of targeted tests. First, g3 vs g1 (a correlation or nonlinear link) using permute_columns. Second, cat vs g1 and g2 (group-specific mean or variance). Third, int vs g2 and logn vs int. I will avoid many tests so the correction stays small.",
+    "focused": "No evidence of real structure. The g3-g1 and cat-g1 links did not hold under the targeted nulls. The data look like independent columns in random row order.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns, and no structure along row order, that beat the shuffled copies once the multiple-testing correction was applied. The data are consistent with independent columns in random row order. This does not prove that no structure exists. Only a small number of tests were run, so weak effects could have gone undetected."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns, and no structure along row order, that beat the shuffled copies once the multiple-testing correction was applied. The data are consistent with independent columns in random row order. This does not prove that no structure exists. Only a small number of tests were run, so weak effects could have gone undetected."
+}

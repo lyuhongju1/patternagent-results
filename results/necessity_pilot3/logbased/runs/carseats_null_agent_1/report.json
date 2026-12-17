@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797384515.421
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Population, the US column compresses better than it does after Population is shuffled. This suggests that whether a store is in the US is linked to its Population size. The effect is small in absolute terms, and the test does not show the direction or the shape of the link."
+    }
+  ],
+  "nomination_reason": "Only result with a p-value below the Bonferroni threshold.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Population, the US column compresses better than it does after Population is shuffled. This suggests that whether a store is in the US is linked to its Population size. The effect is small in absolute terms, and the test does not show the direction or the shape of the link."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Carseats-like data: expect Sales to depend negatively on Price and Age, positively on Advertising and on a Good ShelveLoc. Expect CompPrice to track Price. Expect Population, Education and Urban to be noise, and no row-order structure. I'll test these with focused dependence tests, including joint ones.",
+    "survey": "Only S52 (Population sorted, US kept) looks real. Its p-value is far below what the Bonferroni threshold needs, so US may depend on Population. Everything else looks like chance. The classic Carseats links, such as Sales with Price, ShelveLoc and Advertising, are weak or absent here, so the data seems to have been altered. Focused tests to run: (1) follow up S52 with dependence tests of US on Population, and with Population plus Urban jointly, since the profile shows US depending on Population and Urban together; (2) joint dependence of Sales on Price, Advertising and ShelveLoc, and on Price with CompPrice, which pairwise tests would miss; (3) joint dependence of Price on Advertising and Age; (4) a few compression tests with sort_by on Population and different keep columns. I'll keep the number of tests small.",
+    "focused": "The joint tests found nothing. Only S52 stands out, so I'll nominate it.",
+    "nomination": "Population-sorted rows make the US column compress better than shuffles do.",
+    "report": "One small but statistically solid link was found, between Population and US. The other survey and pairwise results look like chance. The joint tests I ran found nothing, but I did not run many. They covered US on Population and Urban, and Sales on Price, Advertising and ShelveLoc. Strong links that would be expected in this kind of sales data, such as Sales with Price or shelf location, were not seen here. Other joint or nonlinear structure may exist that these few tests could not detect."
+  },
+  "summary": "One small but statistically solid link was found, between Population and US. The other survey and pairwise results look like chance. The joint tests I ran found nothing, but I did not run many. They covered US on Population and Urban, and Sales on Price, Advertising and ShelveLoc. Strong links that would be expected in this kind of sales data, such as Sales with Price or shelf location, were not seen here. Other joint or nonlinear structure may exist that these few tests could not detect."
+}

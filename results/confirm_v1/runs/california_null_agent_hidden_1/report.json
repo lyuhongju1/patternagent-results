@@ -1,0 +1,94 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "027020bdf6a02cc0",
+    "explore_hash": "0ffbd26d1d007594",
+    "heldout_hash": "04c247882fa6ffde",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126538.821
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 13,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01, c05, c08 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c05",
+          "c08"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.859675637407253,
+      "heldout_effect": -0.0024362968351318154,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "location+income -> value",
+      "description": null
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['c01'],keep=['c04']) | permute_column(col=c01)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c01"
+                ],
+                "keep": [
+                  "c04"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c01"
+          }
+        }
+      },
+      "explore_p": 0.0036818584863337095,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.24157171282175752,
+      "heldout_effect": 1.926655350013334,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest weak leads: joint dependence of c04 on location and income, and the c01-sorted c04 compression lead. Few nominations to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "California-housing-like table. Expect strong dependence among count columns, lon/lat nonlinear link, house value on income and jointly on location, ocean-proximity category determined by lon/lat. Will test joint dependences and row-order structure.",
+    "survey": "Pairwise structure looks absent (S14, S35 likely chance). Test joint/interaction dependence with multi-column dcor: c04 on (c01,c05), c04 on (c08,c02,c01), c10 on (c01,c05), c08 on (c02,c04), c09 on (c03,c06,c07), and other triples; recheck S14/S35.",
+    "focused": "No convincing structure found. Weak leads only: c04 on location/income (F1, F3), c08 on c02+c04 (F5), S14, S35. Likely chance.",
+    "nomination": "Likely no real structure; nominated two weak leads.",
+    "report": "Nothing was confirmed. Neither nominated lead held up on the held-out data. Both were weak in exploration and narrowly missed the confirmation threshold. Both involved house value (c04) and its link to longitude (c01), which may be worth a larger follow-up, but this run gives no evidence of real structure. The survey, pairwise screen and joint dependence tests all stayed at the level expected from chance, so no pairwise, joint or row-order pattern is supported."
+  },
+  "summary": "Nothing was confirmed. Neither nominated lead held up on the held-out data. Both were weak in exploration and narrowly missed the confirmation threshold. Both involved house value (c04) and its link to longitude (c01), which may be worth a larger follow-up, but this run gives no evidence of real structure. The survey, pairwise screen and joint dependence tests all stayed at the level expected from chance, so no pairwise, joint or row-order pattern is supported."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d70088467b330e56",
+    "explore_hash": "44674e1e714242d9",
+    "heldout_hash": "00c965d5c3961309",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947948.874
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian-like, possibly correlated with each other (g2 has a wider spread, so it may be a scaled mix of g1 and g3 or heavy-tailed). logn looks log-normal and positive, so it may depend on cat or on the magnitude of the g columns. cat (4 levels) and int (0-4) may be linked to each other or shift the means or variances of the continuous columns. Row order probably carries no structure, since the rows look i.i.d. I will look for cross-column dependence using permute_all as the null, and for cat- or int-conditional structure by sorting or clustering on those columns. I will test row-order structure with permute_rows, and keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while bits saved is negative or the z is near zero, so the compression comparison looks noisy and unreliable. The only results with positive bits and a decent z are S19 (sort by logn, keep int; z 3.8) and S20 (sort by g2, keep cat; z 5.2, but p 0.19). These hint at weak dependence of int on logn and of cat on g2, perhaps a variance or scale effect. Row order (S1) shows nothing. For the focused search I will run a few targeted tests: logn vs int and logn vs cat, g2 vs cat with permute_column on cat or g2, and a g2-vs-g1/g3 relation. I will keep the number of tests small. I expect most of the data to be independent noise.",
+    "focused": "No evidence of structure found. Targeted tests of g2 by cat and logn by int showed nothing significant. The data looks like independent noise.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns, and no link between any column and row order, that beat the shuffles. These tests could not tell this data apart from independent noise. That does not rule out weak or more complex structure that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns, and no link between any column and row order, that beat the shuffles. These tests could not tell this data apart from independent noise. That does not rule out weak or more complex structure that these tests were too few or too coarse to detect."
+}

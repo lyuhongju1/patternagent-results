@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e56bfbe381b13089",
+    "explore_hash": "68e915500df0f1dc",
+    "heldout_hash": "447d2acb6fe34376",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953222.156
+  },
+  "n_tests": 26,
+  "n_survey": 26,
+  "n_focused": 0,
+  "explore_threshold": 0.0003846153846153846,
+  "alpha": 0.01,
+  "api_calls": 4,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden links. Mixed types: int (0-4 ordinal), logn (lognormal, skewed), g1/g2/g3 (Gaussian-like; g2 has wider spread so may be a mix or a combination of g1/g3), cat (4 levels, uneven). I'd look for: dependence between g1, g2, g3 (e.g. g2 as a function of g1 or g3), cat or int shifting the means/variances of the numeric columns (cluster/sort_by cat), logn related to int or cat, and row-order structure (drift or runs) via permute_rows. Use column-specific nulls to separate real links from marginal shape. Keep the number of tests small to preserve the significance threshold.",
+    "survey": "Nothing in the survey is significant; the strongest results (clustering on int/g1/cat to explain logn/g2/g3, and int vs g3) are weak and likely noise. Data looks mostly independent. Focused search should be small: maybe test whether g2's spread (heavy tails) depends on other columns, e.g. sort_by g1 or cluster keeping g2 with permute_columns, and a joint test of the int/g1/cat group against logn/g2/g3 with k=2. Otherwise conclude no pattern.",
+    "focused": "Survey showed no significant structure; the weak hits look like noise. I ran no further tests to avoid raising the multiple-testing threshold. Expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey's best results were weak and consistent with chance, and no candidates went to confirmation. The data looks like largely independent columns, with no demonstrated links between columns and no row-order structure. This does not prove there is no structure. Small effects could be missed, and I ran no focused follow-up tests."
+  },
+  "summary": "No pattern was confirmed. The survey's best results were weak and consistent with chance, and no candidates went to confirmation. The data looks like largely independent columns, with no demonstrated links between columns and no row-order structure. This does not prove there is no structure. Small effects could be missed, and I ran no focused follow-up tests."
+}

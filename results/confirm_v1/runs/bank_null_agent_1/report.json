@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125558.597
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "replicate D77",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1913875625563575,
+      "heldout_effect": -0.00704001699606286,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "which pair drives F2",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "replicate D8",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: default-housing, joint age+campaign on y, loan vs row position. F7 chosen over F2 as the more specific, stronger pair.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing dataset. I expect these dependencies:\n- y (subscription) depends on duration, poutcome, month, and contact.\n- pdays, previous and poutcome are tied together. pdays = -1 should coincide with previous = 0 and poutcome = unknown.\n- Contact type is linked to month.\n- Housing and loan are linked to age and job.\n- Balance is linked to job and age.\n- Day and month may interact.\n\nPlan: run the survey and screen, then use joint dependence tests (dcor on 2-3 columns) for y against duration, month and poutcome. Check the pdays/previous/poutcome consistency with a compression test. Nominate only a few strong, complete tests.",
+    "survey": "Weak data overall. The only strong lead is default\u2013housing (D77), which is a small effect but highly significant. Loan against row position (D8) and campaign\u2013y (D147) are plausible leads. The rest of the survey and screen look like chance: the marginal compression results are around p=0.09 and the other dcor values are small.\n\nNeither battery can see joint or interaction structure, so the focused search should test these:\n- y against duration, month and poutcome jointly.\n- y against duration, campaign and age jointly.\n- housing against age, job and balance jointly.\n- pdays, previous and poutcome consistency.\n- loan against row position, to sharpen D8.\n\nThen nominate only a few of the strongest: D77, plus any joint test that holds up.",
+    "focused": "Leads, in order of strength:\n- default\u2013housing (F4): strongest.\n- y on age, campaign and duration jointly (F2), and y on age and campaign (F7). Both are driven mainly by age and campaign.\n- campaign\u2013y (F6) and loan against row position (F5) are weaker.\n- The joint tests on y against duration, month and poutcome, and on housing against age, job and balance, found nothing.\n\nNominate F4, F7 or F2, and possibly F5.",
+    "nomination": "Nominated default\u2013housing, age+campaign\u2192y, and row position\u2192loan.",
+    "report": "Nothing was confirmed. The three nominated leads were default with housing, age and campaign jointly with subscription, and row position with loan. Each came close on the held-out part but missed the corrected threshold. That is consistent with weak effects or chance, and the data doesn't support any reliable structure. The survey and the joint tests found no strong dependence. This is a null result for this sample."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were default with housing, age and campaign jointly with subscription, and row position with loan. Each came close on the held-out part but missed the corrected threshold. That is consistent with weak effects or chance, and the data doesn't support any reliable structure. The survey and the joint tests found no strong dependence. This is a null result for this sample."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "92b319eed81f0719",
+    "explore_hash": "4ee27d67449bb5d6",
+    "heldout_hash": "9bc05ad693bd7d8e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942278.017
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns with about 10% missing each. logn looks heavy-tailed (log-normal, positive), g1 and g3 look roughly Gaussian, and g2 has a wide, heavy-tailed range. int is a 0-4 integer and cat has 4 levels. Row order is probably arbitrary, so I don't expect structure along rows. I would look for links between columns: cat or int shifting the means or spreads of the numeric columns, correlations among g1, g2 and g3, and dependence between logn and the others (possibly through scale or variance). I would test these with permute_column and permute_columns nulls, sorting or clustering by cat/int, and check the row order with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only notable signal is S25: clustering rows on logn, int and cat, then compressing g1, g2 and g3. That suggests the g columns differ in mean or scale across groups defined by logn, int and cat. Its p of 0.0043 is not yet below the corrected threshold. The sort_by results are weak. Focused search: find which of logn, int or cat drives it, and which g column it affects. I'll cluster on single columns, or sort by cat or int, and keep one g column at a time, using permute_columns nulls. I'll also try k=3 and k=5 on S25's setup. I'll run only a few tests to keep the correction small.",
+    "focused": "Grouping rows by logn together with int (and cat, to a lesser degree) makes the g1, g2 and g3 columns compress better. The evidence is borderline. logn alone is weaker and int alone shows nothing, so the effect looks like an interaction or a mild dependence of the g columns on logn. The best results are the S25 and F27 cluster tests.",
+    "report": "No pattern was confirmed. The only hint was that grouping rows by the logn and int columns, with cat adding a little, might make the three g columns compress slightly better. That hint did not pass the corrected threshold, and nothing reached the held-out confirmation. Row order, single-column sorts and the other links in the survey showed nothing distinguishable from chance. The data are consistent with mostly independent columns. A weak dependence of the g columns on logn can't be ruled out, but this data doesn't support it."
+  },
+  "summary": "No pattern was confirmed. The only hint was that grouping rows by the logn and int columns, with cat adding a little, might make the three g columns compress slightly better. That hint did not pass the corrected threshold, and nothing reached the held-out confirmation. Row order, single-column sorts and the other links in the survey showed nothing distinguishable from chance. The data are consistent with mostly independent columns. A weak dependence of the g columns on logn can't be ruled out, but this data doesn't support it."
+}

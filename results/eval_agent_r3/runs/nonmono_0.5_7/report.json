@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6e3de1cb2f35359a",
+    "explore_hash": "48633f78b24c8ef7",
+    "heldout_hash": "a995daf083d0bdcb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957700.972
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 6.183105574403133e-56,
+      "explore_bits_saved": 88.49731342945506,
+      "heldout_p": 1.6808690446548917e-12,
+      "heldout_z": 7.058683931212113,
+      "heldout_bits_saved": 36.35603740465967,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check symmetry of the g1-g3 link.",
+      "description": "When rows are ordered by g3, the g1 column compresses better than it does after g1 is shuffled on its own. So g1 and g3 are linked: rows with similar g3 have similar g1 values. The result held on the held-out data. The test does not say whether the link is linear or has some other shape."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.222412630469235e-09,
+      "explore_bits_saved": 143.30454257779638,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.809992934848718,
+      "heldout_bits_saved": 44.827462657689466,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.209562365345414e-25,
+      "explore_bits_saved": 64.42336702383636,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.5944867671096266,
+      "heldout_bits_saved": 25.682121842090964,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.1715546982052815e-35,
+      "explore_bits_saved": 64.7129280647332,
+      "heldout_p": 0.15384615384615385,
+      "heldout_z": 1.8535585405338073,
+      "heldout_bits_saved": 24.4929891473962,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check g3 depends on g1 via sorting by g1 with coarse bins."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: g1, g3 (roughly Gaussian), g2 (wider spread, possibly a function of g1/g3 or heavy-tailed), logn (positive, skewed, likely lognormal), int (0-4 counts) and cat (4 levels, imbalanced). Row order is probably exchangeable, so I expect little structure under permute_rows. I'll look for cross-column links: dependence of g2 on g1/g3 (linear or via variance), of logn on cat or int, and of int on cat. Cluster or sort_by on cat/int may expose group-dependent means or scales. I will test with column-level permutations to separate real links from marginal structure, and keep the number of tests small because of multiple-testing correction.",
+    "survey": "Strong link between g1 and g3 (sorting by g1 makes g3 compress better, S11), and g3 has structure after sorting by itself, probably through g1 (S6). Likely a nonlinear or non-monotone relation, such as g3 depending on g1 quadratically or through variance, since linear correlation would also show. Other columns (logn, int, cat, g2) look independent of the rest, and rows look exchangeable. Focused search: sort_by g1 keep g3 with different bins, sort_by g3 keep g1 with permute_column g1 or g3 to check symmetry, and select g1,g3 with permute_columns. Check whether g2 relates to g1 and g3 jointly (e.g. an interaction), with few tests.",
+    "focused": "g1 and g3 are strongly linked, symmetrically; other columns appear independent.",
+    "report": "One confirmed finding: g1 and g3 are linked. The other related tests pointed the same way but did not reach confirmation on held-out data. No evidence was found for structure in row order or for links involving logn, int, cat or g2. The shape of the g1\u2013g3 relation was not characterised."
+  },
+  "summary": "One confirmed finding: g1 and g3 are linked. The other related tests pointed the same way but did not reach confirmation on held-out data. No evidence was found for structure in row order or for links involving logn, int, cat or g2. The shape of the g1\u2013g3 relation was not characterised."
+}

@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797389564.427
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D43",
+      "origin": "screen",
+      "test": "dcor(fare ; embarked)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "fare"
+        ],
+        "y": "embarked"
+      },
+      "explore_p": 9.082150774862002e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.19204820299939496,
+      "heldout_effect": 0.005067491922883097,
+      "threshold": 0.01,
+      "n_null": 11,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only clearly significant lead: fare differs by embarkation port.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival to depend strongly on sex and class, with an interaction between them, and on age. Expect fare to track class, sibsp to track parch, and deck and embarked to track class. Row order is probably unstructured. I will test joint dependence of survival on sex, class and age, and nominate a few complete tests.",
+    "survey": "Only fare~embarked is clearly real in the screen. Survival has no marginal link to sex or class, which is unusual, so I suspect an interaction that pairwise tests cannot see. Focused tests: survived on (sex, pclass), (sex, pclass, age) and (age, fare, sibsp); fare on (embarked, pclass); sex~age. Deck results are probably noise from heavy missingness. Row order looks unstructured.",
+    "focused": "Only fare~embarked holds up. Survival shows no joint dependence on the other columns. Adding class does not strengthen the fare~embarked link. I will nominate the simple fare~embarked dcor test.",
+    "nomination": "Fare depends on port of embarkation.",
+    "report": "Nothing was confirmed. The one lead was that fare differs by port of embarkation. It was strong in the exploration part, but on the held-out part it narrowly missed the required threshold. It may be a real but modest effect, but I can't claim it. Survival showed no dependence on sex, class, age, fare or family size, singly or jointly. Row order showed no structure. The deck-related hints are most likely noise, because most deck values are missing. The data gives no reliable evidence of structure beyond that unconfirmed fare and port link."
+  },
+  "summary": "Nothing was confirmed. The one lead was that fare differs by port of embarkation. It was strong in the exploration part, but on the held-out part it narrowly missed the required threshold. It may be a real but modest effect, but I can't claim it. Survival showed no dependence on sex, class, age, fare or family size, singly or jointly. Row order showed no structure. The deck-related hints are most likely noise, because most deck values are missing. The data gives no reliable evidence of structure beyond that unconfirmed fare and port link."
+}

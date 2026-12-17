@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "49b725f790ba8cda",
+    "explore_hash": "e05d2481f26d6a56",
+    "heldout_hash": "fcce2c5585dc7958",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959717.373
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type: categorical cat (4 levels, imbalanced), heavy-tailed positive logn (likely lognormal/skewed), ordinal int (0-4), and three continuous columns g1, g2, g3 (g2 has wide range, maybe heavy tails or scaled). I'd look for (1) dependence between columns, e.g. g1/g2/g3 correlated with each other or with cat/int (tested with permute_all and permute_columns nulls); (2) cat-conditional shifts in the continuous columns, found by sorting or clustering by cat; (3) row-order structure (drift or autocorrelation), tested with permute_rows. Row order may be meaningless, so I'd prioritize column links. I'll watch for nonlinear or heteroscedastic links involving logn and g2, and keep the number of tests small to preserve the significance threshold.",
+    "survey": "Survey is mostly null. The only notable signal is int vs g2 (sorting by int, keeping g2, versus permuting int), p about 0.009. That is not clearly below the corrected threshold, but it is the lead. It may be a shift in g2's mean or spread by int level (g2 is heavy-tailed, so possibly variance). Row-order structure (identity vs permute_rows) is weak and borderline. Focused search plan, few tests: (1) repeat int->g2 with a different binning or with permute_columns; (2) check whether g2 depends on cat/int jointly; (3) one row-order check with permute_rows after sorting. Otherwise expect nothing real. Keep the test count small.",
+    "focused": "The follow-up did not support the int\u2192g2 lead; it looks like noise. No real pattern found; stopping to keep the threshold stringent.",
+    "report": "No pattern was confirmed. The survey's one lead, a link between the ordinal column and the wide-range continuous column, did not hold up in a follow-up test and nothing passed to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that this sample is too small to detect."
+  },
+  "summary": "No pattern was confirmed. The survey's one lead, a link between the ordinal column and the wide-range continuous column, did not hold up in a follow-up test and nothing passed to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that this sample is too small to detect."
+}

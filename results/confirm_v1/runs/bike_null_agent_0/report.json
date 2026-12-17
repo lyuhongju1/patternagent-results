@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797123969.706
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.002447982029131814,
+      "heldout_effect": -6.161058976456024e-05,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "joint hum,weekday on temp",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete joint test: temp on hum and weekday. Others are weaker or narrower.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "cnt depends on temp/atemp, yr (growth), season, weathersit, hum, probably jointly (temp x yr). Calendar columns are redundant with each other; temp~atemp. Row order probably temporal, so autocorrelation/seasonal drift is expected. Plan: joint dependence tests of cnt on 2-3 drivers, row-order tests, nominate few.",
+    "survey": "Weak leads: temp-hum, weekday-temp, row-yr, temp-cnt. Expected calendar/temp-atemp links are oddly absent, so table may be partly scrambled. Focused search: joint dcor of cnt on (temp,yr), (temp,hum,weathersit), (temp,windspeed,hum), (season,yr,temp); temp on (hum,weekday); hum on (temp,weekday,weathersit); row vs yr and cnt. Nominate only the strongest few.",
+    "focused": "Best lead: temp depends jointly on hum and weekday (F3), also seen in reverse for hum (F7). Not for atemp. cnt joint tests weak.",
+    "nomination": "temp depends jointly on hum and weekday.",
+    "report": "Nothing was confirmed."
+  },
+  "summary": "Nothing was confirmed."
+}

@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797423587.553
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.002447982029131814,
+      "heldout_effect": -6.161058976456024e-05,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "combine two leads on temp",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead; joint test covers the pairwise temp-hum and weekday-temp.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Bike-share-like data: cnt depends on temp (nonlinear), yr, weathersit, hum; calendar columns are redundant (season/mnth, workingday/weekday/holiday); temp~atemp; rows likely time-ordered, giving row-order structure. Plan: joint dependence tests of cnt on (temp, yr, hum/season), row-order tests, and nominate few complete tests.",
+    "survey": "Data looks mostly scrambled/near-independent; expected calendar redundancies are absent. Weak leads: temp~hum, weekday~temp, row~yr, temp~cnt. Test joint dependence: cnt on (temp,yr,hum), cnt on (temp,hum,weathersit), temp on (hum,weekday), plus row-position vs yr/temp/cnt. Most other results likely chance.",
+    "focused": "temp depends jointly on hum and weekday (F3, strongest). Other leads weak or chance.",
+    "nomination": "temp depends jointly on hum and weekday.",
+    "report": "Nothing was confirmed. The one nominated lead, temperature depending jointly on humidity and weekday, was strong in the exploration part. On the held-out part it just missed the threshold, so it is suggestive but not established. The other apparent links were weak and probably chance. The columns look close to independent. The calendar and temperature redundancies that this kind of data would normally have were not visible. The data shows no reliable structure."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, temperature depending jointly on humidity and weekday, was strong in the exploration part. On the held-out part it just missed the threshold, so it is suggestive but not established. The other apparent links were weak and probably chance. The columns look close to independent. The calendar and temperature redundancies that this kind of data would normally have were not visible. The data shows no reliable structure."
+}

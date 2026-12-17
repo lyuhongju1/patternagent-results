@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797245503.159
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "rank(father_education, mother_education ; height)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "father_education",
+          "mother_education"
+        ],
+        "y": "height"
+      },
+      "explore_p": 0.007818905510444079,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.924903910803085,
+      "heldout_effect": -0.05169225910675293,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "Rank-based joint test of height on both parents' education.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F12 is the strongest, most complete description of the one structure the exploration supports: height's dependence jointly on father's and mother's education, driven by the father. Nominating it alone keeps the confirmation bar at its lowest (0.01), maximizing its chance; adding the weaker weight lead (F24) would raise the bar above F12's exploration p-value.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "The table is survey data where demographic columns (male, age), socioeconomic columns (education, parents' education, ethnicity, earn), and behavior/mood columns are strongly interlinked; I expect height/weight to be determined by male and age, earn by education/ethnicity/gender, and health-habit/mood items to cluster together.",
+    "survey": "The only pairwise lead is height's weak dependence on father_education, with a surrounding cluster of weak father_education and mother_education linkages; the true structure, if any, is likely joint rather than pairwise. Focus the search on (a) height/weight jointly on parental education, (b) earn jointly on education/ethnicity/male, (c) weight jointly on height/male/age, and (d) mood/smoking relations, to decide which of these survive and are worth nominating.",
+    "focused": "The focused search isolates one real-looking structure: respondent height depends on father's education, with the joint father+mother test (F12) the strongest lead; weight depends secondarily on father's education plus height (F24). All socioeconomic, mood, and sex/anthropometric hypotheses failed, so confirmation should target the father's-education-to-height/weight structure.",
+    "nomination": "Nominate a single test, F12 (rank dependence of height on father's and mother's education jointly), the cleanest and most complete candidate from the focused search, so that confirmation runs at the lowest possible threshold instead of diluting it with the weaker weight lead.",
+    "report": "Nothing was confirmed: the sole nominated candidate (height's dependence on parental education) failed on held-out data, and all other explored relationships were already null in the exploration part. The data support no dependable structure among these columns."
+  },
+  "summary": "Nothing was confirmed: the sole nominated candidate (height's dependence on parental education) failed on held-out data, and all other explored relationships were already null in the exploration part. The data support no dependable structure among these columns."
+}

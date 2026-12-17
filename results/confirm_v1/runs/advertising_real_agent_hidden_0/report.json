@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "52f5672dabfca927",
+    "explore_hash": "d41d3bbc14dbea98",
+    "heldout_hash": "082442e0b448ae85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126664.346
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 1.1226530779290347e-73,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.393622300313325,
+      "heldout_effect": 0.5927768316766646,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c02 and c04 are strongly related: rows with higher c02 tend to have higher c04, and the relationship is close to a straight line."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c01, c03 ; c02)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c03"
+        ],
+        "y": "c02"
+      },
+      "explore_p": 4.451371654397018e-44,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.047888335668497,
+      "heldout_effect": 0.3009277241792514,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence of c02",
+      "description": "c02 depends jointly on c01 and c03. Together they predict c02 well, but this adds little beyond the pairwise link between c01 and c02."
+    },
+    {
+      "id": "D5",
+      "origin": "screen",
+      "test": "dcor(c01 ; c02)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c02"
+      },
+      "explore_p": 2.7311793314609915e-55,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.133227031999786,
+      "heldout_effect": 0.3932892637899469,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c01 and c02 are clearly related to each other."
+    }
+  ],
+  "nomination_reason": "Strongest dependences: c02-c04, c02 jointly on c01,c03, c01-c02.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 1.1226530779290347e-73,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.393622300313325,
+      "heldout_effect": 0.5927768316766646,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c02 and c04 are strongly related: rows with higher c02 tend to have higher c04, and the relationship is close to a straight line."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c01, c03 ; c02)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c03"
+        ],
+        "y": "c02"
+      },
+      "explore_p": 4.451371654397018e-44,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.047888335668497,
+      "heldout_effect": 0.3009277241792514,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence of c02",
+      "description": "c02 depends jointly on c01 and c03. Together they predict c02 well, but this adds little beyond the pairwise link between c01 and c02."
+    },
+    {
+      "id": "D5",
+      "origin": "screen",
+      "test": "dcor(c01 ; c02)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c02"
+      },
+      "explore_p": 2.7311793314609915e-55,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.133227031999786,
+      "heldout_effect": 0.3932892637899469,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c01 and c02 are clearly related to each other."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Four numeric columns, 140 rows, no known meaning. I expect possible dependence between columns, either pairwise or joint (for example c04 depending on a combination of c01 to c03). I also expect possible row-order structure. Plan: run the survey, then use focused dependence tests (dcor, linear and rank) for pairs and for joint triples against each y. Add a row-position test for drift. Nominate only a few of the strongest, most complete tests.",
+    "survey": "Strong pairwise dependence: c02-c04 (strongest), c01-c02, c01-c03, c02-c03. c01 and c04 are nearly independent pairwise, so c01 and c04 may both link through c02 (a chain). Row-order effects look like chance. Focused search: joint dcor of c04 on (c01,c02), on (c02,c03), on (c01,c02,c03); joint c02 on (c01,c03); c03 on (c01,c02); check whether c01 adds to c02 for c04. Also check rank or linear on c02-c04 for shape (possibly nonmonotone, since sorting by c04 compresses). Nominate the most complete joint tests plus c02-c04.",
+    "focused": "c04 depends mainly on c02 (strong, largely linear); c01 and c03 link to c02. Joint tests add little over c02-c04 for c04. Nominate c02-c04 dcor (D9), plus joint F2 (c02 from c01,c03) and maybe D5.",
+    "nomination": "c02 is a hub: linked to c04 strongly, and to c01 and c03.",
+    "report": "c02 is the hub of the table. It is tied to c04, c01 and c03. c01 and c04 showed no direct link, which fits a chain through c02. Row-order structure and any link between c03 and c04 were not found. The data cannot show causation or direction."
+  },
+  "summary": "c02 is the hub of the table. It is tied to c04, c01 and c03. c01 and c04 showed no direct link, which fits a chain through c02. Row-order structure and any link between c03 and c04 were not found. The data cannot show causation or direction."
+}

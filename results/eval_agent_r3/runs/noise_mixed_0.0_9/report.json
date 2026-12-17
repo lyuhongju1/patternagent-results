@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ca665e5aa65098bc",
+    "explore_hash": "ce7bda92c521c5d4",
+    "heldout_hash": "a21cf0c7bc3b6351",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953525.439
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous columns (g1, g2, g3, roughly Gaussian, g2 with a wider scale), a small integer column (int, 5 levels), a categorical column (cat, 4 levels with uneven frequencies) and a heavy-tailed positive column (logn, likely log-normal). I expect most columns to be independent noise. I will look for: (1) dependence between cat or int and the continuous columns, such as shifted means or variances by group; (2) correlations among g1, g2 and g3, possibly nonlinear or on the log scale of logn; (3) row-order structure such as drift or blocks, tested with permute_rows. I will favour a few targeted tests over many, because each test raises the significance bar.",
+    "survey": "Nothing in the survey is significant after correction. The best result, S26, clusters rows on int, g3 and logn and then looks at g2, g1 and cat. It hints that some combination of int, g3 and logn is tied to g2, g1 or cat. The weaker hits are g2 and g1 sorted against their own shuffles (S2, S4), which suggest a heavy tail or scale effect rather than a link to other columns. Row order looks random (S1). Focused search plan: test a few targeted hypotheses. (a) Does cat or int shift the scale or mean of g2? Use sort_by cat or int with keep=g2 against permute_column on cat or int. (b) Is logn related to g3 or g2, via sort_by logn with keep=g3 or g2? (c) Repeat the S26 cluster idea with a narrower set, for example cluster on g3 and logn and keep g2, against permute_columns. I will keep the test count small.",
+    "focused": "No pattern survives correction. The S26 cluster hint (int, g3, logn against g2, g1, cat) reproduced exactly when re-run, which only shows the test is deterministic. It is not independent evidence. Its p-value is above the bar of 0.01 divided by the number of tests run. cat does not shift g2. I expect the data to be mostly independent noise, with no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the focused tests found nothing that passed the corrected threshold, so no candidates went to confirmation. The strongest hint linked a clustering on int, g3 and logn to the other columns. It was not strong enough to count, and re-running it only repeated the same result. Row order showed no structure, and the categorical column did not visibly shift g2. The data is consistent with mostly independent columns. Weak effects could still exist that this test count could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found nothing that passed the corrected threshold, so no candidates went to confirmation. The strongest hint linked a clustering on int, g3 and logn to the other columns. It was not strong enough to count, and re-running it only repeated the same result. Row order showed no structure, and the categorical column did not visibly shift g2. The data is consistent with mostly independent columns. Weak effects could still exist that this test count could not detect."
+}

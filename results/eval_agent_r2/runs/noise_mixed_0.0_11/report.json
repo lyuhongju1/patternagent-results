@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc72c90aad737f74",
+    "explore_hash": "e2b4c5aa53436ae5",
+    "heldout_hash": "5621998dbaad9fdb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950677.274
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect three roughly Gaussian columns (g1, g2, g3), where g2 has a wider spread. A categorical column (cat, 4 levels), a right-skewed positive column (logn, likely log-normal) and a small integer column (int, 0-4) are also present. I expect there are probably no row-order effects, since the rows are likely i.i.d. I would look for dependence between columns: correlations among g1, g2 and g3, cat-dependent shifts in the means or scales of the numeric columns, and a link between logn and int or cat. I would test these with permute_column or permute_columns nulls, and after sorting or clustering by cat. I would also test row-order structure with permute_rows, as a check.",
+    "survey": "Nothing in the survey is significant. The best result is that logn differs by cat (p about 0.02), which does not clear the multiple-testing bar. Weak hints that g1 or g3 relate to g2, logn and int are not reliable. The data may be mostly independent noise. In the focused search I will run a few targeted tests: logn grouped by cat, with permute_column on cat. I will also check whether the spread of g2 depends on g1 or g3, and whether the g1/g2/g3 correlations show up under permute_all. I will keep the number of tests small to keep the multiple-testing threshold lenient.",
+    "focused": "No evidence of structure. The overall dependence test and the follow-up on cat/logn were both non-significant. The data looks like independent columns.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates reached the held-out check. The data looks like largely independent columns with no detectable row-order structure. A faint hint that logn varies with cat was seen in the survey, but it did not hold up as significant and I do not count it as a finding. This does not show that no structure exists. Subtle effects could be below what this sample can detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates reached the held-out check. The data looks like largely independent columns with no detectable row-order structure. A faint hint that logn varies with cat was seen in the survey, but it did not hold up as significant and I do not count it as a finding. This does not show that no structure exists. Subtle effects could be below what this sample can detect."
+}

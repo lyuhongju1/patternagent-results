@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "075c6e5b431e8117",
+    "explore_hash": "eb1ca27ab45ba79f",
+    "heldout_hash": "4241492eed849bf4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946820.912
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 look like continuous numeric columns (g2 has a wide range, possibly heavy-tailed or a mix of g1/g3 plus noise). logn is positive and skewed (log-normal-like). int has 5 levels and cat has 4 categories. I would look for dependence between columns: g2 possibly a function of g1 and g3 (correlation or nonlinear link), int or cat shifting the distribution of the numeric columns (group structure or clusters), and logn's scale varying with cat or int. Row order is probably random, so I expect little structure along rows. Tests will use column-wise shuffles (permute_all, permute_column) to check cross-column links, and permute_rows to check row-order structure.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: some are tiny while bits saved are negative or z is near zero, so they are not reliable evidence. The positive bit savings with moderate z are weak: g1 sorted with cat kept (z 3.8), g2 sorted with int kept (z 2.5), g3 with cat kept (z 2.9), and logn sorted with int kept (z 5.2, but p 0.19). That last one hints that logn's scale or level depends on int, and g1 or g3 may depend on cat. Row order looks random. For the focused search I will run a few targeted tests: sort by int or cat and keep logn, g1 and g2, with permute_column on the sorted column. I will also try the same with permute_columns to test group-dependent shifts. I will keep the number of tests small to hold down the multiple-testing penalty. The null result is plausible: the data may be mostly independent noise.",
+    "focused": "Targeted tests found nothing significant: logn by int, g columns by cat, and g2/g3 by g1 all show no reliable link. The data looks like independent noise columns, with no structure found.",
+    "report": "No pattern was confirmed. The survey and the targeted follow-ups found no reliable links between columns and no structure in row order. Some survey p-values looked small, but they came with negative or negligible compression gains, so they were not credible. The data is consistent with independent columns, and I make no claim about structure the tests could not see. Weak effects, or ones outside the transforms tried, cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the targeted follow-ups found no reliable links between columns and no structure in row order. Some survey p-values looked small, but they came with negative or negligible compression gains, so they were not credible. The data is consistent with independent columns, and I make no claim about structure the tests could not see. Weak effects, or ones outside the transforms tried, cannot be ruled out."
+}

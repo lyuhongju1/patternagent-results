@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4acc16420f195108",
+    "explore_hash": "b34595cc797852f7",
+    "heldout_hash": "724ad0b260f5b7f3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950056.94
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical 'cat' (4 levels) and small-integer 'int' possibly linked to each other and to the continuous columns. g1 and g3 look roughly standard normal, g2 is wider and skewed, logn is heavy-tailed positive. I'd look for (1) dependence between columns (e.g. g1-g3-g2 correlations, or cat shifting the means/scales of the continuous columns), (2) nonlinear links such as g2 depending on g1 or logn scaling with cat/int, (3) row-order structure (drift or blocks) via permute_rows. Plan: sort/cluster tests with permute_all and permute_columns nulls, keeping the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. P-values look odd (tiny p with negative or tiny bits saved and low z), so they are unreliable. Positive z values are modest: g2 sorted vs logn (z 3.8), g1 vs g3 (z 5.2, but p 0.19), cat vs logn (z 2.9). Possible weak links: g2 or g1 with logn or g3, cat with logn. Row order shows nothing. In the focused search, run a few targeted tests, such as sort_by g2 keeping logn and g3 with permute_columns nulls, and cat vs logn. Expect mostly null; keep the test count low.",
+    "focused": "Targeted re-checks of the g1-g3 and cat-logn links found nothing significant. No evidence of real structure in the exploration data; I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests showed no reliable links between columns and no row-order structure beyond what shuffling produces. Weak hints, such as g1 with g3 and category with logn, did not hold up. The data look consistent with independent columns, though small effects cannot be ruled out with this many tests and rows."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests showed no reliable links between columns and no row-order structure beyond what shuffling produces. Weak hints, such as g1 with g3 and category with logn, did not hold up. The data look consistent with independent columns, though small effects cannot be ruled out with this many tests and rows."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b5be3e4a526f324b",
+    "explore_hash": "b2898c5f209df965",
+    "heldout_hash": "a8721d0af1ec9ead",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957353.842
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen the rows, so these are expectations from the column summaries only. The table has 6 columns: three continuous columns that look roughly Gaussian (g1, g2, g3), a small integer column (int, values 0 to 4), a right-skewed positive column (logn, probably log-normal) and a 4-level categorical column (cat). I expect g1, g2 and g3 to be linked to each other, because g2 has a much wider range and may be a combination of the others plus noise. I also expect int and cat to shift the means or spreads of the continuous columns. Row order is probably random, so I expect little structure along the row order. I will test column-to-column dependence with column-wise nulls (permute_column and permute_columns). I will also run a sort_by or cluster on cat or int to look for group-dependent structure, and check whether logn's heavy tail depends on the other columns. I will use permute_rows only to check for order effects.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.04 before correction, which does not survive correction across 26 tests. The weak hints are that sorting by g1, int or g3 compresses a little better than the shuffles. Most of that gain disappears once other columns are kept (the keep=[...] variants), so it is probably a marginal, within-column effect rather than a link between columns. The rest is consistent with noise: row order shows nothing, and the cluster tests show no link between the groups of columns. My working hypothesis is that the data is mostly independent columns. A weak dependence involving int and g1 is possible, for example int shifting g1 or g3. In the focused search I will run only a few targeted tests, so the multiple-testing bar stays low. These would be sort_by int keeping g1 and g3 against permute_columns, and a check of whether cat or int changes the spread of g2 or logn. If those show nothing, I will report no confirmed pattern.",
+    "focused": "No pattern found. The two targeted tests were not significant, so the data looks like independent columns. A weak link between int and g1 is possible but not supported.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data is consistent with mostly independent columns and no structure in row order. A few weak hints involved the integer column and the first Gaussian column. They were not significant after correction, and the follow-up tests did not strengthen them. This does not prove the columns are unrelated. Only a limited set of tests was run, and a weak or subtle pattern could still be present."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data is consistent with mostly independent columns and no structure in row order. A few weak hints involved the integer column and the first Gaussian column. They were not significant after correction, and the follow-up tests did not strengthen them. This does not prove the columns are unrelated. Only a limited set of tests was run, and a weak or subtle pattern could still be present."
+}

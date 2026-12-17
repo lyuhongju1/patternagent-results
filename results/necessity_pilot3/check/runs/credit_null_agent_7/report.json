@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2d401e93ed4c25d1",
+    "explore_hash": "af4aaa73bf0b63e6",
+    "heldout_hash": "49db6b040df6530f",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797418582.448
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Age, Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Age",
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 1.9858038710763223e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.12789340235814078,
+      "heldout_effect": 0.0068249488699309024,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "joint Rating",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Married, Own, Student ; Region)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Married",
+          "Own",
+          "Student"
+        ],
+        "y": "Region"
+      },
+      "explore_p": 0.0002072707718192052,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.4965109275971828,
+      "heldout_effect": -0.03385029407622753,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "joint Region",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F3 is the strongest and most complete: Rating on Age and Region jointly, which covers the Rating\u2013Region pair. F4 is an independent lead: Region on Married, Own and Student.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong Limit-Rating-Income collinearity and Balance depending jointly on Limit/Rating, Income and Student (nonlinear, with a point mass at zero). Other columns (Cards, Age, Education, Own, Married, Region) and row order likely null. Plan: survey, then joint dcor tests for Balance on 2-3 predictors, nominate the most complete few.",
+    "survey": "Mostly null/shuffled-looking data. Only weak lead: Rating~Region (and Rating~Age+Region). Focused search: sanity-check Limit~Rating and Income~Limit, joint Balance on (Limit,Income,Student) and (Rating,Income,Student), Region on (Student,Married,Own), Rating on (Age,Region). Nominate only what is strong.",
+    "focused": "Rating depends jointly on Age and Region (strongest, beyond Region alone; third columns add nothing). Region also relates to Rating alone and to Student/Married/Own jointly (weaker). Limit-Rating and Balance joint show nothing. Nominate Rating~(Age,Region) and possibly Region~(Married,Own,Student).",
+    "nomination": "Rating depends jointly on Age and Region; Region depends on marital, ownership, and student status.",
+    "report": "Nothing was confirmed. Both nominated leads, Rating depending on Age and Region, and Region depending on Married, Own and Student, looked real in the exploration part. Both narrowly missed the stricter held-out threshold. They are suggestive but not established. The expected links, such as Limit with Rating and Balance with Limit, Income and Student, did not show up, and neither did any row-order structure. The data looks mostly like independent columns."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, Rating depending on Age and Region, and Region depending on Married, Own and Student, looked real in the exploration part. Both narrowly missed the stricter held-out threshold. They are suggestive but not established. The expected links, such as Limit with Rating and Balance with Limit, Income and Student, did not show up, and neither did any row-order structure. The data looks mostly like independent columns."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4c8a9c61d9eb383",
+    "explore_hash": "0892d3765a475fcb",
+    "heldout_hash": "d76e976957130ad8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956193.648
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mostly independent-looking columns with random missingness. Possible links: g1/g3 correlation, cat or int shifting the continuous columns (logn, g2 heavy tails), and a possible row-order effect. Plan: a few targeted tests, with sort_by cat or int and cluster, using permute_all and permute_column nulls, and permute_rows for order.",
+    "survey": "The best lead is a g3-g1 link (S22: sorting by g3 makes g1 compress better than when g3 is shuffled). It is probably nonlinear, or a variance or tail dependence, because the plain g1 vs g3 sort gave little. S7 (sort by g1) is weakly supportive. The cluster result S26 is weak and probably only reflects the same g1 signal. Row order, cat and int show nothing. Focused search plan: a few tests on g1 vs g3, such as sort_by g3 keeping g1 with different bins, the reverse direction (sort by g1, keep g3), and a permute_columns null. Also check whether g2 or logn tails matter. I'll keep the number of tests small to protect the significance threshold.",
+    "focused": "Sorting by g3 makes g1 compress better than a g3 shuffle does. This held up with a finer binning (p=0.00044), but that is just above the corrected threshold of about 0.00036 for 28 tests. The reverse direction (sort by g1, keep g3) showed nothing. So the link may be one-directional or a variance/shape dependence of g1 on g3. It is a borderline lead, and I stopped to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The only lead was that ordering rows by g3 made g1 compress somewhat better than a g3 shuffle did. It was borderline and did not clear the corrected significance bar. It did not show up in the reverse direction, and nothing went on to confirmation. Row order, the categorical column, the integer column, logn, g2 and the clustering tests showed no detectable structure. The data looks consistent with mostly independent columns and random missingness. A weak g3-g1 dependence cannot be ruled out, but this analysis does not support it."
+  },
+  "summary": "Nothing was confirmed. The only lead was that ordering rows by g3 made g1 compress somewhat better than a g3 shuffle did. It was borderline and did not clear the corrected significance bar. It did not show up in the reverse direction, and nothing went on to confirmation. Row order, the categorical column, the integer column, logn, g2 and the clustering tests showed no detectable structure. The data looks consistent with mostly independent columns and random missingness. A weak g3-g1 dependence cannot be ruled out, but this analysis does not support it."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d90173fe53ac49c9",
+    "explore_hash": "5d2d6b4de19d67a0",
+    "heldout_hash": "c2f47b358eeb2724",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959011.524
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with a categorical column (cat, 4 levels), a small-integer column (int, 0-4), three roughly Gaussian columns (g1, g2, g3) and a skewed positive column (logn, likely log-normal). g2 has a wider range, so it may be a combination of the other columns or have heavy tails. I'd look for: (1) dependence between columns, such as cat or int shifting the mean or variance of g1-g3 or logn; (2) linear or nonlinear links among g1, g2, g3, for example g2 as a sum of g1 and g3; (3) row-order structure (drift or runs), which I'd test with permute_rows. I'd compare against permute_all first, then use column-specific shuffles to isolate which links matter. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant after correction. The strongest hints are weak: the g1 sort (many bits saved, z about 3, but the p-value is not small), and cat or int affecting other columns. There is no row-order structure (permute_rows shows nothing). The g1 result may reflect heavy tails or a nonlinear self-structure in g1 rather than a link to other columns. For the focused search I would run a few targeted tests: (a) g1 sorted against g2 and g3 together, looking for variance or nonlinear links, using permute_column on g1; (b) cat-conditioned structure in g1/g2 with permute_column on cat; (c) a cluster test on g1, g2 and g3 with permute_columns. I'll keep the test count small, since each test raises the significance bar, and I accept that the data may be mostly noise.",
+    "focused": "Targeted follow-ups found nothing: g1 is not jointly linked to g2 and g3, and cat and int together are not linked to the continuous columns. The survey hints are most likely noise. I'm stopping to avoid raising the significance bar further.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link among the columns and no row-order structure that survived correction for multiple testing. A few weak hints appeared, mainly around g1 and the categorical and integer columns. They did not hold up in the focused tests, and none reached the bar for confirmation. The data is consistent with independent columns and no row-order structure. Weak effects below what this sample could detect remain possible, and the tests I ran were few and targeted."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link among the columns and no row-order structure that survived correction for multiple testing. A few weak hints appeared, mainly around g1 and the categorical and integer columns. They did not hold up in the focused tests, and none reached the bar for confirmation. The data is consistent with independent columns and no row-order structure. Weak effects below what this sample could detect remain possible, and the tests I ran were few and targeted."
+}

@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ff05f47e675cb954",
+    "explore_hash": "45127fc5ff536ec3",
+    "heldout_hash": "5af6f030bc50c2a5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797050330.784
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['carat']) | permute_column(col=carat)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "carat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "carat"
+          }
+        }
+      },
+      "explore_p": 0.0004149173449129685,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 2.1300188297809566,
+      "heldout_effect": 42.855763625568216,
+      "threshold": 0.005,
+      "n_null": 62,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.005327322131893074,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.322075086130555,
+      "heldout_effect": -0.031511337090998556,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "recheck carat-x",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only leads that were consistently significant: carat sort compression and carat-x rank dependence.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Diamonds-like data: strong size links (carat, x, y, z, price); depth determined jointly by x, y, z; price depends on carat plus clarity and color; weak cut and table links; no row-order structure.",
+    "survey": "Pairwise structure is mostly absent (even carat-x is weak), so any real structure is likely joint or interaction-based. Test joint dependence: carat on (x,y,z); depth on (x,y,z); price on (carat,color,clarity) and (x,y,z); table on (cut,depth,carat). Also re-check carat-x and sorted-by-carat compression (S2, S16).",
+    "focused": "Only carat-related leads: S2 (sort by carat, permute carat) and the carat-x link (D17 dcor, F6 rank). Joint tests found nothing. Nominate S2 and F6 (maybe D17).",
+    "nomination": "Carat has structure (sort-compression gain, link with x); everything else looks like chance.",
+    "report": "No confirmed structure."
+  },
+  "summary": "No confirmed structure."
+}

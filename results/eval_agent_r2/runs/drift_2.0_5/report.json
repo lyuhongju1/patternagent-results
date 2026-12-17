@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5797dcc8697f9ef",
+    "explore_hash": "866d76c875cc08d6",
+    "heldout_hash": "2aed6ceb8ad6c9b3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953438.044
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.966370578154804e-33,
+      "explore_bits_saved": 273.2814361736091,
+      "heldout_p": 4.610859133461212e-19,
+      "heldout_z": 8.921242464064443,
+      "heldout_bits_saved": 173.82141148027767,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table's current row order is not random. Shuffling whole rows destroys something that helps compression, so neighbouring rows resemble each other. The follow-up tests trace this to a single column, g3. The finding held on the held-out part."
+    },
+    {
+      "id": "F31",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.1247766759481191e-197,
+      "explore_bits_saved": 194.70613313222202,
+      "heldout_p": 8.945649017691005e-41,
+      "heldout_z": 13.370896190679977,
+      "heldout_bits_saved": 84.0943199590738,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own has strong order structure. Its values change gradually down the rows, as in a drift or an autocorrelated series, and are not independent draws. This was confirmed on the held-out part. This test does not say whether the pattern is a trend, a slow wave or a random walk."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen any values yet, only the column summaries, so these are expectations and not findings.\n\nThe table has 6 columns: a small integer \"int\" (0-4), a categorical \"cat\" (p, q, r, s), and four continuous columns. g1, g2 and g3 look roughly Gaussian-like. g2 has a wide range, so it may have heavy tails or a different scale. \"logn\" is positive and right-skewed, probably lognormal.\n\nWhat I expect:\n- Dependence between columns is the most likely structure. Candidates are cat or int shifting the mean or variance of a continuous column, and correlations among g1, g2 and g3.\n- Row-order structure is possible but less likely. I will check it with permute_rows, e.g. drift or autocorrelation.\n- Cluster structure is possible. I would test it with cluster on the continuous columns.\n\nWhat I will look for:\n- sort_by cat or int, with permute_column or permute_columns as the null, to test whether the categorical columns are linked to the continuous ones.\n- Pairwise links among g1, g2, g3 and logn.\n- Heteroscedasticity, i.e. variance that differs by group.\n\nI will run few tests, because each one raises the multiple-testing bar.",
+    "survey": "The one strong result is S1, identity | permute_rows. The current row order carries structure, so the rows are not exchangeable. Possibilities are drift, autocorrelation, or blocks or regimes along the row order in one or more columns. Almost nothing else in the survey is significant. The column-link tests (sort_by with permute_column) are weak, and S7 (cat) and S25 (a cluster test) are only suggestive. So the row-order effect is probably not explained by cat or int links between columns.\n\nFocused search plan:\n1. Run permute_rows on single columns, using select with identity, to find which columns carry the order structure. I expect the continuous ones, probably g2 or logn, because g2 has heavy tails. I will also check whether cat or int are in runs.\n2. Check whether the order structure is local (autocorrelation) or global (a trend or a change point). I can only do this indirectly, by comparing selected column subsets.\n3. Keep the number of tests small, since each one raises the multiple-testing bar.\n4. Make at most one follow-up on cat with a null that preserves row order, since S7 was suggestive but not significant.",
+    "focused": "The row-order structure sits in g3. Tested alone, g3 is strongly significant under permute_rows. The other columns (int, cat, g1, g2, logn) show nothing significant on their own. g3 is probably a smooth series such as a trend, random walk or autocorrelated process along the row order. I did not look further into its exact form.",
+    "report": "The data has one confirmed pattern: row-order structure in g3. The whole-table row-order result was traced to this column. It held on the held-out part. Tested on their own, the other columns showed no row-order structure. The survey found no reliable links between the columns, such as cat or int with the continuous columns. Some suggestive results did not reach significance, and I cannot say whether they are real. I did not characterise the exact shape of the g3 pattern."
+  },
+  "summary": "The data has one confirmed pattern: row-order structure in g3. The whole-table row-order result was traced to this column. It held on the held-out part. Tested on their own, the other columns showed no row-order structure. The survey found no reliable links between the columns, such as cat or int with the continuous columns. Some suggestive results did not reach significance, and I cannot say whether they are real. I did not characterise the exact shape of the g3 pattern."
+}

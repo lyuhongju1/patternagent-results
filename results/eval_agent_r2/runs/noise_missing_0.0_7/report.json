@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3c402411fe360d0d",
+    "explore_hash": "727a1b053973d335",
+    "heldout_hash": "e15ba8454a051523",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950943.21
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed-type table with about 10% missing values in each column. g1, g2 and g3 look like Gaussian-ish continuous columns, and g2 has a wider spread, so it may be a mixture or a scaled combination. logn is positive and skewed (log-normal-like). int is an ordinal with 5 levels, and cat has 4 levels.\n\nI would look for three things. First, dependence between columns, for example g1, g2 and g3 correlated with each other, or with cat or int. Second, group structure, where cat or int shifts the means or variances of the continuous columns. Third, row-order structure, such as drift or blocks, which sorting or clustering could expose.\n\nTests to use: permute_all against identity or cluster for cross-column links, permute_column to isolate single-column links, and permute_rows for row-order structure. I will use few, targeted tests because every test raises the multiple-testing bar.",
+    "survey": "The survey shows little. The best result is S23, a 2-cluster split on g2, logn and cat that then compresses int, g1 and g3 better. Its p of 0.008 would not survive correction across 26 tests. The other results are weak and consistent with noise. S5, S7 and S1 hint at some marginal or row-order structure in g1 and g3, but they are not significant.\n\nFocused search plan, with few tests:\n1. Repeat the S23 idea with variants. Try k=2 clustering on g2 and logn only, and on g2, logn and cat with other keep sets. Use permute_columns as the null.\n2. Test cat against the continuous columns directly. Sort by cat and keep g2 or logn.\n3. Test a possible 2-group mixture, since g2 has a wide spread.\n4. Check row-order drift in g1 and g3 with permute_rows.\n\nI expect most of these to be null.",
+    "focused": "No real pattern found. Both variants of the S23 cluster signal came out null, so S23 is most likely a chance result. I stopped testing to avoid raising the threshold further.",
+    "report": "Nothing was confirmed. The survey's one borderline result, a two-group split that seemed to help compress some other columns, did not hold up in follow-up variants and did not clear the corrected threshold. The remaining survey results were weak and consistent with chance. I found no reliable links between columns, no group effects from the categorical or ordinal columns, and no row-order structure. This does not prove there is no structure. Only a limited set of tests was run, and small effects could be missed with this amount of data and the missing values in every column."
+  },
+  "summary": "Nothing was confirmed. The survey's one borderline result, a two-group split that seemed to help compress some other columns, did not hold up in follow-up variants and did not clear the corrected threshold. The remaining survey results were weak and consistent with chance. I found no reliable links between columns, no group effects from the categorical or ordinal columns, and no row-order structure. This does not prove there is no structure. Only a limited set of tests was run, and small effects could be missed with this amount of data and the missing values in every column."
+}

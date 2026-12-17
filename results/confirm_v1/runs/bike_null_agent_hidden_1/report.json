@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3e03401646c5d323",
+    "explore_hash": "3463f1e348a218e9",
+    "heldout_hash": "81849a72e5cb24a1",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797124072.669
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c03 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 1.793383473077251e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.2744045949599911,
+      "heldout_effect": 0.020031333104085294,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "confirm lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c12)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c12"
+      },
+      "explore_p": 0.002223010822243794,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6722064720225732,
+      "heldout_effect": -0.032528746665975876,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "row trend",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like daily bike-sharing data (season c11, month c08, holiday c01, weekday c02, workingday c06, weather c04, temperature c05/c03, humidity c10, windspeed c09, running index or count c07, c12 perhaps year). I expect real structure: month and season are strongly linked, temperature depends on month/season, and c07 (likely a count) depends jointly on temperature, season and weather. Row order may carry a time trend (c07 or c12 along the row index). I'll check these with the survey, then use focused dependence tests for joint dependence (for example c07 on c05, c11, c04), a row-order test, and the month\u2013season link. I will nominate only the few most complete, strongest tests.",
+    "survey": "Weak data overall. Leads: c03\u2013c10 dependence (D40, strongest, likely real); c12 vs row position (D12, a time-ordered trend); c04 vs c11 sort (S50, modest). Others (c05\u2013c07, c02\u2013c12) are weak and probably chance. My domain guess of strong month/season/temperature links is not borne out pairwise, so those may be non-monotone or joint. Focused search: confirm c03\u2013c10 with dcor and rank; test c12 vs row; test joint dependence of c07 on c05 with c11/c08/c04; joint dependence of c10 on c03 with c04/c09; of c12 on c02, c09, row; and c04 vs c11. Nominate only the few strongest.",
+    "focused": "Two leads stand: c03\u2013c10 dependence and c12 vs row position. Joint tests added nothing beyond the pair.",
+    "nomination": "c03\u2013c10 dependence and c12 trend along row order.",
+    "report": "Nothing was confirmed. The two leads were a dependence between c03 and c10, and a link between row position and c12. Both looked real on the exploration part. On the held-out part each came close but missed the required threshold, so I can't call either one established. The other results were weak and consistent with chance. The joint tests of three columns added nothing beyond the pairwise results. This data gives no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. The two leads were a dependence between c03 and c10, and a link between row position and c12. Both looked real on the exploration part. On the held-out part each came close but missed the required threshold, so I can't call either one established. The other results were weak and consistent with chance. The joint tests of three columns added nothing beyond the pairwise results. This data gives no confirmed structure."
+}

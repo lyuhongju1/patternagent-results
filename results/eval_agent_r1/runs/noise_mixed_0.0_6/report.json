@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "530516f985a5ec72",
+    "explore_hash": "16db4d686154065d",
+    "heldout_hash": "f309dc331d4fdf6d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941900.459
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mixed columns: logn is positive and skewed (lognormal-like), g1, g2 and g3 are roughly Gaussian (g2 has a wider spread), cat has 4 levels and int has 5. I'd look for dependence between columns, such as correlations among g1, g2 and g3, g2's variance or mean depending on cat or int, and logn linked to cat or int. I'd also check row-order structure such as drift or blocks. I'll use permute_all and permute_column nulls for column links, and permute_rows for order effects. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Nothing in the survey is significant. The best result, clustering on logn, g1 and int with k=4 and then looking at g3, cat and g2, is only suggestive. S20 and S22 weakly hint that cat and int relate to each other or to g2, perhaps through g2's variance. I'll run a few targeted tests: sort by int or cat and keep g2 under permute_columns, and a cluster on logn, g1 and int with k=3 to 5. I'll keep the number of tests small. The data may well be mostly noise.",
+    "focused": "No evidence of real structure. The cluster result matched the survey result exactly and is not significant. The cat and int test on g2 found nothing. I think the data is mostly independent noise.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The best lead was a cluster-based link between logn, g1 and int on one side and g3, cat and g2 on the other. It was only suggestive, and repeating it gave the same result. The tests for g2 depending on cat and int, for dependence between columns, and for row-order structure found nothing. The data looks like independent columns with no detectable structure. That doesn't rule out weak effects that these tests were too small to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The best lead was a cluster-based link between logn, g1 and int on one side and g3, cat and g2 on the other. It was only suggestive, and repeating it gave the same result. The tests for g2 depending on cat and int, for dependence between columns, and for row-order structure found nothing. The data looks like independent columns with no detectable structure. That doesn't rule out weak effects that these tests were too small to detect."
+}

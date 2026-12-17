@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ebddf246e01f2a41",
+    "explore_hash": "a54d1cd91e7d7260",
+    "heldout_hash": "dc18120d585c3e22",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956764.08
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I have only the summary, so these are expectations, not findings. The table has three continuous columns (g1, g2, g3), two count-like columns (logn, int) and one categorical column (cat) dominated by level 'a'. g2 has a much wider range than g1 and g3, so its variance may depend on another column, such as cat or g1.\n\nWhat I expect to look for:\n- Links between columns. Candidates are g1 vs g2 vs g3 correlation, cat predicting the level or spread of the numeric columns, and logn vs int dependence (both are skewed counts).\n- Row-order structure, such as drift or blocks along the row order. I'll check it with permute_rows, and I'll sort by a column to expose any dependence.\n- Clusters or heterogeneity among rows, which I'd test with cluster followed by a shuffle that keeps the column marginals.\n\nI'll use permute_all as the broad test for any dependence. Then I'll use permute_column or permute_columns to isolate which column carries a link. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best results are p of about 0.06, and none would survive correction for 26 tests. The data may be mostly noise. The weak hints are cluster structure on (g1, logn, g2) vs (g3, int, cat), and g3 sorted against its own shuffle. Both are marginal.\n\nFor the focused search I will run only a few targeted tests:\n1. Variance (heteroscedasticity) links. g2 has a very wide range, so its spread may depend on cat or g1. I'll sort by cat, keeping g2, with permute_column on cat. I'll also sort by g1, keeping g2.\n2. Cluster with k=4 on g1, g2 and logn, tested against permute_columns, to follow up S25 and S26.\n3. A count-structure link between int and logn.\n\nIf these also come back null, I will report that no pattern was found.",
+    "focused": "The focused tests found nothing. The link between cat and g2, and the link between int and logn, are both null. The data looks like noise, so I do not expect any confirmed finding.",
+    "report": "No pattern was confirmed. The survey and the two focused tests did not beat their shuffles by enough to pass the corrected threshold, and nothing went on to confirmation. The weak hints I saw were not significant. They were cluster structure and g3 against its own shuffle. This data shows no detectable links between columns and no detectable row-order structure. I tested only a few of the possible links, so subtle structure may still exist. The tests give no evidence for it."
+  },
+  "summary": "No pattern was confirmed. The survey and the two focused tests did not beat their shuffles by enough to pass the corrected threshold, and nothing went on to confirmation. The weak hints I saw were not significant. They were cluster structure and g3 against its own shuffle. This data shows no detectable links between columns and no detectable row-order structure. I tested only a few of the possible links, so subtle structure may still exist. The tests give no evidence for it."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6dc5ae46b46490da",
+    "explore_hash": "505c9fab26073b02",
+    "heldout_hash": "7a5091131c16ba80",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951397.524
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types. logn looks like a heavy-tailed count (max 137, mean about 3) and int is a count-like integer; cat is skewed (a dominates, b second). g1, g2, g3 are continuous and roughly Gaussian, g3 with a left tail and g2 with a wide spread. I'll look for (1) dependence between columns, e.g. g1/g2/g3 correlated with each other or with cat or the counts, tested with permute_all or permute_columns; (2) row-order structure such as drift or blocks, tested with permute_rows; (3) cluster structure, where cat levels or count sizes split the Gaussian columns into groups with different means or variances. Row-order structure is possible but I think it's less likely than links between columns. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best hints are weak: g3 sorted against g1 (p about 0.06), int against g2, and a 2-cluster split on g3/cat/g1 that carries logn/int/g2. The data may be mostly independent noise. For the focused search I'll run a small number of targeted tests. These are the g3-g1 link (a nonlinear or variance relation, using sort_by g3 and keeping g1 and g2 together), the int-g2 link, and a cluster on g1/g3 with k=2 or 3 keeping g2. I'll use permute_columns nulls. I'll keep the test count low and accept a null result if nothing holds up.",
+    "focused": "No significant structure found. The g3-g1/g2 link is weak (p about 0.12) and the int link is null. The data looks like independent columns.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search cleared the corrected threshold, so there were no candidates to confirm on held-out data. The weak hints, a possible link between g3 and the other continuous columns, did not reach significance. The data looks like largely independent columns with no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search cleared the corrected threshold, so there were no candidates to confirm on held-out data. The weak hints, a possible link between g3 and the other continuous columns, did not reach significance. The data looks like largely independent columns with no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

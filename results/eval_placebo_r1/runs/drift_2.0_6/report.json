@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ad7ecc48ab8abe73",
+    "explore_hash": "1fab92f91987b4fa",
+    "heldout_hash": "18a29a485c29ca61",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950572.592
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.622836633657547e-20,
+      "explore_bits_saved": 225.37008012496517,
+      "heldout_p": 0.2680429186044012,
+      "heldout_z": 1.1075807550264878,
+      "heldout_bits_saved": 33.8329774993781,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: three continuous (g1, g2, g3, likely Gaussian-ish; g2 has a heavy left tail), a lognormal-like skewed column (logn), a small-integer column (int, 0-4) and a 4-level categorical (cat). Row order is likely arbitrary, so I expect little structure along the row order (permute_rows tests). I would look for dependence between columns: e.g. g-columns correlated with each other, logn or g values varying by cat or int groups, and int related to cat. Tests would use permute_all, permute_column and permute_columns nulls on sort_by/cluster transforms, keeping the number of tests small to preserve the multiple-testing threshold.",
+    "survey": "The survey shows little reliable structure. P-values look odd: some tiny p-values go with negative or near-zero bits saved and small z, so they're not trustworthy. Positive bits with decent z are S19 (g1 sorted, cat kept; z 3.8), S15 (int sorted, logn kept; z 2.5) and S20 (g2 sorted, logn kept; z 5.2, but p 0.19). These hint at weak links of cat with g1, of int with logn, and of g2 with logn (possibly via the heavy tail). The row order looks random (permute_rows saved nothing). For the focused search I'll run a few targeted tests. They are: logn against int and cat with permute_columns or permute_column; g1 and g2 against cat; and a g2/logn link, using sort_by with keep on one column. I'll keep the number of tests small. Most likely the data is largely independent noise with at most one or two weak dependencies.",
+    "focused": "No evidence of structure found. Targeted follow-ups on logn vs g2, g1 vs cat, and logn vs int were all non-significant. Data appears to be independent columns with random row order.",
+    "report": "No pattern was confirmed. The one candidate, a possible structure along the row order, did not hold on the held-out data. The follow-up tests on links between columns (logn with g2 and int, g1 with cat) showed nothing reliable. The data look like largely independent columns in arbitrary row order. This does not rule out weak effects that these tests were too few or too underpowered to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a possible structure along the row order, did not hold on the held-out data. The follow-up tests on links between columns (logn with g2 and int, g1 with cat) showed nothing reliable. The data look like largely independent columns in arbitrary row order. This does not rule out weak effects that these tests were too few or too underpowered to detect."
+}

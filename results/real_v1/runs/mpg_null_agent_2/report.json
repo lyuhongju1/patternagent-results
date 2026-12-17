@@ -1,0 +1,114 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "18221f6fea2be57c",
+    "explore_hash": "7d717f2cde4811a6",
+    "heldout_hash": "076f674cb19e82a3",
+    "n_explore": 279,
+    "n_heldout": 119,
+    "created": 1797049320.099
+  },
+  "n_survey": 39,
+  "n_screen": 36,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(displacement ; weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "displacement"
+        ],
+        "y": "weight"
+      },
+      "explore_p": 6.122056453377181e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7599282666115982,
+      "heldout_effect": -0.025680198551052816,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "rank check displacement-weight",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(origin ; weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "origin"
+        ],
+        "y": "weight"
+      },
+      "explore_p": 0.00043861578788857914,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.6231640599707233,
+      "heldout_effect": 0.05220255115034443,
+      "threshold": 0.0033333333333333335,
+      "n_null": 17,
+      "rationale": "sharpen lead (origin is categorical; may be unsupported)",
+      "description": null
+    },
+    {
+      "id": "S31",
+      "origin": "survey",
+      "test": "sort_by(by=['horsepower'],keep=['origin']) | permute_column(col=horsepower)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "horsepower"
+                ],
+                "keep": [
+                  "origin"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "horsepower"
+          }
+        }
+      },
+      "explore_p": 0.0005252768260024834,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.5282214738644352,
+      "heldout_effect": 2.4968054686005416,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: displacement-weight, weight-origin, and horsepower-origin compression.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Auto-mpg-like data. Expect strong mutual dependence among mpg, weight, displacement, horsepower and cylinders. Expect mpg to rise with model_year, and origin to be linked to size variables. Expect possible joint dependence (mpg on weight and year) and possible row order by year. Plan: use the survey and screen to find leads, then run joint dependence tests, then nominate a few strong, complete tests.",
+    "survey": "The results are surprisingly weak. Classic strong links such as mpg-weight, mpg-displacement and horsepower-displacement do not appear in the screen, so the columns may have been partly decoupled. Possible leads: weight-origin, mpg-cylinders and displacement-weight (dcor), and S31 (horsepower sorted, origin kept). Most of these could be chance. The focused search should test joint dependence that pairwise tests miss: mpg on (weight, model_year), mpg on (weight, origin-related columns), mpg on (cylinders, displacement, weight), acceleration on (horsepower, weight), and horsepower on (displacement, cylinders). It should also sharpen the leads: weight vs origin, mpg vs cylinders, and row position vs model_year.",
+    "focused": "Few leads. Strongest: displacement-weight (rank), weight-origin (dcor), with S31 (horsepower sorted, origin kept) and mpg-cylinders weaker. Joint tests found nothing.",
+    "nomination": "Displacement-weight and weight-origin links are the most likely real structure; S31 is weaker.",
+    "report": "Nothing was confirmed. The three nominated leads (displacement with weight, weight with origin, and horsepower with origin) each had a small held-out p-value. None of them passed the corrected threshold, so they count as suggestive only. The joint dependence tests found nothing in the exploration part. The data does not show any reliable structure beyond what chance could produce. A larger sample might settle the three borderline leads."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads (displacement with weight, weight with origin, and horsepower with origin) each had a small held-out p-value. None of them passed the corrected threshold, so they count as suggestive only. The joint dependence tests found nothing in the exploration part. The data does not show any reliable structure beyond what chance could produce. A larger sample might settle the three borderline leads."
+}

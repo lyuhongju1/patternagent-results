@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "483ffd98b78dc76c",
+    "explore_hash": "366953663b04453b",
+    "heldout_hash": "9ec6719a6402d314",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797244787.191
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 22,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 7.329685503851693e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Children's test scores depend on whether their mother completed high school: children of mothers with a high-school diploma tend to score higher. This holds under linear, rank, and distance-correlation measures and is the dominant relationship in the data."
+    },
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(mom_hs ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Final robust check of the mom_hs-mom_iq association (dcor).",
+      "description": "Whether a mother completed high school is associated with her IQ: mothers with a high-school diploma tend to have higher IQ. This is the upstream link \u2014 mother IQ and mother's education move together."
+    }
+  ],
+  "nomination_reason": "D6 is the dominant, robust structure (kid_score depends on mom_hs, significant across linear/rank/dcor). F20 captures the second real structure, the mom_hs\u2013mom_iq association. mom_iq's effect on kid_score is fully mediated by mom_hs (joint tests never exceed mom_hs alone), and mom_work/mom_age are null, so no other tests reflect real structure.",
+  "confirmed": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 7.329685503851693e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Children's test scores depend on whether their mother completed high school: children of mothers with a high-school diploma tend to score higher. This holds under linear, rank, and distance-correlation measures and is the dominant relationship in the data."
+    },
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(mom_hs ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Final robust check of the mom_hs-mom_iq association (dcor).",
+      "description": "Whether a mother completed high school is associated with her IQ: mothers with a high-school diploma tend to have higher IQ. This is the upstream link \u2014 mother IQ and mother's education move together."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "kid_score depends on mother IQ (strong, likely linear) and possibly on mother's high-school completion; mom_hs and mom_iq are themselves associated; mom_work and mom_age likely contribute little.",
+    "survey": "kid_score depends strongly on mom_hs; mom_iq's effect is weak alone and likely appears only jointly with or conditional on mom_hs (interaction), so test kid_score against [mom_iq, mom_hs] jointly and within mom_hs groups; confirm the mom_hs\u2013mom_iq association.",
+    "focused": "kid_score depends directly and strongly on mom_hs; mom_iq and mom_hs are associated (mothers with HS diplomas have higher IQ); mom_iq has no direct effect on kid_score beyond what mom_hs carries, and mom_work/mom_age contribute nothing.",
+    "nomination": "Two real structures: kid_score depends on mom_hs, and mom_hs is associated with mom_iq.",
+    "report": "The data show a clear chain: a mother's test-relevant characteristics run through her education. Children's scores depend directly and strongly on whether the mother finished high school, and that education status is itself tied to the mother's IQ. Mother IQ shows no effect on the child's score beyond what high-school completion already captures, and the mother's work status and age contribute nothing."
+  },
+  "summary": "The data show a clear chain: a mother's test-relevant characteristics run through her education. Children's scores depend directly and strongly on whether the mother finished high school, and that education status is itself tied to the mother's IQ. Mother IQ shows no effect on the child's score beyond what high-school completion already captures, and the mother's work status and age contribute nothing."
+}

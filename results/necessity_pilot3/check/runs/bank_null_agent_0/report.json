@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797378886.832
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Sharpen the strongest pairwise lead.",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1913875625563575,
+      "heldout_effect": -0.00704001699606286,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Pair without duration.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "Check loan drift along row order.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: default~housing, y on age+campaign jointly (more complete than campaign alone), loan vs row position.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Bank-marketing-like data. Expect y to depend on duration, poutcome, month and contact. Expect pdays, previous and poutcome to be strongly linked, and contact, month and day to be linked. Expect age to relate to job, marital and education, and housing to relate to loan, balance and age. Probably no row-order structure. Plan: survey, then joint dependence tests on y, then nominate a few of the most complete tests.",
+    "survey": "Mostly noise. Only default~housing is clearly real. Weak leads: campaign~y, loan drifting along row order, and joint y ~ housing+loan or campaign+contact+month. The job\u00d7month joint gains are likely artifacts of many-level categoricals. Focused search: joint dcor tests for y on 2-3 columns, campaign on contact+month, and sharpened tests of default/housing/loan and loan against row position.",
+    "focused": "Leads: default~housing (F1, strongest), y depends jointly on age and campaign (F10, F14; more complete than campaign alone F2), loan drifting along row order (F5, weaker). Contact/month, housing/loan joints null.",
+    "nomination": "default~housing, y~age+campaign, loan drift by row order.",
+    "report": "Nothing was confirmed. I nominated three leads: default with housing, subscription depending jointly on age and campaign, and loan status drifting along row order. None passed on the held-out rows. Their held-out p-values were small but just above the corrected threshold. That fits weak effects and does not show the effects are absent. The data gives no solid evidence of dependence among these columns. The strong links I expected in this kind of table, such as call duration, previous outcome or month with subscription, did not appear. The many-level joint effects in the exploratory profile, mostly job with month, looked like selection artifacts and I did not pursue them."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: default with housing, subscription depending jointly on age and campaign, and loan status drifting along row order. None passed on the held-out rows. Their held-out p-values were small but just above the corrected threshold. That fits weak effects and does not show the effects are absent. The data gives no solid evidence of dependence among these columns. The strong links I expected in this kind of table, such as call duration, previous outcome or month with subscription, did not appear. The many-level joint effects in the exploratory profile, mostly job with month, looked like selection artifacts and I did not pursue them."
+}

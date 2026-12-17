@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797303643.604
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean, fractal_dimension_se, radius_se ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean",
+          "fractal_dimension_se",
+          "radius_se"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 4.819968271977937e-10,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.29393431021665667,
+      "heldout_effect": -0.009673291060834893,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "joint dependence",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(perimeter_worst, symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "perimeter_worst",
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 2.057061138203192e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.13886260623324717,
+      "heldout_effect": -0.0014383778801826397,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "joint dependence",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "re-run top pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete leads; few nominations keep threshold lenient.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong diagnosis dependence on size/concavity features, near-deterministic radius/perimeter/area redundancy, mean-worst correlations, a concavity/compactness block, and no row-order structure. Will test with permute_all compression, dcor (joint, multi-column) and permute_rows.",
+    "survey": "Columns look independently shuffled (no radius/perimeter/area link, no diagnosis link), so marginal structure is weak. Test joint dcor of fractal_dimension_se on (concavity_mean, smoothness_se, concave_points_mean); smoothness_se on (concave_points_mean, fractal_dimension_se, radius_se); texture_se on (symmetry_mean, perimeter_worst); fractal_dimension_mean on (radius_mean, perimeter_mean); diagnosis on multi-feature sets; plus row-order check. Top pairwise hits are possibly chance given 496 tests.",
+    "focused": "Leads: smoothness_se on (concave_points_mean, fractal_dimension_se, radius_se) [F2]; texture_se on (symmetry_mean, perimeter_worst) [F3]; fractal_dimension_se on concavity_mean [F7]. Others weaker.",
+    "nomination": "Nominated F2, F3, F7.",
+    "report": "Nothing was confirmed. The three nominated dependence leads were each suggestive in exploration, and each held-out p-value was just above the corrected threshold, so none can be called real. The held-out p-values are small enough that they may be weak real effects, but this run cannot establish that. The columns otherwise look close to independent of one another, and the expected links (radius with perimeter and area, diagnosis with size) did not appear. No row-order structure was found."
+  },
+  "summary": "Nothing was confirmed. The three nominated dependence leads were each suggestive in exploration, and each held-out p-value was just above the corrected threshold, so none can be called real. The held-out p-values are small enough that they may be weak real effects, but this run cannot establish that. The columns otherwise look close to independent of one another, and the expected links (radius with perimeter and area, diagnosis with size) did not appear. No row-order structure was found."
+}

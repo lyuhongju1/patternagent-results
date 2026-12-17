@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797124867.424
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "replicate top pair",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean, concavity_mean ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean",
+          "concavity_mean"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 2.6882099284179595e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.5862136800750284,
+      "heldout_effect": 0.010529163763169175,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "joint on smoothness_se",
+      "description": null
+    },
+    {
+      "id": "D268",
+      "origin": "screen",
+      "test": "dcor(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.309533068202346e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.24537551571061128,
+      "heldout_effect": -0.0019324729246917027,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: concavity_mean~fractal_dimension_se, joint concave_points/concavity_mean~smoothness_se (more complete than the pair), symmetry_mean~texture_se.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong redundancy among radius/perimeter/area (mean, se, worst), the concavity family, and mean-worst pairs; diagnosis dependent on size and concavity features; likely no row-order structure. Plan to test joint dependence of a few columns and nominate few tests.",
+    "survey": "Natural redundancy (radius/perimeter/area etc.) is absent from the screen, so the table is likely altered. Weak pairs (concavity_mean~fractal_dimension_se, concave_points_mean~smoothness_se, symmetry_mean~texture_se, radius_mean~fractal_dimension_mean, smoothness_se~fractal_dimension_se) may be real; the rest is probably chance. Test joint dependence of y on 2-3 columns built from these pairs (e.g. fractal_dimension_se on concavity_mean+smoothness_se+others), plus sharpening of the top pairs.",
+    "focused": "Leads: concavity_mean -> fractal_dimension_se (strongest, pair); concave_points_mean(+concavity_mean) -> smoothness_se; symmetry_mean -> texture_se; radius_mean -> fractal_dimension_mean. Adding a second column did not clearly sharpen the first pair.",
+    "nomination": "Three nominated weak dependences.",
+    "report": "Nothing was confirmed. All three nominated dependences narrowly missed the held-out threshold, so none can be claimed. The leads were concavity_mean with fractal_dimension_se, concavity and concave points with smoothness_se, and symmetry_mean with texture_se. All three were weak in size, and all had small but borderline held-out p-values in the same direction. They may be faint real effects that this sample was too small to confirm, but this analysis doesn't show that. The survey found no row-order structure and no reliable compression gains. Joint dependence on two or three columns did not clearly sharpen any lead. The data shows no confirmed structure here."
+  },
+  "summary": "Nothing was confirmed. All three nominated dependences narrowly missed the held-out threshold, so none can be claimed. The leads were concavity_mean with fractal_dimension_se, concavity and concave points with smoothness_se, and symmetry_mean with texture_se. All three were weak in size, and all had small but borderline held-out p-values in the same direction. They may be faint real effects that this sample was too small to confirm, but this analysis doesn't show that. The survey found no row-order structure and no reliable compression gains. Joint dependence on two or three columns did not clearly sharpen any lead. The data shows no confirmed structure here."
+}

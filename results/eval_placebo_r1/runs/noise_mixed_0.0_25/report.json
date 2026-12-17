@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "056dd261363f41c8",
+    "explore_hash": "10667b86ae9680e8",
+    "heldout_hash": "c9257d5875becd60",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946734.536
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a categorical column (cat, 4 levels), an integer column (int, 0-4), a heavy-tailed positive column (logn, probably lognormal), and three continuous columns (g1, g2, g3). g2 has a wide range, so its variance may differ by group or be heavy-tailed. I expect possible links between columns: g1, g2 and g3 may be correlated, and cat or int may shift the means or spreads of the continuous columns. logn may depend on cat. Row order may also carry structure, such as drift or blocks, if the rows are time-ordered. I will check column-to-column links with permute_all and permute_columns, using sort_by or cluster on cat/int. I will check row-order structure with permute_rows. I will keep the number of tests small because each one raises the bar for the rest.",
+    "survey": "The survey shows no convincing structure. The small p-values are odd: some have negative bits saved or tiny z, so they probably reflect a skewed or mismatched shuffle distribution, not real savings. The only results with positive savings and a moderate z are int sorted with g1 kept (about 57 bits, z 3.8) and cat sorted with g1 kept (z 2.9). Both are weak, and neither is clearly significant after correction. Row order (identity | permute_rows) shows nothing. The data is most likely mostly independent columns. For the focused search I would run a few targeted tests: whether int or cat shifts g1 (sort_by int, keep g1, with permute_columns), and whether g2 and g3 are correlated (sort_by g2, keep g3, with permute_column on g3). I would keep the number of tests small to hold the correction bar down.",
+    "focused": "No supported structure. The targeted tests of g1 against int and of g3 against g2 found nothing beyond chance. The columns look mostly independent.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no structure in row order that survived correction for multiple testing. The data looks like independent columns, though the limited number of tests means weak effects cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no structure in row order that survived correction for multiple testing. The data looks like independent columns, though the limited number of tests means weak effects cannot be ruled out."
+}

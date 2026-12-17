@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797391857.939
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest, most plausible dependences; F3 is the more complete joint test for CountStmt.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect row-order/grouping by repository and commit, a shared missingness block across the metric columns, strong redundancy among size and complexity metrics, and possible joint dependence of severity on metrics such as WMC, ATFD and TCC. I will check these with the survey, then compression and dcor tests.",
+    "survey": "Survey: the compression sorts are weak. Only S37 (CountStmtDecl) reaches nominal significance, and it is probably chance or a heavy-tail artifact. Row order and cluster structure look absent. The pairwise dcor screen has strong hits among size/complexity metrics: CountLine~CountLineComment, CountStmt~MaxCyclomaticModified, and CountLineBlank~SumCyclomaticStrict. Those are likely real, but they are mechanical redundancy among metrics. Many of the other pairs are probably spurious, because the sparse, heavy-tailed columns with their shared missingness block inflate dcor. Joint structure that pairs miss: TCC with CountDeclMethodPublic predicting CountLineComment, CountDeclClassMethod from CountLineCode and TCC, and CountStmt from CountSemicolon and MaxCyclomaticModified. Focused search will test these as 2-3 column joint dcor tests, and check whether repository or commit_hash explains the metric differences (dcor of repository vs CountLineCode, and commit_hash with CountDeclMethodPrivate). I will also test severity jointly against WMC, ATFD and TCC. I will nominate only the few most complete joint tests.",
+    "focused": "Strongest and most credible: CountStmt depends jointly on CountSemicolon and MaxCyclomaticModified (F3), and CountLine on CountLineComment (F5). Severity shows no joint dependence. The other joint leads are weak.",
+    "nomination": "CountStmt depends on CountSemicolon and MaxCyclomaticModified; CountLine on CountLineComment.",
+    "report": "Nothing was confirmed. Both nominated dependence tests (CountStmt on CountSemicolon and MaxCyclomaticModified; CountLine on CountLineComment) were strong in exploration. On held-out data each had a p-value just above the confirmation threshold, so neither passed. They may be real but weaker than they looked, but the held-out data does not establish them. The survey found no reliable row-order or cluster structure, and severity showed no joint dependence on WMC, ATFD and TCC. No finding is supported by the evidence."
+  },
+  "summary": "Nothing was confirmed. Both nominated dependence tests (CountStmt on CountSemicolon and MaxCyclomaticModified; CountLine on CountLineComment) were strong in exploration. On held-out data each had a p-value just above the confirmation threshold, so neither passed. They may be real but weaker than they looked, but the held-out data does not establish them. The survey found no reliable row-order or cluster structure, and severity showed no joint dependence on WMC, ATFD and TCC. No finding is supported by the evidence."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b2cea445c369acfc",
+    "explore_hash": "831f87111a6704bd",
+    "heldout_hash": "2f56d35bff8f215d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951899.334
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like standard normals, possibly correlated with each other; g2 has a much wider range (heavy tails or scale tied to other columns, e.g. variance depending on cat or int). logn is a right-skewed lognormal-like column. int (0-4) and cat (4 levels) are discrete and may be associated with each other or shift the means or scales of the continuous columns. I will look for: cross-column dependence (linear or rank correlation among g1, g3, g2), group effects of cat and int on the continuous columns (location and scale), and row-order structure (drift or blocks), which I think is unlikely. I will use column-preserving nulls (permute_all for overall dependence, permute_rows for order) and sort or cluster transforms to expose these links.",
+    "survey": "The only notable signal is S23: clustering rows on g1, g3, g2 (k=2) makes int, logn and cat compress better than when those columns are shuffled. This suggests the Gaussian columns, probably g2 through its scale or heavy tails, are linked to int, logn or cat. S9 (g1 sorted, g3 kept) is weaker. Nothing else is notable, and there is no row-order structure. Focused tests: (1) cluster k=2 on g2 alone, or on g1 and g2, keeping each of int, logn and cat separately, to find which column carries the link. (2) sort_by g2 with keep=logn, and g2 with keep=int, using permute_column on g2. (3) a g1 and g3 dependence check using sort_by g1 keep g3 under permute_columns. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "Clustering on g2 alone, and on g1 with g3, each gives a weak link to int, logn and cat. Neither is near the corrected threshold, so this is probably noise or a diffuse weak effect. I'm stopping here to keep the threshold from rising further.",
+    "report": "No pattern was confirmed. In the exploration part, clustering on the Gaussian-like columns showed a weak hint of a link to int, logn and cat. None of the hints passed the corrected threshold, so none went to confirmation. Row order showed no structure. The data is consistent with mostly independent columns, though a weak diffuse dependence cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. In the exploration part, clustering on the Gaussian-like columns showed a weak hint of a link to int, logn and cat. None of the hints passed the corrected threshold, so none went to confirmation. Row order showed no structure. The data is consistent with mostly independent columns, though a weak diffuse dependence cannot be ruled out."
+}

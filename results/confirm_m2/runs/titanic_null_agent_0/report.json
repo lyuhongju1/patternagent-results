@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797237949.35
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.24474679831999316,
+      "heldout_effect": 0.006545066281489292,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "Confirm direction and strength of the fare-embarked link for nomination.",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7459654802479306,
+      "heldout_effect": -0.038747779347261146,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Replicate the age-deck lead with raw distance correlation.",
+      "description": null
+    },
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.40308180599732824,
+      "heldout_effect": 0.016853202808919387,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Replicate the sex-age lead with raw distance correlation.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F28 (fare\u2194embarked) is the dominant, most confidently replicated structure (z\u22483.7\u20134.0 across three independent runs). F19 (age\u2194deck) is the replicated, interpretable deck-age link (z\u22482.5\u20132.7). F20 (sex\u2194age) is the most consistent weaker lead (z\u22481.5\u20131.7) worth confirming. Survival dependence was nominally absent everywhere and is not nominated.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "The table is Titanic passenger data: survival depends jointly on sex, passenger class, and age (with a sex\u00d7class interaction), while fare and deck are mutually linked and track class. I will look for these with compression tests (sort/cluster on suspected predictors against permuted survival) and dependence tests (dcor/rank, including joint x-sets to catch interactions), then confirm the strongest leads on held-out data.",
+    "survey": "Real structure: fare is strongly tied to embarkation port (and likely to class/deck); age relates to deck and sex; and survival depends on sex and class, probably jointly (interaction), which the pairwise dcor screen missed because dcor is a weak statistic for binary-categorical columns. Focused search should re-test survival links with appropriate statistics, test joint {sex,pclass} dependence of survival, and pin down the fare\u2194embarked relation.",
+    "focused": "The table's real structure is: fare is strongly tied to embarkation port (the dominant relation), and cabin deck tracks passenger age (both replicated across statistics). A weaker sex-age link is suggestive. Survival shows no dependence on the available predictors here.",
+    "nomination": "Three confirmations nominated: the fare\u2013embarkation-port link (F28), the age\u2013deck link (F19), and the sex\u2013age link (F20). The held-out threshold is 0.00333, so each must clear a strict bar.",
+    "report": "No structure was confirmed. The exploration data showed a strong fare\u2013embarkation-port association, an age\u2013deck association, and a weaker sex\u2013age association, but none of these held up on the held-out data, and survival showed no detectable dependence on any available predictor. The safest conclusion is that this sample contains no reliable, reproducible relationships among its columns."
+  },
+  "summary": "No structure was confirmed. The exploration data showed a strong fare\u2013embarkation-port association, an age\u2013deck association, and a weaker sex\u2013age association, but none of these held up on the held-out data, and survival showed no detectable dependence on any available predictor. The safest conclusion is that this sample contains no reliable, reproducible relationships among its columns."
+}

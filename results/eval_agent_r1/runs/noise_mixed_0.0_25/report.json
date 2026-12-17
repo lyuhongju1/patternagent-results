@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "056dd261363f41c8",
+    "explore_hash": "10667b86ae9680e8",
+    "heldout_hash": "c9257d5875becd60",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942058.236
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels), integer int (0-4), heavy-tailed positive logn (likely lognormal), and Gaussian-like g1, g2, g3. g2 has a wider range, possibly a linear mix of g1/g3 or dependent on cat. I expect links between columns: cat may shift g2 or logn, g1/g2/g3 may be correlated, and int may relate to cat or logn. Row order is probably arbitrary, so I expect little structure along rows. Plan: check column-to-column links with permute_all as the null, then use permute_column/permute_columns to see whether a specific link persists. Also try sort_by cat or cluster to expose group structure, and check that rows are not ordered (permute_rows).",
+    "survey": "Only weak signal: g2 sorted then g1 (S16, p about 0.007, not significant after correction for 26 tests) hints at a g1-g2 link, perhaps nonlinear or in the variance (g2 has a wide tail). Cluster on cat/int/g3 giving g2/logn/g1 structure is marginal. Rows appear unordered. Focused search should be few tests: g1 vs g2 with sort_by g2 / keep g1 under permute_columns or permute_all; sort_by g1 keep g2; a check whether cat drives g2 spread via sort_by cat keep g2 with a different bins. Keep the number of tests small to preserve the threshold.",
+    "focused": "No result clears the corrected threshold. A weak g1-g2 link is suggested but not confirmed. Likely mostly noise.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. A weak hint of a link between g1 and g2 appeared in the survey and in a follow-up, but it was not strong enough to count and is consistent with chance. The data show no evidence of row-order structure or of links between the columns. This does not rule out small effects that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. A weak hint of a link between g1 and g2 appeared in the survey and in a follow-up, but it was not strong enough to count and is consistent with chance. The data show no evidence of row-order structure or of links between the columns. This does not rule out small effects that these tests could not detect."
+}

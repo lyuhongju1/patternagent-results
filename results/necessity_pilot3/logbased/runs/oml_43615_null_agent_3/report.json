@@ -1,0 +1,31 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797399206.141
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 3,
+  "nominated": [],
+  "nomination_reason": "No test showed structure that survives correction. The best survey result (S55) has p\u22480.001, far above 0.01/5363. Sanity checks on relationships that must hold in real data showed no dependence, which suggests the columns are shuffled.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Pro LoL match table (player and team rows). Expect deterministic links (per-minute vs totals, diffs vs own/opp), missingness tied to row type, and real signals: result vs gold/xp diffs and objectives, gamelength vs kills, position vs cs/damage share. Possible row-order structure. Will test joint dependencies in focused search.",
+    "survey": "Survey is weak. Only S55 (barons) is near a threshold. It is probably chance after correction over 107 tests. The pairwise dcor hits are small effects (statistic about 0.07) with huge test counts (5253), so they are likely chance. The exploratory profile is dominated by sparse columns (dragons__type_unknown, infernals, which are mostly missing), so its high joint dcor is probably an artifact of small samples. Focused search will be a few targeted tests of plausible structure: result vs golddiffat15/xpdiffat15/csdiffat15 jointly, gamelength vs kills/deaths/teamkills, damageshare vs position/kills, and barons vs towers (objective columns). Anything that does not hold up will not be reported.",
+    "focused": "Even relationships that must hold in real data (dpm vs damage and length, result vs early gold/xp leads) show no dependence, so the columns look independently shuffled. I found no real structure, and I will report nothing.",
+    "nomination": "No real structure found; nominated nothing.",
+    "report": "I found no structure that holds up after correction, so I nominated no findings. The strongest survey and screen results were weak and about what chance would give across thousands of tests. The three focused tests I ran also showed nothing. They covered early-game leads against the result, fight volume against game length, and damage and game length against damage per minute. Several of these relationships should hold in real match data, yet none showed up. That suggests the columns were shuffled independently of each other. I can't rule out weak effects that these tests were too underpowered to detect. I also didn't test every possible joint dependence among three columns."
+  },
+  "summary": "I found no structure that holds up after correction, so I nominated no findings. The strongest survey and screen results were weak and about what chance would give across thousands of tests. The three focused tests I ran also showed nothing. They covered early-game leads against the result, fight volume against game length, and damage and game length against damage per minute. Several of these relationships should hold in real match data, yet none showed up. That suggests the columns were shuffled independently of each other. I can't rule out weak effects that these tests were too underpowered to detect. I also didn't test every possible joint dependence among three columns."
+}

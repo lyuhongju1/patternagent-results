@@ -1,0 +1,163 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5562b05717f6dfb",
+    "explore_hash": "4f6d1061a125c23f",
+    "heldout_hash": "99cc13a5f4115f12",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942919.81
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.772692119038e-05,
+      "explore_bits_saved": 78.95731357227487,
+      "heldout_p": 1.0,
+      "heldout_z": -0.18504363471965685,
+      "heldout_bits_saved": -2.5316114334200392,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.687122610870985e-10,
+      "explore_bits_saved": 40.31994648646105,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.7254102827246294,
+      "heldout_bits_saved": 9.412302040866962,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3', 'g2']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 4.208440452692559e-07,
+      "explore_bits_saved": 38.283811567383964,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9296736765153051,
+      "heldout_bits_saved": 5.412219934888526,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check g1 link to g3 and g2 jointly after sorting by g1."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 9.090075792208998e-14,
+      "explore_bits_saved": 33.976920314946256,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8127686891971104,
+      "heldout_bits_saved": 25.808281900726797,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check symmetry of g1-g3 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns of mixed types: categorical cat (4 levels), heavy-tailed positive logn (likely lognormal or similar), Gaussian-like g1 and g3, wide-range g2 (scale about 17, possibly a mixture or a linear/nonlinear function of g1 and g3), and a small-integer int (0-4). I'd look for dependence between columns, using column-permutation nulls: g2 vs g1/g3 (linear or nonlinear), cat or int shifting the means or scales of the numeric columns, and logn tied to cat. I'd also check row-order structure (drift or blocks) with permute_rows, and cluster structure. I'll be sparing with tests because each one raises the multiple-testing bar.",
+    "survey": "The strongest signal is a g1-g3 link: sorting by g1 makes g3 compress better than when g1 is permuted. It may be linear or nonlinear, e.g. g3 depending on g1 through a curve or on its scale. The g1-g2 link is weaker (p about 0.06), and g2 may relate to g1 through a nonlinear or variance relationship. Nothing shows for cat, int, logn or row order. Focused tests: (1) sort_by g1 keeping g3 with different bin counts, using permute_column g1 or permute_columns of g1 and g3. (2) sort_by g3 keeping g1, to check symmetry. (3) g1 with g2 together, as a possible three-way structure with g3. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are linked, and the link shows from both directions. It is likely a dependence, linear or nonlinear, between g1 and g3. g2 adds little.",
+    "report": "No finding was confirmed. In the exploration part, g1 and g3 looked linked, but the held-out part did not support this at the required level. Held-out gains were weak and in the same direction for some tests, so a real but small g1-g3 link is possible but unproven. The data showed no reliable structure involving cat, int, logn, g2 or row order."
+  },
+  "summary": "No finding was confirmed. In the exploration part, g1 and g3 looked linked, but the held-out part did not support this at the required level. Held-out gains were weak and in the same direction for some tests, so a real but small g1-g3 link is possible but unproven. The data showed no reliable structure involving cat, int, logn, g2 or row order."
+}

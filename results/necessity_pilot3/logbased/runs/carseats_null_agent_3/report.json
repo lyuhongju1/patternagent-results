@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797395819.522
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Population, the US column compresses better than it does after Population is shuffled. This means US status is linked to Population size: stores in the US tend to sit in particular parts of the Population range. The effect is small in bits, but far stronger than chance."
+    }
+  ],
+  "nomination_reason": "Only result that clears the multiple-testing bar.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Population, the US column compresses better than it does after Population is shuffled. This means US status is linked to Population size: stores in the US tend to sit in particular parts of the Population range. The effect is small in bits, but far stronger than chance."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Sales to depend on Price (negative), Advertising, ShelveLoc, and Age. Expect CompPrice and Price to be linked, possibly with Sales depending jointly on their difference. Expect Education, Urban and row order to be noise. Plan: survey, then focused joint dependence tests on Sales, with few tests overall.",
+    "survey": "Only S52 (US structure along sorted Population) looks real. Focus on US vs Population and Urban; Sales jointly on Price, CompPrice, Advertising, ShelveLoc, Age; Price on CompPrice and ShelveLoc. Treat everything else as chance.",
+    "focused": "Joint dependence tests found nothing. Only S52 remains as a candidate.",
+    "nomination": "US pattern along Population-sorted order is the only real structure.",
+    "report": "The only structure that held up is a link between US status and Population. The expected relationships (Sales with Price, Advertising and ShelveLoc, and CompPrice with Price) did not show up in the pairwise tests, and neither did the joint tests of Sales on several columns. Row order showed nothing, and most other results look like chance. This does not prove those relationships are absent. The tests may lack power, and any weak or more complex structure could be missed."
+  },
+  "summary": "The only structure that held up is a link between US status and Population. The expected relationships (Sales with Price, Advertising and ShelveLoc, and CompPrice with Price) did not show up in the pairwise tests, and neither did the joint tests of Sales on several columns. Row order showed nothing, and most other results look like chance. This does not prove those relationships are absent. The tests may lack power, and any weak or more complex structure could be missed."
+}

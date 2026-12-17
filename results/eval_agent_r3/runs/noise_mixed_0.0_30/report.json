@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37ab448f1c000eab",
+    "explore_hash": "50aae509f2763f66",
+    "heldout_hash": "98824ac6432c0a47",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955471.704
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a small-integer column (int, 0-4), a heavy-tailed positive column (logn, likely lognormal), three continuous columns (g1, g2, g3; g2 has a large right tail, so it may be a nonlinear function of the others or of a latent variable), and a categorical column (cat, 4 levels, uneven). I expect possible dependence between columns, such as g2 tied to g1 or g3 through a nonlinear or heteroscedastic link, and cat or int shifting the means or scales of the continuous columns. Row order may carry structure, such as drift or blocks, but I have no evidence for it. I will look first at column-to-column links with permute_all as the null, then sort or cluster by cat or int to test group structure. I will follow up on row order with permute_rows only if the survey hints at it. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows nothing that clears the threshold. The best results are weak: g3 ordering against cat (S18, z about 3.6 but p not significant), int against logn (S8), and a cluster result on logn, g2 and g1 (S26). Row order shows nothing (S1). Most likely the data is mostly independent noise, with at most a weak link between g3 and cat, and perhaps int and logn. In the focused search I will run a few targeted tests. First, whether cat's level means or spread of g3 differ, using sort_by cat keeping g3 with permute_column on cat. Second, whether int is related to logn, using sort_by int keeping logn with a different binning. Third, a cluster test on the g-columns. I will keep the test count small.",
+    "focused": "No significant structure found. Follow-up tests on g3 against cat and logn against int were weak and not significant. The data looks like independent noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The data is consistent with independent columns and no row-order structure. A few weak hints appeared, such as g3 with cat and int with logn. They were not significant and did not strengthen in the follow-up tests. This does not rule out small effects that this sample size cannot detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The data is consistent with independent columns and no row-order structure. A few weak hints appeared, such as g3 with cat and int with logn. They were not significant and did not strengthen in the follow-up tests. This does not rule out small effects that this sample size cannot detect."
+}

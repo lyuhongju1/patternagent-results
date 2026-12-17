@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9b0f1e7eb27bab8f",
+    "explore_hash": "e6a82b301b07449d",
+    "heldout_hash": "9d453fecb511a4c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950712.771
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 0.000159273158530387,
+      "explore_bits_saved": 12.795001081377904,
+      "heldout_p": 1.0,
+      "heldout_z": -0.15228550692877718,
+      "heldout_bits_saved": -0.5471864223784451,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six mixed columns (g1, g2, g3 Gaussian-like; logn heavy right-skewed, likely log-normal; int with 5 levels; cat with 4 levels). Row order is probably unstructured, so I expect no signal under permute_rows. Most likely links are between columns: g2 has a wider range than g1 and g3, so it may depend on them or on cat/int through shifted means or variances. logn may vary with cat or int. I'd test column links with permute_columns and permute_column, and group-wise structure by sorting on cat or int, or clustering on g1, g2, g3. I'll keep the number of tests small because each one raises the bar for the rest.",
+    "survey": "The strongest survey signal is a link between g2 and int (S9). Sorting by g2 and keeping only int compresses better than with shuffled g2. That suggests the int level shifts with g2, or the two are monotonically related. A weaker hint is a link between int and g3 (S19). Nothing else stands out, and row order looks unstructured. Focused search plan: a few targeted tests of g2 against int, such as sort_by int keeping g2 with permute_column on int, and sort_by g2 keeping int with permute_columns. Then one test of int against g3. I'll avoid broad extra testing so the multiple-testing threshold stays manageable.",
+    "focused": "Follow-up tests did not support the g2-int link from the survey. Sorting by int and keeping g2 gave nothing significant, and the joint shuffle gave nothing. The S9 hit is probably a chance result or very weak. No confirmed structure is expected.",
+    "report": "No pattern was confirmed. The one candidate from the survey, a possible link between g2 and int, did not hold on the held-out data. My follow-up tests did not support it either. The data look like unstructured columns with no reliable links between them and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate from the survey, a possible link between g2 and int, did not hold on the held-out data. My follow-up tests did not support it either. The data look like unstructured columns with no reliable links between them and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

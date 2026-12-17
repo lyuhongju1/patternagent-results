@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "91a46b1eabe68850",
+    "explore_hash": "b8d39592b992f1c1",
+    "heldout_hash": "a08de2700adbae8c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797123223.073
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['c16']) | permute_column(col=c16)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c16"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c16"
+          }
+        }
+      },
+      "explore_p": 0.000370043748439103,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.5627370069254538,
+      "heldout_effect": 39.85475275569843,
+      "threshold": 0.005,
+      "n_null": 26,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D196",
+      "origin": "screen",
+      "test": "dcor(c11 ; c20)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c11"
+        ],
+        "y": "c20"
+      },
+      "explore_p": 0.0005146869766566441,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6899253797874132,
+      "heldout_effect": -0.023332270936664692,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest leads in exploration: the c16 sort compression gain and the c11-c20 dcor.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Categorical, mushroom-like table. Expect strong pairwise associations, including near-duplicate columns (c02/c06, c03/c15). Expect some joint dependence of a binary column on combinations of others, and c14 missingness tied to other columns. Expect no row-order structure. Plan: survey, screen, joint dcor tests, a row-order check, then nominate a few non-redundant tests.",
+    "survey": "The data looks close to independent columns. Two leads stand out. (1) S17: c16 sorted shows a compression gain (p about 0.0004), which suggests c16 has structure relative to the other columns. (2) D196: c11 and c20 have a pairwise dcor link (p about 0.0005). The other pairwise dcor results (c04-c06, c02-c17, and so on) are weak and probably chance after correcting for about 250 tests. The apparent duplicate columns (c02/c06, c03/c15) show no strong pairwise link, so they are not copies. Neither battery can see joint dependence, so the focused search should check three things. First, whether c16 depends jointly on pairs or triples of columns, for example c16 on c08, c06 and c02. Second, whether c11 and c20 depend jointly on a third column. Third, whether c21 or c05 depends on an interaction of other columns. I will also sharpen S17 with permute_column(c16) variants and with dependence tests of c16 against single columns. I will nominate only the few results that hold up.",
+    "focused": "Leads: S17 (c16 sorted compression) and c11-c20 dcor. The joint test on c16 was not significant.",
+    "nomination": "Nominated S17 and D196.",
+    "report": "Nothing was confirmed. Two leads were nominated: the c16 sort compression gain and the c11-c20 distance correlation. Both had small held-out p-values, but neither passed the corrected threshold, so I can't call either one a finding. They could be weak real effects that this sample is too small to confirm, or they could be chance. The rest of the table looked close to independent columns. No row-order structure and no joint dependence of c16 on the columns I tried showed up. The data show no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: the c16 sort compression gain and the c11-c20 distance correlation. Both had small held-out p-values, but neither passed the corrected threshold, so I can't call either one a finding. They could be weak real effects that this sample is too small to confirm, or they could be chance. The rest of the table looked close to independent columns. No row-order structure and no joint dependence of c16 on the columns I tried showed up. The data show no confirmed structure."
+}

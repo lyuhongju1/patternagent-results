@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5fc7f3152fdc0b64",
+    "explore_hash": "13be27db6702e017",
+    "heldout_hash": "57aab3dcac55c0c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797381385.794
+  },
+  "n_survey": 114,
+  "n_screen": 5995,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "S53",
+      "origin": "survey",
+      "test": "sort_by(by=['rightFootGoals']) | permute_column(col=rightFootGoals)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "rightFootGoals"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "rightFootGoals"
+          }
+        }
+      },
+      "explore_p": 0.0044758776982927895,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.9245359195410752,
+      "heldout_effect": -79.54270027898019,
+      "threshold": 0.01,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead (rightFootGoals); everything else looks like chance. A single nomination keeps the threshold at its loosest.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect mostly structural redundancy (sum identities, percentages as ratios, block-wise missingness by season), volume scaling with minutes/appearances, position-driven blocks (goalkeeper vs outfield), and possible joint dependence of rating on a few columns. Will test joint dependence and row-order effects, and nominate a few non-trivial tests.",
+    "survey": "Survey and screen mostly look like chance or artefacts of heavy missingness in sparse columns (the joint profile gains are dominated by ~1000-missing columns). Focused tests: joint dependence of rating on minutesPlayed/goals/keyPasses; volume scaling with minutesPlayed (totalPasses, shots); sum identities (goalsAssistsSum vs goals+assists); goalkeeper block coherence (saves, goalsConceded, cleanSheet); season/team vs which columns are populated. Nominate only what is strong in exploration.",
+    "focused": "No evidence of structure: even built-in identities (passes, goals+assists) show no dependence, and permute_all gives nothing, so columns look independently shuffled. Nominate nothing or only the best weak lead.",
+    "nomination": "Likely no real structure; S53 is a long-shot lead.",
+    "report": "Nothing was confirmed. The one nominated lead, a link between rightFootGoals and the row ordering, narrowly missed the held-out threshold, so I treat it as chance. The survey, pairwise screen and joint profile mostly looked like artefacts of sparse, heavily missing columns. Focused tests found no dependence even where relations should hold by construction, such as passes against total passes or goals plus assists against their sum. That suggests the columns behave as if independently shuffled, or that the tests could not detect the links in this exploration part. The data shows no reliable structure here. It cannot rule out weak effects the tests were too limited to detect."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a link between rightFootGoals and the row ordering, narrowly missed the held-out threshold, so I treat it as chance. The survey, pairwise screen and joint profile mostly looked like artefacts of sparse, heavily missing columns. Focused tests found no dependence even where relations should hold by construction, such as passes against total passes or goals plus assists against their sum. That suggests the columns behave as if independently shuffled, or that the tests could not detect the links in this exploration part. The data shows no reliable structure here. It cannot rule out weak effects the tests were too limited to detect."
+}

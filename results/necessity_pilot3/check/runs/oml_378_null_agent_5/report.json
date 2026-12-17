@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797407381.577
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 3.636433758889097e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.2245979809947496,
+      "heldout_effect": 0.03027315152185847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 146,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "row drift in income",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(ownershg, rent, value ; ftotinc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ownershg",
+          "rent",
+          "value"
+        ],
+        "y": "ftotinc"
+      },
+      "explore_p": 0.0003146048971315214,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.895161065077383,
+      "heldout_effect": -0.014040775611434242,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "housing jointly vs family income",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads: labforce-ind1950, row drift in inctot, joint housing vs ftotinc.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Census person-level data with strong structural dependencies: family pointers vs relateg/age, income component block, employment missingness chain, value/rent vs ownership, migration columns. Possible row-order household clustering. Plan: survey, then joint dependence tests and block compression tests, nominate few complete tests.",
+    "survey": "Survey is weak: no compression test is significant and the row-order test is null, so there is no row-order structure. Pairwise screen leads are modest. The strongest is labforce-ind1950, which is plausibly structural through missingness. The dcor of row position with inctot and incbus is a possible drift in the row order and is worth checking. The joint-triple profile is dominated by sparse, high-cardinality, missingness-heavy columns (yrlastwk, chborn, hrswork2, occ1950, ind1950). That gain is probably a high-cardinality or missingness artifact, not real structure. Focused search: (1) labforce vs ind1950; (2) row vs inctot and incbus; (3) a few joint tests with low-cardinality columns, such as value/ftotinc/ownershg or rent/ownershg/migplac5; (4) a few permute_column tests on the survey's top leads (momrule, nfams, yngch). Nominate only the few that hold up.",
+    "focused": "Leads: labforce-ind1950 (likely structural), row position vs inctot (possible drift), ownershg/rent/value vs ftotinc joint. Nominate those.",
+    "nomination": "Nominated three leads.",
+    "report": "Nothing was confirmed. The three nominated leads were labforce vs ind1950, row position vs inctot, and housing variables jointly vs ftotinc. Each showed a small effect on the exploration part. None passed the stricter held-out threshold, so I treat them as unconfirmed and possibly chance. The row-order compression test and the cluster tests were not significant. The joint-triple profile was dominated by sparse, high-cardinality columns, which I judged more likely a statistical artifact than real structure. The data does not show reliable structure that I can claim."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were labforce vs ind1950, row position vs inctot, and housing variables jointly vs ftotinc. Each showed a small effect on the exploration part. None passed the stricter held-out threshold, so I treat them as unconfirmed and possibly chance. The row-order compression test and the cluster tests were not significant. The joint-triple profile was dominated by sparse, high-cardinality columns, which I judged more likely a statistical artifact than real structure. The data does not show reliable structure that I can claim."
+}

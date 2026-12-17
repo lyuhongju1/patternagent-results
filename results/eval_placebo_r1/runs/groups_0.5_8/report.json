@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b997a561d52a8e10",
+    "explore_hash": "e6eddda8ec687d6d",
+    "heldout_hash": "c0ffb28f66856e1a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949764.247
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.106099836417853e-08,
+      "explore_bits_saved": 32.80454285072756,
+      "heldout_p": 1.0,
+      "heldout_z": -0.21336218337726603,
+      "heldout_bits_saved": -3.8101032690397005,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: three Gaussian-like (g1, g3, g2; g2 has a much wider spread), a skewed positive column (logn, probably lognormal), a 4-level categorical (cat) and a small-integer column (int, 0-4). Row order is probably arbitrary, so I expect little structure along the row order. I would look for dependence between columns: correlations among g1, g2 and g3, differences in the numeric columns by cat level, and a link between int and logn or cat. I would also look for clusters in the rows. I'll use column-wise permutation nulls to test these links, and permute_rows to check for any row-order structure.",
+    "survey": "The survey shows no convincing structure. The small p-values go with bits saved that are near zero or negative and z-scores that are small or inconsistent (for example S21, S13, S11), so they look like artifacts of the p-value computation and not real compression gains. The one result with large savings and a high z is S20 (cat sorted, g2 kept, 33.8 bits, z 5.2), but its p is 0.19, so it is not significant. S19 (logn vs int, z 3.8) is also only weakly supported. My hypothesis is that the columns are mostly independent noise with arbitrary row order. The possible exceptions are a link between cat and g2 (the spread or mean of g2 differing by cat level) and a link between logn and int. In the focused search I will run a few targeted tests: sort by cat and keep g2, with permute_column on cat; sort by logn and keep int; and a cluster test on g2 and logn. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "No evidence of structure. Both targeted follow-ups (g2 by cat, int by logn) were non-significant. The data looks like independent columns with arbitrary row order.",
+    "report": "No pattern was confirmed. One candidate, a possible link between g3 and g2, passed the exploration threshold but did not hold on the held-out data. The targeted follow-ups (g2 by cat, int by logn) found nothing. The data looks like largely independent columns with no row-order structure. This is not proof that no structure exists, because only a small number of tests was run."
+  },
+  "summary": "No pattern was confirmed. One candidate, a possible link between g3 and g2, passed the exploration threshold but did not hold on the held-out data. The targeted follow-ups (g2 by cat, int by logn) found nothing. The data looks like largely independent columns with no row-order structure. This is not proof that no structure exists, because only a small number of tests was run."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c9c34246580f66de",
+    "explore_hash": "e62c8952e9c61121",
+    "heldout_hash": "93170463c001d6b9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952164.674
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns of mixed types: a categorical column (cat, 4 levels), an ordinal integer (int, 0-4), three roughly Gaussian columns (g1, g2, g3; g2 looks wider-tailed), and a skewed positive column (logn, probably log-normal). I expect most columns to be independent noise. Possible real structure to look for: (1) dependence of the numeric columns on cat or int (group-wise shifts in mean or variance), e.g. sorting by cat or int and checking whether g/logn columns compress better; (2) correlations between the Gaussian columns, which permute_all would reveal; (3) row-order structure (drift or autocorrelation), tested with permute_rows; (4) cluster structure across the numeric columns. I will use null models that keep the marginals and test links between columns rather than row order, and I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Survey shows nothing significant: the best result (cat vs int) has p of about 0.06, which is not near the corrected bar, and the rest look like noise. The data is probably mostly independent columns. The only weak lead is a link between cat and int. In the focused search I will run a few tests, no more, on that link: sort by cat and keep int, shuffled with permute_column on cat, and perhaps the reverse direction (sort by int, keep cat). I may also test whether the cat grouping shifts the variance of g2 or the scale of logn, which the survey's sorts could miss. If those fail I will report no confirmed structure.",
+    "focused": "No supported structure. The reverse test of the cat-int link found nothing, so the survey's weak lead looks like noise. I am stopping to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. The survey and the one follow-up test found no link between columns and no row-order structure that beat the shuffles by enough. The only weak lead, between the category and integer columns, did not hold up when tested in the reverse direction. The data is consistent with independent columns. This does not rule out small effects, because the test set was small and the tests could miss structure of other kinds."
+  },
+  "summary": "No pattern was confirmed. The survey and the one follow-up test found no link between columns and no row-order structure that beat the shuffles by enough. The only weak lead, between the category and integer columns, did not hold up when tested in the reverse direction. The data is consistent with independent columns. This does not rule out small effects, because the test set was small and the tests could miss structure of other kinds."
+}

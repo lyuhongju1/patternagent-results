@@ -1,0 +1,105 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797395380.377
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "recheck strongest pair",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 13,
+      "rationale": "recheck second pair",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "recheck row-order structure",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration results: two pairwise dependences and row-order structure.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "German credit data. Expect duration-amount dependence, credit_risk depending on status, duration, amount, credit_history and savings, and some joint effects (e.g. amount with duration and installment_rate). Expect no row-order structure. Plan: review the survey and screen, run joint dependence tests in the focused search, then nominate a few strong, complete tests.",
+    "survey": "Few strong effects. Leads for the focused search:\n1. Row-order structure. S1 (identity vs permute_rows) is the only survey result near significance, and row position shows weak dcor with credit_risk, present_residence and number_credits. I will sharpen it with sort/cluster variants and row-position dependence tests.\n2. Pairwise leads: amount with people_liable, personal_status_sex with age, and duration with property. Amount-people_liable is odd, so it may be chance or driven by outliers. I will recheck it with rank and dcor tests.\n3. Joint effects that pairwise tests miss: credit_risk on status and savings, and credit_risk on purpose and property. I will also test duration on status and savings, and amount on property with job or status.\nMost of the 50 profile triples have small gains and are probably chance given the number of triples. The classic credit-risk dependence on status and duration looks weak in this part. Neither battery tests interactions of three columns or nonmonotone row drift well, so I will use 3-column dcor tests and row-position tests.",
+    "focused": "Best leads: amount with people_liable, personal_status_sex with age, and weak row-order structure (identity vs permute_rows). Joint dependence of credit_risk on status, savings and duration is weak. Nomination: F3, F4, F6.",
+    "nomination": "Nominated amount-people_liable, sex/status-age, and row-order structure.",
+    "report": "No finding was confirmed. Three leads were nominated: amount with people_liable, personal_status_sex with age, and row-order structure. On the held-out part each reached a small p-value, but none passed the multiple-testing threshold. They may be weak real effects, but the data doesn't establish them. The joint-dependence tests on credit_risk found nothing convincing. I can't claim any structure from this analysis."
+  },
+  "summary": "No finding was confirmed. Three leads were nominated: amount with people_liable, personal_status_sex with age, and row-order structure. On the held-out part each reached a small p-value, but none passed the multiple-testing threshold. They may be weak real effects, but the data doesn't establish them. The joint-dependence tests on credit_risk found nothing convincing. I can't claim any structure from this analysis."
+}

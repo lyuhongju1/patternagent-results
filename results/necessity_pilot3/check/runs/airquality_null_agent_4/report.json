@@ -1,0 +1,93 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797400762.396
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Ozone, Wind ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone",
+          "Wind"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 3.518827830547913e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9592346555680645,
+      "heldout_effect": -0.08000914424949329,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Temp on Ozone and Wind",
+      "description": null
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F4 is the most complete test of the Ozone-Temp-Wind link, with the strongest exploration signal. S20 is the Temp-Month seasonal link.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend positively on Temp and negatively on Wind (possibly jointly, with Solar_R weaker), a Wind-Temp negative link, seasonal Month effects in Temp and Ozone, and serial dependence along the date-ordered rows. I'll test these with joint dcor tests and row-order tests, and nominate only a few.",
+    "survey": "Real leads: Ozone-Temp dependence (dcor p~2.5e-5), and S20 (Temp sorted, Month compresses better, i.e. Temp-Month link, seasonal). Everything else looks like chance; the joint-effect profile gains are small and unvalidated. Odd: Ozone-Wind is weak here, unlike the usual story. Focused search: joint dcor of Ozone on Temp+Wind, Ozone on Temp+Wind+Solar_R, Temp on Month, Temp on Ozone+Wind, plus rank/linear Ozone-Temp. Row-order structure looks absent. Note that missing Ozone may affect tests. I'll nominate only the Ozone-Temp-type test and S20 if they hold up.",
+    "focused": "Ozone-Temp is the robust link (dcor, rank). Joint Temp on Ozone+Wind is strongest. Plan to nominate F4 and S20 (Temp-Month), maybe D9.",
+    "nomination": "Temp depends jointly on Ozone and Wind, and Month is tied to Temp.",
+    "report": "Nothing was confirmed. Both nominated tests (Temp's joint dependence on Ozone and Wind, and the Temp-Month link) showed suggestive held-out p-values, but neither cleared the corrected threshold. The strongest exploration signal was Ozone rising with Temp. The data here neither confirms nor rules out that link or a seasonal pattern. No other structure stood out, including serial dependence along the row order. The held-out part is small, so the tests may simply lack power."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests (Temp's joint dependence on Ozone and Wind, and the Temp-Month link) showed suggestive held-out p-values, but neither cleared the corrected threshold. The strongest exploration signal was Ozone rising with Temp. The data here neither confirms nor rules out that link or a seasonal pattern. No other structure stood out, including serial dependence along the row order. The held-out part is small, so the tests may simply lack power."
+}

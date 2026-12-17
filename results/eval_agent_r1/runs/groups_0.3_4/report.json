@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9908b9ea5312b287",
+    "explore_hash": "21af6269c1113891",
+    "heldout_hash": "2e00d072248b5c93",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944664.817
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: a categorical (cat, 4 levels), a small-integer column (int, 0-4), a heavy-tailed positive column (logn, likely lognormal), and three Gaussian-like columns (g1, g2, g3). g2 has a wider spread, so it may be a linear combination or scaled mix of the others. I would look for: (1) dependence between columns, such as g1/g2/g3 correlations or g2 depending on g1 and g3; (2) dependence of numeric columns on cat or int, such as group-wise mean or variance shifts; (3) a link between logn and the other columns, for example scale tied to cat; (4) row-order structure such as drift or autocorrelation, tested with permute_rows. Plan to use column-preserving shuffles such as permute_all for cross-column links and permute_rows for order. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant after correction. The best signals are weak: cat is linked to the other columns (S2, S9, S12), and int has a weak link (S5). g2 sorted by itself saves many bits (S7), which hints at a heavy tail or a variance structure rather than a mean link. No row-order structure (S1). Focused search, kept small: (1) test whether g2's spread depends on cat, by sorting by cat and keeping g2, with permute_column on cat; (2) test whether logn depends on cat, with the same approach; (3) test whether g2 relates to g1 and g3 through a sort on one of them. Variance-type links may be missed by the sorts, so I will check g2 against cat and int. If none of these gives a clear signal, the data is probably mostly independent noise and I will report no findings.",
+    "focused": "Follow-up tests on cat and int against g2 and logn found nothing. No structure beyond noise is supported; expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests showed only weak hints, mainly around the categorical column, and none came close to the corrected threshold. The data looks like independent columns with no row-order structure. A weak link that these tests were too small to detect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests showed only weak hints, mainly around the categorical column, and none came close to the corrected threshold. The data looks like independent columns with no row-order structure. A weak link that these tests were too small to detect cannot be ruled out."
+}

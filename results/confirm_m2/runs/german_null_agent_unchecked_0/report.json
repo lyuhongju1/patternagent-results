@@ -1,0 +1,169 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797236583.896
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(housing, number_credits, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing",
+          "number_credits",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 0.01242390231676626,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of credit_risk on the three feature candidates from the pairwise screen, allowing interactions.",
+      "description": "Credit risk depends jointly on checking/account status, housing, and number of credits together, not on any of those columns alone; this is an interaction-style association that single-column tests cannot capture."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the strongest pairwise screen result amount\u2013people_liable.",
+      "description": "Loan amount is associated with the number of people liable for the credit, meaning larger loans tend to differ systematically in whether additional debtors are involved."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the second-strongest pairwise screen result personal_status_sex\u2013age.",
+      "description": "Personal status and sex category is associated with age, reflecting that the recorded marital/sex groups have systematically different age distributions."
+    }
+  ],
+  "nomination_reason": "F20 shows the joint dependence of credit_risk on status, housing, and number_credits that single-column tests miss; F23 and F24 are the two replicated strong feature associations (amount with people_liable, and personal_status_sex with age), while weaker or redundant variants and the unexplained row-order signal are withheld to keep the confirmation bar meaningful.",
+  "confirmed": [
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(housing, number_credits, status ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing",
+          "number_credits",
+          "status"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 0.01242390231676626,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of credit_risk on the three feature candidates from the pairwise screen, allowing interactions.",
+      "description": "Credit risk depends jointly on checking/account status, housing, and number of credits together, not on any of those columns alone; this is an interaction-style association that single-column tests cannot capture."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the strongest pairwise screen result amount\u2013people_liable.",
+      "description": "Loan amount is associated with the number of people liable for the credit, meaning larger loans tend to differ systematically in whether additional debtors are involved."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the second-strongest pairwise screen result personal_status_sex\u2013age.",
+      "description": "Personal status and sex category is associated with age, reflecting that the recorded marital/sex groups have systematically different age distributions."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "credit_risk is the outcome and depends (mostly additively, some jointly) on the credit-application features, especially status, credit_history, amount, duration, savings and purpose; weaker associations exist among predictors.",
+    "survey": "credit_risk depends mostly jointly on a few core predictors (status, credit_history, amount, duration, purpose, savings), which pairwise screening understates; the data's original row order has real structure needing localization; credit_history has links to other columns; and the two strong screen pairs (amount-people_liable, personal_status_sex-age) may be real feature associations.",
+    "focused": "credit_risk depends jointly on status, housing, and number_credits (with savings as a related alternative), but not on any single feature alone; two strong feature associations exist (amount-people_liable, personal_status_sex-age); and the original row-order structure is real but multivariate rather than localized to one column.",
+    "nomination": "The findings to confirm are: (1) credit_risk depends jointly on status, housing, and number_credits, (2) amount and people_liable are linked, and (3) personal_status_sex and age are linked.",
+    "report": "The data show that credit risk is carried most clearly by a joint dependence on checking/account status, housing, and number of prior credits together rather than by any single feature; there are also two strong pair-wise feature associations: loan amount with number of people liable, and personal status/sex with age. The study does not support strong single-column predictors of credit risk; the originally observed row-order structure was real in the survey but could not be localized to any individual input column, so it is not reported as a confirmed finding."
+  },
+  "summary": "The data show that credit risk is carried most clearly by a joint dependence on checking/account status, housing, and number of prior credits together rather than by any single feature; there are also two strong pair-wise feature associations: loan amount with number of people liable, and personal status/sex with age. The study does not support strong single-column predictors of credit risk; the originally observed row-order structure was real in the survey but could not be localized to any individual input column, so it is not reported as a confirmed finding."
+}

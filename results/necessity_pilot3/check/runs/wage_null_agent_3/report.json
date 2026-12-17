@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395746.618
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "confirm row-age",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "confirm",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two strong leads survived the search: age against row position, and marital status with race.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), and jobclass, health and health_ins, plus marital status, which is confounded with age. Year may have a small effect. I expect interactions such as age with education or marital status. Row order is probably random, so I expect no row-order structure. Plan: run the survey, then dependence tests of wage on age, education and year, with joint tests on combinations like age plus education. Then use compression tests with permute_column on wage to check links, and nominate only the strongest few.",
+    "survey": "Surprisingly weak: wage shows almost no pairwise dependence on education or age in this part, which is odd for this dataset, so signals may be masked by noise. Leads: (1) age drifts with row position (D2, strong), a sorting or ordering artifact in the rows; (2) maritl and race are associated (D25); (3) year sorted against wage (S18) is a weak lead. The age-by-wage nonlinearity and wage on age plus education or health_ins are plausible joint effects. Focused search: dcor of wage on age+education, age+health_ins, and age+education+health_ins; dcor of row on age, and row with age+year; maritl vs race; and a compression check of row-order structure with sort by age. Most other results look like chance. I will nominate only the few that hold up.",
+    "focused": "Leads: age varies with row position, and maritl is associated with race. Wage joint effects are weak. Nominate F2 and F3.",
+    "nomination": "Nominated row-age drift and maritl-race association.",
+    "report": "Nothing was confirmed. Two leads from exploration were nominated: age changing with row position, and an association between marital status and race. Both had held-out p-values just above the required threshold, so they are suggestive but not established. I found no reliable joint dependence of wage on age, education, health insurance or the other columns. The other survey and screen results look like chance at this sample size."
+  },
+  "summary": "Nothing was confirmed. Two leads from exploration were nominated: age changing with row position, and an association between marital status and race. Both had held-out p-values just above the required threshold, so they are suggestive but not established. I found no reliable joint dependence of wage on age, education, health insurance or the other columns. The other survey and screen results look like chance at this sample size."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8fd7b67a54c9f738",
+    "explore_hash": "3f5b5c270017470b",
+    "heldout_hash": "36825ed6f91f241a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959038.645
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 mixed columns: three continuous (g1, g3 roughly Gaussian; g2 wider scale, possibly a combination of g1/g3 plus noise), a small-integer column (int, 0-4), a heavy-tailed positive column (logn, lognormal-like), and a categorical column (cat, 4 levels, unbalanced). Expected structure: possible linear or monotone dependence among the Gaussian columns (g2 vs g1/g3), possible links of int or cat with the continuous columns (group-wise shifts in mean or scale), and possibly row-order structure (drift or clustering) if rows are ordered. I will look for column-to-column links using permute_all and permute_column nulls, sort_by on key columns, and clustering, and test row order with permute_rows. I expect many columns to be independent noise, so I will keep the number of tests small.",
+    "survey": "The survey shows little. The only notable hit is int vs g3 (sorting by int, keeping g3), which is suggestive but does not clear the multiple-testing bar. I read it as a possible shift in g3's mean or scale across int levels. Int vs g2, cat and logn show nothing. Row order shows nothing. The cluster results are weak, but clustering on g1, logn and g3 might hint at a joint structure that links to int, cat or g2. Plan for the focused search, with few tests: (1) re-test int vs g3 with permute_column on int, perhaps also using g1 and g3 together as kept columns. (2) Test g2 against g1 and g3 jointly, since g2's wider scale may be a mix of them. (3) Test whether the scale of g3 or logn depends on cat. I expect most columns to be independent noise.",
+    "focused": "No pattern found beyond noise. The int\u2013g3 hint did not strengthen once g1 was added, and g2 shows no link to g1 or g3. The data look like independent columns.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no structure that survived correction for multiple tests. The data look like largely independent columns with no row-order structure. A weak hint linking the integer column to g3 did not strengthen when I tested it again, and it did not reach the bar for confirmation. This does not rule out small effects that this sample is too small to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no structure that survived correction for multiple tests. The data look like largely independent columns with no row-order structure. A weak hint linking the integer column to g3 did not strengthen when I tested it again, and it did not reach the bar for confirmation. This does not rule out small effects that this sample is too small to detect."
+}

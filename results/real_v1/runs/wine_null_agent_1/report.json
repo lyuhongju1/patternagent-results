@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d520321f2ece7a06",
+    "explore_hash": "59e6e840b24ff8ec",
+    "heldout_hash": "74d6d0a4a09c5ec9",
+    "n_explore": 1119,
+    "n_heldout": 480,
+    "created": 1797051735.971
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(citric_acid, free_sulfur_dioxide ; total_sulfur_dioxide)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "citric_acid",
+          "free_sulfur_dioxide"
+        ],
+        "y": "total_sulfur_dioxide"
+      },
+      "explore_p": 8.135598782640163e-13,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.004198410816369925,
+      "heldout_effect": 7.226935590275152e-05,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "joint total SO2 on citric and free SO2",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(citric_acid ; total_sulfur_dioxide)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "citric_acid"
+        ],
+        "y": "total_sulfur_dioxide"
+      },
+      "explore_p": 1.5018015666039344e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2983195749193269,
+      "heldout_effect": 0.004534356131157113,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "is citric-total SO2 monotone",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F1 is the joint test of total SO2 on citric acid and free SO2. F6 is the monotone citric acid to total SO2 link on its own, kept in case free SO2 adds nothing beyond citric acid. Everything else was null or weak.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Red-wine-like data: expect strong chemistry links (fixed acidity with density, citric acid and pH; free with total SO2; density on alcohol, sugar and acidity) and quality depending on alcohol, volatile acidity and sulphates, likely jointly. Little row-order structure expected. Plan: use the survey and screen, then joint dependence tests, then nominate a few complete tests.",
+    "survey": "Real leads: citric_acid\u2013total_SO2 and free\u2013total SO2. Everything else is probably chance. Focused tests: joint dcor of total_SO2 on citric_acid plus free_SO2, volatile_acidity or sulphates; quality on alcohol, volatile_acidity and sulphates; density on alcohol, fixed_acidity and sugar; pH on fixed_acidity and citric_acid. Look for interactions missed by the pairwise screen.",
+    "focused": "Only the total SO2 lead holds: total SO2 depends on citric acid (monotone) and on free SO2; extra columns add nothing. Quality, density and pH joint tests were null.",
+    "nomination": "Total SO2 is related to citric acid and free SO2.",
+    "report": "Nothing was confirmed. Total sulfur dioxide looked related to citric acid and free sulfur dioxide in the exploration part. On the held-out part both nominated tests fell just short of the stricter threshold, so this is a suggestive lead and not an established finding. The other leads (quality, density, pH, row order, compression structure) were null or weak in exploration and were not nominated."
+  },
+  "summary": "Nothing was confirmed. Total sulfur dioxide looked related to citric acid and free sulfur dioxide in the exploration part. On the held-out part both nominated tests fell just short of the stricter threshold, so this is a suggestive lead and not an established finding. The other leads (quality, density, pH, row order, compression structure) were null or weak in exploration and were not nominated."
+}

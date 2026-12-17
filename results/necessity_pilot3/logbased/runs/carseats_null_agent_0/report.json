@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797379132.134
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses slightly better than it does after Population is shuffled. This suggests a small link between a store's Population and whether it is in the US. The effect is small in size, and a separate dependence test of US on Population and Urban together did not show it."
+    }
+  ],
+  "nomination_reason": "Only result that clears the corrected threshold; replicated as F3 (identical).",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses slightly better than it does after Population is shuffled. This suggests a small link between a store's Population and whether it is in the US. The effect is small in size, and a separate dependence test of US on Population and Urban together did not show it."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Carseats-like data: Sales depends on Price (negative), ShelveLoc (Good higher), Advertising (positive), Age (negative), and jointly on CompPrice and Price. Advertising is likely linked to US. Population, Education and Urban are likely noise, and I expect no row-order structure.",
+    "survey": "Mostly noise; S52 (Population/US) is the only strong survey hit and is small. Test joint dependence: Sales on (Price, ShelveLoc, Advertising), Sales on (Price, CompPrice), US on (Population, Urban), ShelveLoc on (CompPrice, Advertising), plus a re-run of the S52 Population/US structure.",
+    "focused": "Only the Population-sorted/US structure (S52) looks real; joint dependence tests were null.",
+    "nomination": "Population ordering carries information about US.",
+    "report": "Summary: Only one weak link, between Population and US, survived testing. The relationships I expected, such as Sales with Price, ShelveLoc and Advertising, did not appear in the survey, the screen or the joint tests. Most of the table looks like noise or independent columns, and no row-order structure was found."
+  },
+  "summary": "Summary: Only one weak link, between Population and US, survived testing. The relationships I expected, such as Sales with Price, ShelveLoc and Advertising, did not appear in the survey, the screen or the joint tests. Most of the table looks like noise or independent columns, and no row-order structure was found."
+}

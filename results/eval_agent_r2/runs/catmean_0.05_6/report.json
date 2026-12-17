@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5265e25ca1682c9c",
+    "explore_hash": "c04deef66dc078bf",
+    "heldout_hash": "ac66dea924c21a6a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952150.006
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible weak structure: logn is heavy-tailed (log-normal-like), g1/g2/g3 look Gaussian-ish (g2 has a larger scale), cat has 4 levels and int has 5 levels. I'd look for (1) dependence between columns, e.g. cat or int shifting the mean or variance of g1/g2/g3/logn, or correlations among the g columns, and (2) row-order structure such as drift or autocorrelation, if rows are ordered. I'll use few, targeted tests: sort_by cat/int against permute_column nulls, and identity against permute_rows for row-order effects, to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best result, g3 sorted against a permuted g3, has p of about 0.06, which is not close to the corrected threshold. The data look mostly like independent columns with no row-order structure. The only weak lead is a link between logn and g3 (and perhaps g2). I plan very few focused tests: sort_by logn keeping g3 and g2, and one test of g3 against logn, using permute_column nulls. If these don't clear the bar, I'll conclude there is no real structure.",
+    "focused": "The one focused test repeated the survey lead, a weak logn-g3 link, and it is not significant. I found no structure that survives correction, so I'm stopping here to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. The survey and the one focused test found only a weak, non-significant hint of a link between logn and g3. It did not pass the corrected threshold, so no candidates went to confirmation. The data are consistent with independent columns and no row-order structure. This does not prove that no structure exists. I ran few tests, and a weak effect could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the one focused test found only a weak, non-significant hint of a link between logn and g3. It did not pass the corrected threshold, so no candidates went to confirmation. The data are consistent with independent columns and no row-order structure. This does not prove that no structure exists. I ran few tests, and a weak effect could be missed."
+}

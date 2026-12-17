@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "06a4e4c8db2980ad",
+    "explore_hash": "3391fed3193880c1",
+    "heldout_hash": "1230210d9d8282fd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950022.634
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks log-normal/heavy-tailed (max about 26 vs mean about 1.6), g1 and g3 look roughly standard normal, g2 is wider with possible heavy tails, cat is a 4-level categorical with unequal frequencies, and int is a 5-level integer centred on 2. Row order is probably uninformative, so I expect little row-order structure. I would look for dependence between columns: g2 may depend on g1 or g3 (including nonlinear or variance coupling), logn may vary with cat or int, and g-columns may differ by cat group. I'll use permute_all and permute_column nulls, and sort_by or cluster on cat/int to expose group effects. I'll keep the number of tests small to hold the multiple-testing bar low.",
+    "survey": "The survey gives little reliable evidence. The p-values look inconsistent with the z and bits values: some have a negative z and still a tiny p, so I don't trust them. The most plausible weak lead is cat versus g3 (S19: z 3.8, 62 bits saved). Other weak leads are g2 versus int (S15) and logn versus g3 (S12). Nothing suggests row-order structure, since S1 saved negative bits. For the focused search I'll run a few targeted tests: cat against g3 and g2 using permute_column on cat, and g2 against int. These look for group-mean or variance differences by category. I'll keep the test count small to keep the multiple-testing bar low. The data may well be mostly noise.",
+    "focused": "No supported pattern found. Follow-up tests on cat versus g2/g3 and int versus g2 were not significant. The data looks like noise or independent columns.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data looks consistent with independent columns, though weak effects could still be missed. The survey leads, such as category against g3, did not hold up in the follow-up tests."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data looks consistent with independent columns, though weak effects could still be missed. The survey leads, such as category against g3, did not hold up in the follow-up tests."
+}

@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "184f57fd258edbc1",
+    "explore_hash": "f17da4e5279cda94",
+    "heldout_hash": "959c322f4ad19375",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943154.596
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['cat', 'g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat",
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 8.634399839090014e-05,
+      "explore_bits_saved": 58.358763671129054,
+      "heldout_p": 1.0,
+      "heldout_z": 0.1651683157071049,
+      "heldout_bits_saved": 3.935256224177465,
+      "heldout_threshold": 0.005,
+      "rationale": "Is g3 linked to cat or g1?"
+    },
+    {
+      "id": "F31",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.4423289831717245e-14,
+      "explore_bits_saved": 52.7250841346131,
+      "heldout_p": 0.08146896404776435,
+      "heldout_z": 1.7422256690467646,
+      "heldout_bits_saved": 9.135239537089547,
+      "heldout_threshold": 0.005,
+      "rationale": "g3 link to g1 alone"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: columns are likely mixed types: logn is a skewed (lognormal-like) positive variable, int is a 5-level ordinal, cat is 4-level categorical, and g1, g2, g3 are roughly Gaussian (g2 has heavier tails and may be a mix or depend on others). I will look for dependence between columns (e.g. g2 variance or mean depending on cat or int, correlations among g1/g2/g3, logn related to cat/int) using column-permutation nulls, and for row-order structure (drift or runs) using permute_rows. I expect row order to be mostly unstructured. I'll keep the number of tests small to preserve the significance threshold.",
+    "survey": "The only notable signal is S7: sorting by g3 and permuting g3 saves bits, so g3 has some relationship with other columns, since sorting by g3 makes the other columns compress better. S7 alone is not yet below the corrected threshold. The sorted-by-g3 test keeps all other columns, so I will test which column is linked to g3: sort by g3 keeping only one other column at a time (logn, g2, int, cat, g1 not yet tried for some). Earlier keep=['g3'] tests with sorting by logn/g2/g1 gave weak hints (p about 0.06 to 0.25), which are consistent with g3 being linked to logn and perhaps g2. Next I will run a few targeted tests, such as sort_by g3 keeping logn, g2, or int, with permute_column(g3), and maybe a nonlinear (variance) link between g3 and g2/logn. I expect no row-order structure.",
+    "focused": "g3 and g1 are linked (strong, F31); no link of g3 with cat, int, g2; weak hint with logn.",
+    "report": "Nothing was confirmed. In the exploration part, g3 and g1 looked linked, since sorting by g3 made g1 compress better than after shuffling g3. On the held-out part the effect did not reach significance, though it pointed the same way, so it stays a suggestive lead and not a finding. The data shows no confirmed link between g3 and cat, int or g2, and no confirmed row-order structure. The g3 and g1 link would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. In the exploration part, g3 and g1 looked linked, since sorting by g3 made g1 compress better than after shuffling g3. On the held-out part the effect did not reach significance, though it pointed the same way, so it stays a suggestive lead and not a finding. The data shows no confirmed link between g3 and cat, int or g2, and no confirmed row-order structure. The g3 and g1 link would need more data to settle."
+}

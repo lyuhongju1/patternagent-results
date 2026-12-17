@@ -1,0 +1,142 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797238557.892
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(smoothness_se ; concave_points_mean)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "smoothness_se"
+        ],
+        "y": "concave_points_mean"
+      },
+      "explore_p": 7.189066560308181e-07,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.1203870822969194,
+      "heldout_effect": 0.001004403405236734,
+      "threshold": 0.002,
+      "n_null": 4,
+      "rationale": "Check symmetry of the smoothness_se pairing.",
+      "description": null
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "rank(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.056689634005225e-05,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -9.48851754994982,
+      "heldout_effect": -0.0807264229066216,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "Robustness check of third screen hit.",
+      "description": null
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(radius_mean ; fractal_dimension_mean)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "radius_mean"
+        ],
+        "y": "fractal_dimension_mean"
+      },
+      "explore_p": 0.00010013547283191714,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.7119586091065724,
+      "heldout_effect": 0.013772000813161045,
+      "threshold": 0.002,
+      "n_null": 12,
+      "rationale": "Confirm radius_mean/fractal_dimension_mean cross-block link.",
+      "description": null
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(smoothness_se ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "smoothness_se"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 0.0001645122501420725,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.8691951304566183,
+      "heldout_effect": 0.01551850947356681,
+      "threshold": 0.002,
+      "n_null": 7,
+      "rationale": "Confirm smoothness_se/fractal_dimension_se cross-block link.",
+      "description": null
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(compactness_se ; concavity_worst)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "compactness_se"
+        ],
+        "y": "concavity_worst"
+      },
+      "explore_p": 0.00046352235495688,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.7715042888435687,
+      "heldout_effect": -0.017742918604706462,
+      "threshold": 0.002,
+      "n_null": 3,
+      "rationale": "Confirm compactness_se/concavity_worst cross-block link.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These are the strongest, most robust cross-block feature dependencies that survived both dcor and rank-based checks with large z scores and tiny p-values, and are non-textbook (cross mean/se/worst blocks), consistent with planted structure. Diagnosis and single-feature links were all null and are excluded.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Diagnosis (B/M) is strongly determined by tumor size and shape features (radius/perimeter/area, compactness/concavity/concave points), which are highly redundant among themselves and across mean/se/worst blocks; row order carries no structure. I will test column\u2194diagnosis links and feature redundancy, then nominate the most compact joint description.",
+    "survey": "Diagnosis is only weakly or not-at-all linked to any single feature individually, and any real signal lives in a joint (linear or interaction) combination of size/shape features, which pairwise screens miss. I will test joint prediction of diagnosis from small feature sets (linear/rank), group redundancy among size features, and whether the screen's top cross-block correlations are chance.",
+    "focused": "Diagnosis is scrambled and carries no signal. The planted structure is a network of robust cross-block feature correlations \u2014 notably smoothness_se\u2194concave_points_mean, symmetry_mean\u2194texture_se, radius_mean/perimeter_mean\u2194fractal_dimension_mean, and smoothness_se\u2194fractal_dimension_se \u2014 not any relationship with the diagnosis label. I will nominate the strongest, most robust of these pairwise dependencies.",
+    "nomination": "Nominated five robust cross-block feature dependencies for confirmation at threshold 0.002: smoothness_se\u2194concave_points_mean, symmetry_mean\u2194texture_se, radius_mean\u2194fractal_dimension_mean, smoothness_se\u2194fractal_dimension_se, compactness_se\u2194concavity_worst.",
+    "report": "The data shows no confirmed structure. The diagnosis label carries no detectable dependence on any feature, singly or jointly, and none of the apparent cross-block feature correlations (which looked robust in the exploration data) survived held-out confirmation \u2014 they were chance associations inflated by the large number of exploratory tests. No real relationships are supported by the evidence."
+  },
+  "summary": "The data shows no confirmed structure. The diagnosis label carries no detectable dependence on any feature, singly or jointly, and none of the apparent cross-block feature correlations (which looked robust in the exploration data) survived held-out confirmation \u2014 they were chance associations inflated by the large number of exploratory tests. No real relationships are supported by the evidence."
+}

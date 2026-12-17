@@ -1,0 +1,125 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "27c6c4dfea77da80",
+    "explore_hash": "042d937d4cb60532",
+    "heldout_hash": "a0424510253705e3",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797238541.778
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(area_worst, concave_points_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "area_worst",
+          "concave_points_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 23.611005435832254,
+      "heldout_effect": 0.7509517824163202,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint dependence of diagnosis on concavity + size, testing whether they add beyond either alone.",
+      "description": "Tumor diagnosis (benign vs malignant) depends jointly on the tumor's maximum size (area_worst) and its worst-seen concavity (concave_points_worst). These two measurements together carry essentially all the diagnostic signal present in the dataset: malignant tumors tend to be both larger and more concave, and adding any other measured feature (radius, perimeter, compactness, texture, smoothness in any of the mean/se/worst families) does not improve this description, because those features are highly redundant with the pair."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "linear(area_worst, concave_points_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "area_worst",
+          "concave_points_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 9.452977690742243e-131,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.927670462549736,
+      "heldout_effect": 0.7372516555041031,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Linear (canonical correlation) version of the joint test, to see if the relationship is essentially linear.",
+      "description": "The dependence of diagnosis on area_worst and concave_points_worst is essentially linear: a linear (canonical-correlation) combination of these two features separates benign from malignant tumors about as well as the fully non-parametric distance-correlation test, so the diagnostic signal can be summarized by a simple weighted combination of tumor size and concavity rather than any strongly nonlinear or interaction-driven relationship."
+    }
+  ],
+  "nomination_reason": "F7 is the most complete single description of diagnosis dependence (joint on area_worst + concave_points_worst), subsuming all individual and higher-order joint tests. F17 is its linear counterpart, showing the relationship is essentially linear. Nominating only two keeps the confirmation threshold at 0.005 and avoids diluting evidence across redundant chance tests.",
+  "confirmed": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(area_worst, concave_points_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "area_worst",
+          "concave_points_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 23.611005435832254,
+      "heldout_effect": 0.7509517824163202,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint dependence of diagnosis on concavity + size, testing whether they add beyond either alone.",
+      "description": "Tumor diagnosis (benign vs malignant) depends jointly on the tumor's maximum size (area_worst) and its worst-seen concavity (concave_points_worst). These two measurements together carry essentially all the diagnostic signal present in the dataset: malignant tumors tend to be both larger and more concave, and adding any other measured feature (radius, perimeter, compactness, texture, smoothness in any of the mean/se/worst families) does not improve this description, because those features are highly redundant with the pair."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "linear(area_worst, concave_points_worst ; diagnosis)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "area_worst",
+          "concave_points_worst"
+        ],
+        "y": "diagnosis"
+      },
+      "explore_p": 9.452977690742243e-131,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.927670462549736,
+      "heldout_effect": 0.7372516555041031,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Linear (canonical correlation) version of the joint test, to see if the relationship is essentially linear.",
+      "description": "The dependence of diagnosis on area_worst and concave_points_worst is essentially linear: a linear (canonical-correlation) combination of these two features separates benign from malignant tumors about as well as the fully non-parametric distance-correlation test, so the diagnostic signal can be summarized by a simple weighted combination of tumor size and concavity rather than any strongly nonlinear or interaction-driven relationship."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "Diagnosis depends strongly on a small set of highly redundant tumor-mass/shape features (mainly the 'worst' and 'mean' families of concavity, concave points, perimeter, area, radius), and this is best captured by a compact joint test rather than many overlapping pairwise tests; row order carries no structure.",
+    "survey": "The dominant, untested structure is the dependence of diagnosis on the features: diagnosis likely separates on the size (area/perimeter/radius) and concavity (concavity/concave_points/compactness) features, with the 'worst' family strongest and 'se' weakest. Focused search should measure diagnosis dependence directly (individual and joint) rather than the feature-feature collinearity that dominated the screen.",
+    "focused": "Diagnosis is jointly determined by tumor size (area_worst) and concavity (concave_points_worst): the two-feature dcor is the most complete description, and adding any further feature (radius/perimeter/area in any family, concavity/compactness, texture, smoothness) is redundant. The relationship is essentially linear/rank-based. Nominate the joint pair test (F7) and its linear counterpart (F17).",
+    "nomination": "Confirm that diagnosis depends jointly on area_worst and concave_points_worst (dcor), and that this dependence is essentially linear (canonical correlation), on the held-out data.",
+    "report": "The data show that diagnosis is jointly determined by tumor size (area_worst) and concavity (concave_points_worst), with the relationship essentially linear; these two features capture the diagnostic signal so completely that every other measurement is redundant with them. The remaining features are mutually collinear \u2014 size measures (radius/perimeter/area) and concavity measures (concavity/concave_points/compactness) collapse to single representatives within and across the mean/se/worst families \u2014 and add nothing beyond the confirmed pair. Row order carries no meaningful structure, and the weakest features (fractal dimension, texture, smoothness) are individually weak predictors."
+  },
+  "summary": "The data show that diagnosis is jointly determined by tumor size (area_worst) and concavity (concave_points_worst), with the relationship essentially linear; these two features capture the diagnostic signal so completely that every other measurement is redundant with them. The remaining features are mutually collinear \u2014 size measures (radius/perimeter/area) and concavity measures (concavity/concave_points/compactness) collapse to single representatives within and across the mean/se/worst families \u2014 and add nothing beyond the confirmed pair. Row order carries no meaningful structure, and the weakest features (fractal dimension, texture, smoothness) are individually weak predictors."
+}

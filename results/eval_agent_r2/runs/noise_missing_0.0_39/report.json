@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6dc3e46db36a6615",
+    "explore_hash": "bf79e3382b62b112",
+    "heldout_hash": "72ce9038837e6e2f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951227.068
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['int']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.739960615894702e-06,
+      "explore_bits_saved": 17.899384167374137,
+      "heldout_p": 1.0,
+      "heldout_z": -0.17112627472303768,
+      "heldout_bits_saved": -0.829582300059883,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=4,by=['g1'],keep=['int']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 4,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.8219238253778976e-05,
+      "explore_bits_saved": 18.335443480544654,
+      "heldout_p": 1.0,
+      "heldout_z": -0.12194641418303741,
+      "heldout_bits_saved": -0.6542612869657205,
+      "heldout_threshold": 0.005,
+      "rationale": "Check that the g1\u2192int link holds with different binning."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: logn is heavy-tailed positive (log-normal-like), g1, g2 and g3 are roughly Gaussian (g2 has wider tails), int is a 5-level ordinal, and cat has 4 levels. About 10% of values are missing in each column, probably at random. I would look for: (1) dependence between columns, such as correlations among g1, g2 and g3, or links from cat or int to the continuous columns (group-mean shifts); (2) row-order structure such as drift or runs, tested with permute_rows; (3) clusters of rows, tested with cluster; (4) missingness that depends on other columns. Most pairs are probably independent, so I'll run few, targeted tests to keep the multiple-testing bar low.",
+    "survey": "The one strong signal is a link between g1 and int: sorting by g1 makes int compress better than it does after shuffling g1 (S13). It is probably a monotone or threshold relation, with int levels shifting along g1. The other results are weak, and S3 and S10 are marginal. Focused search plan: (a) repeat the g1\u2192int link with different binning, for example sort_by g1 with keep=['int'] and bins set to 3 or 8, to check it is robust. (b) Check whether it is a pairwise g1\u2013int link, or whether g2 or cat also matter, with sort_by g1 and keep=['int','cat'] or keep=['int','g2']. (c) Run the reverse, sort_by int with keep=['g1'], to see whether it shows the same relation. I'll keep the number of tests small to keep the correction bar low.",
+    "focused": "The g1\u2192int link looks real. It held with different binning (F28) and matches S13. The reverse direction was not significant, so it may be a nonlinear or thresholded dependence of int on g1. I stopped searching further to keep the correction bar low.",
+    "report": "Nothing was confirmed. The only candidate was a link between g1 and int in the exploration part. It did not hold on the held-out part, so it is most likely chance. The data shows no reliable structure from the tests run: no dependence between columns, no row-order structure and no clear clusters. The columns look independent of each other. This does not rule out weak effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The only candidate was a link between g1 and int in the exploration part. It did not hold on the held-out part, so it is most likely chance. The data shows no reliable structure from the tests run: no dependence between columns, no row-order structure and no clear clusters. The columns look independent of each other. This does not rule out weak effects that these tests were too weak to detect."
+}

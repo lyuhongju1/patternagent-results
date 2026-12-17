@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "58bd25aeb01240de",
+    "explore_hash": "2b3db4101fe0bfa7",
+    "heldout_hash": "5ae10696e513e423",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955791.168
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect roughly 10% missing values per column, likely at random. logn looks lognormal and heavy-tailed, so a rank or log transform may matter. g1, g2 and g3 look Gaussian, and g2 has a wider spread. I expect possible correlations among g1, g2 and g3, or dependence of the g columns on cat or int. Row order is probably random, but I'll check for drift or blocks. Plan: test column links with permute_column and permute_columns, and test row-order structure with permute_rows. Use sort_by or cluster on cat/int to look for group-dependent structure. Keep the number of tests small because of the multiple-testing correction.",
+    "survey": "Nothing in the survey is convincing. The best result, S2, is sorting by logn against a shuffled logn with all other columns kept. It saves bits, but p is about 0.01, which doesn't clear a threshold corrected for 26 or more tests. The sort-by-logn tests that keep a single other column show little (S8 to S12), so any signal is probably not a simple pairwise link. It could be a heavy-tailed marginal effect of logn that the sort picks up, or it could be a link between logn and several columns at once. Row order (S1) is weak and probably random. The focused search should run a few targeted tests. First, test logn against all other columns together with permute_column on logn, sorting by logn and keeping everything. Second, try sorting by cat then logn. Third, check whether g1, g2 and g3 are linked to each other with permute_columns. I expect mostly null results, and I'll keep the number of tests small.",
+    "focused": "No result clears the corrected threshold. The logn sort result is the same as in the survey, with p about 0.01, and it is not significant after correction. The joint cat and logn test is null. I conclude the data is most likely noise with no real structure.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no structure that survived correction for the number of tests run. The strongest hint was a possible link between logn and the other columns when rows are sorted by logn. It was only borderline before correction, and it did not reach the corrected threshold, so no candidates went to confirmation. A joint test of cat and logn against the other columns also showed nothing. Row order, links among the g columns, and the cat and int columns all looked consistent with chance. This does not prove there is no structure. It only shows that this analysis found none that is reliable. The data looks like noise as far as these tests can tell."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no structure that survived correction for the number of tests run. The strongest hint was a possible link between logn and the other columns when rows are sorted by logn. It was only borderline before correction, and it did not reach the corrected threshold, so no candidates went to confirmation. A joint test of cat and logn against the other columns also showed nothing. Row order, links among the g columns, and the cat and int columns all looked consistent with chance. This does not prove there is no structure. It only shows that this analysis found none that is reliable. The data looks like noise as far as these tests can tell."
+}

@@ -1,0 +1,337 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d6dba653c7ac248",
+    "explore_hash": "b2988068da86874f",
+    "heldout_hash": "81dc3328cae12664",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797244799.339
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "sort_by(by=['tense'],keep=['angry']) | permute_column(col=angry)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "tense"
+                ],
+                "keep": [
+                  "angry"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "angry"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 174.54678607706117,
+      "heldout_effect": 1087.8008843769871,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "If tense and angry are duplicate columns, sorting rows by tense also sorts angry, so keeping angry should compress far better than copies where angry is shuffled.",
+      "description": "The columns \"tense\" and \"angry\" are the same underlying variable: once rows are ordered by one, the other is almost perfectly ordered too, so they are duplicates (identical values) rather than two independently measured feelings."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "sort_by(by=['education'],keep=['mother_education', 'father_education']) | permute_columns(cols=['mother_education', 'father_education'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "education"
+                ],
+                "keep": [
+                  "mother_education",
+                  "father_education"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "mother_education",
+              "father_education"
+            ]
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 158.03084711720058,
+      "heldout_effect": 975.7963313960631,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "If parental education columns are deterministic near-copies of own education, sorting by education puts them in order, beating copies where the parental pair is shuffled jointly.",
+      "description": "A respondent's own education and both parents' education are deterministic monotone copies of one another: ordering rows by own education likewise orders mother's and father's education, so the three columns carry the same information on their non-missing entries."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, education, male ; earn)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "male"
+        ],
+        "y": "earn"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.00846112340623,
+      "heldout_effect": 0.25065595340938496,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether earnings depend jointly on education, sex, and age, which pairwise tests can miss through interactions.",
+      "description": "Annual earnings depend jointly on education, sex, and age: they carry combined information about earnings that is stronger than any of them alone, consistent with a wage gradient shaped by schooling, gender, and a life-cycle component."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age, height, male ; weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "height",
+          "male"
+        ],
+        "y": "weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.979029958256593,
+      "heldout_effect": 0.41800464971637963,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether weight depends jointly on height, sex, and age, capturing body-size structure beyond pairwise links.",
+      "description": "Body weight depends jointly on height, sex, and age: these three traits together account for a large share of the structure in weight, consistent with expected stature, sex, and age differences in body size."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age, education, male ; exercise)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "male"
+        ],
+        "y": "exercise"
+      },
+      "explore_p": 3.3635819268865057e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 15.194166792950028,
+      "heldout_effect": 0.22692768146667153,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether exercise depends jointly on age, education, and sex.",
+      "description": "Reported exercise depends jointly on age, education, and sex: these demographic traits together predict exercise level better than any one alone, reflecting structured differences in physical activity across the groups."
+    }
+  ],
+  "nomination_reason": "These are the strongest, most complete, non-redundant structures: the two deterministic duplicate groups (tense/angry; education with parental education), and the three substantial joint dependencies (earnings on education+sex+age, weight on height+sex+age, exercise on age+education+sex). Fewer nominations keeps the confirmation threshold low for each.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "sort_by(by=['tense'],keep=['angry']) | permute_column(col=angry)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "tense"
+                ],
+                "keep": [
+                  "angry"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "angry"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 174.54678607706117,
+      "heldout_effect": 1087.8008843769871,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "If tense and angry are duplicate columns, sorting rows by tense also sorts angry, so keeping angry should compress far better than copies where angry is shuffled.",
+      "description": "The columns \"tense\" and \"angry\" are the same underlying variable: once rows are ordered by one, the other is almost perfectly ordered too, so they are duplicates (identical values) rather than two independently measured feelings."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "sort_by(by=['education'],keep=['mother_education', 'father_education']) | permute_columns(cols=['mother_education', 'father_education'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "education"
+                ],
+                "keep": [
+                  "mother_education",
+                  "father_education"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "mother_education",
+              "father_education"
+            ]
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 158.03084711720058,
+      "heldout_effect": 975.7963313960631,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "If parental education columns are deterministic near-copies of own education, sorting by education puts them in order, beating copies where the parental pair is shuffled jointly.",
+      "description": "A respondent's own education and both parents' education are deterministic monotone copies of one another: ordering rows by own education likewise orders mother's and father's education, so the three columns carry the same information on their non-missing entries."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, education, male ; earn)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "male"
+        ],
+        "y": "earn"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.00846112340623,
+      "heldout_effect": 0.25065595340938496,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether earnings depend jointly on education, sex, and age, which pairwise tests can miss through interactions.",
+      "description": "Annual earnings depend jointly on education, sex, and age: they carry combined information about earnings that is stronger than any of them alone, consistent with a wage gradient shaped by schooling, gender, and a life-cycle component."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age, height, male ; weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "height",
+          "male"
+        ],
+        "y": "weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.979029958256593,
+      "heldout_effect": 0.41800464971637963,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether weight depends jointly on height, sex, and age, capturing body-size structure beyond pairwise links.",
+      "description": "Body weight depends jointly on height, sex, and age: these three traits together account for a large share of the structure in weight, consistent with expected stature, sex, and age differences in body size."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age, education, male ; exercise)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "male"
+        ],
+        "y": "exercise"
+      },
+      "explore_p": 3.3635819268865057e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 15.194166792950028,
+      "heldout_effect": 0.22692768146667153,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Test whether exercise depends jointly on age, education, and sex.",
+      "description": "Reported exercise depends jointly on age, education, and sex: these demographic traits together predict exercise level better than any one alone, reflecting structured differences in physical activity across the groups."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "The table contains interrelated blocks: body size (height/weight/male), socioeconomic attainment (own and parental education, earnings), and health/stress behaviors, with earnings likely depending jointly on several demographic and education variables; row order is likely arbitrary.",
+    "survey": "The strongest structures are duplicated or deterministic pairs (tense/angry; education with parental education) and joint dependence of earn on education, sex, and age, and of weight on height, sex, and age; focused search should test these joint relationships and confirm the suspected duplicates.",
+    "focused": "Two deterministic duplicate pairs exist (tense=angry; the three education columns are perfect monotone copies); earnings depend jointly on education, sex, and age; weight depends jointly on height, sex, and age; and exercise depends jointly on age, education, and sex. These are the strongest, most complete structures to confirm.",
+    "nomination": "Confirmed on held-out data should be: the tense/angry duplicate, the education/parental-education duplicate group, and the joint dependencies of earnings on (education, sex, age), weight on (height, sex, age), and exercise on (age, education, sex).",
+    "report": "The data contains duplicated columns (tense and angry are the same variable; own education and both parents' education are deterministic monotone copies of one another), and three genuine joint relationships: earnings depend on education, sex, and age together; weight depends on height, sex, and age together; and exercise depends on age, education, and sex together. Beyond these, most apparent pairwise links (smoking, ethnicity, row order) are weak and were not selected as reliable structure."
+  },
+  "summary": "The data contains duplicated columns (tense and angry are the same variable; own education and both parents' education are deterministic monotone copies of one another), and three genuine joint relationships: earnings depend on education, sex, and age together; weight depends on height, sex, and age together; and exercise depends on age, education, and sex together. Beyond these, most apparent pairwise links (smoking, ethnicity, row order) are weak and were not selected as reliable structure."
+}

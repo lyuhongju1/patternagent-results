@@ -1,0 +1,265 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5f81f6a8f0ed8c4",
+    "explore_hash": "6aaa17e9cc32c621",
+    "heldout_hash": "7f9b8ca8ac9cc0ea",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239496.439
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.20515205146764,
+      "heldout_effect": 0.664751750416912,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint dependence including Functioning_Day gate.",
+      "description": "Bike rentals depend jointly, in a near-monotone way, on the hour of day, the temperature, and whether the service is functioning. This is the most complete and strongest structure found, consistent with a gate: when the service is not functioning rentals collapse to near-zero, and otherwise hour and temperature set the demand level."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.39036887079669,
+      "heldout_effect": 0.5297184455121889,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Best joint predictive combo: Hour, Temperature, Functioning_Day.",
+      "description": "Bike rentals depend jointly (allowing nonlinearity and interactions) on the hour of day, the temperature, and whether the service is functioning, confirming the same three-driver structure as a general dependence."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 2.6724078417012253e-81,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.955908681772675,
+      "heldout_effect": 0.17824823848978635,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether rentals collapse when the service is not functioning.",
+      "description": "Bike rentals depend on whether the service is functioning, the expected gate effect: rental counts drop sharply when the service is off."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 40.48514110512821,
+      "heldout_effect": 0.5446404138850677,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether rentals depend jointly on Hour and Temperature (weather interactions across day).",
+      "description": "Bike rentals depend jointly on the hour of day and the temperature, capturing the commuting-time and weather core of demand without the service-gate variable."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.558312813452319e-198,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 22.967293876183362,
+      "heldout_effect": 0.6040638274965295,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Linear canonical correlation of Hour and Temperature against rentals.",
+      "description": "Bike rentals show a strong linear relationship with the hour of day and temperature together, so a substantial part of demand is driven by these two continuous/time features even linearly."
+    }
+  ],
+  "nomination_reason": "F29/F21 capture the most complete structure (rentals depend jointly on Hour + Temperature + Functioning_Day, near-monotone and nonlinear). F6 isolates the Functioning_Day gate. F3/F14 capture the core Hour+Temperature predictive relationship. These five cover the real drivers without redundancy.",
+  "confirmed": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.20515205146764,
+      "heldout_effect": 0.664751750416912,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint dependence including Functioning_Day gate.",
+      "description": "Bike rentals depend jointly, in a near-monotone way, on the hour of day, the temperature, and whether the service is functioning. This is the most complete and strongest structure found, consistent with a gate: when the service is not functioning rentals collapse to near-zero, and otherwise hour and temperature set the demand level."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.39036887079669,
+      "heldout_effect": 0.5297184455121889,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Best joint predictive combo: Hour, Temperature, Functioning_Day.",
+      "description": "Bike rentals depend jointly (allowing nonlinearity and interactions) on the hour of day, the temperature, and whether the service is functioning, confirming the same three-driver structure as a general dependence."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 2.6724078417012253e-81,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.955908681772675,
+      "heldout_effect": 0.17824823848978635,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether rentals collapse when the service is not functioning.",
+      "description": "Bike rentals depend on whether the service is functioning, the expected gate effect: rental counts drop sharply when the service is off."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 40.48514110512821,
+      "heldout_effect": 0.5446404138850677,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether rentals depend jointly on Hour and Temperature (weather interactions across day).",
+      "description": "Bike rentals depend jointly on the hour of day and the temperature, capturing the commuting-time and weather core of demand without the service-gate variable."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.558312813452319e-198,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 22.967293876183362,
+      "heldout_effect": 0.6040638274965295,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Linear canonical correlation of Hour and Temperature against rentals.",
+      "description": "Bike rentals show a strong linear relationship with the hour of day and temperature together, so a substantial part of demand is driven by these two continuous/time features even linearly."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "This is a bike-rental demand table: Rented_Bike_Count is the outcome and the rest are drivers. I expect strong column-to-column structure (not meaningful row order), chiefly: a strong, nonlinear dependence of rentals on Hour (commuting peaks) and on weather/seasonal factors (Temperature, Solar_Radiation, Dew_point, Seasons), with Functioning_Day acting as a near-deterministic gate (rentals collapse when the service is off) and Holiday lowering demand. Likely interactions exist (e.g. Hour \u00d7 Holiday, Hour \u00d7 Functioning_Day, temperature effects that differ by season). I will look via compression tests that keep a target plus one or a few predictors and permute the target column (or groups of predictors), plus pairwise dependence statistics (dcor/linear), then joint dependence tests for interactions.",
+    "survey": "The strong results are real, not chance, and mostly reflect a time-ordered weather/demand series. Rented_Bike_Count is genuinely driven by Hour, Temperature, Dew_point, Solar_Radiation, Seasons and Functioning_Day. The weather columns (Temperature, Dew_point, Humidity, Solar_Radiation, Rainfall, Visibility, Snowfall) form a highly inter-correlated block, and Temperature/Dew_point/Seasons/Humidity/Snowfall track row order, indicating chronological (seasonal) time ordering \u2014 so row-order effects are a property of time, not a modeling problem. Pairwise dcor cannot see interactions, which are my main hypothesis: the effect of Hour on rentals should differ by Holiday and by Functioning_Day, and weather effects should differ across the day. Focused search should test joint dependence of Rented_Bike_Count on {Hour, Holiday}, {Hour, Functioning_Day}, {Hour, Temperature}, and {Seasons, Hour}, and the gate effect of Functioning_Day.",
+    "focused": "Rentals are driven by a small set of interacting drivers. The strongest and most complete structure is the joint dependence of Rented_Bike_Count on Hour, Temperature and Functioning_Day: the rank version is the largest signal seen (a near-monotone relationship), consistent with Functioning_Day acting as a gate that collapses rentals to zero and Hour/Temperature shaping the rest. Hour+Temperature alone is already strong (linear and rank), and weather extras (Solar_Radiation, Rainfall, Humidity, Dew_point, Seasons) mostly ride on Temperature rather than adding independent signal. Holiday has only a weak marginal effect. I will nominate the joint Hour+Temperature+(Functioning_Day) tests, the Hour+Temperature pair, and the Functioning_Day gate test.",
+    "nomination": "Confirming the joint dependence of rentals on Hour, Temperature and Functioning_Day (and the Functioning_Day gate alone, and the Hour+Temperature core).",
+    "report": "Bike-rental demand is driven by three things that act together: the hour of day, the temperature, and whether the service is functioning. When the service is off, rentals collapse; when it is on, the level is set by the time of day (commuting peaks) and the temperature, and this combined relationship is robust and near-monotone. The many weather and seasonal columns are largely riding on temperature rather than adding independent demand signal, and holiday has only a weak standalone effect."
+  },
+  "summary": "Bike-rental demand is driven by three things that act together: the hour of day, the temperature, and whether the service is functioning. When the service is off, rentals collapse; when it is on, the level is set by the time of day (commuting peaks) and the temperature, and this combined relationship is robust and near-monotone. The many weather and seasonal columns are largely riding on temperature rather than adding independent demand signal, and holiday has only a weak standalone effect."
+}

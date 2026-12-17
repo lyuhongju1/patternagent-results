@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4acc16420f195108",
+    "explore_hash": "b34595cc797852f7",
+    "heldout_hash": "724ad0b260f5b7f3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945233.159
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 to be continuous, possibly correlated with each other (g2 has a wide range, so it may be a scaled or mixed version of the others). logn is heavy-tailed and positive, so a log transform may matter. cat and int are low-cardinality and may relate to the continuous columns, with cat shifting means or int tied to cat. I will check for cross-column dependence (permute_all null) and for cat-conditional structure (sort_by or cluster on cat). I do not expect row-order structure, but I will check it with permute_rows. I will keep the number of tests small to keep the significance threshold low.",
+    "survey": "The only hints are that int is linked to g1 and to logn (sorting by int helps compress them). Both are weak, and none passes the correction for 26 tests. Row order shows nothing. A few targeted follow-ups: sort by int keeping both g1 and logn, with permute_column(int) as the null. Also check whether the int link to logn is a mean shift or a variance shift, and whether cat interacts with it. I will run only a handful of tests. The data may be mostly noise.",
+    "focused": "Weak evidence that int (and possibly cat jointly) is linked to logn and g1. The p-values are near 0.003, probably above the corrected threshold of about 0.00036. I will leave this to confirmation.",
+    "report": "Nothing was confirmed. The exploration part showed only weak hints that the integer column is related to g1 and logn, and possibly to the category column together with it. None of these passed the corrected threshold, so none went to confirmation. There was no sign of row-order structure. The data looks mostly like noise, and I cannot claim any real pattern."
+  },
+  "summary": "Nothing was confirmed. The exploration part showed only weak hints that the integer column is related to g1 and logn, and possibly to the category column together with it. None of these passed the corrected threshold, so none went to confirmation. There was no sign of row-order structure. The data looks mostly like noise, and I cannot claim any real pattern."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10e108ebcc602c04",
+    "explore_hash": "944cc34907f8cb10",
+    "heldout_hash": "825a68b6296f74d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942781.732
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect mostly independent noise columns, with possible dependence among the three Gaussian-like columns (g1, g2, g3), such as correlation or a nonlinear link. g2 has a heavy left tail, so it may depend on another column. The categorical column (cat) and the small integer column (int) may shift the means or variances of the numeric columns. logn is skewed and positive, so it may be related to scale in the other columns. I don't expect structure along row order, but I will check for drift or blocks. I'll test column links with permute_column and permute_columns nulls, and group-wise structure by sorting on cat or int or by clustering.",
+    "survey": "The only notable signal is S3: sorting by cat and permuting cat saves bits. It is the sole survey result below 0.01, but it was not tested against the corrected threshold. When sorting by cat and keeping only one other column, the savings are small (int, g1, logn, g2). So the link, if real, is probably spread across several columns, or it sits in the full-row layout. The candidates are cat relating to the mix of columns jointly, or a cat-dependent scale (variance) of g2, or a cat-dependent scale of logn. S22 (g2 with logn) is weak. I will do a few targeted tests: sort_by cat and keep all columns with permute_columns on cat; sort by cat keeping g2 and logn; and sort by g2 keeping logn. Row-order structure looks absent. I'll keep the number of tests small to protect the threshold.",
+    "focused": "The cat link seen in the survey did not strengthen. The full-row re-test gave the same result as before, which is not below the corrected threshold. Restricting to g2 and logn showed nothing. I found no solid pattern, and the data look mostly like independent columns.",
+    "report": "Nothing was confirmed. The only hint was a possible link between the category column and the other columns. It did not clear the corrected threshold, and my follow-up tests did not strengthen it. The data are consistent with independent columns and no structure along row order. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The only hint was a possible link between the category column and the other columns. It did not clear the corrected threshold, and my follow-up tests did not strengthen it. The data are consistent with independent columns and no structure along row order. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

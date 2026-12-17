@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d13747af06f824fe",
+    "explore_hash": "1872e6c85a674c62",
+    "heldout_hash": "82d9999197fdea24",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958569.577
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: a 4-level categorical (cat), three continuous Gaussian-like columns (g1, g2, g3), a small integer (int, 0-4) and a heavy-tailed positive column (logn, likely log-normal). g2 has a long negative tail and may be heavy-tailed or contain outliers. I expect most columns to be independent noise, with a few possible links. The candidates are cat against the continuous columns (group-wise shifts in mean or scale), correlations among g1, g2 and g3, and int or logn depending on cat. Row order may carry drift or autocorrelation, so I will also test permute_rows. I will look for cat-conditioned structure first, using sort_by or cluster with permute_columns nulls. Then I will look for pairwise numeric links, and keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The best result is S23, a 2-cluster split on cat, g2 and logn that carries information about g1, int and g3. Its p is 0.008, which is not enough at this number of tests. S19 (g2 against g3) is weaker, with p of 0.017. Row order shows no structure. For the focused search I will run a few targeted tests. First, whether g2 links to g3, using sort_by g2 keeping g3 with permute_column on g2. Second, whether the S23 cluster signal is driven by g2, which has outliers and a heavy negative tail, or by logn or cat. For that I will cluster on subsets of cat, g2 and logn and keep one of g1, g3 or int. I expect the most likely real effect to be a link between g2 (possibly its tail) and g3 or g1. I will keep the number of tests small.",
+    "focused": "The S23 signal did not hold up when I narrowed it. Clustering on g2 and logn alone gave nothing, and clustering on cat and g2 alone gave only a weak, non-significant result. This is consistent with noise. I found no evidence of real structure, and I will stop here to keep the multiple-testing threshold from rising.",
+    "report": "No pattern was confirmed. The survey's best result, a two-group split on category, g2 and logn that carried information about the other columns, did not pass the multiple-testing threshold. It also weakened when I narrowed it to fewer columns. Row order showed no structure. I found no reliable links between the categorical, integer, heavy-tailed and Gaussian-like columns. The data looks consistent with independent columns. This does not rule out small effects that this number of rows and tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey's best result, a two-group split on category, g2 and logn that carried information about the other columns, did not pass the multiple-testing threshold. It also weakened when I narrowed it to fewer columns. Row order showed no structure. I found no reliable links between the categorical, integer, heavy-tailed and Gaussian-like columns. The data looks consistent with independent columns. This does not rule out small effects that this number of rows and tests could not detect."
+}

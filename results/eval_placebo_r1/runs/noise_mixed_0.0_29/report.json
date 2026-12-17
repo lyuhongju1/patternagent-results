@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c04d9635667cf950",
+    "explore_hash": "e5958df67576d406",
+    "heldout_hash": "96e3bc2727b29be4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946794.102
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed table with an ordinal column (int, 0-4), a categorical (cat, 4 levels), three Gaussian-like columns (g1, g2, g3) and a skewed positive column (logn, log-normal-like). I expect possible dependence between columns, such as g2 depending on g1 or g3, or on cat or int. Group means or variances could differ by cat or int, and logn could be related to the others. Row order is probably arbitrary, so I expect no row-order structure, but I'll check it. In the survey I'll look at column-link tests using permute_all and permute_column, and sorting or clustering by cat and int. In the focused search I'll test specific pairs and group effects, and keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while the bits saved are negative or the z is near zero, so the p-values look unreliable. The positive z values are modest. The best candidates are cat vs g1 (z 3.8, bits 21), int vs g1 (z 2.9), g3 vs logn (z 2.5), and g2 vs logn (z 5.2, but p 0.19). Row order shows nothing (identity with permute_rows saves negative bits). My working hypothesis is that the columns are mostly independent noise, with at most a weak link of g1 to cat or int, and of logn to g2 or g3. In the focused search I'll run a few targeted tests: g1 by cat, g2 by logn, and g3 by logn, each with permute_column or permute_columns. I'll keep the number of tests small.",
+    "focused": "No supported structure. The g2\u2013logn and cat\u2013g1 candidates did not replicate on re-test. The data looks like independent columns.",
+    "report": "No pattern was confirmed. The tests found no reliable link between columns and no structure in row order. The few hints in the survey, such as g1 by category and g2 with logn, did not hold up when re-tested. The data is consistent with independent columns. Small effects cannot be ruled out, because only a limited number of tests were run."
+  },
+  "summary": "No pattern was confirmed. The tests found no reliable link between columns and no structure in row order. The few hints in the survey, such as g1 by category and g2 with logn, did not hold up when re-tested. The data is consistent with independent columns. Small effects cannot be ruled out, because only a limited number of tests were run."
+}

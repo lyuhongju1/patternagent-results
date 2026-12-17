@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "13df71a9983d3319",
+    "explore_hash": "2dd1bebcdafbbdbd",
+    "heldout_hash": "c63123e336dab63e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948755.763
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S8",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.2697370616610863e-05,
+      "explore_bits_saved": 26.65392599389179,
+      "heldout_p": 0.5230769230769231,
+      "heldout_z": 0.6592136947893975,
+      "heldout_bits_saved": 3.6133774308732427,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 are roughly Gaussian-like numeric columns, possibly with correlated pairs or heavy tails (g2 has a long negative tail, so it may be a nonlinear or noisy function of another column). logn is positive and skewed (log-normal-like) and may depend on other columns. int (5 levels) and cat (4 levels) may be linked to the numeric columns, for example through different means or variances per group. Row order is probably arbitrary, so I expect little structure along it. I will look for column-to-column links (correlations, group-dependent means or spread, clusters) using permute_columns and permute_column nulls. I will check row-order structure with permute_rows only after the survey suggests it.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to tiny or negative bits saved and z-scores near zero, so they look like artifacts of the null's compression noise. The largest z-scores (S20, S19, S15) have modest bits saved, and S20 has a high p. Weak hints: logn sorted and kept with cat (S19), and g2 sorted and kept with int (S20), but these are not confirmed. The focused search should test a few targeted hypotheses and keep the test count small. (1) Group-dependent location or spread: sort by cat or int and keep the numeric columns, with permute_columns on cat or int. (2) Links between the numeric columns, such as g2 with g1, g3 or logn, using permute_columns. (3) A cluster-based test with a fully independent null (permute_all). Row-order structure looks absent, since S1 saved negative bits. The most likely truth is mostly independent columns with at most a weak link.",
+    "focused": "No structure found. The targeted tests of group-dependent numeric columns (cat, int) and of g1 against the other numeric columns all gave non-significant results. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The one candidate, a link between g3 and g1, did not hold on the held-out part. The tests in this run found no evidence of links between columns, group differences by the categorical or integer columns, or structure along the row order. The data is consistent with independent columns. This does not rule out weak effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between g3 and g1, did not hold on the held-out part. The tests in this run found no evidence of links between columns, group differences by the categorical or integer columns, or structure along the row order. The data is consistent with independent columns. This does not rule out weak effects that these tests were too weak to detect."
+}

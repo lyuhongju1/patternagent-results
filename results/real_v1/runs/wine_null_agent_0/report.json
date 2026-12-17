@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d520321f2ece7a06",
+    "explore_hash": "59e6e840b24ff8ec",
+    "heldout_hash": "74d6d0a4a09c5ec9",
+    "n_explore": 1119,
+    "n_heldout": 480,
+    "created": 1797051693.451
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(citric_acid, free_sulfur_dioxide ; total_sulfur_dioxide)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "citric_acid",
+          "free_sulfur_dioxide"
+        ],
+        "y": "total_sulfur_dioxide"
+      },
+      "explore_p": 8.135598782640163e-13,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.2370332375467618,
+      "heldout_effect": -0.0037572088512429352,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "two-column joint",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F2 is the most complete and strongest test: total SO2 depends jointly on citric acid and free SO2. It covers D37 and D58. One nomination keeps the threshold as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect red-wine-like data: strong pairwise chemistry links (fixed acidity-density-pH-citric acid, free-total SO2, alcohol-density), quality driven by alcohol, volatile acidity, sulphates, possibly jointly. Probably no row-order structure. Test joint dependence with multi-column dcor and check row order.",
+    "survey": "Only two screen leads look real: citric_acid-total_sulfur_dioxide (strong) and free-total SO2 (moderate). The data does not show the usual wine links (fixed_acidity-density, pH, alcohol-quality), so the table may be altered or partly shuffled. The compression survey is mostly null; the residual_sugar sort leads (S45) are weak and probably chance. Focused search: (1) joint dcor of total_sulfur_dioxide on citric_acid, free_sulfur_dioxide and volatile_acidity; (2) joint dependence of quality, density and pH on 2-3 columns, which pairwise tests would miss; (3) joint tests of sulphates, citric_acid and alcohol; (4) a check of whether the citric_acid-total SO2 link is non-monotonic using dcor against rank. I'll nominate only the most complete tests that hold up.",
+    "focused": "Total SO2 depends jointly on citric acid and free SO2 (strongest: F2); the citric-acid link is monotonic (F6). Joint tests for quality, density and pH show nothing. Nominate F2, and possibly F6 or D37.",
+    "nomination": "Total SO2 depends on citric acid and free SO2.",
+    "report": "Nothing was confirmed. The one nominated lead, total sulfur dioxide depending jointly on citric acid and free sulfur dioxide, was very strong in the exploration part. On held-out data it came close but missed the threshold, so it stays a suggestive, unconfirmed lead. The other leads were weak or null: the compression survey, the joint tests for quality, density and pH, and the row-order checks. The data gives no firm evidence of structure."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, total sulfur dioxide depending jointly on citric acid and free sulfur dioxide, was very strong in the exploration part. On held-out data it came close but missed the threshold, so it stays a suggestive, unconfirmed lead. The other leads were weak or null: the compression survey, the joint tests for quality, density and pH, and the row-order checks. The data gives no firm evidence of structure."
+}

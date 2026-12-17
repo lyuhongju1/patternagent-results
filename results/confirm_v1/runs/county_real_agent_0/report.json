@@ -1,0 +1,283 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1c2248890b6e3617",
+    "explore_hash": "e3beceecac640ac5",
+    "heldout_hash": "f3b4870498d13546",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127983.163
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 33.1535190609657,
+      "heldout_effect": 1788.2282322771243,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, consistent with counties being listed grouped by state."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(per_capita_income, poverty, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "per_capita_income",
+          "poverty",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 64.17758921292898,
+      "heldout_effect": 0.7269872773772141,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of household income",
+      "description": "Median household income is strongly tied jointly to per capita income, poverty and unemployment. Wealthier counties with less poverty and less unemployment have higher household incomes."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, per_capita_income, poverty ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "per_capita_income",
+          "poverty"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.20493046828127,
+      "heldout_effect": 0.4735585101108896,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of unemployment on poverty and incomes",
+      "description": "Unemployment depends jointly on household income, per capita income and poverty. Poorer counties tend to have higher unemployment."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(metro, multi_unit, pop2010 ; homeownership)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "metro",
+          "multi_unit",
+          "pop2010"
+        ],
+        "y": "homeownership"
+      },
+      "explore_p": 8.859107781076086e-181,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.270883637276132,
+      "heldout_effect": 0.34231405806045445,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of homeownership",
+      "description": "Homeownership depends jointly on metro status, share of multi-unit housing and population size. Urban, denser counties with more multi-unit housing have lower homeownership."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(pop2000, pop2010, pop2017 ; pop_change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pop2000",
+          "pop2010",
+          "pop2017"
+        ],
+        "y": "pop_change"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 19.47712390843335,
+      "heldout_effect": 0.27703091472564817,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "pop_change derived from populations",
+      "description": "Population change is related to the three population-count columns taken together. The relationship is moderate, not an exact derivation."
+    }
+  ],
+  "nomination_reason": "Complete joint tests plus row-order structure; these are the most informative and the strongest.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 33.1535190609657,
+      "heldout_effect": 1788.2282322771243,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, consistent with counties being listed grouped by state."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(per_capita_income, poverty, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "per_capita_income",
+          "poverty",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 64.17758921292898,
+      "heldout_effect": 0.7269872773772141,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of household income",
+      "description": "Median household income is strongly tied jointly to per capita income, poverty and unemployment. Wealthier counties with less poverty and less unemployment have higher household incomes."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, per_capita_income, poverty ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "per_capita_income",
+          "poverty"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.20493046828127,
+      "heldout_effect": 0.4735585101108896,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of unemployment on poverty and incomes",
+      "description": "Unemployment depends jointly on household income, per capita income and poverty. Poorer counties tend to have higher unemployment."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(metro, multi_unit, pop2010 ; homeownership)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "metro",
+          "multi_unit",
+          "pop2010"
+        ],
+        "y": "homeownership"
+      },
+      "explore_p": 8.859107781076086e-181,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.270883637276132,
+      "heldout_effect": 0.34231405806045445,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of homeownership",
+      "description": "Homeownership depends jointly on metro status, share of multi-unit housing and population size. Urban, denser counties with more multi-unit housing have lower homeownership."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(pop2000, pop2010, pop2017 ; pop_change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pop2000",
+          "pop2010",
+          "pop2017"
+        ],
+        "y": "pop_change"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 19.47712390843335,
+      "heldout_effect": 0.27703091472564817,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "pop_change derived from populations",
+      "description": "Population change is related to the three population-count columns taken together. The relationship is moderate, not an exact derivation."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong links between poverty, income and unemployment. Expect population columns to be near-collinear, with pop_change derived from them. Expect metro to relate to multi_unit, homeownership and population. Expect state to drive smoking_ban and regional economic levels, and rows to be ordered by state. Plan: use joint dependence tests with 2-3 columns and state-based compression tests, and nominate a few complete tests.",
+    "survey": "Real structure (strong): row order grouped by state (S1, D1). The three population columns are near-duplicates, which is trivial. Poverty, median_hh_income and per_capita_income are tightly linked. Poverty is also linked to unemployment and education. Homeownership relates to multi_unit, and multi_unit and metro relate to population. State relates to unemployment and income. Many sort_by/permute_column survey hits are probably driven by these same pairs or by the state ordering, so they add little. Pairwise tests miss joint effects. Focused tests: (1) unemployment_rate on poverty + median_hh_income + state-like row position; (2) homeownership on multi_unit + metro (+ pop2010); (3) pop_change on pop2010 + pop2017 and on pop2000 + pop2010, to check whether it is derived; (4) median_hh_income on poverty + per_capita_income, to look for a joint or interaction effect; (5) smoking_ban against state and row position; (6) a state-sorted compression test with permute_rows, to see whether row-order structure is only state grouping. Nominate a few complete tests, such as the row-order test and the joint dependence tests, not the redundant pairs.",
+    "focused": "The joint tests all show strong dependence. Household income depends on per capita income, poverty and unemployment together. Unemployment depends on poverty and the incomes. Homeownership depends on metro, multi_unit and population. pop_change depends on the population columns. Row-order grouping by state is also strong. I would nominate the row-order test (S1), F4, F1, F2 and F3, plus possibly D1 for the state/row link.",
+    "nomination": "Row order is grouped by state. Household income, unemployment, homeownership and pop_change each depend jointly on other columns.",
+    "report": "Five findings were confirmed on held-out data. Rows are grouped by state. Income, poverty and unemployment form a tightly linked economic cluster. Homeownership is tied to urban, housing-density and size measures. Population change relates moderately to population levels. The tests show dependence but not its direction or cause. State effects on smoking bans and the education variable were not examined in confirmation."
+  },
+  "summary": "Five findings were confirmed on held-out data. Rows are grouped by state. Income, poverty and unemployment form a tightly linked economic cluster. Homeownership is tied to urban, housing-density and size measures. Population change relates moderately to population levels. The tests show dependence but not its direction or cause. State effects on smoking bans and the education variable were not examined in confirmation."
+}

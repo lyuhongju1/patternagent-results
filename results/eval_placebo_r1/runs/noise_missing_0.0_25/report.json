@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6eed44b1f272279a",
+    "explore_hash": "7fbbf43bf9ad4d81",
+    "heldout_hash": "ecfe2ff33a57597f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947249.24
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns with about 10% missing in each: three Gaussian-like numerics (g1, g2, g3), a categorical (cat, 4 levels), a small integer (int, 0-4) and a skewed positive column (logn, probably lognormal). g2 has a heavy left tail. I expect the rows to be in no particular order, so row-order structure is unlikely. Links between columns are the likely signal: correlations among g1, g2 and g3, dependence of the numerics on cat or int, and possibly a link between logn and the others. I would test column links with permute_column and permute_columns nulls, and cluster or sort_by on cat or int to look for group structure. I would test row-order structure with permute_rows only sparingly, to keep the multiple-testing bar low.",
+    "survey": "Rows are unordered. Candidate column links to test: g2 with g3 (heavy left tail in g2 may drive it), int with logn, g1 with logn, and cat with g3. Run a few targeted sort_by tests with permute_column nulls, and keep the test count low.",
+    "focused": "No supported structure found. The g2\u2013g3 and int\u2013logn links did not hold up in targeted tests, so the data look like independent columns with unordered rows.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no column link or row-order structure that beat the shuffles at the corrected threshold, and no candidates reached confirmation. The data are consistent with independent columns in no particular row order. This does not rule out weak effects that these few tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no column link or row-order structure that beat the shuffles at the corrected threshold, and no candidates reached confirmation. The data are consistent with independent columns in no particular row order. This does not rule out weak effects that these few tests could not detect."
+}

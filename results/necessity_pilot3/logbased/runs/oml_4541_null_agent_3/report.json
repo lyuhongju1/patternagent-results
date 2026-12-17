@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797396828.759
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code is weakly but reliably linked to whether the patient is on rosiglitazone. Certain diagnoses go with that drug more often than chance. The link is modest."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits differs by pioglitazone status. Patients on the drug have a different emergency-visit profile than those who are not. The link is modest."
+    },
+    {
+      "id": "D138",
+      "origin": "screen",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 9.399409185402376e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Age group is weakly linked to the secondary diagnosis code. Some conditions are more common in particular age bands."
+    }
+  ],
+  "nomination_reason": "Only results that could clear the 0.01/997 threshold; focused tests were null.",
+  "confirmed": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code is weakly but reliably linked to whether the patient is on rosiglitazone. Certain diagnoses go with that drug more often than chance. The link is modest."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits differs by pioglitazone status. Patients on the drug have a different emergency-visit profile than those who are not. The link is modest."
+    },
+    {
+      "id": "D138",
+      "origin": "screen",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 9.399409185402376e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Age group is weakly linked to the secondary diagnosis code. Some conditions are more common in particular age bands."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect readmitted linked to prior inpatient/emergency visits; time_in_hospital linked to medications/labs/procedures; age linked to payer_code; change/diabetesMed determined by medication columns; diag codes related. No row-order structure expected.",
+    "survey": "Survey is mostly null (only age sort nominal, p~0.02). Screen top hits (diag_2~rosiglitazone, number_emergency~pioglitazone, age~diag_2) are high-cardinality or sparse-column artifacts; dcor is biased with many categories. The joint-triple profile is dominated by high-cardinality columns (medical_specialty, diag_*, payer_code), which inflates dcor, so likely artifacts. Focused search: few tests, e.g. age sort structure, joint dcor of readmitted on number_inpatient+number_emergency+number_outpatient, time_in_hospital on num_medications+num_lab_procedures, row-position vs gender, and be skeptical of anything not clearly strong.",
+    "focused": "Joint tests found nothing; the data look largely like independent columns. No finding to nominate beyond possibly nothing.",
+    "nomination": "Weak pairwise links: diag_2 with rosiglitazone, number_emergency with pioglitazone, age with diag_2.",
+    "report": "The data show only a few weak pairwise links: secondary diagnosis with rosiglitazone use, prior emergency visits with pioglitazone use, and age with secondary diagnosis. Everything else looked like noise. That includes row order, clustering, and the joint tests of readmission, length of stay and the \"change\" flag. The expected clinical relationships were not detected. Some of the three links involve sparse or many-valued columns, so they should be read cautiously."
+  },
+  "summary": "The data show only a few weak pairwise links: secondary diagnosis with rosiglitazone use, prior emergency visits with pioglitazone use, and age with secondary diagnosis. Everything else looked like noise. That includes row order, clustering, and the joint tests of readmission, length of stay and the \"change\" flag. The expected clinical relationships were not detected. Some of the three links involve sparse or many-valued columns, so they should be read cautiously."
+}

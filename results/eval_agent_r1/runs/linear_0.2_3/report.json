@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3397bb21d46876a6",
+    "explore_hash": "71aad2d499090caf",
+    "heldout_hash": "eb1bb0453ddc01d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942901.906
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three float columns (g1, g2, g3), a categorical column (cat), a small integer column (int), and a log-normal-like column (logn). I expect g1 and g3 to be roughly Gaussian. g2 has a wider range, so it may depend on g1 or g3, for example through a nonlinear or product relationship, or through cat. I'll look for column-to-column links: cat or int against the floats, and logn against g1/g3 (e.g. via sorting by cat). I expect the row order to carry no structure, because the rows look like independent draws. Tests with permute_rows should therefore find little. Tests that use column-wise shuffles (permute_all, permute_column) are the ones to run. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey is weak overall. Only S8 (g1 sorted, g3 kept) is nominally significant, with p of about 0.002. That is above the bar of 0.01 divided by the number of tests, so it would not pass the correction. The row order carries no structure (S1 is null). The weak hints all involve g1 and g3, and g2 appears in several of them. The clusters on g1, cat and logn that carry g3, int and g2 also show some signal (S25, S26). A possible explanation is a dependence between g1 and g3, or a link from g1/g3 to g2 that is nonlinear or depends on cat, which a rank-based sort would capture only partly. Focused search: run a few targeted tests. First, sort_by g1 with keep g3 and with keep g2, against permute_columns. Second, sort_by cat then g1 (bins) keeping g2 and g3, to look for interactions within categories. Third, a cluster on g1, g3 and g2 against permute_all. Keep the number of tests small. Expect little or nothing; the data may be mostly independent noise.",
+    "focused": "No result clears the corrected bar. A weak g1\u2013g3 link (F27, p about 0.02) is consistent with the survey hint S8 but is not significant after correction. The cat-conditional test found nothing. The data is most likely independent noise or has only very weak structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance bar, so no candidates went to confirmation. The row order showed no structure. A faint link between g1 and g3 appeared in a few tests but was not strong enough to survive correction for the number of tests run. The data is consistent with mostly independent columns. This does not rule out a small real effect that the tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance bar, so no candidates went to confirmation. The row order showed no structure. A faint link between g1 and g3 appeared in a few tests but was not strong enough to survive correction for the number of tests run. The data is consistent with mostly independent columns. This does not rule out a small real effect that the tests were too weak to detect."
+}

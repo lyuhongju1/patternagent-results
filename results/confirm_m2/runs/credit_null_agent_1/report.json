@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2d401e93ed4c25d1",
+    "explore_hash": "af4aaa73bf0b63e6",
+    "heldout_hash": "49db6b040df6530f",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797241185.58
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(Age, Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Age",
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 1.9858038710763223e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.12789340235814078,
+      "heldout_effect": 0.0068249488699309024,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "See whether Age adds to Region's effect on Rating.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.7826242494717985,
+      "heldout_effect": -0.0688013130790831,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Check Student~Balance lead directly.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F7 (dcor: Age+Region jointly determine Rating) is the single strongest and most complete structure found, robust across dcor/linear/rank. F5 (Student\u2192Balance) is the only other lead with a positive z; nominating just these two keeps the confirmation bar at 0.005 while not chasing the many null results.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This looks like the classic \"Credit\" dataset. I expect several strong, largely redundant numeric relationships: Limit and Rating are near-duplicates of each other (both credit-worthiness measures), Income correlates with Limit and Rating, and Balance (debt carried) depends mainly on Income/Limit/Rating, with Student, Age, and possibly Married/Region/Rating playing smaller roles. Categorical columns (Own, Student, Married, Region) are mostly weak predictors except Student. I plan to: (1) run the fixed pairwise survey and screen already scheduled, focusing on the near-collinearity of Limit/Rating and the dependence of Balance on the other columns; (2) use focused dependence tests (dcor/linear/rank) with Balance as the response against combinations of Income, Limit, Rating, Cards, Age, Student to find a compact joint description; (3) check row order only if no clear within-row signal emerges.",
+    "survey": "The strongest signal in both batteries is Rating depending on Region (screen z=3.04), with a cluster of secondary Region associations (Own, Student, Married all mildly tied to Region) that hints at one shared regional/geographic factor driving several categorical columns together. Rating also shows moderate ties to Age and Own. On the Balance (debt) side, the only real lead is Student~Balance; the classic Credit-dataset links (Income~Limit~Rating collinearity, Income~Balance) are conspicuously absent, so this split likely has different underlying structure. The survey is largely uninformative because its sort_by transforms bin continuous keys and cannot see joint or categorical-mixture structure, and neither battery tests joint/nonlinear dependence. Focused search should test: (1) Rating against Region alone and together with Age/Own to see whether one column captures the whole effect; (2) whether a single latent factor spans Region/Own/Student/Married/Rating; (3) Balance against Student and against Student combined with Income/Region; (4) explicit Limit~Rating and Income~Limit~Rating dependence to rule out the expected collinearity.",
+    "focused": "The focused search found one clear, robust structure and ruled out the classic Credit relationships. Rating depends strongly and jointly on Age and Region (dcor z=5.49, p\u22482e-8), confirmed by both linear (z=2.79) and rank (z=3.07) statistics; adding Own or Student does not improve it materially. The expected Income\u2013Limit\u2013Rating collinearity and every dependence on Balance are absent (all z near 0 or negative): Limit and Rating are essentially unrelated to Income and to each other, and Balance is not explained by Income, Limit, Rating, Age, or Region. The only weak Balance lead is Student (dcor z=2.11), which does not survive a rank transform, so it is likely small or non-monotone. Primary nomination candidate: the joint Age+Region \u2192 Rating dependence, as the single most complete and strongest structure.",
+    "nomination": "Nominating the joint Age+Region\u2192Rating dependence (F7) as the primary structure, and Student\u2192Balance (F5) as a secondary lead; both will be re-run unchanged on the held-out part at 0.005.",
+    "report": "No structure survived confirmation on the held-out part of the data. The exploration part showed a tempting joint dependence of Rating on Age and Region together, and a weak Student\u2013Balance association, but neither held up on fresh data, so both are best attributed to chance from the wide search. The classic Credit-dataset relationships were entirely absent: Income, Limit, and Rating are essentially unrelated to each other, and Balance is not explained by Income, Limit, Rating, Age, or Region. This dataset split appears to be largely unstructured apart from noise and a small set of weak, coincidental categorical associations."
+  },
+  "summary": "No structure survived confirmation on the held-out part of the data. The exploration part showed a tempting joint dependence of Rating on Age and Region together, and a weak Student\u2013Balance association, but neither held up on fresh data, so both are best attributed to chance from the wide search. The classic Credit-dataset relationships were entirely absent: Income, Limit, and Rating are essentially unrelated to each other, and Balance is not explained by Income, Limit, Rating, Age, or Region. This dataset split appears to be largely unstructured apart from noise and a small set of weak, coincidental categorical associations."
+}

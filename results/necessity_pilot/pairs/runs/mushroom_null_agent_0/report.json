@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797303790.999
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.0151932260212905e-14,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2525617364022736.5,
+      "heldout_effect": -0.01752499093081961,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "rank version of top lead",
+      "description": null
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Rank test of gill_attachment vs ring_number is very strong; spore_print_color sort is the best compression lead. Few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Mushroom-like data: class is strongly determined by odor, plus spore_print_color, gill_size, ring_type and bruises. Paired stalk columns (surface and colour above/below ring) are redundant. Stalk_root missingness may depend on other columns. Little row-order structure expected. I will check joint dependence of class on several columns.",
+    "survey": "Columns look nearly independent marginally; most survey/screen hits are chance. Weak leads: spore_print_color (S21), gill_attachment-ring_number (D144), bruises-gill_color (D105). Hidden structure likely joint: class (or another column) depending on 2-3 columns jointly (XOR-like), invisible pairwise. Focused search: dcor of class on triples/pairs (odor, spore_print_color, gill_size, bruises, ring_type, population, habitat, stalk_shape), and of gill_attachment on ring_number plus others; check stalk_root missingness.",
+    "focused": "Strongest lead: gill_attachment vs ring_number (rank-based test very strong, z about 7.5). Weaker: spore_print_color sort, bruises-gill_color. No joint class dependence found.",
+    "nomination": "Nominated F8 and S21.",
+    "report": "Nothing was confirmed. The two nominated leads were a link between gill attachment and ring number, and a pattern in spore print color. Both were suggestive on held-out data but narrowly missed the corrected threshold, so they are not established. The columns looked close to independent, with no confirmed joint dependence of class on other columns and no row-order structure. The data does not show reliable structure, and the two leads would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads were a link between gill attachment and ring number, and a pattern in spore print color. Both were suggestive on held-out data but narrowly missed the corrected threshold, so they are not established. The columns looked close to independent, with no confirmed joint dependence of class on other columns and no row-order structure. The data does not show reliable structure, and the two leads would need more data to settle."
+}

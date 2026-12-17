@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3037991ca1db256e",
+    "explore_hash": "83d7dd89be30eac4",
+    "heldout_hash": "6d5929bf8b580a47",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947037.006
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table with about 10% missing per column. logn is a right-skewed lognormal-like column; int is an ordinal with 5 levels; cat has 4 levels; g1, g2, g3 look roughly Gaussian, with g2 heavier-tailed. I'd look for dependence between columns, for example g1/g2/g3 correlations, cat or int shifting the means or variance of the continuous columns, and logn linked to int or cat. I'd also check row-order structure, such as drift or blocks, by sorting and by permuting rows. Missingness may be related to other columns. I'll use permute_all and permute_column nulls to separate column links from marginal structure, and keep the number of tests small because of the multiple-testing correction.",
+    "survey": "Survey shows no convincing structure. The small p-values mostly pair negative or tiny bits saved with small z, which looks like an artifact of how the null compresses, not a real signal. The best candidates are g2 sorted with g3 kept (S19: 56 bits saved, z 3.8) and the int-to-cat link (S15, z 2.5). Both are weak. The row order shows nothing (S1 is negative). Focused search should be small: g2 with g3, int with cat, and a cat with logn check, using permute_column or permute_columns nulls. Any hit needs to survive the stricter multiple-testing threshold. The most likely truth is that the columns are mostly independent, with perhaps a weak g2-g3 link.",
+    "focused": "No evidence of structure. The g2-g3 and int-cat links did not hold up under direct nulls. Columns appear independent.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no structure that survived the multiple-testing threshold, and no candidates went to confirmation. The few small p-values in the survey mostly came with negative or small gains, so they look like artifacts. The g2-g3 and int-cat links did not hold up under direct tests. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no structure that survived the multiple-testing threshold, and no candidates went to confirmation. The few small p-values in the survey mostly came with negative or small gains, so they look like artifacts. The g2-g3 and int-cat links did not hold up under direct tests. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited tests could not detect."
+}

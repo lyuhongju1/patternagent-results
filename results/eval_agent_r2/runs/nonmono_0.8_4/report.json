@@ -1,0 +1,202 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0c50e0750619065f",
+    "explore_hash": "8028eea7c8feda10",
+    "heldout_hash": "66dd6b14d2d352f9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952073.826
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.530825975856795e-29,
+      "explore_bits_saved": 151.71791647747887,
+      "heldout_p": 1.2564906750444392e-08,
+      "heldout_z": 5.691878754904171,
+      "heldout_bits_saved": 84.16042732304595,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "Sorting rows by g3 makes the whole table compress better than when g3 is shuffled. So g3 is linked to at least one other column. The g1 link is the likely cause."
+    },
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 241.27712183911626,
+      "heldout_p": 2.4870099717171434e-58,
+      "heldout_z": 16.10157292222469,
+      "heldout_bits_saved": 92.2367727242331,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "When rows are ordered by g3, the g1 column becomes much more compressible than with a shuffled g3. g1 and g3 are therefore clearly dependent. This held on the held-out data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.353181790442678e-124,
+      "explore_bits_saved": 171.83286770606446,
+      "heldout_p": 2.128509705712373e-07,
+      "heldout_z": 5.187749219952988,
+      "heldout_bits_saved": 31.54879340027628,
+      "heldout_threshold": 0.002,
+      "rationale": "Check the g1-g3 link from the g1 side.",
+      "description": "The g1-g3 dependence also shows from the other direction. Ordering by g1 makes g3 more compressible than a shuffled g1 does. The link is weaker in this direction, but it held on the held-out data."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g3'],keep=['g1', 'logn']) | permute_columns(cols=['g1', 'logn'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1",
+            "logn"
+          ]
+        }
+      },
+      "explore_p": 5.202292558877239e-84,
+      "explore_bits_saved": 134.13692987770628,
+      "heldout_p": 6.665026367785807e-06,
+      "heldout_z": 4.504114506978931,
+      "heldout_bits_saved": 24.917702765903414,
+      "heldout_threshold": 0.002,
+      "rationale": "Test whether g1 and logn jointly depend on g3.",
+      "description": "Binning by g3 and keeping g1 and logn together compresses better than shuffling those two columns as a block. This is probably the g1-g3 link again. The test does not show that logn adds anything of its own."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.165315919597268e-06,
+      "explore_bits_saved": 123.01950642706288,
+      "heldout_p": 0.46153846153846156,
+      "heldout_z": 0.82247851317032,
+      "heldout_bits_saved": 26.705303537826694,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a categorical (cat, 4 levels), an integer 0-4 (int), a heavy-tailed positive column (logn, likely lognormal), and three Gaussian-like columns (g1, g2, g3). I don't know the structure yet. Possible structures: dependence between columns, such as g2 scale or mean varying with cat or int, or correlation among g1, g2 and g3. A link between logn and another column is also possible, as is row-order structure like drift or clustering. Row order may be random. In the survey I'll look first at column-to-column links, using permute_all and permute_column nulls. Then I'll check row-order structure with permute_rows. In the focused search I'll test sorting by cat or int and compressing the rest, and clustering. I'll keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The g3-g1 link is strong: sorting by g3 and keeping g1 saves many bits against permuting g3. S3 (sort by g3, keep all other columns) and S7 (sort by g1) are also significant, which is probably the same g1-g3 dependence. It could be nonlinear, since g1 vs g3 may not be a simple correlation. Other links, such as the one between g3 and logn, look weak or absent. Cat, int, g2 and the row order show nothing. Focused tests: (1) sort by g1 and keep g3, with permute_column on g1, to check symmetry. (2) Sort by g3 with finer or coarser bins to probe nonlinearity. (3) Check whether g3 and g1 together relate to logn or g2, for example sort_by g3 then g1, keeping logn. (4) Use permute_all for the g1-g3 pair to get the total dependence. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are strongly dependent, and the link shows from both sides. The logn contribution is unclear, since the joint test is probably driven by g1. Nothing else was found.",
+    "report": "The data has one real structure: g1 and g3 are dependent on each other, and the dependence held on held-out data. The survey did not detect any link of cat, int, g2 or logn to the other columns, and it found no row-order structure. The S7 result, which sorts by g1 alone, did not hold up on held-out data. The logn result is probably just the g1-g3 link carried along."
+  },
+  "summary": "The data has one real structure: g1 and g3 are dependent on each other, and the dependence held on held-out data. The survey did not detect any link of cat, int, g2 or logn to the other columns, and it found no row-order structure. The S7 result, which sorts by g1 alone, did not hold up on held-out data. The logn result is probably just the g1-g3 link carried along."
+}

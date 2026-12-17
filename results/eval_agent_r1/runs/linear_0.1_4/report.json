@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6d8c51ac890e6e",
+    "explore_hash": "5ffaf31de9778e0b",
+    "heldout_hash": "237448c108669c5b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942798.008
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: an ordinal int (0-4), a categorical cat (p,q,r,s), three roughly Gaussian columns g1,g2,g3 (g2 has a much wider scale, possibly heavy tails or scale depending on a category), and a skewed positive logn (log-normal-like). Likely structure: dependence between columns (e.g. g's differing by cat or int, g2 variance tied to cat/int, correlations among g1-g3), rather than row-order structure since rows are probably exchangeable. I will look for cross-column links with column-permutation nulls, sort/cluster by cat or int to expose group-dependent structure, and check row order only briefly with permute_rows.",
+    "survey": "Strongest lead: int is linked to logn (sorting by int makes logn compress better), possibly as a scale or level shift by int. Weaker leads: g3 linked to g2 (likely variance dependence, since g2 is wide) and int linked to g1. Nothing in row order and cat looks unrelated to the others. Focused search should test int->logn with finer sorting, g3->g2 with a scale-sensitive sort, and int->g1, each with permute_column nulls. I will keep the number of tests small to protect the significance bar.",
+    "focused": "int->logn link is the main candidate (p about 0.0013); g3->g2 is weaker and likely not to pass the corrected threshold.",
+    "report": "No pattern was confirmed. The exploration part showed a suggestive link between the integer column and the skewed positive column, and a weaker one between g3 and g2. Neither passed the corrected significance bar, so neither went to held-out confirmation. The data gives no support for row-order structure or for links involving the category column. These leads could be chance, and I can't claim any structure from this analysis."
+  },
+  "summary": "No pattern was confirmed. The exploration part showed a suggestive link between the integer column and the skewed positive column, and a weaker one between g3 and g2. Neither passed the corrected significance bar, so neither went to held-out confirmation. The data gives no support for row-order structure or for links involving the category column. These leads could be chance, and I can't claim any structure from this analysis."
+}

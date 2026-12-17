@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "54f139084968ee34",
+    "explore_hash": "224044dee0186483",
+    "heldout_hash": "31b1b85eb022f343",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949566.333
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Likely mostly independent columns, with possible cross-column links (g1/g2/g3, cat vs numeric, int vs logn) and possibly row-order structure. I will check these with a small number of targeted tests.",
+    "survey": "Row order carries no structure. The weak leads are that g2 depends on g3 and on cat (possibly through its variance or tail), and that logn depends on int and perhaps g1. The focused search will test these links with permute_column nulls. I'll re-test sort_by int keeping logn, sort_by g3 keeping g2, sort_by cat keeping g2, and a multi-key sort such as cat then g3 keeping g2. I'll also try a cluster on g3, cat and logn keeping g2, and keep the number of tests small.",
+    "focused": "Re-tests of the survey leads (int to logn, g3 to g2, cat plus g3 to g2) found nothing significant. The data looks like independent columns with no detectable structure.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. A few weak leads (g2 with g3 and cat, logn with int) did not hold up when re-tested. This is not proof of independence: the tests were limited in number and a small effect could have been missed. The data is consistent with independent columns."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. A few weak leads (g2 with g3 and cat, logn with int) did not hold up when re-tested. This is not proof of independence: the tests were limited in number and a small effect could have been missed. The data is consistent with independent columns."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "573069b59557484e",
+    "explore_hash": "e138c92dd408fe37",
+    "heldout_hash": "5f5e76280dc3287e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951211.867
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (g1, g2, g3 Gaussian-like numerics, int with 5 levels, cat with 4 levels, logn log-normal-like and skewed), with about 10% missing per column, apparently independent of each other. I'd look for dependence between columns: correlations among g1/g2/g3 (g2 has a wide range and may be a scaled or mixed version of g1), links of cat or int to the numeric columns (group mean or variance shifts), and a link between logn and the others. I'd also check for row-order structure, such as drift or runs, using permute_rows. Sorting by cat or int and clustering are the main transforms to try. Missingness may be informative, but I can't test that directly. The null models to use are permute_all (any structure) and permute_column or permute_columns to isolate individual links. I will keep the number of tests small, because each one raises the bar for all the others.",
+    "survey": "The survey found nothing significant. The best result was logn sorted against its own shuffle (p about 0.06), which does not survive correction for 26 tests. The rest look like noise, so the data is probably mostly independent columns. One weak lead is logn being heavy-tailed, so its sorted compression may be driven by the skew and not by any link to other columns. A second weak lead is g3 and g2 with cat. In focused search I would run only a few targeted tests: logn sorted with other columns kept, using permute_columns to test its links with the rest, and a cat-conditioned test on the g columns. If nothing stands out, I will report no confirmed structure.",
+    "focused": "No evidence of structure. The one extra test, cat against the numeric columns, was null. I am stopping to avoid raising the correction threshold.",
+    "report": "No pattern was confirmed. The survey and one focused test found no link between columns, no link between the category column and the numeric columns, and no structure along the row order that beat the shuffles after correction. The strongest lead, a weak signal in the skewed column, did not reach significance. This does not prove the columns are independent. It means any structure present is too weak for these tests to detect at this sample size."
+  },
+  "summary": "No pattern was confirmed. The survey and one focused test found no link between columns, no link between the category column and the numeric columns, and no structure along the row order that beat the shuffles after correction. The strongest lead, a weak signal in the skewed column, did not reach significance. This does not prove the columns are independent. It means any structure present is too weak for these tests to detect at this sample size."
+}

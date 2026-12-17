@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d877d53ef3e1661",
+    "explore_hash": "7acf0fb36e46b071",
+    "heldout_hash": "928992cf10636a77",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950252.959
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: cat (4 levels, skewed), int (0-4), logn (heavy-tailed positive, likely lognormal), and three continuous columns g1, g2, g3 (g2 wider, possibly heavy-tailed). Possible structure: dependence between columns (e.g. g's differing by cat or correlated with each other or with logn/int), and possibly row-order structure (drift or clusters). I'll look for column-to-column links using column-permutation nulls, grouping by cat/int via sort_by, and cluster structure, plus row-order effects with permute_rows. Independent noise columns are plausible, so I'll be sparing with tests.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to negative or tiny bits saved and low z. That points to a quirk in how p is computed, not to real patterns. The positive results (int sorted vs g1, cat vs g1, g2 vs g3, logn vs g3) have inconsistent z and bits and are probably noise. Row order shows nothing (identity with permute_rows saved negative bits). The default is that the columns are independent. I will run a few targeted tests. First, g3 and g1 grouped by cat or int, using sort_by with permute_column on cat or int. Second, g2 vs g3, using permute_column on g2. Third, a joint test with permute_all on a cat-sorted table. I'll keep the number of tests small to keep the correction low.",
+    "focused": "Follow-up tests found nothing. The int-to-g1/g3 link and the g2-to-g3 link do not hold up. The data look like independent columns with no row-order structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no structure in row order that beat the shuffles. The data are consistent with independent columns in random row order. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no structure in row order that beat the shuffles. The data are consistent with independent columns in random row order. This does not rule out weak effects that these tests were too coarse to detect."
+}

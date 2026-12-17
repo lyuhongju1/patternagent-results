@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a2cdcfecd755072",
+    "explore_hash": "f49695c4e274e530",
+    "heldout_hash": "fe3b2bfb5614757b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942298.806
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (small-integer int, heavy-tailed logn, three Gaussian-like g1/g2/g3, categorical cat with 4 levels), roughly 10% missing in each. Likely candidates are dependence between columns, such as cat or int shifting the means or variances of the g columns, or g2 relating to g1 or g3 (g2 has a heavy left tail). Row order may carry no structure, but I will check for drift or blocks. Plan: use sort_by or cluster on cat or int, and test with permute_column or permute_columns to look beyond marginal effects. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The smallest p-value is about 0.06 (logn vs g1), which would not survive correction for the 26 tests. The data looks close to independent columns with no row-order structure. The weak hints are logn with g1, int with logn and g1, and g1 with g2. These could be monotone or variance links that a sort-based test picks up poorly. I will run at most a few targeted tests: sort_by logn keeping g1 or g2 with permute_columns, and sort_by g1 keeping g2. If these show nothing, I'll conclude there are no real patterns and report that.",
+    "focused": "The one focused test, logn against g1 and g2 together, gave a weak signal that falls well short of the corrected threshold. I found no supported pattern and will stop here to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The survey and the one focused test found no link between columns and no row-order structure that survived correction for the number of tests. The strongest hint was a weak link between logn and the g1/g2 columns. It did not reach the threshold and was not carried to confirmation. The data is consistent with independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the one focused test found no link between columns and no row-order structure that survived correction for the number of tests. The strongest hint was a weak link between logn and the g1/g2 columns. It did not reach the threshold and was not carried to confirmation. The data is consistent with independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

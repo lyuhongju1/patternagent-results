@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5fc7f3152fdc0b64",
+    "explore_hash": "13be27db6702e017",
+    "heldout_hash": "57aab3dcac55c0c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797426224.713
+  },
+  "n_survey": 114,
+  "n_screen": 5995,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(penaltyFaced ; savedShotsFromOutsideTheBox)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "penaltyFaced"
+        ],
+        "y": "savedShotsFromOutsideTheBox"
+      },
+      "explore_p": 9.201616420601778e-14,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.8347753699763835,
+      "heldout_effect": 0.04380286415669238,
+      "threshold": 0.005,
+      "n_null": 11,
+      "rationale": "Top screen lead",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(accurateOwnHalfPasses ; penaltySave)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "accurateOwnHalfPasses"
+        ],
+        "y": "penaltySave"
+      },
+      "explore_p": 5.49338955108146e-11,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.0,
+      "heldout_effect": 0.0,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Second screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two leads strong enough in exploration; the rest is consistent with noise.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect accounting identities (passes, shots, goals splits), role-driven blocks (goalkeeper vs outfield stats), season-dependent missingness, and minutes/appearances driving counts and rating. Plan: survey, pairwise screen, joint dependence tests, role clustering, then nominate few complete tests.",
+    "survey": "Survey is null after correction; most pairwise dcor hits are sparse-column artefacts. Plausible real structure: a goalkeeper block (saves, penaltyFaced, savedShots, savesParried, crossesNotClaimed, penaltySave), playing-time scaling of counts (minutesPlayed, appearances), rating depending on goals/assists/minutes, and season-dependent missingness. Test these with targeted dependence tests on well-populated columns and a few compression tests; skip sparse-column joint triples.",
+    "focused": "Columns look essentially independent: even obvious identities (goals vs goalsAssistsSum, passes sums) show no dependence, so the table appears column-shuffled. Only leads are penaltyFaced~savedShotsFromOutsideTheBox and accurateOwnHalfPasses~penaltySave, likely sparse/discrete artefacts. Will nominate just those two.",
+    "nomination": "Two weak goalkeeper-related leads nominated; likely null.",
+    "report": "Nothing was confirmed. Both nominated goalkeeper-related leads fell just short of the held-out threshold, so they remain suggestive at most. The survey and screen showed no structure that survived correction. Even obvious accounting relations, such as goals with goalsAssistsSum and the pass and shot totals, showed no dependence in the exploration data, which suggests the columns are largely unlinked in this table. The data does not support any claim of real structure here."
+  },
+  "summary": "Nothing was confirmed. Both nominated goalkeeper-related leads fell just short of the held-out threshold, so they remain suggestive at most. The survey and screen showed no structure that survived correction. Even obvious accounting relations, such as goals with goalsAssistsSum and the pass and shot totals, showed no dependence in the exploration data, which suggests the columns are largely unlinked in this table. The data does not support any claim of real structure here."
+}

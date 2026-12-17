@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fe8d41dfc9069e41",
+    "explore_hash": "38c87b82a7e8490c",
+    "heldout_hash": "33223d090eae42db",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951141.36
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column mixed table (3 gaussian-like columns g1, g2, g3, a lognormal-like column, a 5-level integer, a 4-level categorical) with roughly 10% missing values per column. I have no evidence yet of row-order structure, so I expect rows to be exchangeable. I will look for links between columns: g1/g2/g3 correlations, g2 looks heavy-tailed on the low side (min about -28), and dependence of the continuous columns on cat or int. I will test these with permute_column or permute_columns nulls, and use sort_by or cluster to probe grouped structure. I will also check row order with permute_rows. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The strongest signals involve g1 linked to g2 (sorting by g2 and keeping g1 saves bits) and g1 linked to g3. Both are likely a monotone or smooth relationship between g1 and g2/g3, possibly nonlinear given g2's heavy low tail. The int-to-cat link is weak. Row order shows nothing clear. Nothing passes a corrected threshold yet. For the focused search I will run a few targeted tests. First, g1 sorted by g2 with permute_columns or permute_column on g1. Second, the same for g3 versus g1. Third, a g2-g3 check. I will keep the test count low.",
+    "focused": "Weak evidence of g1 linked to g2 and g3; none clearly passes the corrected threshold. I stop here to avoid raising the bar further.",
+    "report": "No pattern was confirmed. Some weak hints suggested g1 might be related to g2 and g3, but none passed the corrected threshold, so they are not supported. The data show no reliable row-order structure and no reliable links among the columns. Any link is at most weak, and this exploration did not establish one."
+  },
+  "summary": "No pattern was confirmed. Some weak hints suggested g1 might be related to g2 and g3, but none passed the corrected threshold, so they are not supported. The data show no reliable row-order structure and no reliable links among the columns. Any link is at most weak, and this exploration did not establish one."
+}

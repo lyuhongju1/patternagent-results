@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7af0d0e4923d3c4b",
+    "explore_hash": "178dd17ef3d5e758",
+    "heldout_hash": "7f1bf9ca76c163ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948812.785
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.165419114471824e-05,
+      "explore_bits_saved": 98.59965967411699,
+      "heldout_p": 0.28550645176330725,
+      "heldout_z": 1.0680311700033962,
+      "heldout_bits_saved": 19.369703936110454,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S18",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.3225660114055794e-14,
+      "explore_bits_saved": 46.532450068494654,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.4408205429909107,
+      "heldout_bits_saved": 23.560900737894826,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is heavy-tailed positive (log-normal-like), so rank-based handling may be needed. cat is a 4-level categorical and int is a 0-4 integer. g1, g2 and g3 are roughly Gaussian, but g2 has a wider spread, so it may be a mix of the others. I would look for dependence between columns: g2 as a function of g1 and g3, and column distributions that shift by cat or int. I would also check for clusters, and for row-order structure, which I expect to be weak if the rows are exchangeable. Plan: use permute_all to look for any cross-column link, then permute_column or permute_columns to localise it. I will keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows little. The p-values are odd: some are tiny while z is near zero or negative, so I don't trust them. The only results with sensible positive z are weak: g1 sorted against g2 (z 3.8), g3 sorted by cat (z 2.5), and logn sorted against g2 (z 2.9). int against g3 has z 5.2 but p 0.19, which is inconsistent, so it is probably an artefact. The most plausible structure is a link between g2 and g1 (possibly also g3 or logn), perhaps nonlinear or in the variance, since g2 has a wide spread. Focused tests, few in number: sort_by g1 keeping g2 with permute_column g2, or permute_columns of g1 and g3 together. Also check sort_by logn keeping g2, and cat keeping g3. There is no evidence of row-order structure. If nothing survives the corrected threshold, report no confirmed findings.",
+    "focused": "No support found for g2 depending on g1 or logn. Nothing is significant; I expect no confirmed findings.",
+    "report": "No pattern was confirmed. Two candidates reached the held-out data, and neither held up there. The follow-up tests on g2's dependence on g1 and logn also showed nothing. The data look like independent columns without row-order structure, at least for the tests run. This does not rule out weak or other kinds of structure that these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. Two candidates reached the held-out data, and neither held up there. The follow-up tests on g2's dependence on g1 and logn also showed nothing. The data look like independent columns without row-order structure, at least for the tests run. This does not rule out weak or other kinds of structure that these tests could not detect."
+}

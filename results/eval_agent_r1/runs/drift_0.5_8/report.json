@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "49b725f790ba8cda",
+    "explore_hash": "e05d2481f26d6a56",
+    "heldout_hash": "fcce2c5585dc7958",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945840.354
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: categorical cat (4 levels), skewed positive logn (likely lognormal/heavy tail), small-integer int (0-4), and three continuous columns g1, g2, g3 (g2 heavy-tailed, maybe a scaled mix). Possible structure: dependence between columns (e.g., g1-g2-g3 correlated, or g2's scale depending on cat or int), and row-order structure if the rows are sorted or drift. I'll look for cross-column links using column-permutation nulls (cat vs continuous means/variances, g-column correlations), and row-order effects with permute_rows. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey clears the corrected bar. The best lead is that g2 depends on int (S21, p about 0.009 uncorrected), possibly a scale or heavy-tail effect rather than a mean shift, given g2's wide range. A weaker lead is row-order structure (S1, drift or autocorrelation). Focused search: test g2 against int with a few variants (sort_by int, keep g2, permute_column int; also g2 vs cat), and one row-order test with permute_rows on g2 alone. Keep the test count small. If nothing holds, the data is likely mostly independent columns.",
+    "focused": "No pattern found beyond the noise. The int-g2 lead from the survey did not hold up in the follow-up, and g2 alone shows no row-order structure. The columns look largely independent.",
+    "report": "No pattern was confirmed. The survey's best lead, a link between the integer column and g2, did not survive follow-up. Row-order structure in g2 was not supported either. The data are consistent with largely independent columns and no order structure. This does not rule out weak effects, because only a small number of tests was run on a modest sample."
+  },
+  "summary": "No pattern was confirmed. The survey's best lead, a link between the integer column and g2, did not survive follow-up. Row-order structure in g2 was not supported either. The data are consistent with largely independent columns and no order structure. This does not rule out weak effects, because only a small number of tests was run on a modest sample."
+}

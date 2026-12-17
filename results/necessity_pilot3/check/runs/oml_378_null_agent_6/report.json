@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797414010.255
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.2587427434725506,
+      "heldout_effect": -0.002655081939270547,
+      "threshold": 0.01,
+      "n_null": 7,
+      "rationale": "Confirm row-position drift in inctot",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest non-definitional lead: dependence of inctot on row position. Nominating one test keeps the threshold as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Mostly definitional structure is expected: family pointers tied to relateg, age and marst; income components summing to inctot; shared missingness among the employment columns; N/A codes (999999, 99) in several columns. I will test for joint dependence and for row-order structure, and nominate only a few of the strongest and least trivial findings.",
+    "survey": "The survey is essentially null: the best compression p-values are about 0.06, and the row-order shuffle shows nothing. In the screen, labforce vs ind1950 and labforce vs classwkg are probably real, but they follow from shared missingness: people outside the labor force have no industry or class of worker. The pairwise dcor values are small, and many of the top hits involve sparse categorical columns (yrlastwk, ind1950, migplac5), which inflate dcor. The joint-effect profile is dominated by the same sparse columns (chborn, yrlastwk, ind1950, occ1950), so it probably reflects sample-size and missingness artifacts, not genuine interactions.\n\nThe one non-trivial lead is the dependence of inctot and incbus on row position (D48, D50). It could be a drift or a sorted block in the data, even though the whole-table row shuffle did not catch it. Other leads are weaker: nfams vs educrec, rent vs migplac5, and value vs ftotinc.\n\nFor the focused search I will test:\n1. dcor and rank tests of __row__ against inctot, incbus and ftotinc, to see whether income drifts along the rows.\n2. Joint dependence of ftotinc on age, educrec and relateg.\n3. Joint dependence of rent or value on ownershg and migplac5.\n4. Whether the ind1950 structure is only missingness, using the employment columns.\n\nI will nominate only what remains strong. Expect few or none.",
+    "focused": "The only lead is that inctot (and weakly incbus) varies with row position. The rank version is much weaker, which points to a few outliers, and ftotinc shows no such trend. The joint tests for ftotinc and rent are weak. I will nominate only the row-position dependence of inctot, with low expectations.",
+    "nomination": "Only the row-position dependence of inctot is nominated. It may be chance.",
+    "report": "Nothing was confirmed. The single nominated lead, a link between total personal income and row position, did not pass the held-out threshold. Its held-out p-value was small but just above the bar, so it may be a weak real effect or chance, and this data cannot settle which. The compression survey showed no reliable structure. The pairwise screen's strongest hits were mostly expected links from shared missingness among the employment columns. The joint-dependence checks for family income and rent were weak. The data therefore shows no confirmed pattern beyond what the census coding already implies."
+  },
+  "summary": "Nothing was confirmed. The single nominated lead, a link between total personal income and row position, did not pass the held-out threshold. Its held-out p-value was small but just above the bar, so it may be a weak real effect or chance, and this data cannot settle which. The compression survey showed no reliable structure. The pairwise screen's strongest hits were mostly expected links from shared missingness among the employment columns. The joint-dependence checks for family income and rent were weak. The data therefore shows no confirmed pattern beyond what the census coding already implies."
+}

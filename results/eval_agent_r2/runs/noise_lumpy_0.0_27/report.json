@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cfddcb6484cb05f4",
+    "explore_hash": "cfb653d2a3a8c18e",
+    "heldout_hash": "448921ec5b4d9835",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951401.992
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed table: three continuous columns, two count columns, and a skewed categorical column. I expect possible cross-column dependence, such as cat shifting the g columns or the counts, correlation among the g columns, and perhaps row-order drift or cluster structure. This is untested. I will start with a few targeted tests and keep the total number small.",
+    "survey": "The strongest survey result is a link between int and g3 (sorting by int, with int permuted as the null). Its p is 0.00289, which is below the survey's own 0.01 cut but probably not below the corrected threshold once all tests are counted. A second, weaker lead is g2 with logn. Cluster structure on g1, g2 and logn saves many bits but is not significant. Nothing else stands out, and row order shows no structure. For the focused search I would test int against g3 with finer variants: a different number of bins, or sort_by on int keeping g3 and also g1. I would also check whether g3 varies with int through its variance rather than its mean, and I would try g2 against logn once. I will keep the number of tests small to protect the corrected threshold.",
+    "focused": "The only consistent signal is a link between int and g3. It held under coarser binning of int (p 0.00109) and was not stronger when g1 was added. Nothing else was explored. Whether it passes the corrected threshold and the held-out check is up to the confirmation phase.",
+    "report": "No pattern was confirmed. The exploration part showed a weak hint of a link between the integer column and g3, but it did not pass the corrected threshold, so it went no further. Row order, the categorical column and cluster structure showed nothing reliable. The data is consistent with mostly independent columns, though weak effects could still exist that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The exploration part showed a weak hint of a link between the integer column and g3, but it did not pass the corrected threshold, so it went no further. Row order, the categorical column and cluster structure showed nothing reliable. The data is consistent with mostly independent columns, though weak effects could still exist that these tests were too few or too coarse to detect."
+}

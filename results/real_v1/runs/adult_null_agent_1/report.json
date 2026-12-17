@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6badace796c3b718",
+    "explore_hash": "f27cf93a4ef0bf78",
+    "heldout_hash": "47b68b2d0ea82ead",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797052527.644
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(marital_status, occupation, sex ; capital_loss)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "marital_status",
+          "occupation",
+          "sex"
+        ],
+        "y": "capital_loss"
+      },
+      "explore_p": 0.0003719097174173558,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.7782017140034712,
+      "heldout_effect": -0.020309165974178228,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "joint capital_loss",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(age, education ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0026287762926141107,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.20400258346188194,
+      "heldout_effect": -0.0037178552129795844,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "income pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Most complete and strongest joint tests: capital_loss on marital_status/occupation/sex, and income on age+education (subsumes D60).",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Adult census data: expect strong relationship/marital_status/sex links, income depending on age, education, marital status, hours and capital gain (possibly jointly), workclass/occupation missing together, fnlwgt and row order as noise. Plan: survey, pairwise screen, joint tests, then nominate few non-redundant tests.",
+    "survey": "Pairwise signal is weak; only education-income is a mild lead. Test joint dependence: income on (education, age, hours), income on (education, marital_status, capital_gain), capital_loss on (occupation, marital_status, sex), hours on (workclass, sex, occupation), relationship on (marital_status, sex, age); plus a sharpened education-income test. Row order and clusters look like noise.",
+    "focused": "Leads: capital_loss depends jointly on marital_status, occupation, sex (F3); income depends on education (D60) and on age+education (F9). Others look like noise.",
+    "nomination": "Nominated F3 and F9.",
+    "report": "Nothing was confirmed. Two nominated joint-dependence leads (capital_loss on marital status, occupation and sex; income on age and education) were suggestive on held-out data but narrowly missed the corrected threshold, so they remain unproven. Row order, clusters and the other pairwise and joint tests showed no reliable structure. Any real dependence here is weak, and the data does not establish it."
+  },
+  "summary": "Nothing was confirmed. Two nominated joint-dependence leads (capital_loss on marital status, occupation and sex; income on age and education) were suggestive on held-out data but narrowly missed the corrected threshold, so they remain unproven. Row order, clusters and the other pairwise and joint tests showed no reliable structure. Any real dependence here is weak, and the data does not establish it."
+}

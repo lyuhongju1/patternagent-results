@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c9c34246580f66de",
+    "explore_hash": "e62c8952e9c61121",
+    "heldout_hash": "93170463c001d6b9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957920.341
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I have only the column summaries, so these are expectations, not findings. The table has a categorical column (cat, 4 levels), an ordinal integer column (int, 0-4), a heavy-tailed positive column (logn, probably log-normal), and three continuous columns (g1, g2, g3) that look roughly Gaussian. g2 has a wide range, which may mean outliers or a larger scale.\n\nWhat I expect and plan to look for:\n- Links between columns, such as g-columns that depend on each other or whose mean or scale shifts by cat or int. I would test these with permute_column or permute_columns, which keep each column's own distribution.\n- Row-order structure such as drift or runs, tested against permute_rows. This is less likely unless the rows are time-ordered.\n- Cluster structure in the continuous columns.\n\nI'll prefer a few targeted tests, for example sort_by cat or cluster followed by a column-permutation null, because every test I run raises the bar for all the others.",
+    "survey": "Nothing in the survey clears the bar. The best result was cat sorted against int (p about 0.06), and it would not survive correction for 26 tests. The other results look like noise. Row order shows no structure, and neither cat nor int shows an obvious link to the g columns or logn. The data may be close to independent columns.\n\nI plan only a few targeted follow-ups, to keep the correction small:\n1. The cat-to-int link, checked with a different transform, for example select cat and int, sort by cat, then permute_column on int.\n2. A possible scale or variance dependence, for example of g2 on cat, which the mean-focused survey would have missed.\n\nIf both come back null, I will conclude the data is essentially noise.",
+    "focused": "The one follow-up did not confirm the weak cat-int hint from the survey. The data looks like independent columns with no detectable structure, so I stopped testing rather than raise the bar with more tests.",
+    "report": "No pattern was confirmed. The survey and the single follow-up found nothing that passed the corrected threshold, so no candidates went to confirmation. The weak hint of a link between the category and integer columns did not hold up. The data is consistent with independent columns and no row-order structure. This does not prove there is no structure. Only a small number of tests were run, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the single follow-up found nothing that passed the corrected threshold, so no candidates went to confirmation. The weak hint of a link between the category and integer columns did not hold up. The data is consistent with independent columns and no row-order structure. This does not prove there is no structure. Only a small number of tests were run, and weak effects could be missed."
+}

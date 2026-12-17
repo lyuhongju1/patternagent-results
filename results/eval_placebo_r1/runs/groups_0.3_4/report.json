@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9908b9ea5312b287",
+    "explore_hash": "21af6269c1113891",
+    "heldout_hash": "2e00d072248b5c93",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949656.196
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: categorical cat (4 levels), small-integer int (0-4), Gaussian-like g1, g3, wide-ranging g2 (maybe a scaled or dependent combination of g1/g3), and skewed positive logn (lognormal-like). Likely structure: dependence between columns (e.g. g2 related to g1/g3, logn or int varying by cat), possibly row-order structure (drift or blocks). I'll look for cross-column links using permute_all and column-specific nulls, sorting/clustering by cat or int, and check row-order structure with permute_rows. Will keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little robust structure. The p-values are oddly small for tiny or negative bit savings, which suggests the null compressions are noisy, so I don't trust them. The most credible hints are logn vs g2 (S19, z 3.8) and int vs g1 (S20, z 5.2, but p 0.19). Possibly g2 depends on logn, e.g. its variance scales with logn (heteroscedastic), and g1 may shift with int. Focused tests: sort_by logn keeping g2 with permute_all or permute_columns as the null; sort_by int keeping g1 and g2; and sort_by cat keeping g2, which had z 2.9. I'll run only a few targeted tests to keep the multiple-testing bar low. Row-order structure looks absent.",
+    "focused": "No evidence of real structure: targeted follow-ups on logn-g2 and int-g1 were not significant. Likely noise/independent columns.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The hints I followed up (g2 with logn, g1 with int) did not hold up. The data looks like independent columns with no detectable pattern. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The hints I followed up (g2 with logn, g1 with int) did not hold up. The data looks like independent columns with no detectable pattern. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

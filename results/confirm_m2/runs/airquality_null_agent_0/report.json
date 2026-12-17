@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797238248.035
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 23,
+  "nominated": [
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "dcor(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0003141986936767046,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8060435647087022,
+      "heldout_effect": -0.08009513380250646,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Clean focused copy of the Ozone-Temp dependence for nomination.",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "Re-confirm the Temp-Month seasonal ordering (S20).",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two robust structures: Ozone depends on Temp (general dcor, F19), and Temp is seasonally ordered by Month (compression, F7/S20). Nominate the two complete, most general claims and leave out joint tests that added nothing beyond Temp.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Ozone depends jointly on Temp, Wind and Solar_R; Temp and Wind are inversely related, and Solar_R/Temp carry strong seasonal (Month) structure.",
+    "survey": "Ozone depends strongly on Temp (and possibly jointly with Wind/Solar_R), and Temp tracks Month seasonally; most pairwise links beyond Ozone\u2013Temp are noise.",
+    "focused": "Ozone depends on Temp (robust across distribution, monotone and linear statistics); Temp is seasonally ordered by Month; Wind and Solar_R add nothing beyond Temp.",
+    "nomination": "Ozone depends on Temp, and Temp is seasonally ordered by Month.",
+    "report": "None of the nominated findings survived confirmation on the held-out data: the apparent Ozone\u2013Temp dependence and the Temp\u2013Month seasonal ordering both fell short of the corrected threshold. On this dataset, no structural claim about the relationships among Ozone, Wind, Solar_R, Temp, Month and Day is supported at the confirmation level."
+  },
+  "summary": "None of the nominated findings survived confirmation on the held-out data: the apparent Ozone\u2013Temp dependence and the Temp\u2013Month seasonal ordering both fell short of the corrected threshold. On this dataset, no structural claim about the relationships among Ozone, Wind, Solar_R, Temp, Month and Day is supported at the confirmation level."
+}

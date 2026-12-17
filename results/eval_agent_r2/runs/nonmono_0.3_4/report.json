@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1343ba9eb9683609",
+    "explore_hash": "1f8937ba7acacddd",
+    "heldout_hash": "746db6708f13c215",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951934.521
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.536061692482004e-06,
+      "explore_bits_saved": 31.833932574380015,
+      "heldout_p": 0.27692307692307694,
+      "heldout_z": 1.1802392473728012,
+      "heldout_bits_saved": 21.06572429143307,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g3'],keep=['g1', 'g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.000282046727020546,
+      "explore_bits_saved": 27.100080067853924,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.421673533234451,
+      "heldout_bits_saved": 46.467917063874665,
+      "heldout_threshold": 0.005,
+      "rationale": "Check g3 links to g1 and g2 jointly with coarser binning."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: three Gaussian-like numeric columns (g1, g2, g3), a skewed positive column (logn, likely log-normal), a 4-level categorical (cat) and a small integer (int, 0-4). g2 has a heavy left tail (min about -18), so it may be a mixture or have outliers. I'd look for (1) dependence between columns, e.g. g1/g2/g3 correlated, or the numeric columns' distribution shifting by cat or int; (2) row-order structure (drift, runs, clusters), which permute_rows would test; (3) cluster structure in the numeric columns. Plan: use permute_all to detect any cross-column or order structure, then narrow with permute_column or permute_columns. Sorting by cat or int and clustering are the main follow-ups. Multiple-testing cost means I should keep the number of tests small.",
+    "survey": "The one strong signal is a link between g3 and g1: sorting by g3 makes g1 compress better than when g3 is shuffled. The survey did not show a link to g3 for the other columns (int, logn, cat), and it showed no row-order structure. g2 vs g3 and g2 vs g1 were weaker, so they may be a secondary link or noise. Follow-ups for focused search: (1) repeat the g3->g1 link with a different null, permute_columns of g1 and g3 together, to check it isn't an artefact of the single-column shuffle. (2) Check whether it is monotone, linear or nonlinear by sorting on g3 with more bins and keeping g1 plus g2. (3) Test g2 against g1 and g3 together with a few targeted tests. I'll keep the test count low to protect the multiple-testing threshold.",
+    "focused": "The g3 to g1 link (with g2 possibly involved) holds up under permute_column of g3. The permute_columns test was uninformative, as expected, since it moves both columns together and keeps the link. Moving on to confirmation.",
+    "report": "No pattern was confirmed. In the exploration part, sorting by g3 made g1, and g1 with g2, compress better than shuffled data. That link did not hold in the held-out part. It saved bits there, but not enough to rule out chance. The data therefore shows no reliable structure: no confirmed links between columns and no row-order structure. The g3 link may be a weak real effect that needs more data, or it may be chance."
+  },
+  "summary": "No pattern was confirmed. In the exploration part, sorting by g3 made g1, and g1 with g2, compress better than shuffled data. That link did not hold in the held-out part. It saved bits there, but not enough to rule out chance. The data therefore shows no reliable structure: no confirmed links between columns and no row-order structure. The g3 link may be a weak real effect that needs more data, or it may be chance."
+}

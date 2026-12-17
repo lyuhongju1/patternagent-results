@@ -1,0 +1,145 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0eecf8d938fa5bd3",
+    "explore_hash": "927a3df99e2c73a7",
+    "heldout_hash": "3a23e1f88b433c3e",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797244682.566
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 18,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 5.371961584854043e-31,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.25012786392346,
+      "heldout_effect": 0.35952987270278763,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Does mom_hs increase linear canonical correlation with kid_score beyond mom_iq?",
+      "description": "A child's test score depends jointly on the mother's IQ and whether the mother completed high school: together the two maternal characteristics carry a linear relationship to the child's score that is stronger than either alone, with maternal IQ the dominant component."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 3.820259060501485e-55,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.843262832887246,
+      "heldout_effect": 0.3168934131382434,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Baseline: dependence of kid_score on mom_iq alone.",
+      "description": "The child's test score depends on the mother's IQ, an association that is present even beyond linear trend and is the single strongest relationship in the data."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(mom_hs ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 1.03258738251326e-11,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.0864690479556987,
+      "heldout_effect": 0.08722576191402004,
+      "threshold": 0.0033333333333333335,
+      "n_null": 37,
+      "rationale": "Dependence of kid_score on mom_hs alone.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F8 is the most complete, substantive structure: kid_score's joint linear dependence on mom_iq and mom_hs. F1 and F2 confirm the two marginal components (mom_iq dominant, mom_hs real), which jointly characterize the finding. Nominating three keeps the threshold tight and avoids chance results from the artifact row-order tests.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 5.371961584854043e-31,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.25012786392346,
+      "heldout_effect": 0.35952987270278763,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Does mom_hs increase linear canonical correlation with kid_score beyond mom_iq?",
+      "description": "A child's test score depends jointly on the mother's IQ and whether the mother completed high school: together the two maternal characteristics carry a linear relationship to the child's score that is stronger than either alone, with maternal IQ the dominant component."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 3.820259060501485e-55,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.843262832887246,
+      "heldout_effect": 0.3168934131382434,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Baseline: dependence of kid_score on mom_iq alone.",
+      "description": "The child's test score depends on the mother's IQ, an association that is present even beyond linear trend and is the single strongest relationship in the data."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "kid_score is most strongly associated with mom_iq, secondarily with mom_hs (possibly redundant with mom_iq), while mom_age and mom_work carry weaker or indirect signal.",
+    "survey": "kid_score depends strongly on mom_iq and mom_hs (which are themselves correlated): the focused search should establish whether mom_hs adds anything beyond mom_iq, and whether mom_age or mom_work contribute further, targeting one joint dependence test as the nomination.",
+    "focused": "kid_score depends jointly on mom_iq (dominant) and mom_hs (small but real increment); mom_age and mom_work carry no additional dependence. Nominate the joint dependence of kid_score on {mom_iq, mom_hs}.",
+    "nomination": "Confirm the joint linear dependence of kid_score on mom_iq and mom_hs, plus the two marginals, at threshold 0.01/3.",
+    "report": "The data show that a child's test score depends on the mother's IQ, strongly and robustly, and that the mother's high-school completion carries a genuine additional signal when considered jointly with IQ. The child's score did not show a separately confirmable dependence on the mother's age or work status, and the apparent ordering of rows is a data arrangement rather than substantive structure."
+  },
+  "summary": "The data show that a child's test score depends on the mother's IQ, strongly and robustly, and that the mother's high-school completion carries a genuine additional signal when considered jointly with IQ. The child's score did not show a separately confirmable dependence on the mother's age or work status, and the apparent ordering of rows is a data arrangement rather than substantive structure."
+}

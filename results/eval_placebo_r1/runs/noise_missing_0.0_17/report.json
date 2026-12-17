@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1e837ac1660d651e",
+    "explore_hash": "f9fa8217a67ec9a2",
+    "heldout_hash": "67205dc0775bb3c0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947134.032
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden structure. Columns g1, g2, g3 look Gaussian-like (g2 heavy-tailed), logn is positive and skewed, int is a small count 0-4, cat has 4 levels. About 10% missing values per column. Things to check: dependence between columns (g1/g2/g3 correlations, logn possibly a function of g2 since the missing counts match and the range is similar, e.g. exp of |g2|), cat or int linking to the numeric columns (cluster/group means), and row-order structure (drift or runs) via permute_rows. Missingness may itself be patterned. I will prefer a few targeted tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved are negative or z is near zero, so they look like artifacts of the test statistic and not real savings. The only results with positive bits and a sizable z are S19 (logn sorted, g1 kept; z 3.8) and S20 (int sorted, cat kept; z 5.2, p 0.19). Weak candidates: logn links to g1 and int links to cat. The row order shows no structure (S1 is negative). The focused search should run a few targeted tests, such as sort_by logn keeping g1 under permute_columns, int against cat with permute_columns, and g1/g2/g3 pairwise dependence. It should keep the number of tests small. The most likely truth is that the columns are largely independent, so I expect few or no confirmations.",
+    "focused": "Targeted tests of int to cat and logn to g1 found nothing. The data look essentially independent, with no real structure found.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data are consistent with independent columns. This does not prove independence: the tests were few and could miss weak or unusual structure."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data are consistent with independent columns. This does not prove independence: the tests were few and could miss weak or unusual structure."
+}

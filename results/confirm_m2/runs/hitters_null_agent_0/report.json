@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242504.46
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "dcor(Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 0.1076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.8669048227637304,
+      "heldout_effect": -0.07943554497402305,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Nonlinear dependence of salary on years.",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 0.09230769230769231,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.0616203684057033,
+      "heldout_effect": -0.054359856391005004,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Single strongest expected driver of salary: experience.",
+      "description": null
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "rank(Runs, Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Runs",
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 0.1076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.6505003087224926,
+      "heldout_effect": 0.05206335856985192,
+      "threshold": 0.0033333333333333335,
+      "n_null": 10,
+      "rationale": "Experience plus runs scored.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The strongest, most consistent lead is that Salary depends on Years of service, seen as a single predictor (F19 dcor, F11 rank) and reinforced jointly with current-season Runs (F23). These test the same underlying mechanism at different levels of detail; confirming these is more likely to hold up than the many joint career-stat tests that showed no effect once experience is included.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "Salary depends primarily on career performance totals (CAtBat, CHits, CRuns, CRBI, CWalks) and Years, with strong within-block collinearity; season rate statistics and categorical/fielding columns add little; row order is irrelevant.",
+    "survey": "Salary's dependence is joint and better seen on ranks; career totals (CHits/CRuns/CRBI/CWalks/CHmRun with Years) should jointly drive Salary, the fielding columns (PutOuts/Assists) and Division relate to position, and row order tracks position (fielding).",
+    "focused": "Salary depends most robustly on Years of experience (single column, consistent across rank and distance correlation, z~1.6-1.8), and secondarily on a few current-season production stats (Hits, Runs, RBI, Walks) jointly with Years; career totals and fielding stats add little once experience is accounted for. The signal is modest, so only Years-based tests are worth confirming.",
+    "nomination": "Salary depends on years of MLB service, and this experience effect is the one credible signal to confirm on held-out data; it survives jointly with current-season runs but career totals and fielding stats add nothing beyond experience.",
+    "report": "No structure was confirmed. The exploration data showed internal correlations among career counting statistics (as expected for cumulative totals) and an apparent ordering of rows by fielding position (PutOuts against row order, and Division against Errors), but these were secondary and not nominated. The lead that Salary tracks years of MLB service looked plausible in exploration yet did not hold up on held-out data; likewise no joint dependence of Salary on experience plus career or season production survived confirmation. Overall the dataset carries no reliably confirmable relationship between the batting statistics and Salary, and any apparent signal is too weak or too fragmented to support a claim."
+  },
+  "summary": "No structure was confirmed. The exploration data showed internal correlations among career counting statistics (as expected for cumulative totals) and an apparent ordering of rows by fielding position (PutOuts against row order, and Division against Errors), but these were secondary and not nominated. The lead that Salary tracks years of MLB service looked plausible in exploration yet did not hold up on held-out data; likewise no joint dependence of Salary on experience plus career or season production survived confirmation. Overall the dataset carries no reliably confirmable relationship between the batting statistics and Salary, and any apparent signal is too weak or too fragmented to support a claim."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8e0c16557224c4d9",
+    "explore_hash": "27e3e5e373f926e9",
+    "heldout_hash": "1aba131050393c4a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950037.182
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mixed columns: logn is positive and right-skewed (log-normal-like), cat is a 4-level categorical, int is a small integer 0-4, and g1, g2 and g3 are roughly Gaussian. g2 has a wider range and may depend on g1 or g3, for example a linear or noisy relation. Cat or int may shift the means of the continuous columns. I'd look for dependence between columns (permute_columns and permute_column nulls), such as g2 against g1 and g3, and logn or g columns varying by cat or int, using sort_by or cluster. Row-order structure (drift or blocks) is possible but less likely. I would use the permute_all null for broad dependence, then narrower nulls to isolate specific links.",
+    "survey": "The survey shows no convincing structure. The smallest p-values come with negative or tiny bit savings and z near zero, so they look like artifacts of how the compressor was run. They are not real signal. The few results with positive savings and larger z are weak candidates: int with g2 (S19), logn with g2 (S12), cat with g1 (S15), and g3 with g1 (S20, whose p is poor). Row order shows nothing (S1 is negative). For the focused search I will run a small number of targeted tests, because each test raises the bar. They are: g2 sorted by int, with permute_column on int; g2 sorted by logn; g1 sorted by cat; and g1 against g3, perhaps as a linear relation using permute_columns. If none clears the corrected threshold, I will report no pattern. The columns are probably mostly independent noise, with logn log-normal and the g columns Gaussian.",
+    "focused": "Follow-up tests on g2 with int and g1 with g3 showed nothing. The survey leads do not hold up, so I expect no real pattern. The columns look independent.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction for the number of tests. The few small p-values in the survey came with negative or negligible savings, so they are not evidence of structure. The data is consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction for the number of tests. The few small p-values in the survey came with negative or negligible savings, so they are not evidence of structure. The data is consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

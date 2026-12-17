@@ -1,0 +1,287 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08748e53f2245b7a",
+    "explore_hash": "a09dcde97c61c814",
+    "heldout_hash": "918d1c236dc90271",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797242763.521
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 24,
+  "nominated": [
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "rank(Age, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Age",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 6.654459012478752e-52,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 8.749831360237188,
+      "heldout_effect": 0.5354592127219695,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank Price+ShelveLoc+Age on Sales (repeat as candidate).",
+      "description": "Sales rises and falls monotonically with the combination of Price, shelf location and the age of the local population, so that these three variables jointly predict Sales better than any subset of them."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 9.331118614469625e-109,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.926506677195151,
+      "heldout_effect": 0.6309900412456965,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "dcor version of the Advertising-US link.",
+      "description": "Advertising spend is strongly tied to whether a store is in the US, with US stores spending systematically differently from non-US stores."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "rank(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 8.098187501924307e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.731901089260537,
+      "heldout_effect": 0.5918140477129927,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank Price+ShelveLoc+Advertising on Sales.",
+      "description": "Sales depends jointly on Price, shelf location and advertising, consistent with advertising adding information about Sales beyond price and shelf placement alone."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(CompPrice ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 0.3798069182214159,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -4.267069639861135,
+      "heldout_effect": -0.042869191324159533,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2,
+      "rationale": "Marginal dcor of CompPrice on Sales (redundancy check).",
+      "description": null
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "rank(Age, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Age",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 6.489054839181575e-27,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 6.456759347972673,
+      "heldout_effect": 0.3953041718044872,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank ShelveLoc+Age on Sales.",
+      "description": "Sales depends jointly on shelf location and the age of the local population, two non-price drivers that predict Sales together."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "rank(Advertising, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Advertising",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 5.720546036137551e-34,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.8557279278621985,
+      "heldout_effect": 0.4674906842266503,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank ShelveLoc+Advertising on Sales.",
+      "description": "Sales depends jointly on shelf location and advertising, another pair of non-price drivers that predict Sales together."
+    }
+  ],
+  "nomination_reason": "Core structural findings: F17 (rank Price+ShelveLoc+Age \u2192 Sales) is the most complete monotonic explanation; F7 (dcor US\u2192Advertising) is the dominant pair link; F18 (rank Price+ShelveLoc+Advertising) checks Advertising's joint contribution; F15 (dcor CompPrice\u2192Sales) confirms redundancy; F23 and F21 check the ShelveLoc+Age and ShelveLoc+Advertising two-way joint drivers. Six tests keeps the per-test bar at 0.0017.",
+  "confirmed": [
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "rank(Age, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Age",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 6.654459012478752e-52,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 8.749831360237188,
+      "heldout_effect": 0.5354592127219695,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank Price+ShelveLoc+Age on Sales (repeat as candidate).",
+      "description": "Sales rises and falls monotonically with the combination of Price, shelf location and the age of the local population, so that these three variables jointly predict Sales better than any subset of them."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 9.331118614469625e-109,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.926506677195151,
+      "heldout_effect": 0.6309900412456965,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "dcor version of the Advertising-US link.",
+      "description": "Advertising spend is strongly tied to whether a store is in the US, with US stores spending systematically differently from non-US stores."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "rank(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 8.098187501924307e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.731901089260537,
+      "heldout_effect": 0.5918140477129927,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank Price+ShelveLoc+Advertising on Sales.",
+      "description": "Sales depends jointly on Price, shelf location and advertising, consistent with advertising adding information about Sales beyond price and shelf placement alone."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "rank(Age, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Age",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 6.489054839181575e-27,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 6.456759347972673,
+      "heldout_effect": 0.3953041718044872,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank ShelveLoc+Age on Sales.",
+      "description": "Sales depends jointly on shelf location and the age of the local population, two non-price drivers that predict Sales together."
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "rank(Advertising, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Advertising",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 5.720546036137551e-34,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.8557279278621985,
+      "heldout_effect": 0.4674906842266503,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "rank ShelveLoc+Advertising on Sales.",
+      "description": "Sales depends jointly on shelf location and advertising, another pair of non-price drivers that predict Sales together."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Sales depends mainly on Price, ShelveLoc, Advertising and Income, with likely joint (interaction) structure among Price/ShelveLoc/Advertising; I will confirm a small set of joint tests on Sales rather than many marginal ones.",
+    "survey": "(1) Advertising is strongly (nearly deterministically) tied to US; (2) Sales depends on Price, ShelveLoc, Advertising, Age and Income; (3) CompPrice correlates with Price but likely adds nothing to Sales beyond Price. The focused search should test joint Sales dependence on {Price,ShelveLoc}, {Price,Advertising}, {Price,ShelveLoc,Advertising}, and {CompPrice beyond Price}, plus whether the US/Advertising link is a simple mean shift.",
+    "focused": "Sales is monotonically driven by Price, ShelveLoc and Age together (rank dcor 0.79), with Advertising contributing modestly; Advertising itself is nearly determined by US. CompPrice correlates with Price but is redundant for Sales.",
+    "nomination": "I nominate six tests: the joint monotonic Price+ShelveLoc+Age \u2192 Sales driver, the US\u2192Advertising link, Advertising's joint contribution, CompPrice redundancy, and the ShelveLoc+Age and ShelveLoc+Advertising two-way drivers.",
+    "report": "The held-out data confirms that Sales is monotonically driven by price, shelf location and local population age jointly, with advertising an additional non-price driver; advertising spend is itself strongly tied to whether a store is in the US. CompPrice, despite correlating with Price, adds nothing to Sales and was not confirmed as a driver."
+  },
+  "summary": "The held-out data confirms that Sales is monotonically driven by price, shelf location and local population age jointly, with advertising an additional non-price driver; advertising spend is itself strongly tied to whether a store is in the US. CompPrice, despite correlating with Price, adds nothing to Sales and was not confirmed as a driver."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f1546ba7471a7819",
+    "explore_hash": "02bb4e000b0c56c4",
+    "heldout_hash": "bf4fec615929cef4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942249.061
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed table with about 10% missing values per column. The columns are an ordinal integer (0-4), three Gaussian-like columns (g1, g2, g3), a categorical column with 4 levels (p, q, r, s), and a heavy-tailed positive column (logn, likely log-normal). I expect most columns to be independent noise. I will look for dependence between the Gaussian columns (g1, g2, g3), such as correlation or a shared latent factor. I will also look for the categorical or integer column shifting the means or variances of the numeric columns, and for logn linking to the others, possibly after a log transform. Row order may carry structure such as drift or blocks, which I would test with permute_rows. I will keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "The survey found nothing significant. The best result has p of about 0.12, which is well above any corrected threshold. The data looks like independent columns with no row-order structure. The weak hints are g3 sorted against logn, and the cluster of int/g3/g2 against g1/cat/logn. Both are probably noise. In the focused search I will run only a few targeted tests that the survey did not cover: g2 against g3 and g1 against g2 (Gaussian-Gaussian links), logn against cat, and g3 against logn with a permute_column null. I expect the null to hold. If none gives a small p, I will report no confirmed structure.",
+    "focused": "Both targeted tests were null. g3 against g2 and cat against g1 showed no link. Together with the null survey, this suggests the columns are independent with no row-order structure. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test, in the fixed survey or in the focused search, beat its shuffled copies by enough to pass the corrected threshold, so no candidates reached confirmation. The data is consistent with independent columns and no structure along the row order. This does not prove the columns are independent. The tests could miss weak or nonlinear links, and I ran only a small set of targeted follow-ups."
+  },
+  "summary": "Nothing was confirmed. No test, in the fixed survey or in the focused search, beat its shuffled copies by enough to pass the corrected threshold, so no candidates reached confirmation. The data is consistent with independent columns and no structure along the row order. This does not prove the columns are independent. The tests could miss weak or nonlinear links, and I ran only a small set of targeted follow-ups."
+}

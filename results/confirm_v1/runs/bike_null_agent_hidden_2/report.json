@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3e03401646c5d323",
+    "explore_hash": "3463f1e348a218e9",
+    "heldout_hash": "81849a72e5cb24a1",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797124090.846
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(c03 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 1.793383473077251e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.2744045949599911,
+      "heldout_effect": 0.020031333104085294,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "sharpen",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c12)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c12"
+      },
+      "explore_p": 0.002223010822243794,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6722064720225732,
+      "heldout_effect": -0.032528746665975876,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "row order",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: c03-c10 dependence and c12 trend along row order.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The columns look like a daily bike-rental table. c01 is probably a holiday flag, c02 weekday, c03 humidity, c04 weather, c05 temperature, c06 working day, c07 a count that may be a rental count, c08 month, c09 windspeed, c10 apparent temperature, c11 season, and c12 year. I expect a strong link between c05 and c10 (both temperature), with c08 and c11 (month and season) tied together. I also expect c07 to depend on temperature, season and year. A joint dependence of c07 on c05 with c08 or c12 is a likely finding. Row order may matter if the rows are in time order, so I'll test for that with permute_rows and dependence on __row__. My plan is to run the survey, then focused dependence tests for joint effects on c07 and for c10 against c05 and c08. I'll nominate only the few strongest, most complete tests.",
+    "survey": "Weak leads from the survey and screen:\n- c03 with c10 (humidity and apparent temperature) is the strongest pairwise result.\n- c12 against row position suggests the rows are ordered in time, with year changing along the table.\n- c05 with c07 and c04 sorting (S50) are modest leads.\n- The column-meaning guesses from scoping are not supported. For example, c05 and c10 show no obvious link.\nOther structure is probably chance or weak.\n\nNeither battery can see joint dependence. Focused tests:\n1. c07 against (c05, c12) and against (c05, c08), to check for an interaction.\n2. c10 against (c03, c05) and against (c03, c09).\n3. c04 against (c03, c09), because weather type should depend on humidity and wind jointly.\n4. c12 against row position, to sharpen that lead.\n5. c03 with c10 using rank and linear statistics, to check for non-monotone dependence.\nI will nominate only the few that look strong.",
+    "focused": "The strongest leads are c03 with c10 (pairwise, which is stronger than the joint versions) and c12 against row position. c05 with c07 is weak. I found no joint structure beyond the pairs.",
+    "nomination": "c03 depends on c10, and c12 changes along the row order.",
+    "report": "Nothing was confirmed. I nominated two leads: the dependence between c03 and c10, and the change of c12 along the row order. Both looked promising on the exploration part. On the held-out part each came close to the threshold but missed it, so neither counts as a finding. They may be weak real effects, but this data doesn't establish them. The joint tests of one column against two or three others found nothing beyond the pairwise leads. The compression survey found no structure that survived. The data does not show reliable structure."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: the dependence between c03 and c10, and the change of c12 along the row order. Both looked promising on the exploration part. On the held-out part each came close to the threshold but missed it, so neither counts as a finding. They may be weak real effects, but this data doesn't establish them. The joint tests of one column against two or three others found nothing beyond the pairwise leads. The compression survey found no structure that survived. The data does not show reliable structure."
+}

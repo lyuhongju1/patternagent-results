@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "009910abae8e0846",
+    "explore_hash": "718de8fa98408b17",
+    "heldout_hash": "23f21b15c4e500c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951442.959
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 1400 rows, 6 columns of mixed types. \"logn\" looks heavy-tailed, with most values near 0 and a maximum of 305. \"int\" is a small-count integer. g1, g2 and g3 are continuous and roughly Gaussian, but on different scales. \"cat\" is skewed, with \"a\" making up most rows. I suspect g1, g2 and g3 are mostly independent noise. Possible real structure: dependence between cat and the numeric columns, for example group-specific means or scales, and between logn and int. A row-order effect such as drift or blocks is also possible. I will look for (1) cat-conditional structure, which I'd test by sorting by cat and permuting the columns; (2) links among the numeric columns, via clustering or sorting; and (3) row-order structure, tested with permute_rows. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey came close to significance. The best result had p of about 0.15, and the rest are consistent with noise. The data looks mostly independent across columns and across row order. The only faint hint is g1 linked to g3 (S18), plus weak cluster structure (S25, S24). Those are probably chance. In the focused search I will run very few tests, perhaps one or two targeted ones. One is g1 vs g3 with a sort, using permute_column on g3. The other is a check of cat vs the Gaussian columns, such as g2 scale by cat. If these also show nothing, I will conclude there is no detectable structure, so as not to inflate the multiple-testing bar.",
+    "focused": "The g1-g3 link is weak and does not clear the multiple-testing threshold. I found no reliable structure, so I am stopping here to avoid raising the bar further.",
+    "report": "No pattern was confirmed. The exploration tests showed nothing that cleared the multiple-testing threshold, so nothing went to confirmation. The one faint hint was a possible link between g1 and g3. It was not strong enough to survive the correction, so it should be treated as chance. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects, which a dataset of this size could not detect."
+  },
+  "summary": "No pattern was confirmed. The exploration tests showed nothing that cleared the multiple-testing threshold, so nothing went to confirmation. The one faint hint was a possible link between g1 and g3. It was not strong enough to survive the correction, so it should be treated as chance. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects, which a dataset of this size could not detect."
+}

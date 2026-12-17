@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797310331.187
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "There is a weak link between having credit in default and having a housing loan. The effect is small and may not survive the strict multiple-testing threshold."
+    }
+  ],
+  "nomination_reason": "Only candidate: default\u2013housing dependence, p=0.00019. Nothing else is close.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "There is a weak link between having credit in default and having a housing loan. The effect is small and may not survive the strict multiple-testing threshold."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing dataset. I expect these structures:\n- pdays, previous and poutcome are tied together. pdays = -1 should go with previous = 0 and poutcome = unknown.\n- contact, month and day are linked, with seasonal patterns.\n- y (subscription) depends on duration, poutcome, month and contact.\n- housing, loan, age, job, marital and education are related to one another. Age should go with job and marital status, and education with job.\n- balance may depend on age and job.\n\nPlan:\n1. Run the fixed survey and the pairwise screen.\n2. In the focused search, run a few joint dependence tests on y against pairs and triples such as duration, month and poutcome.\n3. Use compression tests with permute_column to check these links.\n4. Check row-order structure with permute_rows.\n5. Nominate only the most complete and strongest tests, to keep the Bonferroni correction manageable.",
+    "survey": "The data looks close to independent columns, so the results are mostly noise. Only default\u2013housing (D77) stands out in the screen. It has a raw p of 0.00019, which is about 0.03 after correcting for 153 tests, so it is borderline. The survey found nothing significant, and the exploratory profile is not a test.\n\nHypotheses for the focused search, using few tests:\n1. Joint dependence of y on duration, month and poutcome, or on balance, age and campaign. Pairwise tests would miss an interaction.\n2. Joint dependence of housing or default on age, job and balance.\n3. Joint dependence of contact on month, day and age.\n4. pdays, previous and poutcome. The strong structural link I expected here did not show up in the pairwise screen. That is odd, and I will check it with one test.\n5. Row-order effects on poutcome and marital, which are weak.\n\nI will keep the number of focused tests small to protect the Bonferroni threshold. I will report only results that clear the threshold.",
+    "focused": "The joint tests found nothing. The data looks mostly independent. Only default\u2013housing is a candidate for nomination.",
+    "nomination": "Mostly noise. The only candidate is a weak default\u2013housing association.",
+    "report": "The table looks close to independent columns. The survey, the pairwise screen and three joint dependence tests found no robust structure. The one candidate, a weak default\u2013housing association, is small and borderline against the multiple-testing threshold. I found no reliable evidence of row-order structure, of y depending on duration, month and poutcome, or of other joint dependence. Weaker interactions that these tests lack the power to detect cannot be ruled out."
+  },
+  "summary": "The table looks close to independent columns. The survey, the pairwise screen and three joint dependence tests found no robust structure. The one candidate, a weak default\u2013housing association, is small and borderline against the multiple-testing threshold. I found no reliable evidence of row-order structure, of y depending on duration, month and poutcome, or of other joint dependence. Weaker interactions that these tests lack the power to detect cannot be ruled out."
+}

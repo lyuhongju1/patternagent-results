@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797389602.876
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Ozone, Wind ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone",
+          "Wind"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 3.518827830547913e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9592346555680645,
+      "heldout_effect": -0.08000914424949329,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Temp from Ozone and Wind",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Ozone-Temp is the robust lead; F4 is the joint version including Wind and is the most significant test.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to rise with Temp and fall with Wind, with a possible joint or non-linear effect and a weaker Solar_R effect. Expect seasonal structure in Temp across Month and row order. Plan: pairwise and joint dependence tests of Ozone on Temp, Wind and Solar_R, plus a row-order test, then nominate a few of the strongest.",
+    "survey": "Real: Ozone-Temp dependence (dcor p=2.5e-5), backed by the compression test S20 (sort by Temp, keep Month), which probably reflects Temp's seasonal link to Month. Everything else looks like chance: the Wind-Ozone link is surprisingly weak here, and the joint-gain profile is modest and not corrected for the many triples searched. Focused search: (1) joint dcor of Ozone on Temp+Wind, and on Temp+Wind+Solar_R, since Wind may act jointly with Temp; (2) Temp vs Month, to check the seasonal structure; (3) a compression test sorting by Temp with Ozone and Wind kept. Nominate the Ozone-Temp test, or the joint test if it is clearly stronger.",
+    "focused": "The Ozone-Temp link is the one real lead. It shows in distance correlation, and in rank correlation, so it is monotone. Adding Wind or Solar_R does not strengthen it. Temp from Ozone+Wind is strongest on z, but its excess is about the same as the Ozone-Temp pair, so Wind adds little. I will nominate the Ozone-Temp dcor test, and possibly the Temp~Ozone+Wind joint test.",
+    "nomination": "Ozone and Temp are positively linked; Wind may add a little.",
+    "report": "Nothing was confirmed. The Ozone-Temp dependence was strong in the exploration part and was the only clear lead. On the held-out part it came close but missed the corrected threshold, and so did the joint test that added Wind. So it is suggestive, not established. The other pairwise, joint and row-order tests showed nothing distinguishable from chance. The data neither confirms nor rules out an Ozone-Temp link. A larger sample would be needed to settle it."
+  },
+  "summary": "Nothing was confirmed. The Ozone-Temp dependence was strong in the exploration part and was the only clear lead. On the held-out part it came close but missed the corrected threshold, and so did the joint test that added Wind. So it is suggestive, not established. The other pairwise, joint and row-order tests showed nothing distinguishable from chance. The data neither confirms nor rules out an Ozone-Temp link. A larger sample would be needed to settle it."
+}

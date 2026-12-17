@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d877d53ef3e1661",
+    "explore_hash": "7acf0fb36e46b071",
+    "heldout_hash": "928992cf10636a77",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953108.072
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: categorical cat (4 levels, unbalanced), ordinal int (0-4), heavy-tailed logn (log-normal, probably independent), and Gaussian-like g1, g2, g3 (g2 has wider spread). Likely structure: dependence between columns (e.g. g's correlated with each other or with cat/int levels, cluster structure), and possibly row-order structure (drift or autocorrelation). I will look for cross-column links using permute_all as the null, and row-order effects using permute_rows. Most columns may be noise, so I will keep tests few to limit multiple-testing cost.",
+    "survey": "The strongest signal is S7: sorting by g1 and keeping all other columns compresses better than when g1 is permuted. So g1 is linked to at least one other column. S6, with g3, hints the same way but is weaker. Single-keep follow-ups (g1 with g3, logn, int, g2, cat) don't show it clearly, so the link may be with cat, or it may be a combination. A weak hint is that logn depends on int (S17). Focused tests: sort by g1 and keep each of cat, int, g2 individually, and sort by g3 keeping cat or int. I'll also try a cat-dependent mean shift in g1. Row order looks like noise (S1), so I'll skip row-order tests. I'll keep the number of tests small.",
+    "focused": "Single-column follow-ups of g1 with cat, int and g2 found nothing. The S7 signal is probably either a multi-column effect or a chance result. I'm stopping to avoid raising the threshold further.",
+    "report": "No pattern was confirmed. The survey's best result involved g1 but did not reach the corrected threshold. Follow-up tests linking g1 to single other columns showed nothing. The data are consistent with mostly independent columns and no row-order structure. This does not rule out weak or multi-column effects that these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey's best result involved g1 but did not reach the corrected threshold. Follow-up tests linking g1 to single other columns showed nothing. The data are consistent with mostly independent columns and no row-order structure. This does not rule out weak or multi-column effects that these tests could not detect."
+}

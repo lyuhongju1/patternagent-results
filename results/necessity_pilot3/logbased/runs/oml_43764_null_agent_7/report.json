@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423120.156
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D1822",
+      "origin": "screen",
+      "test": "dcor(people_fully_vaccinated ; new_people_vaccinated_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "people_fully_vaccinated"
+        ],
+        "y": "new_people_vaccinated_smoothed"
+      },
+      "explore_p": 2.5835837620433624e-23,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of people fully vaccinated is clearly dependent on the smoothed count of newly vaccinated people. Rows where one is large tend to have the other large, in a way that goes beyond a straight-line relationship. This is plausible, since both measure the scale of vaccination in a country."
+    }
+  ],
+  "nomination_reason": "Only result with a p-value far below the Bonferroni threshold; F3 replicates it.",
+  "confirmed": [
+    {
+      "id": "D1822",
+      "origin": "screen",
+      "test": "dcor(people_fully_vaccinated ; new_people_vaccinated_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "people_fully_vaccinated"
+        ],
+        "y": "new_people_vaccinated_smoothed"
+      },
+      "explore_p": 2.5835837620433624e-23,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of people fully vaccinated is clearly dependent on the smoothed count of newly vaccinated people. Rows where one is large tend to have the other large, in a way that goes beyond a straight-line relationship. This is plausible, since both measure the scale of vaccination in a country."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect COVID panel data with country-constant covariates, near-deterministic per-capita relations, and correlated development indicators. Row order is likely random. I will look for joint dependence among triples such as raw count, population and per-million.",
+    "survey": "Survey shows no compression signal (the smallest p is 0.025, which does not survive correction for the number of tests), so row order and per-column structure look absent. In the screen, only people_fully_vaccinated vs new_people_vaccinated_smoothed (D1822) looks clearly real, as both are vaccination volume scaled by country size. D459 (new_cases_smoothed vs icu_patients) is plausible. Most other pairs are weak, or rest on few non-missing rows, so I treat them as chance. The triple profile is probably inflated by selection over many triples and by sparse columns; the exception is the near-deterministic population ~ total_vaccinations + people_fully_vaccinated(_per_hundred) relation. Focused tests: (1) dcor of population on [total_vaccinations, people_fully_vaccinated]; (2) population on [total_vaccinations, total_vaccinations_per_hundred]; (3) total_cases on [total_cases_per_million, population]; (4) the D1822 pair; (5) new_cases_smoothed vs icu_patients; (6) total_deaths on [total_cases, population]. Keep the test count small.",
+    "focused": "Only people_fully_vaccinated vs new_people_vaccinated_smoothed holds up. Per-million relations are absent, which suggests columns were decoupled, and the joint effects are not significant.",
+    "nomination": "People fully vaccinated is linked to the new vaccinations smoothed series.",
+    "report": "One real dependence was found: fully vaccinated people versus the smoothed count of newly vaccinated people. Row-order structure and single-column structure were not detectable. Other pairwise and joint dependences were weak, or did not survive correction. I did not confirm the expected per-million relations, and the few focused joint tests I ran were not significant. The many other joint-dependence candidates in the profile were not tested, so they remain unresolved."
+  },
+  "summary": "One real dependence was found: fully vaccinated people versus the smoothed count of newly vaccinated people. Row-order structure and single-column structure were not detectable. Other pairwise and joint dependences were weak, or did not survive correction. I did not confirm the expected per-million relations, and the few focused joint tests I ran were not significant. The many other joint-dependence candidates in the profile were not tested, so they remain unresolved."
+}

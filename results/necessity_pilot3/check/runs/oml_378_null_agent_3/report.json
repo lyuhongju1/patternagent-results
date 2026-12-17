@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797396556.753
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Row-order drift in inctot",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 3.636433758889097e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 2.2245979809947496,
+      "heldout_effect": 0.03027315152185847,
+      "threshold": 0.005,
+      "n_null": 146,
+      "rationale": "Top screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads: inctot drift along row order and labforce-ind1950 dependence. Nominating only two keeps the threshold less strict.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong structural links: income components to totals, family pointer/count columns to relateg/age/marst, employment missingness tied to age, household columns (value/rent/ownershg) mutually exclusive, and possible row-order clustering by household. Will use joint dependence tests and permute_rows to check.",
+    "survey": "Survey is weak (no compression p below 0.06). The pairwise screen has a few leads: labforce-ind1950, which is likely an artefact of shared missingness; __row__ vs inctot and incbus, which would mean drift along row order; and nfams-educrec. The joint profile is dominated by high-cardinality sparse columns (chborn, yrlastwk, occ1950, hrswork2), where dcor gains are likely inflated by missingness and small n, so I do not trust them. Focused search: (1) row-order dependence of inctot, incbus and ftotinc, with a permute_rows check; (2) joint tests such as inctot on __row__ plus age; (3) a few joint tests with low-cardinality columns, such as nfams on educrec and age; (4) rent on migplac5. Nominate only what is clearly significant, and expect few or none.",
+    "focused": "Leads: inctot and incbus drift along row order (dcor with row position), labforce-ind1950, and nfams/age-educrec. Overall row-order compression is null, so any drift is modest.",
+    "nomination": "Row-order drift in inctot and labforce-ind1950 dependence may be real; the rest is likely chance.",
+    "report": "No finding was confirmed. Both nominated leads, income drifting with row position and the link between labour-force status and industry, came close on the held-out part but did not pass the threshold. The survey and the focused search found nothing else that stood out. The data gives no reliable evidence of structure beyond the obvious built-in relationships. The two near-misses are suggestive but unproven."
+  },
+  "summary": "No finding was confirmed. Both nominated leads, income drifting with row position and the link between labour-force status and industry, came close on the held-out part but did not pass the threshold. The survey and the focused search found nothing else that stood out. The data gives no reliable evidence of structure beyond the obvious built-in relationships. The two near-misses are suggestive but unproven."
+}

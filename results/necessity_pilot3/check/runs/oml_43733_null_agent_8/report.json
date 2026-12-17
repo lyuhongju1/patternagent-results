@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797428301.164
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 7.279666820749945e-19,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3222586940674988,
+      "heldout_effect": -0.012968279712161024,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 7.221554308233163e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7832992730306602,
+      "heldout_effect": -0.043796245493207035,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "expected cumulative link",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 2.6751937869381753e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.7548683038340271,
+      "heldout_effect": 0.011298917168837047,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "screen lead, also survey extreme_poverty",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads; few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "OWID COVID panel: expect country-level demographic constants strongly interlinked, per-million/raw/smoothed redundancy, cumulative totals tied to date, structured missingness; look for non-trivial joint dependence (e.g. deaths on cases, age, HDI; reproduction rate on stringency and date) and row-order/date structure.",
+    "survey": "Survey is mostly null; the sort_by ones (extreme_poverty, total_cases_per_million) are weak. The dcor screen is dominated by small-sample artefacts on sparse columns (the joint-profile triples all involve the icu/hosp/tests columns, which have few non-missing rows, so they are probably chance). Plausible real leads are tests_per_case with population_density, total_cases with total_deaths, new_deaths_per_million with extreme_poverty, and total_cases_per_million with cardiovasc_death_rate. Rows look like randomly sampled country-days, so row order and date carry little signal. Focused search: test these pairs; test joint dependence of deaths per million on cases per million plus median_age or HDI; test the country-constant block (median_age, life_expectancy, HDI, gdp) as a joint dependence. Nominate only the few that stay strong.",
+    "focused": "Leads that hold up in exploration: tests_per_case with population_density, total_cases with total_deaths, extreme_poverty with new_deaths_per_million. Weaker: total_cases_per_million with cardiovasc_death_rate. The joint test of deaths on cases and demographics showed nothing.",
+    "nomination": "Nominated three pairwise dependences.",
+    "report": "Nothing was confirmed. The three nominated pairwise dependences were strong in the exploration part. On held-out data each reached about the same p-value, which did not clear the corrected threshold. These results may still reflect weak real links, for example between cumulative cases and deaths, but the data here cannot establish that. The survey, the joint test of deaths on cases and demographics, and the row-order checks showed no other reliable structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated pairwise dependences were strong in the exploration part. On held-out data each reached about the same p-value, which did not clear the corrected threshold. These results may still reflect weak real links, for example between cumulative cases and deaths, but the data here cannot establish that. The survey, the joint test of deaths on cases and demographics, and the row-order checks showed no other reliable structure."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "78b055e31e2c4dfa",
+    "explore_hash": "d232186d7de7de79",
+    "heldout_hash": "039862c7123747ec",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953586.363
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: a small integer (int, 0-4), a category (cat: p, q, r, s), and four continuous columns. g1 and g3 look roughly standard normal. g2 has a wider spread and heavier tails, and logn is positive and right-skewed. I don't see the row order, so I can't say yet whether it carries structure. I expect the main structure to be dependence between columns. Likely candidates are cat or int shifting the mean or spread of the continuous columns, and correlations among g1, g2 and g3. logn may scale with the group columns. If the rows were generated in order, there may also be drift along the row order. My plan is to use permute_columns or permute_column to test the links of cat and int with the continuous columns. I will sort or cluster by cat or int and check whether the continuous columns compress better within groups. I will also use permute_rows to check for row-order structure. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows weak evidence only. The best result is S23: clustering on int, logn and cat, then checking whether the g columns differ between clusters. It has p of about 0.003, which would not clear the 0.01/26 bar. S26 is the reverse direction and is weaker. Row order shows nothing (S1), and single-column sorts show nothing. So the likely structure is a link between the group columns (int, logn, cat) and the g columns, probably in the mean or spread of g1, g2 or g3. It may be a mixture or a heteroscedastic effect, for example the spread of g2 depending on cat or logn. For the focused search I will test a few targeted follow-ups. First, sort_by cat or logn keeping a single g column, with permute_columns on the group columns. Second, a cluster on logn and int alone. Third, a cluster with k=2 on the group columns, keeping only g2. I will keep the number of tests small.",
+    "focused": "The follow-ups did not strengthen S23. Keeping only g2 gave a weak result, and dropping int gave nothing. No finding clears the threshold. The S23 signal is probably noise, or it needs int, logn and cat together, and I did not find a clean explanation for it.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no pattern that cleared the multiple-testing threshold, and no candidates went to confirmation. The strongest hint was a possible link between the group columns (int, logn, cat) and the continuous columns. It weakened when I narrowed it down, so it is most likely chance. There was no sign of structure in the row order or in any single column's links. The data is consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no pattern that cleared the multiple-testing threshold, and no candidates went to confirmation. The strongest hint was a possible link between the group columns (int, logn, cat) and the continuous columns. It weakened when I narrowed it down, so it is most likely chance. There was no sign of structure in the row order or in any single column's links. The data is consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

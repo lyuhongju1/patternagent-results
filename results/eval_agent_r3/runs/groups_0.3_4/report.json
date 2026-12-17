@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9908b9ea5312b287",
+    "explore_hash": "21af6269c1113891",
+    "heldout_hash": "2e00d072248b5c93",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958505.513
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table with mixed columns: a categorical (cat), a heavy-tailed positive column (logn, likely lognormal), a small ordinal integer (int, 0-4), and three Gaussian-like columns (g1, g2, g3; g2 has a wider scale). Likely structure: dependence between columns (e.g. g1/g2/g3 correlated, or cat or int shifting the means or variances of the numeric columns), and possibly row-order structure (drift or blocks). I would look first at cross-column links using column-permutation nulls, then at row-order structure with row-permutation nulls, sorting or clustering by cat or int to see group-dependent effects. I'll keep the number of tests small to hold the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant after correction. The weak hints are that cat is linked to other columns (mainly g2 and logn, possibly as variance or scale differences rather than mean shifts) and that int is linked to something. There is no sign of row-order structure. For the focused search I will run a few targeted tests: sort by cat keeping g2, and by cat keeping logn, each against permute_column on cat. I may also try the same with int. I will keep the number of tests small, since each one raises the bar, and treat the whole dataset as possibly null.",
+    "focused": "The one targeted follow-up (cat vs g2 and logn) was not significant. The data looks consistent with no real structure beyond the marginal distributions. I am stopping here to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The survey and one focused follow-up found only weak hints that the categorical column relates to other columns. None of them cleared the corrected threshold, so no candidates went to confirmation. There was no sign of row-order structure. The data is consistent with independent columns, but this does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and one focused follow-up found only weak hints that the categorical column relates to other columns. None of them cleared the corrected threshold, so no candidates went to confirmation. There was no sign of row-order structure. The data is consistent with independent columns, but this does not rule out small effects that these tests were too weak to detect."
+}

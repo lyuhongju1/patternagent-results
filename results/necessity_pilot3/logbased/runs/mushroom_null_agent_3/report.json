@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395266.868
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D144",
+      "origin": "screen",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.491034746573422e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Gill attachment and ring number are statistically linked: mushrooms with the rarer gill attachment type tend to differ in how many rings they have from those with the common type. The link is weak and probably rests on the rare categories of both columns."
+    }
+  ],
+  "nomination_reason": "Only result with a very small p-value, close to the Bonferroni threshold; everything else looks like chance.",
+  "confirmed": [
+    {
+      "id": "D144",
+      "origin": "screen",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.491034746573422e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Gill attachment and ring number are statistically linked: mushrooms with the rarer gill attachment type tend to differ in how many rings they have from those with the common type. The link is weak and probably rests on the rare categories of both columns."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Mushroom data: class strongly driven by odor, spore_print_color, gill_size etc; redundant stalk column pairs; stalk_root missingness structured; possible joint dependence of class on odor+spore print+others. Row order likely random.",
+    "survey": "The data does not look like the real mushroom table. Class and odor, which are almost deterministic in the real data, show only weak dependence here, so the columns seem to have been largely scrambled. Nothing in the compression survey is significant, and row order looks random. In the pairwise screen, gill_attachment with ring_number is the only strong signal. It is borderline after Bonferroni and may be driven by the rare categories. The other top pairs (gill_spacing with stalk_color_above_ring, bruises with odor, stalk_surface_above_ring with ring_type) are modest and probably chance. The exploratory triple gains are mostly near the level expected from selecting the best of many triples. The many triples that involve stalk_root may reflect its missingness (652 rows) rather than real structure.\n\nPlan for focused tests, kept few:\n1. Re-test gill_attachment with ring_number.\n2. Run joint dcor tests with a small set of y columns on the strongest triples. Candidates are class on stalk_root and stalk_color_above_ring, ring_type on odor and stalk_root, odor on stalk_root and spore_print_color, and gill_spacing on stalk_root and spore_print_color.\n3. Check whether stalk_root missingness depends on the other columns.\n4. Check for a hidden interaction such as an XOR-like pattern. One example is class depending on odor and gill_size jointly while each is weak alone.\n\nNominate only results that are clearly significant, because the threshold is strict.",
+    "focused": "Joint-dependence leads did not replicate (null). No convincing structure beyond possibly the gill_attachment\u2013ring_number pair from the screen.",
+    "nomination": "Only gill_attachment\u2013ring_number is a candidate; the rest looks like noise.",
+    "report": "The table shows at most one weak link, between gill attachment and ring number. Class is only weakly tied to odor and the other columns, unlike a typical mushroom table. The compression survey found nothing significant, and row order looks random. The joint-dependence leads I tested did not hold up. The rest of the pairwise results look like chance. I did not test everything, so weak structure I did not look for could still exist."
+  },
+  "summary": "The table shows at most one weak link, between gill attachment and ring number. Class is only weakly tied to odor and the other columns, unlike a typical mushroom table. The compression survey found nothing significant, and row order looks random. The joint-dependence leads I tested did not hold up. The rest of the pairwise results look like chance. I did not test everything, so weak structure I did not look for could still exist."
+}

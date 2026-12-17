@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0721bc4f79f8d40f",
+    "explore_hash": "fd656c31668d73ee",
+    "heldout_hash": "72153a69ed4b925b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950777.672
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type. logn looks like a positive, heavy-tailed (log-normal-like) variable; g1, g2 and g3 look roughly Gaussian, but g2 has a much larger scale, so it may be a mixture or scaled by another column. cat (4 levels) and int (5 levels) are discrete. I would look for (1) dependence between cat or int and the continuous columns, e.g. shifts in mean or variance by group; (2) a link between logn and the scale of g2, where heteroscedasticity would show up after sorting by logn; (3) correlation among g1, g2 and g3; (4) cluster structure in the continuous columns; (5) row-order structure, which is probably absent if the rows are i.i.d. I will start with column-link tests using permute_columns or permute_column, and check row order with permute_rows. I will keep the number of tests small to keep the correction mild.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The strongest results are weak: g1 sorted against cat (p about 0.01), and row order (p about 0.06), which may hint at drift or autocorrelation in some column. The rest look like noise. My working hypothesis is that the data is mostly independent columns, with possibly a weak g1-cat link and a weak row-order effect. For the focused search I will run a few targeted tests: (a) row-order structure, using permute_rows on single columns selected with select, to see which column carries it; (b) a g1-cat link, replicated with a different sort, such as sorting by cat and keeping g1; (c) a variance link between g2 and cat or logn, which a sort-by-mean test can miss. I will keep the number of tests small.",
+    "focused": "No pattern found. The g1-cat link did not replicate. The row-order hint is weak and sits mostly in cat/int, and it does not clear the threshold. The data looks like independent columns.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out data. The data is consistent with mostly independent columns and no real row-order structure. A few weak hints appeared: g1 against cat, and row order in the categorical columns. They were not strong enough to pass the threshold, and the g1-cat hint did not repeat in a follow-up test. This does not rule out small effects. It only says this data gave no reliable evidence for any."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out data. The data is consistent with mostly independent columns and no real row-order structure. A few weak hints appeared: g1 against cat, and row order in the categorical columns. They were not strong enough to pass the threshold, and the g1-cat hint did not repeat in a follow-up test. This does not rule out small effects. It only says this data gave no reliable evidence for any."
+}

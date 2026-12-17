@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239977.302
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 27,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of rented bikes depends on its position in the table (row order), captured by distance correlation between row position and Rented_Bike_Count. This general dependence is strong and by far the most significant result in the entire screen."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "linear(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0006521627236457857,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Linear trend in row order against count.",
+      "description": "The row-position dependence on Rented_Bike_Count is monotonic: a linear correlation between row position and the rental count. This indicates rentals follow a time trend (growing or falling over the recorded ordering) rather than a cyclic or irregular pattern."
+    }
+  ],
+  "nomination_reason": "The one real structure is a monotonic dependence of Rented_Bike_Count on row position. D1 (dcor) captures the dependence generally and strongly; F2 (linear) shows it is a monotonic/linear trend over time. All other tests are null.",
+  "confirmed": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of rented bikes depends on its position in the table (row order), captured by distance correlation between row position and Rented_Bike_Count. This general dependence is strong and by far the most significant result in the entire screen."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "linear(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0006521627236457857,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Linear trend in row order against count.",
+      "description": "The row-position dependence on Rented_Bike_Count is monotonic: a linear correlation between row position and the rental count. This indicates rentals follow a time trend (growing or falling over the recorded ordering) rather than a cyclic or irregular pattern."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Rentals are driven mostly by Hour and Temperature, modulated by weather (rain/snow/humidity) and calendar (Season, Holiday, Functioning_Day), with strong correlations among the weather predictors.",
+    "survey": "Rentals depend on row position (a day-of-week cycle or growth trend not represented by any column), while the effects of Hour, Temperature, and weather on rentals are largely joint/interactive, so marginals are weak and only joint dependence tests will reveal them.",
+    "focused": "The only real structure is a monotonic dependence of Rented_Bike_Count on row position (a time trend), while the rental count is essentially independent of every other column (Hour, Temperature, humidity, weather, Season, Holiday, Functioning_Day), both marginally and jointly.",
+    "nomination": "Rented_Bike_Count depends monotonically on row position (a time trend), and nothing else in the table moves it.",
+    "report": "The data shows one real structure: the rental count follows a monotonic trend along the row order (time). Everything else \u2014 Hour, Temperature, humidity, wind, visibility, dew point, solar radiation, rainfall, snowfall, Season, Holiday, and Functioning_Day \u2014 has no detectable dependence with the rental count, either marginally or jointly."
+  },
+  "summary": "The data shows one real structure: the rental count follows a monotonic trend along the row order (time). Everything else \u2014 Hour, Temperature, humidity, wind, visibility, dew point, solar radiation, rainfall, snowfall, Season, Holiday, and Functioning_Day \u2014 has no detectable dependence with the rental count, either marginally or jointly."
+}

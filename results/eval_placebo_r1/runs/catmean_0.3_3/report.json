@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "199baeb87a259cf7",
+    "explore_hash": "e3037da0e4e7739d",
+    "heldout_hash": "fb7ffb30c6afeb84",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949329.444
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.074040971956848e-06,
+      "explore_bits_saved": 114.57347940631371,
+      "heldout_p": 0.004081071151046672,
+      "heldout_z": 2.8718263798445793,
+      "heldout_bits_saved": 52.53607137513245,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "Sorting the rows by g3 made the table compress somewhat better than it did after g3 was shuffled against the other columns. This hints at a weak link between g3 and at least one other column. The held-out part showed the same direction of effect, but only weakly. The columns involved are unclear, and the result should be treated as tentative."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.2521469910391622e-11,
+      "explore_bits_saved": 41.604918025273946,
+      "heldout_p": 0.23207014175868923,
+      "heldout_z": 1.1950432265179811,
+      "heldout_bits_saved": 21.427112651170773,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3, g2 to be roughly Gaussian (g2 has a wider spread, so it may be a combination of g1 and g3 or have a heavier tail). 'logn' is lognormal-like and positive. 'cat' is categorical with 4 levels and 'int' is a small integer from 0 to 4. I have no reason to expect row-order structure, so I expect permute_rows to show little. I would look for links between columns: g2 as a function of g1 and g3 (linear or nonlinear), and whether cat or int shifts the mean or variance of the continuous columns, especially logn. I would also check for cluster structure. I would test these with column-level nulls such as permute_column and permute_columns, and run few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The small p-values come with negative or tiny bits saved, which looks like an artifact of the test statistic. The only positive hints are g3 with g2 (S19, z 3.8), g1 with g2 (S12), and int with logn (S20, z 5.2 but p 0.19). g2 has a wide spread, so it may depend on g1 and g3, possibly non-linearly or through variance (an interaction or a product). In the focused search I will run a few targeted tests: sort by g3 and then g1 with keep g2, using permute_columns on g2, and sort by int or cat with keep logn. I will also try a cluster on g1 and g3 that keeps g2. I will keep the number of tests small to hold down the multiple-testing penalty. Row-order structure looks absent.",
+    "focused": "Targeted follow-ups (g2 on g3 and g1, logn on int) found no signal. The data looks like independent columns with no detectable structure.",
+    "report": "Only one weak candidate was confirmed: a possible link between g3 and the other columns. It is tentative, and I could not tie it to a specific column pair. The targeted checks of g2 against g1 and g3, and of logn against int, found nothing. The other survey hits had negative or negligible compression gains. The data is mostly consistent with independent columns and no row-order structure."
+  },
+  "summary": "Only one weak candidate was confirmed: a possible link between g3 and the other columns. It is tentative, and I could not tie it to a specific column pair. The targeted checks of g2 against g1 and g3, and of logn against int, found nothing. The other survey hits had negative or negligible compression gains. The data is mostly consistent with independent columns and no row-order structure."
+}

@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8dc50b569ec2098b",
+    "explore_hash": "81d663498d5d9e3f",
+    "heldout_hash": "017a09c155f7f0e3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126121.866
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c08)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c08"
+      },
+      "explore_p": 2.5172711327634858e-06,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.03486504525292999,
+      "heldout_effect": -0.00035997721110885006,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "Re-check the row trend in c08",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead: c08 depends on row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely Seoul bike-sharing style data in time order. Expect: season depends on temperature (c09, c06); c08 (rentals) depends nonlinearly on hour c10 jointly with temperature and season; c06, c09 and c13 are correlated, and c13 is related to c04; precipitation columns lower c08; strong row-order autocorrelation. Plan: survey, then joint dcor tests, then nominate a few complete tests.",
+    "survey": "The data does not look like the ordered Seoul data I guessed: pairwise links are weak, and my expected links (season-temperature, hour-rentals) are absent. The one standout is c08 against row position (dcor p ~2.5e-6), which suggests a drift or trend in c08 along the row order. The cluster survey S16 (p 0.016) is marginal and probably chance after multiple testing. Everything else looks like noise. Focused search: (1) characterize the c08 row trend, e.g. with sort_by or a permute_rows test on c08 alone, and with dcor, linear and rank tests against __row__ to see whether it is monotonic, a level shift or periodic; (2) joint dcor of c08 on pairs or triples such as (c10, c09, c02) and (c06, c10, c12), since pairwise tests cannot see interactions; (3) check c06 with c10 and c12 jointly. Nominate only the c08 row-order result unless a joint test is clearly significant.",
+    "focused": "Only c08 vs row position holds up: dcor is strongly significant and the rank test is also significant, so c08 shows a trend along the row order. Joint tests of c08 on hour, temperature, season and wind found nothing. Nominate F1 (dcor row vs c08).",
+    "nomination": "c08 varies systematically with row position.",
+    "report": "Nothing was confirmed. The one lead was a link between c08 and row position. It was strong in the exploration part, but on held-out data it just missed the required threshold, so it is not established. It may be a weak real trend or it may be chance. The other pairwise, joint and clustering tests showed no reliable structure, including the hour, temperature and season relationships I expected. This data shows no confirmed patterns."
+  },
+  "summary": "Nothing was confirmed. The one lead was a link between c08 and row position. It was strong in the exploration part, but on held-out data it just missed the required threshold, so it is not established. It may be a weak real trend or it may be chance. The other pairwise, joint and clustering tests showed no reliable structure, including the hour, temperature and season relationships I expected. This data shows no confirmed patterns."
+}

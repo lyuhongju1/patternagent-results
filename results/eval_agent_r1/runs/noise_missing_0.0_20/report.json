@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c517d3333b28737e",
+    "explore_hash": "836850c2baf69198",
+    "heldout_hash": "483e30a1ab36c353",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942313.86
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden structure. logn looks log-normal (heavy right skew), g1/g3 roughly Gaussian, g2 wider with heavier tails, cat has 4 levels, int is a small count 0-4. About 10% of values are missing in every column, probably at random. Things to look for: (1) dependence between columns, e.g. g1/g2/g3 correlated, or cat or int shifting the means or scales of the continuous columns; (2) row-order structure such as drift or blocks, tested with permute_rows; (3) cluster structure in the continuous columns. I will start with sort_by cat or int against column-wise shuffles, and run few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant. The smallest p-value is 0.03, which does not survive correction for 26 tests. The weak leads are cat vs g3 (S17) and a cluster on g1/g2/g3 carrying logn, cat and int (S26, p=0.12). Both are consistent with chance. My working hypothesis is that the columns are mostly independent noise with no row-order structure. In the focused search I will run only a few targeted tests: cat vs g3 using permute_columns, a cluster on g2/g3/g1 with a different k, and possibly a check on whether the scale (variance) of g2 depends on cat. I expect null results and will keep the test count small.",
+    "focused": "The one focused test, cat vs g3, gave p of about 0.013. That is far above the corrected threshold, so there is no confirmed structure. The data looks like independent noise. I am stopping to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The survey and the one focused test found no link between columns, no row-order structure and no cluster structure that survived correction for the number of tests run. The nearest lead was a weak hint that g3 differs by category. It was not strong enough to pass the threshold, so no candidate went to confirmation. The data is consistent with independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the one focused test found no link between columns, no row-order structure and no cluster structure that survived correction for the number of tests run. The nearest lead was a weak hint that g3 differs by category. It was not strong enough to pass the threshold, so no candidate went to confirmation. The data is consistent with independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

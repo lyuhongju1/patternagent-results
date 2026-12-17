@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d07f0df1d28d84de",
+    "explore_hash": "1fdace8be4dea2e7",
+    "heldout_hash": "865497e2766ecc1b",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128541.287
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 3.825645474854793e-73,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.749195911295763,
+      "heldout_effect": 0.518256613406546,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Final auction price is strongly tied to the number of wheels included. Listings with more wheels sell for systematically different, generally higher, total prices. This is the clearest structure in the table."
+    },
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(n_bids ; start_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "n_bids"
+        ],
+        "y": "start_pr"
+      },
+      "explore_p": 2.9581082986278733e-59,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 7.744772032128274,
+      "heldout_effect": 0.44554612922660697,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "The number of bids an auction receives depends on its starting price. Auctions with different opening prices draw clearly different numbers of bids."
+    }
+  ],
+  "nomination_reason": "Two strongest, most plausible pairwise dependencies; joint tests did not improve on them.",
+  "confirmed": [
+    {
+      "id": "D49",
+      "origin": "screen",
+      "test": "dcor(total_pr ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_pr"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 3.825645474854793e-73,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.749195911295763,
+      "heldout_effect": 0.518256613406546,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "Final auction price is strongly tied to the number of wheels included. Listings with more wheels sell for systematically different, generally higher, total prices. This is the clearest structure in the table."
+    },
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(n_bids ; start_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "n_bids"
+        ],
+        "y": "start_pr"
+      },
+      "explore_p": 2.9581082986278733e-59,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 7.744772032128274,
+      "heldout_effect": 0.44554612922660697,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "The number of bids an auction receives depends on its starting price. Auctions with different opening prices draw clearly different numbers of bids."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect total_pr to rise with wheels, and to depend on ship_pr and cond. Expect ship_sp to determine ship_pr levels. Possibly duration affects n_bids. Look for joint dependence of total_pr on wheels, cond and ship_pr. Expect no row-order structure. Nominate a few strong leads only.",
+    "survey": "Real leads: total_pr depends strongly on wheels (D49), and on cond (D30) and duration (D15). n_bids depends on start_pr (D21), probably with lower start prices drawing more bids. duration is linked with cond and wheels (D12, D19), which probably reflects different auction types. Many pairs involving duration, cond, wheels and total_pr may all come from one latent structure. Weaker leads: ship_pr with ship_sp, and start_pr with seller_rate.\n\nProbably artefacts: the large single-column compression results (S9, S5, S7) mostly reflect skewed or heavy-tailed marginals and ties, not links between columns. The row-order test (S1) is null, so there is no row-order structure.\n\nThe pairwise screen cannot see joint dependence. Focused tests: total_pr on wheels, cond and duration jointly; total_pr on wheels, cond and ship_pr; n_bids on start_pr, duration and cond; and a check of whether the cond-total_pr link survives once wheels is controlled for.",
+    "focused": "The joint tests add nothing over the pairs. total_pr on wheels alone gives a statistic of 0.825, higher than the joint tests with cond, duration or ship_pr (0.73). n_bids on start_pr alone gave 0.62 in the screen, higher than the joint test (0.40). I'll nominate wheels->total_pr and start_pr->n_bids, and possibly cond->total_pr.",
+    "nomination": "total_pr depends on wheels; n_bids depends on start_pr.",
+    "report": "Two relationships held up on the held-out rows: total price depends on the number of wheels, and the number of bids depends on the starting price. Joint tests with condition, duration and shipping price did not improve on the simple pairs. Other leads were not nominated, so they are untested on held-out data. These include condition and duration against total price, and shipping speed against shipping price. No row-order structure was seen."
+  },
+  "summary": "Two relationships held up on the held-out rows: total price depends on the number of wheels, and the number of bids depends on the starting price. Joint tests with condition, duration and shipping price did not improve on the simple pairs. Other leads were not nominated, so they are untested on held-out data. These include condition and duration against total price, and shipping speed against shipping price. No row-order structure was seen."
+}

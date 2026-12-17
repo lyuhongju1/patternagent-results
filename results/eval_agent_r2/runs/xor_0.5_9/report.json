@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "411f55904c9bb7cc",
+    "explore_hash": "b516bce53152e1e9",
+    "heldout_hash": "d68c60f0f2f01aa6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952904.027
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: cat (4 categories, uneven), int (0-4 counts), g1, g2, g3 (roughly Gaussian-like; g2 has a wider spread and a heavy left tail), and logn (positive, right-skewed, log-normal-like). I expect the columns may be linked: g1, g2 and g3 may be correlated with each other, and cat or int may shift the means or variances of the continuous columns. Row order is probably arbitrary, so I expect no structure along it, but I will check this. I will start with column-link tests using permute_all, then look at whether cat or int explain the continuous columns by sorting on them. I will use few tests to keep the correction mild.",
+    "survey": "The survey found nothing significant. The best results were int sorted against g2 (p 0.06) and cat sorted against g1 (p 0.06), both far above the corrected threshold of about 0.0004. These are weak hints that g2 depends on int and g1 on cat. I expect that the data is mostly independent noise. If I search further, I will run a few targeted tests: g2 against int with the other columns kept, and g1 against cat. I will also try a g1/g3/g2 correlation test using permute_all. Each test raises the bar, so I will keep the number small and accept a null result if nothing stands out.",
+    "focused": "No evidence of structure. Both the overall column-link test and the int-to-g test came out null. The survey hints (int with g2, cat with g1) did not hold up when I followed them. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and the focused tests found no link between columns and no structure along the row order that beat shuffled copies once the correction for many tests was applied. The two weak hints from the survey, int with g2 and cat with g1, did not hold up in follow-up. The data is consistent with independent columns in arbitrary row order. This does not prove that no structure exists. Small effects could remain below what these tests can detect with this number of rows."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found no link between columns and no structure along the row order that beat shuffled copies once the correction for many tests was applied. The two weak hints from the survey, int with g2 and cat with g1, did not hold up in follow-up. The data is consistent with independent columns in arbitrary row order. This does not prove that no structure exists. Small effects could remain below what these tests can detect with this number of rows."
+}

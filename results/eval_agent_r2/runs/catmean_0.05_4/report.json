@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "844f6f4b4e35bd63",
+    "explore_hash": "0b84d4e1ad1a56e5",
+    "heldout_hash": "5e1e8acee2f9f17d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952135.493
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g1']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00010956327999042708,
+      "explore_bits_saved": 51.09789964170068,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9846719880954735,
+      "heldout_bits_saved": 15.4157834543621,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six mixed columns (three continuous Gaussian-like g1, g2, g3; a 5-level integer; a 4-level categorical; a log-normal skewed column). Likely dependencies are between columns, e.g. g1/g3 correlated, or the categorical/integer shifting the means or spread of the continuous columns. Row-order structure (drift or blocks) is possible but less likely. I'll look at column-pair links using permute_all and permute_column nulls, group-sorted structure by cat/int, and row-order structure using permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only strong signal is cat linked to g1 (S19): g1's distribution, probably its mean or spread, differs by category. Other links to cat (g2, logn) and most other pairs look null. There is a weak row-order hint (S1, p about 0.06), possibly drift or blocks. Focused tests: (1) sort_by cat, keep g1, against permute_column(cat), to see whether the effect is in the mean or the variance; (2) a cat-to-g1 check using a different null, such as permute_columns of cat and g1; (3) one permute_rows test on g1 alone, to see if the row-order hint sits in a single column. I'll keep the test count low.",
+    "focused": "The cat to g1 link (S19) is the only candidate. Row-order structure in g1 is weak and not significant, and adding g3 dilutes the cat signal, so the link seems specific to g1.",
+    "report": "No pattern was confirmed. One candidate, a link between the category column and g1, looked promising in exploration but did not hold on the held-out part, so it is most likely chance. Row-order structure and the other column links showed nothing reliable. The data is consistent with mostly independent columns and no row-order structure, though small effects could remain below what this sample can detect."
+  },
+  "summary": "No pattern was confirmed. One candidate, a link between the category column and g1, looked promising in exploration but did not hold on the held-out part, so it is most likely chance. Row-order structure and the other column links showed nothing reliable. The data is consistent with mostly independent columns and no row-order structure, though small effects could remain below what this sample can detect."
+}

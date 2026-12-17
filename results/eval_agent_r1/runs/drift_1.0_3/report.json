@@ -1,0 +1,85 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c065913e8705735d",
+    "explore_hash": "56e46c7b1a144b01",
+    "heldout_hash": "f0d82f4b36284c46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945867.545
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00014507780175287068,
+      "explore_bits_saved": 101.36921361843633,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.6246885321364952,
+      "heldout_bits_saved": 48.352556698433546,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.1187887402935737e-20,
+      "explore_bits_saved": 45.90286369970818,
+      "heldout_p": 0.034148177779232645,
+      "heldout_z": 2.1183176152242513,
+      "heldout_bits_saved": 9.897731892765933,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 to be roughly Gaussian and possibly correlated with each other. g2 has heavy tails (range -12 to 25), so it may depend on g1 or g3 through a nonlinear or variance link. logn is skewed and positive (log-normal-like), and may relate to cat or int. cat (4 levels) and int (5 levels) may shift the means or variances of the numeric columns. Row order may carry structure such as drift or blocks. I will test column links with permute_columns and permute_column, using sorts or clusters by cat and int. I will also test row-order structure with permute_rows. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only clear signal is row-order structure (identity | permute_rows). Column-to-column links are weak or absent. The sort and cluster tests are mostly noise, and the best of them (S25, S7, S6) are not significant. The row-order structure is probably drift, autocorrelation, or block structure in one or more columns, and the survey does not say which. Focused search plan: run identity | permute_rows on single columns through select (g1, g3, g2, logn, int, cat) to find which columns carry the order dependence. Possibly follow up on logn or int, whose sorts saved the most bits. Keep the number of tests small.",
+    "focused": "g3 has strong row-order structure (likely autocorrelation or drift). g1 has weaker order structure, which is borderline. The other columns show none. Column-to-column links are weak.",
+    "report": "No finding was confirmed. In the exploration part, row order seemed to matter, mostly through one of the Gaussian-like columns (g3). On the held-out part the same effect pointed the same way but did not reach the required significance, so I treat it as unconfirmed, possibly a weak real order effect. Links between columns were not detected, and neither were order effects in the other columns. The data shows no established structure."
+  },
+  "summary": "No finding was confirmed. In the exploration part, row order seemed to matter, mostly through one of the Gaussian-like columns (g3). On the held-out part the same effect pointed the same way but did not reach the required significance, so I treat it as unconfirmed, possibly a weak real order effect. Links between columns were not detected, and neither were order effects in the other columns. The data shows no established structure."
+}

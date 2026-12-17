@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ad7ecc48ab8abe73",
+    "explore_hash": "1fab92f91987b4fa",
+    "heldout_hash": "18a29a485c29ca61",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946262.483
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 236.52130133699848,
+      "heldout_p": 4.860721469753025e-74,
+      "heldout_z": 18.20328109763104,
+      "heldout_bits_saved": 82.88113701450584,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 have row-order structure?",
+      "description": "The g3 column has structure along the row order. Neighbouring values are related, so g3 compresses much better in its given order than after the rows are shuffled. This looks like slow drift or serial dependence. It held up on the held-out part of the data. It is specific to g3: no other column showed order structure."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.622836633657547e-20,
+      "explore_bits_saved": 225.37008012496517,
+      "heldout_p": 0.2680429186044012,
+      "heldout_z": 1.1075807550264878,
+      "heldout_bits_saved": 33.8329774993781,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: three continuous (g1, g2, g3, likely roughly Gaussian, g2 has a heavier tail/wider scale), a skewed positive column (logn, probably log-normal), a small integer (int, 0-4) and a 4-level categorical (cat). I don't know yet whether the rows are ordered, so I'll check for row-order structure (permute_rows). I'll also look for dependence between columns: g's correlated with each other, or with int/cat, and logn varying by cat or int. Sorting or clustering by cat/int may expose group-dependent means or scales. The null is permute_all for general links, with more specific nulls to follow up on anything found.",
+    "survey": "The only strong signal is row-order structure (identity | permute_rows). Column-to-column links look absent or weak. Some columns may drift or autocorrelate along the row order, or cluster in blocks. The focused search should find which columns carry it. Plan: run identity | permute_rows on single columns via select (g1, g2, g3, logn, int, cat) to localize the structure. Also try sort_by on a candidate column with permute_rows to check for slow drift or regime changes. Keep the number of tests small, since each one raises the bar.",
+    "focused": "The row-order structure sits in g3 alone: it is serially dependent, probably autocorrelated or slowly drifting. The other columns show no order structure, and no column-to-column links were found.",
+    "report": "The only confirmed pattern is row-order dependence in g3. The whole-table row-order signal from the survey did not replicate on its own in the held-out part. It was most likely just the g3 effect. The data show no confirmed links between columns and no confirmed order structure in the other columns. Weaker survey hints were not significant and were not confirmed."
+  },
+  "summary": "The only confirmed pattern is row-order dependence in g3. The whole-table row-order signal from the survey did not replicate on its own in the held-out part. It was most likely just the g3 effect. The data show no confirmed links between columns and no confirmed order structure in the other columns. Weaker survey hints were not significant and were not confirmed."
+}

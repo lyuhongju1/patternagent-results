@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128630.08
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D38",
+      "origin": "screen",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D50",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(ship_sp, start_pr, stock_photo ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp",
+          "start_pr",
+          "stock_photo"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -6.828965048449644,
+      "heldout_effect": -0.06012493966413185,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "joint seller_rate",
+      "description": null
+    }
+  ],
+  "nomination_reason": "seller_rate links: best pairwise leads plus the joint test",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and ship_pr (jointly), ship_pr on ship_sp, and n_bids on duration and start_pr. Little structure is expected in seller_rate or stock_photo. Row-order drift is possible and will be checked.",
+    "survey": "Survey is mostly null. S27 (n_bids sorted, stock_photo kept) is the only strong compression hit, and it may be a chance result. In the screen, seller_rate links to start_pr, ship_sp and stock_photo, and ship_sp links to wheels. The seller_rate links are the leading candidates, since seller_rate is heavily skewed and may act as a proxy for seller type. Pairwise tests miss joint effects, so the focused search should test: total_pr on (wheels, cond, ship_pr) jointly; total_pr on (start_pr, n_bids, duration); seller_rate on (start_pr, ship_sp, stock_photo); n_bids on (duration, start_pr, cond). It should also re-check S27 with a variant.",
+    "focused": "Joint tests of total_pr and n_bids found nothing. The only recurring signal is that seller_rate depends on start_pr, ship_sp and stock_photo. The strongest tests are D38 (start_pr), D50 (ship_sp), D53 (stock_photo) and F2 (joint). These are modest and may be partly chance. S27 is a weak extra lead.",
+    "nomination": "seller_rate depends on start_pr, ship_sp and stock_photo.",
+    "report": "Nothing was confirmed. The held-out p-values for the seller_rate links (to start price, shipping speed, and the three together) were each small, but none passed the corrected threshold. These links are suggestive, not established. The held-out p-values all sit at the same smallest value the shuffle test can return, so the shuffle count probably limits them. A larger held-out sample or more shuffles could settle it. No evidence was found for the other expected relationships, including price versus wheels or condition, bids versus duration, and any row-order pattern."
+  },
+  "summary": "Nothing was confirmed. The held-out p-values for the seller_rate links (to start price, shipping speed, and the three together) were each small, but none passed the corrected threshold. These links are suggestive, not established. The held-out p-values all sit at the same smallest value the shuffle test can return, so the shuffle count probably limits them. A larger held-out sample or more shuffles could settle it. No evidence was found for the other expected relationships, including price versus wheels or condition, bids versus duration, and any row-order pattern."
+}

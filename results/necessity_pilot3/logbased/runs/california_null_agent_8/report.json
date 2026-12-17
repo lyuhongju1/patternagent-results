@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423800.343
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean_proximity category compresses slightly better than in shuffles. This suggests a weak link between latitude and the ocean-proximity label. It is a single modest result and was not backed up by the joint location test."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; likely fails correction but is the sole candidate.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean_proximity category compresses slightly better than in shuffles. This suggests a weak link between latitude and the ocean-proximity label. It is a single modest result and was not backed up by the joint location test."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect geography (lon/lat) to be strongly linked to ocean_proximity and house value; rooms/bedrooms/population/households to be tightly correlated; income to predict value (with a cap at 500001); little row-order structure. Will test joint dependences (value on lon+lat, value on income+location) in focused search.",
+    "survey": "Data looks largely like independent columns (known housing correlations absent), so most hits are chance. Only lead: ocean_proximity vs latitude (S28). Test: ocean_proximity ~ lat+lon jointly; house_value ~ lon+lat+income; total_bedrooms ~ rooms+households; ocean_proximity ~ age+bedrooms; house_value vs row. Expect mostly null.",
+    "focused": "No joint dependence found; data consistent with independent columns. S28 is the only lead and is unlikely to survive correction.",
+    "nomination": "At most a weak latitude/ocean_proximity link; otherwise columns look independent.",
+    "report": "The table mostly looks like independent columns. The relationships you would expect in housing data (location with value, income with value, rooms with bedrooms) did not appear. The only lead was a weak link between latitude and ocean-proximity category. A joint location test did not support it. No broad structure was found, and the search could not see anything beyond the pairs and triples it tested."
+  },
+  "summary": "The table mostly looks like independent columns. The relationships you would expect in housing data (location with value, income with value, rooms with bedrooms) did not appear. The only lead was a weak link between latitude and ocean-proximity category. A joint location test did not support it. No broad structure was found, and the search could not see anything beyond the pairs and triples it tested."
+}

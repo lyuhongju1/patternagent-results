@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797241995.147
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "dcor(health, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "health",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.25802960728956204,
+      "heldout_effect": 0.0037190160323562343,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Joint dependence of wage on health block.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "D25 (maritl-race) and D2 (row-order vs age) are the two strongest, most robust signals (z>3.5). F30 is the only wage structure found (joint health+health_ins jointly explain wage), worth testing despite moderate z.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "wage is the outcome, nonlinearly related to age and monotonically to education, with jobclass/health/health_ins as secondary drivers; I'll search for these with compression and dependence tests, then check joint structure.",
+    "survey": "The rows are sorted by age (artifact); wage has a weak year trend; maritl\u2194race is a real demographic association; and the main hidden structure is wage depending jointly on age+education(+jobclass), with a nonlinear age effect that pairwise tests miss.",
+    "focused": "Three candidate structures emerged: (1) marital status and race are robustly associated (z\u22483.6 across two tests); (2) age is tied to row position \u2014 the data appear sorted by age, a construction artifact (linear z=2.7); (3) wage depends jointly on health and health_ins together (z=1.88), even though neither matters alone. The classic wage predictors (education, jobclass, year) show no marginal or joint effect here.",
+    "nomination": "Nominate D25 (marital status tied to race), D2 (rows sorted by age), and F30 (wage depends jointly on health and health_ins) for confirmation.",
+    "report": "The exploration data showed an apparent association between marital status and race, a strong tie between row position and age (the rows seem sorted by age), and a hint that wage depends jointly on health and insurance status; but none of these held up on the held-out data. There is no confirmed structure linking the demographic and employment predictors to wage, and the classic wage relationships (education, jobclass, year) were absent here. The dataset appears, in effect, to contain no reproducible signal beyond its own row ordering."
+  },
+  "summary": "The exploration data showed an apparent association between marital status and race, a strong tie between row position and age (the rows seem sorted by age), and a hint that wage depends jointly on health and insurance status; but none of these held up on the held-out data. There is no confirmed structure linking the demographic and employment predictors to wage, and the classic wage relationships (education, jobclass, year) were absent here. The dataset appears, in effect, to contain no reproducible signal beyond its own row ordering."
+}

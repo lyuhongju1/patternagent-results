@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389976.518
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['pop2017']) | permute_column(col=pop2017)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "pop2017"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pop2017"
+          }
+        }
+      },
+      "explore_p": 0.004739600228194256,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.0042910292179723,
+      "heldout_effect": 27.726200274879375,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two best leads from survey and screen; others look like chance.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong economic-variable correlations (income, poverty, unemployment), near-collinear populations, metro links to density/housing, state-linked smoking_ban, and possible row-order grouping by state. Will test joint dependences and row order, and nominate few robust tests.",
+    "survey": "The data looks nearly structureless, unlike real county data. Only a few leads stand out: homeownership vs unemployment (dcor p~0.0003, the best lead), pop2017 sorted/permuted compression (S5), and weak hints in metro/smoking_ban, poverty, and row-order for multi_unit. Most of the joint-effect profile is probably chance. The 'state' triples are inflated by its 50 levels, and the smoking_ban pairs are weak. Focused search plan: (1) re-test homeownership~unemployment_rate with dcor and rank; (2) check pop2017 structure with sort_by and permute_column variants; (3) try a few joint dcor tests for unemployment_rate on metro and smoking_ban, and for poverty/pop_change on smoking_ban; (4) test row-order for multi_unit. Nominate only the few that hold up, probably 1 to 3.",
+    "focused": "Little real structure. Only the homeownership-unemployment dcor lead is plausible, and its rank version is weak. Joint tests found nothing. I will nominate the homeownership-unemployment dcor test, and perhaps S5.",
+    "nomination": "Nominated the homeownership-unemployment dependence and the pop2017 compression lead; both weak.",
+    "report": "Nothing was confirmed. Both nominated tests were close to the threshold on held-out data but did not clear it. One was the link between homeownership and unemployment. The other was the structure in the latest population column when sorted. These may be weak real effects, but this data doesn't establish them. The survey, screen and focused search found no reliable structure beyond these. The remaining leads look like chance."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests were close to the threshold on held-out data but did not clear it. One was the link between homeownership and unemployment. The other was the structure in the latest population column when sorted. These may be weak real effects, but this data doesn't establish them. The survey, screen and focused search found no reliable structure beyond these. The remaining leads look like chance."
+}

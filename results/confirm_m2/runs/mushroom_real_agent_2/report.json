@@ -1,0 +1,237 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "844a7a7ef6b63faa",
+    "explore_hash": "ddbd8b871a02adb7",
+    "heldout_hash": "5631e4c4671091d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797235153.194
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 30.45080893180268,
+      "heldout_effect": 0.8580969432235621,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Rank-based dependence of class on odor (robust to category ordering).",
+      "description": "A mushroom's odor alone is nearly sufficient to determine whether it is edible or poisonous: the rank-based canonical correlation between odor and class approaches its maximum, meaning the edible/poisonous split follows almost entirely from the odor category."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "linear(gill_color, odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "gill_color",
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 31.79989358049094,
+      "heldout_effect": 0.7735679834954787,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Canonical correlation completeness check with the three strongest color/odor features.",
+      "description": "Combining odor with the two spore-and-gill color features (spore print color and gill color) pushes prediction of class essentially to saturation, adding only a small increment over odor alone \u2014 confirming the color features are correlated with odor and carry little independent information about edibility."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "sort_by(by=['class', 'habitat']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "class",
+                  "habitat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 9.78297308182256e-285,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 22.360574221317997,
+      "heldout_effect": 3557.2745534708356,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Does a class+habitat two-key sort approach the full 9902-bit row-order structure?",
+      "description": "The table's strong row-order structure is largely explained by ordering the rows by class and then by habitat, indicating the data were arranged (or naturally group) by edibility class and habitat rather than the rows being in a random order."
+    },
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(class ; odor)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "class"
+        ],
+        "y": "odor"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 40.32724077500231,
+      "heldout_effect": 0.6936215217528506,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Class and odor show a strong dependence (the strongest single link to class found), reflecting that odor is the key discriminator between edible and poisonous mushrooms."
+    }
+  ],
+  "nomination_reason": "The four clearest structural findings: (1) odor alone essentially determines class (rank canonical correlation 0.977); (2) color features spore print + gill color jointly push the prediction nearly to saturation (0.989); (3) the massive row-order structure is largely captured by sorting on class then habitat; and (4) a cross-check of the head class\u2194odor dependence via distance correlation. These cover the dominant relationships without redundancy, so each can be tested at a relaxed threshold.",
+  "confirmed": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 30.45080893180268,
+      "heldout_effect": 0.8580969432235621,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Rank-based dependence of class on odor (robust to category ordering).",
+      "description": "A mushroom's odor alone is nearly sufficient to determine whether it is edible or poisonous: the rank-based canonical correlation between odor and class approaches its maximum, meaning the edible/poisonous split follows almost entirely from the odor category."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "linear(gill_color, odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "gill_color",
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 31.79989358049094,
+      "heldout_effect": 0.7735679834954787,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Canonical correlation completeness check with the three strongest color/odor features.",
+      "description": "Combining odor with the two spore-and-gill color features (spore print color and gill color) pushes prediction of class essentially to saturation, adding only a small increment over odor alone \u2014 confirming the color features are correlated with odor and carry little independent information about edibility."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "sort_by(by=['class', 'habitat']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "class",
+                  "habitat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 9.78297308182256e-285,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 22.360574221317997,
+      "heldout_effect": 3557.2745534708356,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Does a class+habitat two-key sort approach the full 9902-bit row-order structure?",
+      "description": "The table's strong row-order structure is largely explained by ordering the rows by class and then by habitat, indicating the data were arranged (or naturally group) by edibility class and habitat rather than the rows being in a random order."
+    },
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(class ; odor)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "class"
+        ],
+        "y": "odor"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 40.32724077500231,
+      "heldout_effect": 0.6936215217528506,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Class and odor show a strong dependence (the strongest single link to class found), reflecting that odor is the key discriminator between edible and poisonous mushrooms."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "The table is the mushroom dataset; `class` (edible/poisonous) is strongly determined by a few categorical features, led by odor and spore print color, with many other columns correlated but largely redundant, and several near-constant columns carrying little signal.",
+    "survey": "Focused search should test (1) whether odor alone essentially separates class, and whether adding spore_print_color/gill_color jointly explains class beyond odor; (2) whether the strong inter-feature correlations (spore_print_color with gill_color, odor, ring_type) reflect one underlying latent grouping; and (3) what the massive row-order structure is \u2014 likely the table being sorted/grouped by class or a color/habitat feature.",
+    "focused": "Odor alone almost perfectly determines class (rank/linear canonical correlation \u22480.977); color features (spore print, gill color) add only a marginal joint increment (to \u22480.989), and the table's huge row-order structure is largely explained by sorting on class together with habitat (\u22488900 of \u22489900 bits), with class+odor and color-based sorts capturing much less.",
+    "nomination": "Nominated four tests (odor\u2192class rank dependence, joint color features\u2192class, class+habitat row-order sort, and class\u2194odor distance correlation) to confirm the core structure on held-out data.",
+    "report": "The data are the mushroom dataset. Its dominant, confirmed structure is that odor alone almost completely determines whether a mushroom is edible or poisonous, and the spore print and gill color features add only a small further (largely redundant) increment. The data set also shows strong non-random row ordering, which is largely explained by grouping rows by class and then habitat. Many other morphological columns are mutually correlated but carry little independent information about edibility, and several near-constant columns are effectively uninformative."
+  },
+  "summary": "The data are the mushroom dataset. Its dominant, confirmed structure is that odor alone almost completely determines whether a mushroom is edible or poisonous, and the spore print and gill color features add only a small further (largely redundant) increment. The data set also shows strong non-random row ordering, which is largely explained by grouping rows by class and then habitat. Many other morphological columns are mutually correlated but carry little independent information about edibility, and several near-constant columns are effectively uninformative."
+}

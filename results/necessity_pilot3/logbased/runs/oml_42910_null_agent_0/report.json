@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797380495.999
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check row-order drift of o_dep_2_e",
+      "description": "The actual departure time on the second outbound leg changes gradually with row position, so rows near each other in the table look more alike than rows far apart. The effect is small."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm dense pair lead",
+      "description": "The planned value for the first inbound leg's first rcf step is weakly but reliably related to the planned value for the outbound leg's first departure. The link is not a simple straight line."
+    },
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The actual rcs time on the first inbound leg is weakly related to the planned first departure on the third inbound leg, which is only present for some rows. The effect is modest."
+    }
+  ],
+  "nomination_reason": "Strongest results, with p-values well below the Bonferroni threshold. They use dense or reasonably populated columns. The joint tests and the weaker sparse-column hits are left out.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check row-order drift of o_dep_2_e",
+      "description": "The actual departure time on the second outbound leg changes gradually with row position, so rows near each other in the table look more alike than rows far apart. The effect is small."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm dense pair lead",
+      "description": "The planned value for the first inbound leg's first rcf step is weakly but reliably related to the planned value for the outbound leg's first departure. The link is not a simple straight line."
+    },
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The actual rcs time on the first inbound leg is weakly related to the planned first departure on the third inbound leg, which is only present for some rows. The effect is modest."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Itinerary-style data: missingness of i2/i3 columns determined by legs; planned/actual pairs correlated; possible cross-leg links (place codes, dlv, hops) and joint dependencies. Plan: survey, pairwise screen, then a few joint dependence tests and row-order checks.",
+    "survey": "Most screen/survey hits are likely artifacts of sparse (mostly-missing) columns and multiplicity. Test: (1) o_dep_2_e vs row position; (2) i1_rcf_1_p vs o_dep_1_p; (3) joint dependence among dense columns (o_dlv_e on o_dlv_p, o_hops, legs; o_rcs_p on i1 columns); (4) legs-driven missingness structure via sort_by legs; (5) planned vs actual and cross-leg place continuity.",
+    "focused": "Two leads replicate: o_dep_2_e varies with row position, and i1_rcf_1_p relates to o_dep_1_p. Joint dense-column tests found nothing. Nominate F1 and F3.",
+    "nomination": "Nominated: o_dep_2_e drifts with row position; i1_rcf_1_p links to o_dep_1_p; i1_rcs_e links to i3_dep_1_p.",
+    "report": "Three weak but statistically solid links were found. One is a drift in an outbound departure time along row order. Another is a link between an early inbound planned value and an outbound planned departure. The third is a link between an inbound leg-one time and a third-leg departure. The joint tests on dense columns found nothing. Most of the other pairwise and triple hits involve mostly-missing columns and are probably artifacts of sparse data and multiple testing. I did not establish any causal or mechanistic story."
+  },
+  "summary": "Three weak but statistically solid links were found. One is a drift in an outbound departure time along row order. Another is a link between an early inbound planned value and an outbound planned departure. The third is a link between an inbound leg-one time and a third-leg departure. The joint tests on dense columns found nothing. Most of the other pairwise and triple hits involve mostly-missing columns and are probably artifacts of sparse data and multiple testing. I did not establish any causal or mechanistic story."
+}

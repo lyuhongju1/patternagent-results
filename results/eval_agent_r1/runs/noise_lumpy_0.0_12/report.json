@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bc99c82c7eb38076",
+    "explore_hash": "69d4135090513a1a",
+    "heldout_hash": "aca77d3f1ed55f6e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942527.779
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 'cat' is heavily skewed (a and b dominate), so g1, g2, g3 may differ in location or scale by category. g1 to g3 are probably continuous, possibly correlated with each other, and g2 has a much wider range, which suggests heavy tails or a scale that varies with group. 'logn' looks like a count or heavy-tailed variable with 42 distinct values, and 'int' looks like a 0-49 index with mean 5.5, perhaps a cyclic or repeating counter that tracks row order. I would look for: (1) cat-dependent shifts or variances in g1-g3, tested with permute_column on cat; (2) correlations among g1-g3 and logn, tested with permute_all; (3) row-order structure such as drift or runs in int or the g columns, tested with permute_rows; (4) clusters in the g columns. I'll treat any single weak result with caution given the multiple-testing correction.",
+    "survey": "The survey found nothing significant. The best result, cat sorted against int, had p of about 0.06, and the rest look like noise. The data is probably close to independent columns. The one weak lead is a link between cat and int, which would be a cat-dependent pattern in int, perhaps a group-wise offset or a count tied to category. In the focused search I'll run only a few targeted tests: first, sort_by cat keeping int, with permute_column on cat or int; second, a check of g2 scale by cat, since g2 has a wide range and may have heavy tails within some categories. I'll avoid broad fishing because each extra test raises the significance bar. If those fail, I'll conclude there is no reliable structure.",
+    "focused": "The one targeted follow-up on the weak cat-int lead found nothing. No reliable structure was found; the data looks like independent columns.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, and no candidates went to confirmation. The strongest survey hint, a possible link between category and the integer column, was weak, and a targeted follow-up did not support it. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, and no candidates went to confirmation. The strongest survey hint, a possible link between category and the integer column, was weak, and a targeted follow-up did not support it. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

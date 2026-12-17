@@ -1,0 +1,319 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5f81f6a8f0ed8c4",
+    "explore_hash": "6aaa17e9cc32c621",
+    "heldout_hash": "7f9b8ca8ac9cc0ea",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239599.441
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 29,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 40.457021114049034,
+      "heldout_effect": 0.5447666873281364,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether Hour and Temperature together predict the count better than either alone.",
+      "description": "The bike-rental count depends jointly on the hour of day and the temperature: knowing both together predicts rental volume much more strongly than either one alone, confirming that time-of-day and warmth are the two central, complementary drivers of demand."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 39.15789046299233,
+      "heldout_effect": 0.5294933198142958,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Full central model with dcor, to gauge nonlinearity left beyond ranks.",
+      "description": "Adding whether the service is functioning on top of hour and temperature contributes little extra explanatory power for rental counts, indicating the binary functioning flag is nearly redundant once time-of-day and temperature are known (its main effect is absorbed by hour)."
+    },
+    {
+      "id": "D15",
+      "origin": "screen",
+      "test": "dcor(Rented_Bike_Count ; Temperature_C)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Rented_Bike_Count"
+        ],
+        "y": "Temperature_C"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 31.538455323978393,
+      "heldout_effect": 0.4808634192238445,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "On its own, temperature is a strong predictor of rental counts: warmer hours have substantially higher demand, a relationship that is roughly monotone rather than reversing at high temperatures."
+    },
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(Rented_Bike_Count ; Hour)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Rented_Bike_Count"
+        ],
+        "y": "Hour"
+      },
+      "explore_p": 2.017152370933986e-223,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 29.395785325288962,
+      "heldout_effect": 0.44624838337823314,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "On its own, hour of day is a strong predictor of rental counts, reflecting a non-monotone daily cycle with commuting-related peaks rather than a simple rising or falling trend across the day."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 2.82564986083415e-310,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 24.149604913077177,
+      "heldout_effect": 0.6205959812307458,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether Hour+Temperature joint is monotone or has nonlinear/interaction structure.",
+      "description": "The joint dependence of rentals on hour and temperature is captured largely through their monotone (rank-order) component, while the hour effect is non-monotone (commuting peaks), pointing to a roughly ordered temperature response plus a peaked daily curve."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 63.369444338598655,
+      "heldout_effect": 3929.9824690988316,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The row order carries strong structure that is destroyed by shuffling whole rows, confirming the data is chronologically ordered so that the seasonal cycle (temperature and related weather drifting across the year) is encoded in the sequence of rows."
+    }
+  ],
+  "nomination_reason": "F3 (dcor of Hour+Temperature on the count) is the cleanest core joint dependence and most complete single description. F26 adds Functioning_Day to check whether it contributes anything beyond Hour+Temperature. D15 and D14 are the clean marginal single-predictor dependences (Temperature and Hour) that must hold up. F13 (rank version of Hour+Temperature) tests the monotone component and distinguishes nonlinearity. S1 (identity vs permute_rows) confirms the strong row-order/seasonal chronological structure. All showed extreme exploration p-values and reflect interpretable structure rather than noise.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 40.457021114049034,
+      "heldout_effect": 0.5447666873281364,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether Hour and Temperature together predict the count better than either alone.",
+      "description": "The bike-rental count depends jointly on the hour of day and the temperature: knowing both together predicts rental volume much more strongly than either one alone, confirming that time-of-day and warmth are the two central, complementary drivers of demand."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Functioning_Day, Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Functioning_Day",
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 39.15789046299233,
+      "heldout_effect": 0.5294933198142958,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Full central model with dcor, to gauge nonlinearity left beyond ranks.",
+      "description": "Adding whether the service is functioning on top of hour and temperature contributes little extra explanatory power for rental counts, indicating the binary functioning flag is nearly redundant once time-of-day and temperature are known (its main effect is absorbed by hour)."
+    },
+    {
+      "id": "D15",
+      "origin": "screen",
+      "test": "dcor(Rented_Bike_Count ; Temperature_C)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Rented_Bike_Count"
+        ],
+        "y": "Temperature_C"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 31.538455323978393,
+      "heldout_effect": 0.4808634192238445,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "On its own, temperature is a strong predictor of rental counts: warmer hours have substantially higher demand, a relationship that is roughly monotone rather than reversing at high temperatures."
+    },
+    {
+      "id": "D14",
+      "origin": "screen",
+      "test": "dcor(Rented_Bike_Count ; Hour)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Rented_Bike_Count"
+        ],
+        "y": "Hour"
+      },
+      "explore_p": 2.017152370933986e-223,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 29.395785325288962,
+      "heldout_effect": 0.44624838337823314,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "On its own, hour of day is a strong predictor of rental counts, reflecting a non-monotone daily cycle with commuting-related peaks rather than a simple rising or falling trend across the day."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(Hour, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Hour",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 2.82564986083415e-310,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 24.149604913077177,
+      "heldout_effect": 0.6205959812307458,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether Hour+Temperature joint is monotone or has nonlinear/interaction structure.",
+      "description": "The joint dependence of rentals on hour and temperature is captured largely through their monotone (rank-order) component, while the hour effect is non-monotone (commuting peaks), pointing to a roughly ordered temperature response plus a peaked daily curve."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 63.369444338598655,
+      "heldout_effect": 3929.9824690988316,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "The row order carries strong structure that is destroyed by shuffling whole rows, confirming the data is chronologically ordered so that the seasonal cycle (temperature and related weather drifting across the year) is encoded in the sequence of rows."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Rented_Bike_Count is driven primarily by Hour (nonlinear commuting pattern, modded by Holiday/Functioning_Day), then by weather (Temperature and Solar_Radiation positively but nonlinearly, Rainfall/Snowfall negatively), with Seasons/Dew_point largely redundant with measured weather.",
+    "survey": "Rented_Bike_Count depends on Hour through a nonlinear commuting curve that is jointly modified by Functioning_Day and Holiday (interaction), plus a nonlinear Temperature effect and a Solar_Radiation/rain effect; Dew point and Seasons are largely redundant with Temperature, and row position encodes the seasonal cycle.",
+    "focused": "Rented_Bike_Count is driven jointly by Hour (nonlinear commuting pattern) and Temperature (monotonically increasing, not inverted-U), together capturing most of the structure; Functioning_Day and Holiday add little beyond Hour, and the weather variables (Solar, Rainfall, Humidity, Snow) and Seasons/Dew-point are largely redundant with Temperature.",
+    "nomination": "The core confirmed structure will be: count depends jointly and nonlinearly on Hour and Temperature (F3/F13), with each marginal (D15, D14) surviving; Functioning_Day adds little beyond that (F26); and the row order carries the seasonal chronological signal (S1).",
+    "report": "Hourly bike-rental demand is driven primarily by two complementary factors acting together \u2014 the hour of day (a non-monotone daily commuting curve) and the temperature (a roughly monotone increase in demand with warmth) \u2014 with their joint dependence confirmed on held-out data. The binary functioning-day and holiday flags add little beyond hour, and the other weather variables (solar radiation, rainfall, humidity, snowfall) as well as the season and dew-point are largely redundant given temperature. The data's chronological ordering also encodes the seasonal cycle, confirming it is a time series across the year."
+  },
+  "summary": "Hourly bike-rental demand is driven primarily by two complementary factors acting together \u2014 the hour of day (a non-monotone daily commuting curve) and the temperature (a roughly monotone increase in demand with warmth) \u2014 with their joint dependence confirmed on held-out data. The binary functioning-day and holiday flags add little beyond hour, and the other weather variables (solar radiation, rainfall, humidity, snowfall) as well as the season and dew-point are largely redundant given temperature. The data's chronological ordering also encodes the seasonal cycle, confirming it is a time series across the year."
+}

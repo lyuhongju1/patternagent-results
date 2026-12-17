@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d213c7f6cb397a55",
+    "explore_hash": "1c6e943133f79cfe",
+    "heldout_hash": "a58bde483f7c48c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797409255.932
+  },
+  "n_survey": 52,
+  "n_screen": 1128,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Chinese_Yuan ; Indian_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Chinese_Yuan"
+        ],
+        "y": "Indian_Rupee"
+      },
+      "explore_p": 1.5731483447706463e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.3351484373951781,
+      "heldout_effect": 0.00777251259687943,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "Confirm top lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Chinese_Yuan, Sri_Lanka_Rupee, U_K__Pound_Sterling ; Indian_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Chinese_Yuan",
+          "Sri_Lanka_Rupee",
+          "U_K__Pound_Sterling"
+        ],
+        "y": "Indian_Rupee"
+      },
+      "explore_p": 9.145673513117168e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3260318594876094,
+      "heldout_effect": -0.005595244986331696,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "Three-column joint",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Yuan-Rupee pair is the strongest lead; the 3-column joint is the more complete description of Rupee dependence.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Daily FX rates vs USD in time order: expect strong row-order autocorrelation, strong cross-currency dependence (Euro/Danish Krone/Swiss Franc, Singapore/Brunei, AUD/NZD), block-wise missingness, and near-constant pegs. Will test row order via permute_rows, cross-column links via permute_columns, and joint dependences with dcor on 2-3 columns.",
+    "survey": "Rows appear not time-ordered; dependence is weak. Only Chinese_Yuan~Indian_Rupee is clearly real in the pairwise screen. The joint-triple profile is dominated by highly missing columns (Nuevo_Sol, Tunisian, Algerian, Uruguayo), so it is probably small-sample artifact. Focused search will test: (1) Yuan~Rupee with extra columns jointly, (2) joint dependence among well-populated columns (e.g. Rupee on Yuan+Pound, AUD on NZD+CAD, Sri Lanka Rupee on AUD+others), (3) row-position effects for Mexican_Peso, Swedish_Krona and Saudi_Arabian_Riyal.",
+    "focused": "Chinese_Yuan ~ Indian_Rupee is the one robust lead (F1). The three-column joint F3 on Indian_Rupee is also strong but may only reflect the Yuan pair. Other leads are weak.",
+    "nomination": "Indian Rupee depends on Chinese Yuan, possibly jointly with Pound and Sri Lanka Rupee.",
+    "report": "Nothing was confirmed. The Chinese Yuan and Indian Rupee link, and the joint Rupee dependence on Yuan, Pound and Sri Lanka Rupee, looked strong on the exploration rows. On held-out rows both only came close to the threshold, so I can't call them real. The other exploration signals (row-order effects, joint effects among sparse columns) looked like chance or artifacts of heavy missingness. The data show no reliable structure beyond a possible weak Yuan\u2013Rupee association that this split could not confirm."
+  },
+  "summary": "Nothing was confirmed. The Chinese Yuan and Indian Rupee link, and the joint Rupee dependence on Yuan, Pound and Sri Lanka Rupee, looked strong on the exploration rows. On held-out rows both only came close to the threshold, so I can't call them real. The other exploration signals (row-order effects, joint effects among sparse columns) looked like chance or artifacts of heavy missingness. The data show no reliable structure beyond a possible weak Yuan\u2013Rupee association that this split could not confirm."
+}

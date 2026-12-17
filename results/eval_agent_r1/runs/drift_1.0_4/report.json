@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f17caaa5898ccf08",
+    "explore_hash": "5e326de6349c2977",
+    "heldout_hash": "9100fea8e8e75398",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945888.494
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.579269011217074e-15,
+      "explore_bits_saved": 45.293864374074474,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.064721055323858,
+      "heldout_bits_saved": 33.46100099850901,
+      "heldout_threshold": 0.01,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "I expect little row-order structure, since the rows look like independent samples. I expect possible links between columns. g1, g2 and g3 are Gaussian-like, and g2 has a wider spread, so it may be a scaled mix of the others. logn is skewed and heavy-tailed, so a rank or log view may help. int is a 5-level integer and cat has 4 levels, so they may be linked to each other or to the continuous columns, for example through shifts in mean or variance by group. I would test the links between columns with permute_all and permute_columns. I would test row-order structure with permute_rows, for example after sorting by cat or int. I would also check whether clusters appear.",
+    "survey": "Two signals stand out. First, logn and g3 look linked: sorting by logn and keeping g3 saves bits against shuffling logn. Second, permute_rows on the identity table saves bits, so there may be structure along the row order, such as drift, autocorrelation or blocks in some column. I will test these in the focused search. For the row-order signal, I will run permute_rows on single columns (g3, g2, logn, g1) to find which column carries it. For the logn\u2013g3 link, I will try sort_by logn with a coarse binning, and check whether the link is in the mean or the variance of g3. I expect the other pairs to be independent.",
+    "focused": "g3 has strong row-order structure, such as autocorrelation or drift. The other columns show none on their own. The earlier logn\u2013g3 link was probably a weaker effect, or a side effect of g3's order.",
+    "report": "No finding was confirmed. The one candidate was row-order structure in g3. It was strong in the exploration part, but it did not hold up on the held-out part, where it was only suggestive. The data does not show reliable structure in the other columns, or reliable links between columns. The g3 pattern is a possible lead that would need more data to settle, and it is not an established result."
+  },
+  "summary": "No finding was confirmed. The one candidate was row-order structure in g3. It was strong in the exploration part, but it did not hold up on the held-out part, where it was only suggestive. The data does not show reliable structure in the other columns, or reliable links between columns. The g3 pattern is a possible lead that would need more data to settle, and it is not an established result."
+}

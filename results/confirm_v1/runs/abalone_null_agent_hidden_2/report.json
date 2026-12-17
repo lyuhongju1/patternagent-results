@@ -1,0 +1,71 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b36c61cda9373231",
+    "explore_hash": "3130270ff8758ed3",
+    "heldout_hash": "37b72d36cce6303c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797121185.706
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 21,
+  "nominated": [
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "sort_by(by=['c05'],keep=['c07', 'c09']) | permute_column(col=c05)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c05"
+                ],
+                "keep": [
+                  "c07",
+                  "c09"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c05"
+          }
+        }
+      },
+      "explore_p": 0.0002465945034933984,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.2445750928710035,
+      "heldout_effect": -8.221528566614325,
+      "threshold": 0.01,
+      "n_null": 2,
+      "rationale": "c05 vs c07,c09 together",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only test with a strong exploration signal; it is the more complete version of S40 and S38 (c05 against c07 and c09 together). Nominating one test gives the lowest bar.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Likely abalone-like data: strong smooth monotone dependence among the size and weight columns, rings rising with size, infants differing from M and F, and a weight column roughly determined jointly by the others. Row order is probably unstructured. Plan: joint dcor tests, rank tests, and sex-conditioned compression tests, then nominate a few complete tests.",
+    "survey": "Columns look nearly independent pairwise; the survey and screen show nothing that survives correction. Weak leads are c05 (category) with c09 and c07, and c03 with c04. Joint dependence of one column on two or three others is the main untested possibility. Focused search: joint dcor with y in turn c09, c08, c07, c04, c03, c01, c02, c06 and x as triples of the other columns; then confirm the c05 link with c09 and c07.",
+    "focused": "Only lead: c05 category is associated with c07 and c09 together (F15, p about 0.0002 in exploration). Joint dcor on triples found nothing. The rest looks like noise.",
+    "nomination": "c05 category relates to c07 and c09 jointly; everything else is likely noise.",
+    "report": "Nothing was confirmed. The single nominated lead, a link between the category column and two of the weight-like columns, looked promising in exploration. On held-out data it came close to the threshold but did not pass it, so it stays a suggestive but unconfirmed possibility. Pairwise screens, joint three-column tests and row-order tests showed no reliable structure. The columns look largely independent of one another. The tests could not rule out a weak category effect, and they would also miss any structure outside the transforms I tried."
+  },
+  "summary": "Nothing was confirmed. The single nominated lead, a link between the category column and two of the weight-like columns, looked promising in exploration. On held-out data it came close to the threshold but did not pass it, so it stays a suggestive but unconfirmed possibility. Pairwise screens, joint three-column tests and row-order tests showed no reliable structure. The columns look largely independent of one another. The tests could not rule out a weak category effect, and they would also miss any structure outside the transforms I tried."
+}

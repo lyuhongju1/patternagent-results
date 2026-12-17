@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3521f19e21829f02",
+    "explore_hash": "f58518ecbb901135",
+    "heldout_hash": "e0de5b4993a34ce7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944684.597
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mostly independent columns with possible dependencies: g1, g2, g3 are Gaussian-like and may be correlated; logn is a skewed positive (log-normal-like) column that may depend on cat; int (0-4) and cat may be linked to the continuous columns via group-mean shifts. Row order probably carries no structure. I will look for cross-column links (sorting or clustering by cat/int, correlation among g columns) using column-wise nulls, and keep the number of tests small to preserve the significance threshold.",
+    "survey": "The only notable signal is g1 sorted by itself (S7), meaning g1's own distribution or row-order structure, such as non-Gaussian shape (min -4.1 looks truncated or skewed) or a mixture, compresses beyond the shuffle. It is not significant after correction yet. Other cross-column links are weak. The focused search should run a few tests: g1 under permute_rows and under permute_all with identity or select g1, to separate distributional from row-order structure, and g1 sorted by int (S22 was weak). Keep the number of tests small.",
+    "focused": "g1 has no row-order structure. Its weak link to int (and the sorted-by-g1 signal) is suggestive but did not reach the corrected threshold. No confirmed-level pattern found.",
+    "report": "No pattern was confirmed. The exploration showed only faint hints: g1 may differ somewhat across the int groups, and g1 sorted by itself saved a few bits. Neither passed the corrected threshold, so both are consistent with chance. There is no evidence of row-order structure in g1 or of strong links between columns. The data looks mostly like independent columns."
+  },
+  "summary": "No pattern was confirmed. The exploration showed only faint hints: g1 may differ somewhat across the int groups, and g1 sorted by itself saved a few bits. Neither passed the corrected threshold, so both are consistent with chance. There is no evidence of row-order structure in g1 or of strong links between columns. The data looks mostly like independent columns."
+}

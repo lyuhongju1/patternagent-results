@@ -1,0 +1,143 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2d401e93ed4c25d1",
+    "explore_hash": "af4aaa73bf0b63e6",
+    "heldout_hash": "49db6b040df6530f",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797241093.661
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 0.00010851963297454559,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.840797958267016,
+      "heldout_effect": 0.04613251015642658,
+      "threshold": 0.002,
+      "n_null": 12,
+      "rationale": "Confirm Region~Rating link (top screen lead D37).",
+      "description": null
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(Region ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Region"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -1.3192699911021213,
+      "heldout_effect": -0.03310825116205651,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "Confirm Region~Own link (screen D59).",
+      "description": null
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "dcor(Region ; Student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Region"
+        ],
+        "y": "Student"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.3449600727226045,
+      "heldout_effect": -0.02300054963413499,
+      "threshold": 0.002,
+      "n_null": 4,
+      "rationale": "Confirm Region~Student link (screen D62).",
+      "description": null
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(Region ; Married)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Region"
+        ],
+        "y": "Married"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.3145517082242838,
+      "heldout_effect": -0.025081299823904613,
+      "threshold": 0.002,
+      "n_null": 3,
+      "rationale": "Confirm Region~Married link (screen D64).",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(Rating, Region ; Own)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Rating",
+          "Region"
+        ],
+        "y": "Own"
+      },
+      "explore_p": 0.0003347419849391099,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.27216603712631837,
+      "heldout_effect": -0.0065628952689921055,
+      "threshold": 0.002,
+      "n_null": 3,
+      "rationale": "Check if Region-Own survives controlling for Rating as a joint predictor.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The only real structure found is a Region-linked demographic block. F11 (Region~Rating) is the strongest and most central link; F21/F22/F23 confirm the other demographic members (Own, Student, Married); F29 captures the joint Rating+Region\u2192Own relationship as the more complete description. All are high-z (1.9\u20133.7) and unrelated to the null financial block, so they most likely hold up on held-out data.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Credit dataset: Limit\u2194Rating (and Income) are tightly linked; Balance depends on income/credit variables and demographic flags (Student especially), with possible joint interactions pairwise tests would miss.",
+    "survey": "Region is a real grouping factor tied to Rating/Own/Student (strongest lead D37). Balance likely depends jointly on several features (Student, Income, Region, credit variables) through interactions pairwise dcor cannot see; test joint dependence of Balance on 2\u20133 predictors, and confirm the Region\u2013Rating link.",
+    "focused": "The only real structure is a demographic block in Region: Region is non-trivially associated with Rating (strongest), Own, Student and Married, and Rating+Region jointly predict Own. The financial block (Income/Limit/Balance) is internally unlinked and unrelated to Region; Balance depends on nothing measurable.",
+    "nomination": "Nominated five Region-block tests: the central Region~Rating link, the Region links to Own/Student/Married, and the joint Rating+Region\u2192Own relationship, expecting these to survive confirmation at 0.002 each.",
+    "report": "No reliable structure was confirmed in this table. The exploration phase suggested a Region-linked demographic block (Region associated with Rating, Own, Student, and Married), but none of these survived replication on held-out data. The financial variables (Income, Limit, Balance) showed no dependence among themselves or on anything else throughout. The data thus present no finding that meets the evidence standard; any apparent clustering seen in the exploration sample is attributable to chance."
+  },
+  "summary": "No reliable structure was confirmed in this table. The exploration phase suggested a Region-linked demographic block (Region associated with Rating, Own, Student, and Married), but none of these survived replication on held-out data. The financial variables (Income, Limit, Balance) showed no dependence among themselves or on anything else throughout. The data thus present no finding that meets the evidence standard; any apparent clustering seen in the exploration sample is attributable to chance."
+}

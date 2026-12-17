@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797418282.193
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.48638842664125154,
+      "heldout_effect": -0.015933791665813213,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint lead from profile",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.005624994923456257,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.2048849237905155,
+      "heldout_effect": -0.009413704105307223,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "row order vs year",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint lead (temp on weekday and hum) and row-order vs yr; others weak or subsumed.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely bike-sharing daily data in time order. Expect trivial deterministic links (season/mnth, workingday/weekday/holiday, temp/atemp). Expect cnt to depend on temp, yr, weathersit and hum, and possibly jointly on temp, hum and windspeed. Expect row-order structure. I'll test cnt dependence, joint dependence, and row-order structure.",
+    "survey": "Mostly weak or null. Candidate leads: temp-hum dependence, row position vs yr, and cnt depending on temp (possibly jointly with yr, weathersit, hum or windspeed). weekday-temp is likely chance. Focused search: joint dcor of cnt on (temp, yr, weathersit) and (temp, hum, windspeed), rank/linear cnt~temp, hum~(temp, weathersit), and row vs yr.",
+    "focused": "Best lead: temp depends jointly on weekday and hum (F6). Also row position vs yr (F5). cnt-temp relationships are weak.",
+    "nomination": "temp depends jointly on weekday and hum; yr relates to row position.",
+    "report": "Nothing was confirmed. Both nominated leads (temperature depending jointly on weekday and humidity, and year relating to row position) fell just short of the confirmation threshold on held-out data. Their held-out p-values were small, so they may be weak real effects, but I can't claim them. The survey and screen otherwise found only weak, non-significant dependence, including between rentals and weather. The data shows no reliable structure that I can report."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads (temperature depending jointly on weekday and humidity, and year relating to row position) fell just short of the confirmation threshold on held-out data. Their held-out p-values were small, so they may be weak real effects, but I can't claim them. The survey and screen otherwise found only weak, non-significant dependence, including between rentals and weather. The data shows no reliable structure that I can report."
+}

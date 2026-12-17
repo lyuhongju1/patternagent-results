@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797408575.684
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CountDeclInstanceMethod, CountDeclMethodPublic ; CountClassDerived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountDeclInstanceMethod",
+          "CountDeclMethodPublic"
+        ],
+        "y": "CountClassDerived"
+      },
+      "explore_p": 3.603620049396517e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of derived classes on method counts",
+      "description": "The number of derived classes a class has depends jointly on how many instance methods and how many public methods it declares. The two method counts together predict it much better than chance. This is a combined effect that the pairwise screen did not flag."
+    }
+  ],
+  "nomination_reason": "Only result with a very small p-value (3.6e-9) that is likely to survive the Bonferroni threshold. The other results are weak or chance-level.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CountDeclInstanceMethod, CountDeclMethodPublic ; CountClassDerived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountDeclInstanceMethod",
+          "CountDeclMethodPublic"
+        ],
+        "y": "CountClassDerived"
+      },
+      "explore_p": 3.603620049396517e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of derived classes on method counts",
+      "description": "The number of derived classes a class has depends jointly on how many instance methods and how many public methods it declares. The two method counts together predict it much better than chance. This is a combined effect that the pairwise screen did not flag."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect redundant metric families (cyclomatic, line counts, statements, methods), missingness shared across metric columns and tied to repository/file, row-order grouping by repository, and possible joint dependence of severity on several metrics.",
+    "survey": "Survey: only the k=4 cluster test (S62) is notable (p about 5e-4); with m of about 1700+ Bonferroni it will likely not survive. Pairwise dcor hits are mostly mild and odd (e.g. CountLineBlank vs SumCyclomaticStrict), with many probably chance given 1653 tests. Surprisingly, the obvious metric redundancy was not strongly flagged, so the data may be partly shuffled or synthetic. The joint profile is exploratory only, not a test: AvgLineBlank from CountDeclMethodAll and CountLineCodeDecl (a ratio-like relation, plausible since AvgLineBlank is blank lines per method), and CountDeclClassVariable from TCC plus another metric. Focused search plan: use run_dependence_test (dcor, joint) on (CountDeclMethodAll, CountLineCodeDecl) -> AvgLineBlank, (CountDeclInstanceMethod, CountDeclMethodPublic) -> CountClassDerived, (SumCyclomatic, ATFD) -> CountDeclClassVariable, (CountClassCoupled, TCC) -> CountDeclClassVariable, and a few more, keeping the count small. Also re-test cluster structure S62 style with permute_columns, and missingness structure.",
+    "focused": "The only strong lead is the joint dependence of CountClassDerived on CountDeclInstanceMethod and CountDeclMethodPublic (F2). The other joint leads (F1, F3) are weak or chance.",
+    "nomination": "Nominated F2: CountClassDerived depends jointly on CountDeclInstanceMethod and CountDeclMethodPublic.",
+    "report": "One joint dependence held up: the count of derived classes tracks instance-method and public-method counts together. The other leads did not clear the multiple-testing bar. These were the cluster structure, the pairwise associations, and the dependence of block-line counts, class variables and blank-line averages on other columns. I found no reliable evidence for row-order structure or for dependence of severity on the metrics. The many tests make the weaker results indistinguishable from chance."
+  },
+  "summary": "One joint dependence held up: the count of derived classes tracks instance-method and public-method counts together. The other leads did not clear the multiple-testing bar. These were the cluster structure, the pairwise associations, and the dependence of block-line counts, class variables and blank-line averages on other columns. I found no reliable evidence for row-order structure or for dependence of severity on the metrics. The many tests make the weaker results indistinguishable from chance."
+}

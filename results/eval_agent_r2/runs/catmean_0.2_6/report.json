@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5274461a83132eea",
+    "explore_hash": "d92d070c8c3afc69",
+    "heldout_hash": "fac5797657512356",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952267.449
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.3318222857227293e-12,
+      "explore_bits_saved": 103.08909577940722,
+      "heldout_p": 0.5538461538461539,
+      "heldout_z": 0.6377521784667372,
+      "heldout_bits_saved": 8.181462901975465,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 6.362113794150218e-11,
+      "explore_bits_saved": 37.85675299191462,
+      "heldout_p": 1.0,
+      "heldout_z": -0.037769663678644774,
+      "heldout_bits_saved": -0.17197249061882758,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise in g1 and g3. g2 and logn are heavy-tailed or skewed, and may depend on g1, g3, cat or int through a mean shift, a variance change or a mixture. Row order is probably not informative, but I'll check it. I'll test column links with permute_all, then use sort_by cat or int and cluster to localize them.",
+    "survey": "The strongest signal is that cat is linked to the other columns. Sorting by cat and keeping g3 is strong, so g3's distribution or mean depends on cat. Cat also has a weaker link to int. Clustering on g1, cat and int gave a weaker signal that may just reflect the cat effect. There is no evidence of row-order structure, and g2 and g1 look independent of everything else. Focused tests: (1) sort_by cat, keep g3, with permute_columns on [cat, g3] to confirm the cat\u2013g3 link. (2) The same for g2 and logn, since the survey did not cover cat against those two, and the cat effect may be a variance effect on g2 or logn. (3) cat against int. (4) Whether g3 also depends on logn, given the weak logn\u2013g3 hints. I'll keep the number of tests small.",
+    "focused": "Cat is linked to g3 (survey) and weakly to int. It is not linked to g2, logn or g1. Nothing else found.",
+    "report": "No pattern was confirmed. The strongest exploration signal was a link between the category column and g3. It did not hold on the held-out data, so it may have been chance or a weak effect we can't verify. The other tests showed no evidence of row-order structure or of links among the remaining columns."
+  },
+  "summary": "No pattern was confirmed. The strongest exploration signal was a link between the category column and g3. It did not hold on the held-out data, so it may have been chance or a weak effect we can't verify. The other tests showed no evidence of row-order structure or of links among the remaining columns."
+}

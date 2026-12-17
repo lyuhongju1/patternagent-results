@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f8a71a0d2ab5acff",
+    "explore_hash": "804cb9b43e679b2e",
+    "heldout_hash": "1687de881514c5a3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945447.42
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels, imbalanced), integer int (0-4), three roughly Gaussian columns g1, g2, g3 (g2 has a wider scale), and a heavy-tailed positive logn (log-normal-like). Likely structure: dependence between columns, e.g. g-columns correlated with each other or shifting with cat or int. There may also be row-order structure (drift or blocks) if rows are not shuffled. I'll check cross-column links with permute_all and cat-conditioned structure via sort_by/cluster, then row-order structure with permute_rows. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Mostly null. The only lead is logn linked to g2 (S22, p about 0.005). That is not below the corrected threshold of 0.01/26, so it is unconfirmed. The link may be in scale rather than mean, since g2 is wide and logn is heavy-tailed. The focused search should run a few targeted follow-ups: sort by logn with g2 kept, using different bin settings, and sort by g2 with logn kept, each against permute_column on the sorted column. I will also try sort_by with a coarser bin on int and a g2 or logn link, given the weak S18 result. I will keep the test count small, since each test raises the bar.",
+    "focused": "The logn-to-g2 link is weak and unconfirmed. The follow-up with g2 permuted gave p of about 0.011, which is above the corrected threshold. The reverse direction showed nothing. I'm stopping here to avoid raising the bar further. The data looks mostly null.",
+    "report": "No pattern was confirmed. The tests covered links between columns, category and integer groupings, clustering and row-order structure. The only lead was a weak link between logn and g2, which did not pass the corrected threshold and did not show up when the direction was reversed. The data is consistent with independent columns in no particular row order. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The tests covered links between columns, category and integer groupings, clustering and row-order structure. The only lead was a weak link between logn and g2, which did not pass the corrected threshold and did not show up when the direction was reversed. The data is consistent with independent columns in no particular row order. This does not rule out small effects that these tests were too weak to detect."
+}

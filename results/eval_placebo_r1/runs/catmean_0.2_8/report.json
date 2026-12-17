@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "01ff1bb4a353b457",
+    "explore_hash": "6745c38d60e5ac46",
+    "heldout_hash": "a103757d75afaca9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949299.218
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.1852602588121968e-06,
+      "explore_bits_saved": 19.932874464350334,
+      "heldout_p": 0.014995681636859376,
+      "heldout_z": 2.4324833332611533,
+      "heldout_bits_saved": 8.350577625750248,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian and possibly correlated with each other. g2 has a heavy left tail (min near -39), so it is likely an outlier or heavy-tailed column, and it may depend on g1 or g3. logn looks log-normal and skewed. cat has 4 unbalanced levels and int has 5 levels. I'll look for dependence between columns, such as cat shifting the means of the numeric columns, int related to cat or logn, and g1\u2013g3\u2013g2 correlations. I'll also check whether row order carries structure (drift or blocks), though I expect none. I'll use column-link nulls (permute_all, permute_column) first, then row-order tests with permute_rows.",
+    "survey": "The survey shows no clearly established structure. Row order looks like noise (permute_rows saved nothing). Single-column sorts save little. The only candidates are weak pairwise links: cat with logn (largest z, but its p was poor), g2 with int, and g1 with logn. The focused search should test these directly. First, a logn-by-cat shift, such as a different mean or scale per cat level, using sort_by cat with keep logn under permute_column cat. Second, g2 against int. Third, the g1/g3/g2 pairwise links the survey didn't cover, for example sort_by g1 keep g3 and sort_by g3 keep g2 with permute_columns. I'll run few tests to keep the multiple-testing bar low.",
+    "focused": "No supported structure found. The cat\u2013logn and g1\u2013g3 links were not significant. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The one candidate, a link between g3 and cat, did not hold on the held-out data. I found no reliable links between columns and no row-order structure. I tested only a few of the possible pairs, so weak links I didn't test could still exist."
+  },
+  "summary": "Nothing was confirmed. The one candidate, a link between g3 and cat, did not hold on the held-out data. I found no reliable links between columns and no row-order structure. I tested only a few of the possible pairs, so weak links I didn't test could still exist."
+}

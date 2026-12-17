@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb441c401ea6556a",
+    "explore_hash": "3a9c1b237ce2333d",
+    "heldout_hash": "cc25f816d3a79cd5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959626.396
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with 6 columns: a small-integer column (int, 0-4), three continuous columns (g1, g3 look roughly standard normal; g2 is wide with heavy right tail), a skewed positive column (logn, likely log-normal), and a 4-level categorical (cat). Row order may be arbitrary (i.i.d.), so I expect little structure along rows. I'd look for: dependence between columns (e.g. g2 related to g1/g3, cat or int shifting the means or scale of continuous columns, logn tied to int or cat), clustering of rows, and possibly row-order drift or runs. Tests: permute_columns / permute_column nulls for cross-column links, sort_by cat or int to expose group-dependent structure, cluster on the continuous columns, and permute_rows to check any order structure. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Mostly null. The only hint is S26: clustering on g2, g3 and cat, then looking at int, g1 and logn, which gives p about 0.003. That is not enough to survive correction on its own. It suggests a latent group structure linking g2, g3 and cat to int, g1 or logn. Row order shows nothing (permute_rows is null). The sort_by tests of single columns are null, so there are no simple monotone pairwise links. The weak g3 to logn link (S20) is borderline. In the focused search I will run a few targeted tests. First, cluster on g2 and g3 (without cat) with k of 3 or 4, keeping logn, int and g1, under permute_columns. Second, cluster on g2, g3 and cat, keeping each of logn, int and g1 separately, to see which column carries the signal. Third, check whether g2 (heavy-tailed) has a scale link to cat or int. I will keep the number of tests small.",
+    "focused": "No confirmed structure. The S26 hint did not hold up when I split it by kept column. logn and int showed nothing. g1 was weak at best (p about 0.07). The data looks mostly independent noise.",
+    "report": "No pattern was confirmed. The fixed survey and the follow-up tests found nothing that beat shuffled copies by enough to pass the corrected threshold. The one early hint was a possible link between a cluster grouping of two continuous columns and the categorical column, and some other columns. When I split it up to see which column carried it, it faded. No candidates reached confirmation. The data looks like largely independent columns with no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The fixed survey and the follow-up tests found nothing that beat shuffled copies by enough to pass the corrected threshold. The one early hint was a possible link between a cluster grouping of two continuous columns and the categorical column, and some other columns. When I split it up to see which column carried it, it faded. No candidates reached confirmation. The data looks like largely independent columns with no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

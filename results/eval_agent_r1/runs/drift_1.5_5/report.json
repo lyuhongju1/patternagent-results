@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cca4af5d22888153",
+    "explore_hash": "cfeb32304d624384",
+    "heldout_hash": "8d96e69a18e040e4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945980.806
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.6067945070079675e-80,
+      "explore_bits_saved": 129.65623395991406,
+      "heldout_p": 4.197553154908915e-17,
+      "heldout_z": 8.40724453932782,
+      "heldout_bits_saved": 46.664469205218666,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column has structure along the row order. Neighbouring rows have related values, as in a slow drift or autocorrelation, so the column compresses much better in its given order than after shuffling rows. This held on the held-out data. The other columns showed no such order structure."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.7951334378896138e-06,
+      "explore_bits_saved": 192.51731873129756,
+      "heldout_p": 0.7384615384615385,
+      "heldout_z": 0.49661389257283767,
+      "heldout_bits_saved": 9.149669671878655,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with possible dependence among the Gaussian-like columns (g1, g2, g3), e.g. g2 depending on g1 or g3 (its range is wider and skewed). The heavy-tailed positive logn column may relate to cat or int. cat has 4 unequal levels and int has 5 levels, so look for cat and int linking to the numeric columns (group mean or variance shifts). Row order is probably not meaningful, so I expect no structure under permute_rows. I will look at column links using permute_all as the null, and use permute_column nulls for follow-ups. I will keep the number of tests small to keep the correction mild.",
+    "survey": "The only strong signal is the identity | permute_rows result. The table compresses much better in its given row order than with rows shuffled, so there is structure along the row order, such as drift, autocorrelation, or blocks in one or more columns. Column-to-column links show nothing: the sort_by tests with permute_column are all null. Focused search: test which column carries the order structure, using select on one column at a time with identity and permute_rows (likely candidates are g2, logn, g1, g3, and the int and cat sequences). Also test sort-free smoothness or regime changes by row position. I will keep the number of tests small and not pursue cross-column links further.",
+    "focused": "g3 alone has strong row-order structure (autocorrelation or drift along row order). The other columns show none. Cross-column links were not supported.",
+    "report": "The confirmed pattern is row-order structure in g3 alone. The whole-table order signal from the survey did not replicate on its own. It was most likely driven by g3. No links between columns were found, and no order structure appeared in g1, g2, logn, int or cat."
+  },
+  "summary": "The confirmed pattern is row-order structure in g3 alone. The whole-table order signal from the survey did not replicate on its own. It was most likely driven by g3. No links between columns were found, and no order structure appeared in g1, g2, logn, int or cat."
+}

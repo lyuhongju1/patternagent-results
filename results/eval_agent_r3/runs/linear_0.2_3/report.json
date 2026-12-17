@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3397bb21d46876a6",
+    "explore_hash": "71aad2d499090caf",
+    "heldout_hash": "eb1bb0453ddc01d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957136.778
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table with 1400 rows and 6 columns: three numeric columns (g1, g2, g3, apparently Gaussian-like, with g2 having a heavy left tail), a 4-level category (cat), a 5-level integer (int), and a skewed positive column (logn, probably log-normal). Row order is probably not meaningful, so I expect little structure along rows. I'll look for dependence between columns: correlations among g1, g2 and g3 (g2 may be a nonlinear function of g1 or g3), differences in the numeric columns across cat or int levels, and a link between logn and the others. I'll test these with column-permutation nulls, which keep each column's marginal distribution. I'll also check for latent clusters, and for any row-order drift using a whole-row permutation null.",
+    "survey": "The survey found one nominal signal: g3 sorted by g1 compresses better than the shuffle (S8). The survey's 26 tests don't have a corrected threshold. Row order shows nothing, so no drift or row-order structure. The weaker leads are a g1-g3 link, possibly nonlinear, and g2 links to g1, cat and logn. Both cluster tests (k=4) hint that g1, cat and logn are linked to g3, int and g2. g2 has a heavy left tail, so its links may be non-monotonic or tail-driven. In the focused search I'll run a small number of targeted tests: (1) g1 vs g3 with a permute_column null on g1 and a different bin setting; (2) g2 sorted by cat, and g2 within cat levels; (3) a cluster with k=3 or k=4 on g1 and g3 only. I'll keep the test count low to keep the multiple-testing bar manageable.",
+    "focused": "The g1-g3 link is the only consistent signal. It showed up in the survey and again in both follow-ups, including when rows are grouped by cat. Other leads were not pursued.",
+    "report": "Nothing was confirmed. A possible link between g1 and g3 appeared in the survey and in two follow-up tests, but none of these results cleared the corrected significance bar, so none went to the held-out data. The data shows no evidence of row-order structure. The other leads, involving g2, cat, logn and clusters, were weak. The data doesn't support any real pattern. The g1-g3 hint would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. A possible link between g1 and g3 appeared in the survey and in two follow-up tests, but none of these results cleared the corrected significance bar, so none went to the held-out data. The data shows no evidence of row-order structure. The other leads, involving g2, cat, logn and clusters, were weak. The data doesn't support any real pattern. The g1-g3 hint would need more data to settle."
+}

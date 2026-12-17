@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0d96864fa3e3f2c",
+    "explore_hash": "5340acef8ebb48e4",
+    "heldout_hash": "2a217b4d6399a4fb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950949.193
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns (3 Gaussian-like g1,g2,g3, a lognormal-like logn, a 4-level categorical cat, a 5-level integer int) with about 10% missing values per column. Row order is probably arbitrary, so I expect no row-order structure. I expect possible dependence between columns: g2 and logn have the same missing count and unique count, so logn may be a transform of g2, which would be a strong link. I would also look for cat or int shifting the means of the g columns, and for correlations among g1, g2 and g3. Plan: test column links with permute_all or permute_column, sort by cat or int, and cluster. Also check row-order structure with permute_rows.",
+    "survey": "The only notable signal is int linked to other columns (S4: sorting by int, with all other columns kept, compresses better than when int is permuted). Its p of about 0.001 is not below the bar after correction. S18 is weakly consistent, with logn tied to int. Nothing else stands out, and there is no row-order structure. The focused search should test int against each other column: sort_by int with keep g2, and with keep cat, then logn again, using permute_column on int. It should also try a coarser or finer sort, such as sort_by cat then int. Lastly it should test g2 vs logn, which look like the same variable, but that is probably trivial. I will keep the number of tests small.",
+    "focused": "int appears linked to the continuous columns, mainly g2/logn, but evidence is weak. It is not linked to cat. Nothing reaches significance after correction.",
+    "report": "No pattern was confirmed. The best lead was a possible link between the integer column and the continuous columns, mainly g2 and logn. It did not pass the corrected threshold, so it may be chance. I found no evidence of row-order structure or of links involving the categorical column. The data are consistent with mostly independent columns."
+  },
+  "summary": "No pattern was confirmed. The best lead was a possible link between the integer column and the continuous columns, mainly g2 and logn. It did not pass the corrected threshold, so it may be chance. I found no evidence of row-order structure or of links involving the categorical column. The data are consistent with mostly independent columns."
+}

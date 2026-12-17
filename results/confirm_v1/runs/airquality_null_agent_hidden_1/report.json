@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "33d528d08fa34a6b",
+    "explore_hash": "fa7dd0980621e30a",
+    "heldout_hash": "14624b2dc4a7c7a8",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124665.327
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 1.2365829075115973e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.3265991958168755,
+      "heldout_effect": -0.03964702679785037,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "temp from ozone wind",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 2.5544990212848957e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.6915677477423414,
+      "heldout_effect": -0.14911553607995998,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "monotone ozone-temp",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: joint c06 on c01,c02 and monotone c01-c06.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely airquality-like data. Expect c01 (ozone) to depend positively on c06 (temp) and negatively on c02 (wind), with a weaker link to c05. Expect c06 to track c04 (month) and row order. Expect c03 (day) to be unrelated to the others. The most complete test would be a joint dependence test of c01 on c02, c06 and c05.",
+    "survey": "Only c01-c06 (ozone-temp) is a clear signal (dcor p about 0.001). c02-c06 is a weak lead. The compression survey shows nothing reliable. The rows seem to be shuffled, since row order shows no structure, so the temporal trends I expected are absent. Pairwise tests can't see joint dependence. Focused search: (1) c01 on c06 with rank/linear stats; (2) joint dcor of c01 on [c02,c06], [c02,c05,c06] and [c05,c06]; (3) joint c06 on [c04,c02] and on [c01,c02]; (4) c01 on [c04,c06]; (5) interactions involving c03 (e.g. c06 on c03,c04); (6) c02 on c06 with rank. I will nominate only a few, preferring the most complete joint test if it beats the pair c01-c06.",
+    "focused": "The ozone-temperature link (c01-c06) is real and monotone. The joint test of c06 on c01 and c02 is the most complete and the strongest (F4). The other joint tests add nothing beyond the pair. I will nominate F4 and F1.",
+    "nomination": "c06 depends on c01 (and c02); c01-c06 monotone.",
+    "report": "Nothing was confirmed. Both nominated tests were close to the held-out threshold but did not pass it. The link between c01 and c06 looked strong in exploration and was suggestive on the held-out part, but it is not established. The other pairwise, joint and compression tests showed nothing reliable. I found no evidence of row-order structure."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests were close to the held-out threshold but did not pass it. The link between c01 and c06 looked strong in exploration and was suggestive on the held-out part, but it is not established. The other pairwise, joint and compression tests showed nothing reliable. I found no evidence of row-order structure."
+}

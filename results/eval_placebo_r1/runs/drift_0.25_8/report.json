@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb441c401ea6556a",
+    "explore_hash": "3a9c1b237ce2333d",
+    "heldout_hash": "cc25f816d3a79cd5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950326.113
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table with 1400 rows and 6 columns: a small-integer column (int, 0-4), a 4-level category (cat), and four continuous columns. g1 and g3 look roughly standard normal. g2 is wide-ranged and may be heavy-tailed or a combination of g1 and g3. logn is positive and skewed, probably log-normal. I'd look for three things. First, dependence between columns: g2 as a function of g1 and g3, and logn or g2 varying by cat or int. Second, cluster structure, such as groups defined by cat or int that shift the continuous columns. Third, row-order structure such as drift or autocorrelation, though I expect little. I'll test links between columns with column-wise permutation nulls, and check row order separately with a whole-row permutation. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while bits saved are negative or z is near zero, so I don't trust them. The z-scores are more believable, and the largest were S20 (g3 sorted, logn kept), S19 (g1 sorted, cat kept) and S12 (int sorted, cat kept). Their p-values were weak or inconsistent, so these are only weak hints. There was no row-order structure (S1 saved no bits). The best guess is that the columns are mostly independent noise, with possible weak links of logn or cat to g1, g3 and int. For the focused search I'll run a few targeted tests. These are: cat versus logn and g2 using permute_column on cat; sort by cat or int and keep the continuous columns; and a cluster on g1 and g3 that keeps logn and g2. I'll keep the number of tests small to protect the significance threshold.",
+    "focused": "The targeted tests found nothing. The links of cat, int and g1 to the other columns were all non-significant. The data looks like independent columns with no structure that I can support.",
+    "report": "No pattern was confirmed. The survey and the targeted follow-ups found no link between columns and no row-order structure that survived the multiple-testing threshold. Several survey results had small p-values but saved no bits or had z-scores near zero, so I treated them as unreliable. The data looks like independent columns. I can't rule out weak effects that these tests were too few or too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the targeted follow-ups found no link between columns and no row-order structure that survived the multiple-testing threshold. Several survey results had small p-values but saved no bits or had z-scores near zero, so I treated them as unreliable. The data looks like independent columns. I can't rule out weak effects that these tests were too few or too weak to detect."
+}

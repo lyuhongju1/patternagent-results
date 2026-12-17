@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12a514596b9a88b8",
+    "explore_hash": "060f7d6c2667c49a",
+    "heldout_hash": "229f239215f49040",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947793.842
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect little row-order structure, since the rows are probably exchangeable. The more likely structure is between columns. The categorical column \"cat\" is dominated by \"a\" and \"b\", so it may shift the means or variances of the numeric columns g1, g2 and g3. g2 has a much wider range than g1 and g3, so it may be a mix or a combination of them, for example a linear or nonlinear function of g1 and g3 plus noise. The count-like columns \"logn\" and \"int\" may be related to each other or to \"cat\". I would look for dependence between pairs of columns, using permute_column and permute_columns nulls. I would also test whether sorting by \"cat\" or clustering reveals group-wise differences. I would use permute_rows to check for any drift or order effect. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The p-values do not match the z-scores or the bits saved: some are tiny while z is negative or near zero, so the compression comparison looks unreliable. The only moderately consistent signals are small, such as g3 sorted against g2 (z 3.8) and logn against int (z 5.2, but p 0.19). I have no strong evidence of structure. If I run anything in the focused search, I will use a few targeted tests: g2 against g3 or g1 with permute_columns, and whether cat (a/b vs the rest) shifts the variance of g2. I will not expect much and will keep the test count low.",
+    "focused": "No evidence of structure. The two follow-up tests, g2 against g3 and int against logn, were not significant. I am stopping here to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out part. The survey and the two follow-up tests, on g2 against g3 and on int against logn, found no reliable link between columns and no order structure. The data are consistent with independent columns and exchangeable rows. This does not show that no structure exists, only that none was detectable with the few tests run."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out part. The survey and the two follow-up tests, on g2 against g3 and on int against logn, found no reliable link between columns and no order structure. The data are consistent with independent columns and exchangeable rows. This does not show that no structure exists, only that none was detectable with the few tests run."
+}

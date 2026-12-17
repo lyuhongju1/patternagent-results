@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797395392.2
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: the humidity on a day is related to its temperature, in a way a straight-line summary would understate."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category of a day (clear, misty, rainy) is related to temperature, so the kinds of weather differ in their typical temperatures."
+    }
+  ],
+  "nomination_reason": "Only temp-hum and weathersit-temp pairwise dependence stand out; the rest is consistent with chance.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: the humidity on a day is related to its temperature, in a way a straight-line summary would understate."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category of a day (clear, misty, rainy) is related to temperature, so the kinds of weather differ in their typical temperatures."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-rental data in date order: expect time trend and seasonality in cnt, autocorrelation along row order, deterministic calendar links (mnth->season, weekday/holiday->workingday), temp~atemp, and cnt depending on temp, hum, weathersit, yr, possibly jointly. Test with survey, pairwise screen, then joint dcor tests and row-order tests.",
+    "survey": "Only temp-hum (and maybe weathersit-temp) look real in the pairwise screen; the rest is likely chance. Focused search: joint dependence of hum on (temp, weathersit, windspeed), of weathersit on (temp, hum), of cnt on weather triples (temp,hum,windspeed), and a few row-position checks, keeping test count small.",
+    "focused": "Joint tests add nothing beyond the pairwise temp-hum link; nominate D70 (and maybe D64).",
+    "nomination": "temp-hum dependence is real; weathersit-temp is plausible.",
+    "report": "The data shows a real link between temperature and humidity, and a link between weather category and temperature. It shows no reliable evidence of dependence of rental counts on the other columns, of row-order trends, or of joint effects of two or three columns. The calendar columns also show none of the redundancy one would expect. Most other results look like chance after correction for the number of tests."
+  },
+  "summary": "The data shows a real link between temperature and humidity, and a link between weather category and temperature. It shows no reliable evidence of dependence of rental counts on the other columns, of row-order trends, or of joint effects of two or three columns. The calendar columns also show none of the redundancy one would expect. Most other results look like chance after correction for the number of tests."
+}

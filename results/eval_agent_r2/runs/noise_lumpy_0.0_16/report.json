@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37f7191f5d035f09",
+    "explore_hash": "490c8031ba76e35a",
+    "heldout_hash": "cf73ff6d1c6b0b13",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951313.396
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like roughly standard Gaussians; g2 is heavy-tailed (max 22), possibly a scale mixture or dependent on another column (e.g. variance tied to cat or int). int and logn are skewed counts (int mean ~5 with max 49; logn heavy-tailed). cat is dominated by a and b with a long tail of rare levels. I'd look for: links between columns (g2 magnitude vs cat/int/logn, g1 vs g3 correlation, cat-dependent shifts in the Gaussians), tested with permute_column/permute_columns nulls, and row-order structure (drift or blocks) via permute_rows after sort or cluster. Rows may be i.i.d., so I expect few real findings and will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant; the strongest hints are weak: g2 (heavy-tailed) sorted against cat (p~0.06) and logn, and a cluster on g1/int/cat that separates g2/g3/logn. Row order looks i.i.d. Focused search should be small: test whether g2's magnitude/scale depends on cat (e.g. sort_by cat keep g2, permute_column g2 or cat) and on logn/int, and a cluster of g2 with cat. Avoid many tests; likely the data is mostly noise with at most a g2-cat scale link.",
+    "focused": "No evidence of structure; g2-cat link not supported. Likely noise.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found only weak hints, such as a possible link between the heavy-tailed g2 column and the category column. None of these passed the corrected threshold, so none went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found only weak hints, such as a possible link between the heavy-tailed g2 column and the category column. None of these passed the corrected threshold, so none went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

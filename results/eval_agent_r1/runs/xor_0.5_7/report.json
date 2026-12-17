@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4447a3a5cabdbc0a",
+    "explore_hash": "45be0fb2e45817c5",
+    "heldout_hash": "aa7311655133ab97",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945228.465
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three continuous (g1, g2, g3, roughly Gaussian; g2 has a wider scale and possibly heavy tails), one small-integer column (int, 0-4), one categorical (cat, 4 levels, unbalanced), and a skewed positive column (logn, probably log-normal). I expect possible dependence between columns, such as correlations among g1/g2/g3, or int/cat/logn shifting the continuous columns. Row order may carry structure if rows are time-ordered, so I'll test permute_rows. I'll look for cross-column links using sort_by and cluster against permute_all and permute_column nulls, and for row-order structure against permute_rows. I'll keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The survey shows nothing significant. The best p-values are about 0.06, and none would survive correction. The row order looks unstructured (identity under permute_rows is null). The weak hints are that int may relate to g1 and g2 (sorting by int, then keeping g2 or g1), and that g3 may relate to int and cat. These are probably noise. Linear correlations among g1, g2 and g3 may exist, but the cluster tests did not show them. For the focused search I'll run only a few targeted tests: sort_by int keeping g1 and g2 together against permute_columns, sort_by g1 keeping g2 and g3 (pairwise Gaussian links), and a g2 tail or scale link to cat or int. I expect the data may be mostly independent noise, so I'll keep the test count low.",
+    "focused": "No evidence of structure. Both focused tests were null, and the data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out data. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data is consistent with independent columns in shuffled order. This does not rule out weak or more complex structure that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out data. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data is consistent with independent columns in shuffled order. This does not rule out weak or more complex structure that these tests could not detect."
+}

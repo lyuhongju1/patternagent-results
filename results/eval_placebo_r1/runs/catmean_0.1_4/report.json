@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aff15133c31dd299",
+    "explore_hash": "9bd61a61262dac40",
+    "heldout_hash": "22c523c02d918fc4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949141.967
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3, roughly Gaussian-looking, g2 wider with heavy tails), one lognormal-like skewed column (logn), a small integer (int, 0-4) and a categorical (cat, 4 levels). I don't know the structure yet. I expect the likeliest real patterns to be links between columns: for example g1, g2 and g3 correlated with each other, or int and cat shifting the continuous columns. Row-order structure, such as drift or blocks, is possible but less likely. I'll start with the fixed survey. Then I'll run a few targeted tests: permute_columns to check column links, sort_by or cluster on cat/int to see whether the continuous columns separate by group, and permute_rows to check row order. I'll keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while bits_saved is negative or z is near zero, which suggests noisy or unreliable compression estimates rather than real signal. The most plausible lead is cat linked to g3 (S19, z 3.8, bits saved positive) and possibly int linked to logn (S15, z 2.5). Neither is strong. I'll run a few targeted tests: cat vs g3 and cat vs logn with permute_column on cat, int vs logn, and perhaps g1 vs g3. I'll use sort_by with keep on a single column so the test is narrow. I'll skip row-order tests, since the identity permute_rows test saved no bits. The data may well be mostly independent noise, and I'll accept that if the targeted tests don't hold up.",
+    "focused": "The targeted tests found nothing. The cat-g3 lead did not replicate and the g1-g3 test showed nothing. The data looks like independent columns with no detectable structure. I stopped searching to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. Neither the fixed survey nor my two follow-up tests found a pattern that held up. The columns look independent of each other and of row order, at least for the kinds of structure these tests can detect. The survey's small p-values often came with negative or tiny compression gains, so I treated them as artifacts. The one lead, cat linked to g3, did not replicate. This does not prove there is no structure. Weak effects, or effects my few tests did not cover, could still exist."
+  },
+  "summary": "Nothing was confirmed. Neither the fixed survey nor my two follow-up tests found a pattern that held up. The columns look independent of each other and of row order, at least for the kinds of structure these tests can detect. The survey's small p-values often came with negative or tiny compression gains, so I treated them as artifacts. The one lead, cat linked to g3, did not replicate. This does not prove there is no structure. Weak effects, or effects my few tests did not cover, could still exist."
+}

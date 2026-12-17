@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fe619e4aa2f72353",
+    "explore_hash": "d36a046183d20e8f",
+    "heldout_hash": "6941bf36fcb3634d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955443.645
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a small integer (int), a categorical (cat, 4 levels), three roughly Gaussian columns (g1, g2, g3), and a heavy-tailed positive column (logn, likely log-normal). I don't know the structure yet. I expect the columns to be mostly independent, with possibly some links: g1, g2 and g3 could be correlated with each other, and int or cat could shift the mean or spread of a numeric column. Row order could also carry structure such as drift or clustering, since the rows may be ordered. I'll test column links with permute_all against identity and sort_by or cluster transforms. I'll test row-order structure with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing near the threshold. The best result had p of about 0.02, which is not significant after correcting for 26 tests. The data looks mostly like independent columns with no strong row-order structure. Weak leads: int may be linked to g1, and logn to g3. Neither is convincing. The survey only checked pairwise sorts. I will run a few targeted tests that it did not cover. These are the g1\u2013g2\u2013g3 correlations, using permute_all after sort_by on one Gaussian column with the others kept, and logn or g2 spread by cat. I will keep the number of tests small. The likely outcome is that there is no real pattern.",
+    "focused": "Nothing found. The targeted tests on links among g1, g2 and g3, and on cat versus logn and g2, showed no signal. I expect there is no real pattern in this data, and I stopped searching to avoid raising the bar.",
+    "report": "No pattern was confirmed. The survey and the two focused tests found no structure that beat the shuffles by a margin that survives correction for the number of tests run. The columns look independent of each other, with no detectable row-order structure. The weak leads, int with g1 and logn with g3, did not hold up. This does not prove the data is structureless. Small effects could exist that this sample size and the limited set of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two focused tests found no structure that beat the shuffles by a margin that survives correction for the number of tests run. The columns look independent of each other, with no detectable row-order structure. The weak leads, int with g1 and logn with g3, did not hold up. This does not prove the data is structureless. Small effects could exist that this sample size and the limited set of tests could not detect."
+}

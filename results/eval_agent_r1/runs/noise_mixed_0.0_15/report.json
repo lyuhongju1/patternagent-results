@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9b0f1e7eb27bab8f",
+    "explore_hash": "e6a82b301b07449d",
+    "heldout_hash": "9d453fecb511a4c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941969.729
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 0.000159273158530387,
+      "explore_bits_saved": 12.795001081377904,
+      "heldout_p": 1.0,
+      "heldout_z": -0.15228550692877718,
+      "heldout_bits_saved": -0.5471864223784451,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "The table has six columns: three continuous ones (g1, g2, g3), one heavy-tailed positive column (logn), a small-integer column (int) and a 4-level category (cat). I expect little or no structure in row order. Any real signal is more likely to be dependence between columns. Possibilities include g1, g2 and g3 being correlated or nonlinearly related, g2 having a larger spread than g1 and g3, and int or cat shifting the distribution of the continuous columns or of logn. I will look at links between cat or int and the continuous columns, and at pairwise dependence among g1, g2 and g3. I will test these with column-level shuffles, which keep each column's own distribution. I will also check for row-order structure with whole-row permutation, but I expect it to be weak. I will keep the number of tests small, because every test raises the bar for the rest.",
+    "survey": "The strongest result is a link between g2 and int (sorting by g2 and keeping int compresses better than shuffled). A weaker one is a link between int and g3. Most other tests are null, and whole-row order shows nothing. I will test the g2-int link directly, with sort_by g2 keeping int and permute_column on g2 or int. I may also try a cluster or sort_by on int, keeping g2, to see whether the effect is a shift in the mean or in the spread of g2 across int levels. I will run one follow-up on int and g3. I will keep the number of tests small to hold the multiple-testing bar down.",
+    "focused": "The follow-up from the int side did not support the g2-int link. The survey's g2-int result remains the only candidate. The evidence is weak and is probably noise or a nonlinear effect that I could not isolate. I am stopping here to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. One survey result, a link between g2 and int, passed the exploration threshold. It did not hold on the held-out part, and a follow-up from the int side did not support it, so it is most likely chance. The data show no evidence of row-order structure, and no reliable dependence between columns. This does not prove the columns are independent. The tests were few, and weak or nonlinear effects could have gone undetected."
+  },
+  "summary": "No pattern was confirmed. One survey result, a link between g2 and int, passed the exploration threshold. It did not hold on the held-out part, and a follow-up from the int side did not support it, so it is most likely chance. The data show no evidence of row-order structure, and no reliable dependence between columns. This does not prove the columns are independent. The tests were few, and weak or nonlinear effects could have gone undetected."
+}

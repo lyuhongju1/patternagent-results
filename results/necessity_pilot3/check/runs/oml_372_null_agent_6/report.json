@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "115c38a5812e6173",
+    "explore_hash": "7c5e104996ddd35f",
+    "heldout_hash": "03186d044779627e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413428.176
+  },
+  "n_survey": 77,
+  "n_screen": 2628,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Race ; Not_Purchasing_Cant_find)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Race"
+        ],
+        "y": "Not_Purchasing_Cant_find"
+      },
+      "explore_p": 1.4038349784355557e-09,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3124086735419922,
+      "heldout_effect": -0.007836313890056137,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "check top screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(How_You_Heard_About_Survey_Usenet_News ; Community_Membership_None)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "How_You_Heard_About_Survey_Usenet_News"
+        ],
+        "y": "Community_Membership_None"
+      },
+      "explore_p": 7.5806198937381316e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6054984704223604,
+      "heldout_effect": -0.006927836026796568,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "second screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two leads with strong, replicated exploration signal.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect redundancy between occupation/geography columns, age-linked demographics, correlated Not_Purchasing dummies, and possible row-order trends via the who ID. Look for joint dependences (e.g. Web_Ordering on age, years online, income) beyond pairwise ones; nominate few, non-trivial tests.",
+    "survey": "The survey is mostly null: the best compression p-values are about 0.06 and row order shows nothing. The pairwise dcor leaders have small effect sizes, probably the top of 2628 tests by chance. The possible exceptions are Race with Not_Purchasing_Cant_find, and Usenet_News with Community_Membership_None. The joint-effect profile is dominated by high-cardinality columns (Country, Actual_Time, Age, Platform), so the gains are likely inflated by dcor bias with many categories. Plan for the focused search: (1) check Race with Cant_find and Usenet_News with Community_Membership_None by dcor; (2) test joint dependence of Age on Household_Income plus Education, and of Country on Age plus Actual_Time, which is plausibly real because the demographics are linked; (3) test Not_Purchasing_Cant_find on Race plus Opinions_on_Censorship. Nominate only the few that stay strong.",
+    "focused": "Two leads held up: Race with Not_Purchasing_Cant_find (strongest), and Usenet_News referral with Community_Membership_None. Adding Opinions_on_Censorship does not improve the Race and Cant_find link. Age on demographics showed no joint dependence. I will nominate the Race and Cant_find test and the Usenet_News and Community_Membership_None test.",
+    "nomination": "Race relates to Not_Purchasing_Cant_find; Usenet_News referral relates to Community_Membership_None.",
+    "report": "No finding was confirmed. I nominated two pairwise leads: Race with Not_Purchasing_Cant_find, and the Usenet News referral with Community_Membership_None. Both looked strong in exploration. On held-out data each came close but missed the stricter threshold, so I can't call either one real. They may be weak real effects that this sample size can't confirm, or they may be chance. Nothing else stood out. The compression survey found no row-order structure and no clear column-level structure. The joint tests also found no dependence of Age on income, education and years online. Overall the data shows no reliable structure beyond what chance would produce, and it neither supports nor rules out the two near-misses."
+  },
+  "summary": "No finding was confirmed. I nominated two pairwise leads: Race with Not_Purchasing_Cant_find, and the Usenet News referral with Community_Membership_None. Both looked strong in exploration. On held-out data each came close but missed the stricter threshold, so I can't call either one real. They may be weak real effects that this sample size can't confirm, or they may be chance. Nothing else stood out. The compression survey found no row-order structure and no clear column-level structure. The joint tests also found no dependence of Age on income, education and years online. Overall the data shows no reliable structure beyond what chance would produce, and it neither supports nor rules out the two near-misses."
+}

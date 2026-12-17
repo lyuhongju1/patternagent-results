@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7fc51d0b76be7a11",
+    "explore_hash": "effbb7968d60470a",
+    "heldout_hash": "398540ad5ac519e1",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797127543.314
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "rank(__row__ ; c14)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "c14"
+      },
+      "explore_p": 1.586443713371912e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7127315331928815,
+      "heldout_effect": -0.06833135681626051,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "monotone trend of c14",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c05 ; c18)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05"
+        ],
+        "y": "c18"
+      },
+      "explore_p": 8.013786991131472e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.16699713804023653,
+      "heldout_effect": -0.006067755029716904,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c03, c05, c11 ; c18)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03",
+          "c05",
+          "c11"
+        ],
+        "y": "c18"
+      },
+      "explore_p": 0.0008144882347706676,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -4.369624031966093,
+      "heldout_effect": -0.024817317096830438,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "joint dependence of c18",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: c14 trend over row order, c18 dependence on c05, and the joint c18 test.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table has 20 columns: mostly count-like integers, three binary string columns (c06, c10, c12) and c20 with some missing values. I expect skewed count columns to be correlated, probably through a shared size factor. c18 looks like a total and may relate to c04, c08 and c16. The binary columns may shift the levels of the numeric columns. Joint dependence is possible, such as one column depending on two or three others through an interaction. Row order probably carries little structure, but I will check. Plan: run the survey and the pairwise screen, then use focused dependence tests for joint dependence of c18, c20 and c08 on other columns. I will also run compression tests that group rows by the binary columns. I will nominate only a few of the strongest and most complete results.",
+    "survey": "Survey results are weak. The best compression lead is c10 sorting (p about 0.06), and it is probably chance. Pairwise leads: c05-c18, c01-c06, c14 against row position (a possible drift or trend), c02-c11 and c16-c17. These are modest, and with 210 tests some are chance. c14 against row position is the most interesting because it suggests ordering structure that the permute_rows survey test missed. Focused search plan: (1) dependence tests for c14 on __row__, using rank for monotone trend; (2) joint dcor tests of c18 on c05, c11 and c03, and of c16 on c17, c06 and c12; (3) c01 against c06 and c06 against c17 and c15, as group-level shifts; (4) c20 on c19, c13 and c10, accounting for its missingness; (5) a few interaction tests that pairwise tests can't see. Then I'll nominate only the few strongest and most complete results, probably 3 or fewer.",
+    "focused": "Leads: c14 trends with row position (F3, strongest); c18 depends on c05 (F4), and jointly on c03, c05 and c11 (F1); c01 differs by c06 (weak). Nominate F3 and F4 (or F1), and possibly F5.",
+    "nomination": "c14 trends with row order; c18 depends on c05 and other columns.",
+    "report": "Nothing was confirmed. The three nominated tests were a trend of c14 over row order, c18 against c05, and c18 against c03, c05 and c11 jointly. On the held-out part each had a small p-value, but none cleared the stricter threshold. The held-out p-values were all the same, which may mean the test could not resolve smaller values. The leads may be weak real effects, but this data does not establish them. The survey and the other screen results were weak and look like chance given how many tests were run. I can't claim any structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated tests were a trend of c14 over row order, c18 against c05, and c18 against c03, c05 and c11 jointly. On the held-out part each had a small p-value, but none cleared the stricter threshold. The held-out p-values were all the same, which may mean the test could not resolve smaller values. The leads may be weak real effects, but this data does not establish them. The survey and the other screen results were weak and look like chance given how many tests were run. I can't claim any structure."
+}

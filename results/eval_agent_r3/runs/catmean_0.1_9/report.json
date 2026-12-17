@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0e276c7d5d87dac6",
+    "explore_hash": "677ba0d67f48c22d",
+    "heldout_hash": "854b54170f2e189b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958047.673
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: an integer column (0-4) and a categorical column (p,q,r,s) with unequal frequencies, three Gaussian-like columns (g1, g3, g2; g2 has heavier spread/tails) and a right-skewed positive column (logn, likely log-normal). I'd look for dependence between columns, e.g. g1, g2 and g3 correlated, or the numeric columns shifting with cat or int. I'd also check for row-order structure such as drift or blocks, using permute_rows. Marginal skew in logn is not a pattern in itself, so I'd test links with permute_columns or permute_column instead. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey found nothing significant. The best result has p of about 0.09, which is not close to the corrected threshold. The weak hints are cluster structure in (int, g1, g2) that relates to cat, g3 and logn, and a possible row-order effect. Both are likely noise. In the focused search I will run only a few tests that the survey did not cover. One is a cluster on g1, g2 and g3 with a permute_columns null. Another is logn sorted by g2 or g1 combined, which is a nonlinear or variance dependence that rank-based sorting could miss. The last is an identity test with permute_rows to check for blocks or drift. If these also fail, the data is probably independent columns with no real pattern.",
+    "focused": "No pattern found. Two extra tests gave nothing near the corrected threshold. The best was a cluster on g1, g2 and g3 with p of about 0.06, which is suggestive at most. The data looks like independent columns. I stopped to avoid raising the bar further.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out part. The best hints were weak cluster structure and a possible row-order effect. Both are consistent with chance. The data looks like independent columns with no links between them and no row-order structure. This does not rule out small effects that this sample size could not detect. It also does not rule out structure that the tests I chose could not see."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out part. The best hints were weak cluster structure and a possible row-order effect. Both are consistent with chance. The data looks like independent columns with no links between them and no row-order structure. This does not rule out small effects that this sample size could not detect. It also does not rule out structure that the tests I chose could not see."
+}

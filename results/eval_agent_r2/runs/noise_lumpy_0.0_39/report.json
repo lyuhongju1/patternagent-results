@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "83bb20e9d9b1b2c5",
+    "explore_hash": "95f3c45e77adb3a6",
+    "heldout_hash": "ec1cd393d7fef573",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951498.94
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, 1400 rows, mixed types. g1, g3 look roughly Gaussian; g2 is heavy-tailed (max 35, min -11), possibly a scale mixture or dependent on another column. logn and int are skewed counts (logn has many zeros and a max of 189, int is count-like), and cat is dominated by level 'a' with a long tail of rare levels. I will look for (1) dependence between columns, e.g. g2's variance or tail depending on cat, int or logn, or g1 and g3 being correlated; (2) links of cat to the count columns; (3) row-order structure such as drift or autocorrelation, tested with permute_rows. Where possible I will use targeted nulls (permute_column, permute_columns) so that a finding means structure beyond the marginals. I will keep the number of tests small, because each test raises the bar for the others.",
+    "survey": "Nothing in the survey is clearly significant after correction. The strongest result is S8: g3 is linked to g2 (sorting by g2 helps compress g3). Weaker hints are that logn is linked to g1 and to itself, and that g3 is linked to cat and to logn. There is no sign of row-order structure (S1 is null). The focused search should test a few specific hypotheses. (1) g2 with g3, including a possible nonlinear or tail-driven link, using sort_by g2 with keep g3 under permute_column g2, and the reverse direction. (2) g3 with cat. (3) logn with g1. I will keep the test count small to protect the significance threshold.",
+    "focused": "Follow-up tests did not strengthen the weak g2-g3 link from the survey. It stays suggestive and is not significant after correction. I found no confirmed structure.",
+    "report": "No pattern was confirmed. The survey gave one weak hint of a link between two of the continuous columns, g2 and g3. Follow-up tests in both directions did not strengthen it, and nothing passed the corrected threshold, so no candidates went to confirmation. There was no sign of structure in row order. The data look consistent with mostly independent columns. This does not rule out weak effects that this sample was too small to detect."
+  },
+  "summary": "No pattern was confirmed. The survey gave one weak hint of a link between two of the continuous columns, g2 and g3. Follow-up tests in both directions did not strengthen it, and nothing passed the corrected threshold, so no candidates went to confirmation. There was no sign of structure in row order. The data look consistent with mostly independent columns. This does not rule out weak effects that this sample was too small to detect."
+}

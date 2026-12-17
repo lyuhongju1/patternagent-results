@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6e3de1cb2f35359a",
+    "explore_hash": "48633f78b24c8ef7",
+    "heldout_hash": "a995daf083d0bdcb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948841.121
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.222412630469235e-09,
+      "explore_bits_saved": 143.30454257779638,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.809992934848718,
+      "heldout_bits_saved": 44.827462657689466,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.209562365345414e-25,
+      "explore_bits_saved": 64.42336702383636,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.5944867671096266,
+      "heldout_bits_saved": 25.682121842090964,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: g1, g3, g2 look like Gaussian-ish continuous (g2 wider, possibly a linear mix of g1/g3 or heavy-tailed), logn is positive and skewed (lognormal-like), int is a small count 0-4, cat has 4 unbalanced levels. I expect possible dependence between continuous columns (e.g. g2 related to g1 and g3), and possibly int/cat linked to logn or the Gaussians. Row order is probably random, so I expect little structure under permute_rows. I'll look for column-column links using permute_all and permute_column nulls, and for group-dependent means/variances via cat or int sorting or clustering.",
+    "survey": "The survey is mostly noise. The reported p-values do not match the z-scores, so I trust the z-scores more. The largest z-scores point to a few column links. g3 differs by cat (z 5.2), g2 differs by int (z 3.8), and there are weaker links from g1 to g2 and from logn to g3. Row order shows no structure. For the focused search I will run targeted tests with permute_column or permute_columns nulls. They are: select [cat, g3] sorted by cat; select [int, g2] sorted by int; g2 against g1 and g3 together, since g2 may be a mix of them; and logn against g3. I will also check whether the effects are in the mean or the variance, for example by sorting by cat and keeping g3 and g2. I will keep the number of tests small to protect the multiple-testing bar.",
+    "focused": "Targeted tests found no reliable links: g3 by cat, g2 by int, and g2 by g1 and g3 together were all non-significant. The data looks like independent columns with no structure I could detect.",
+    "report": "No pattern was confirmed. Two survey candidates did not hold on the held-out data. The follow-up tests on the apparent links (cat with g3, int with g2, g1 and g3 with g2) found nothing reliable. The data looks like largely independent columns with no detectable row-order structure. This does not rule out weak effects that the test budget and sample size could not detect."
+  },
+  "summary": "No pattern was confirmed. Two survey candidates did not hold on the held-out data. The follow-up tests on the apparent links (cat with g3, int with g2, g1 and g3 with g2) found nothing reliable. The data looks like largely independent columns with no detectable row-order structure. This does not rule out weak effects that the test budget and sample size could not detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "411f55904c9bb7cc",
+    "explore_hash": "b516bce53152e1e9",
+    "heldout_hash": "d68c60f0f2f01aa6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950071.544
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels, skewed), integer int (0-4, mean ~2, maybe binomial), three roughly Gaussian columns g1, g2, g3 (g2 has a wider spread and a heavy left tail), and a heavy-tailed positive logn (log-normal-like). I expect possible dependence between columns: g1/g2/g3 correlated with each other, and cat or int shifting the means or scales of the continuous columns. Row order may be random, so I expect little row-order structure (permute_rows probably null). I will look for: column links tested with permute_all, sorting by cat or int and checking whether the continuous columns compress better, clusters in the Gaussian columns, and specific column links (permute_column) to localize any effect. I will keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows no clear structure. The p-values do not line up with z or bits saved, so I don't trust them. The largest z-scores are weak hints that g2 and logn depend on other columns. They are g3 vs logn (S20), int vs g2 (S19), cat vs g2 (S12) and g1 vs logn (S15). The negative bits saved and the row-order test (S1) suggest the row order is random. Focused search plan: a few targeted tests of the g3-logn, int-g2 and cat-g2 links. Each would sort by the candidate column, keep the target column, and use permute_column on the sorted column. I would also try one cluster test on g1, g3 and g2, keeping logn. I will run only a handful of tests to keep the multiple-testing bar low. If none clears the bar, I will report no confirmed structure.",
+    "focused": "Rechecks of int-g2 and g3-logn did not replicate; the earlier hints look like noise. No evidence of structure; expect nothing to confirm.",
+    "report": "No pattern was confirmed. The survey and the follow-up rechecks found no link between columns and no row-order structure that survived the multiple-testing bar. The weak hints, such as those between the integer column and g2 and between g3 and logn, did not replicate when retested. The data looks like independent columns in random row order. This does not rule out small effects that this sample size could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up rechecks found no link between columns and no row-order structure that survived the multiple-testing bar. The weak hints, such as those between the integer column and g2 and between g3 and logn, did not replicate when retested. The data looks like independent columns in random row order. This does not rule out small effects that this sample size could not detect."
+}

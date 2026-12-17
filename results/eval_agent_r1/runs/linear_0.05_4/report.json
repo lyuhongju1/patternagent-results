@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d70088467b330e56",
+    "explore_hash": "44674e1e714242d9",
+    "heldout_hash": "00c965d5c3961309",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942740.939
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns: g1, g2, g3 look like Gaussian-ish continuous variables (g2 has a wider spread, possibly heavy tails or a scale mix), logn is positive and right-skewed (log-normal-like), cat has 4 levels, int has 5 levels (0-4). I expect possible dependence between columns: correlations among g1/g2/g3, g2's variance or mean depending on cat or int, and logn linked to cat. Row order is probably arbitrary, so I do not expect structure along rows. I would test column links with permute_column / permute_columns nulls (e.g. cat vs. continuous columns via sort_by or cluster), and check row-order structure with permute_rows only sparingly, to keep the number of tests low.",
+    "survey": "The survey shows little. The best result, S5 (sorting by g2 with g2 permuted), has p of about 0.003. That is above the survey threshold of 0.01/26 and would be weaker still after more tests. It may mean g2 has an unusual marginal distribution (heavy tails) rather than a link to other columns. Links of g2 to g1 and g3 are weakly suggested (S14, S10). I would run a few targeted tests: sort by g1 or g3 and keep g2, using permute_columns on the pair. I would also check whether g2's spread depends on g1 or g3, which a variance relation would show. Otherwise the data is probably mostly noise, and I will keep the number of tests small.",
+    "focused": "No supported structure. Follow-up tests of g2 against g1 and g3 showed nothing. The survey's S5 is most likely chance or a marginal-distribution effect, and the data looks like independent columns.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates reached the held-out confirmation step. The survey's best lead was a weak signal in how g2 sorts, but follow-up tests linking g2 to g1 and g3 found nothing. The data looks consistent with largely independent columns and no row-order structure. This does not rule out weak or more complex patterns that the limited set of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates reached the held-out confirmation step. The survey's best lead was a weak signal in how g2 sorts, but follow-up tests linking g2 to g1 and g3 found nothing. The data looks consistent with largely independent columns and no row-order structure. This does not rule out weak or more complex patterns that the limited set of tests could not detect."
+}

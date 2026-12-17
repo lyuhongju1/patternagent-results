@@ -1,0 +1,58 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "41c312d357895429",
+    "explore_hash": "cd87625d8a7316e1",
+    "heldout_hash": "653e05707616cf27",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950538.528
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.558330856803476e-24,
+      "explore_bits_saved": 268.937321457237,
+      "heldout_p": 9.228348268874501e-08,
+      "heldout_z": 5.341297855249759,
+      "heldout_bits_saved": 106.66089190297134,
+      "heldout_threshold": 0.01,
+      "rationale": "",
+      "description": "The rows in their given order compressed slightly differently from shuffled row orders, which hints at a weak dependence on row position. In exploration the direction was the opposite of the held-out part, and the held-out gain is small and not strong on its own. Treat this as a tentative signal, not an established ordering effect."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect Gaussian-like g1/g2/g3 with possible cross-correlation or variance dependence; logn skewed and possibly scale-dependent on cat; cat and int possibly linked to each other and to the numeric columns. Likely no row-order structure. Plan: few targeted tests with permute_all and permute_column nulls, plus one permute_rows check.",
+    "survey": "Mostly null. Weak candidates: cat shifts mean/variance of g1 (and maybe g2/g3); g2 and g3 weakly linked to int; logn scale possibly by cat. No row-order or joint g1-g3 cluster structure. Test few targeted cat->g and int->g2/g3 links with permute_column nulls.",
+    "focused": "No evidence that cat or int explain the g columns; data appears essentially unstructured.",
+    "report": "The data shows at most a faint row-order effect that is not clearly reproducible. No convincing links were found between the category, integer, or numeric columns. The data looks mostly unstructured. Only a few targeted follow-up tests were run, so weak structure could still be missed."
+  },
+  "summary": "The data shows at most a faint row-order effect that is not clearly reproducible. No convincing links were found between the category, integer, or numeric columns. The data looks mostly unstructured. Only a few targeted follow-up tests were run, so weak structure could still be missed."
+}

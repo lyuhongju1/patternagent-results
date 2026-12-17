@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d15ebce67959925d",
+    "explore_hash": "2123f547693d136f",
+    "heldout_hash": "77f4017af7213dab",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950638.579
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect mostly independent noise columns (g1, g3 look roughly Gaussian; logn is skewed, lognormal-like; g2 has a heavy right tail, so it may depend on other columns). Possible structure: dependence between the categorical column (cat) or the integer column (int) and the continuous columns, such as shifted means or variances by group. There may also be correlations among g1, g2 and g3. I'll check for row-order structure with permute_rows, and for column links with permute_all. I'll focus on sorting or clustering by cat and int, and on links to g2 and logn. I'll keep the number of tests small to keep the correction mild.",
+    "survey": "The only notable result is S5: sorting by g1 compresses the rest of the table better than shuffled g1 does. Its p of 0.00456 is not below the corrected threshold, so it is not yet convincing. S21 sorted by g1 and kept only g2, and S20 kept only cat. Neither was significant, so the link is probably not with g2 or cat. It may be with g3 or logn, or with int. I will test sort_by g1 keeping g3, logn and int individually, using permute_column on g1. I will also check whether g1 has a nonlinear (variance) link with g3 or g2. I'll keep the number of tests small. Everything else looks like noise, and there is no row-order structure.",
+    "focused": "No pairwise link from g1 to g3, logn or int survived testing. The g1 signal in S5 is weak, possibly a mild g1\u2013logn link (p about 0.09), and it is not significant after correction. I conclude the data is mostly noise.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no structure that passed the corrected threshold. One weak hint was seen when sorting by g1, and it did not hold up in follow-ups on g3, logn or int. No row-order structure and no reliable links between the categorical, integer and continuous columns were found. The data looks like mostly independent noise as far as these tests can tell. This does not rule out subtle effects that the limited tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no structure that passed the corrected threshold. One weak hint was seen when sorting by g1, and it did not hold up in follow-ups on g3, logn or int. No row-order structure and no reliable links between the categorical, integer and continuous columns were found. The data looks like mostly independent noise as far as these tests can tell. This does not rule out subtle effects that the limited tests could not detect."
+}

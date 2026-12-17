@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5f417e276387f400",
+    "explore_hash": "150d45d9faddf3b8",
+    "heldout_hash": "45036ff846de897f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951653.971
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical 'cat' (4 levels), three continuous columns (g1, g3 roughly standard normal; g2 wider with heavy left tail), a small-integer column 'int' (0-4), and a skewed positive 'logn' (log-normal-like). Likely structure: dependence between columns, e.g. cat shifting the means/variances of the continuous columns, correlations among g1/g2/g3, and logn or int related to cat. Row order probably has no structure, though I will check for drift or blocks. Plan: use permute_all to look for any cross-column links, then permute_column/permute_columns nulls and sort_by/cluster on cat to localize which links matter, and permute_rows to check row-order structure.",
+    "survey": "Survey found nothing significant. The best result, g2 sorted against its own shuffle, saved many bits but had p of about 0.09. That is probably just g2's heavy left tail, i.e. a marginal-distribution effect rather than a link to other columns. Cross-column links and row order show nothing. Focused search should be small to keep the multiple-testing bar low. Candidates: g2 outliers against cat or g3 (e.g. sort_by g2 with permute_columns), and a possible link of logn with cat. I expect mostly null, and will not chase weak signals.",
+    "focused": "No significant structure found. g2 weak signal (p~0.07) not explained by cat or other columns; likely a marginal tail effect. Data looks essentially independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data looks like largely independent columns with no detectable row-order structure and no detectable links between the categorical, integer, and continuous columns. The only faint hint was in the wide, heavy-tailed g2 column. It was not significant, and it was not explained by any other column. It is most likely a property of that column's own distribution. This does not prove there is no structure. It only shows that none was detectable with these tests and this amount of data."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data looks like largely independent columns with no detectable row-order structure and no detectable links between the categorical, integer, and continuous columns. The only faint hint was in the wide, heavy-tailed g2 column. It was not significant, and it was not explained by any other column. It is most likely a property of that column's own distribution. This does not prove there is no structure. It only shows that none was detectable with these tests and this amount of data."
+}

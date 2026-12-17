@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797418790.566
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "sharpen top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "lead check",
+      "description": null
+    },
+    {
+      "id": "D53",
+      "origin": "screen",
+      "test": "dcor(seller_rate ; stock_photo)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "seller_rate"
+        ],
+        "y": "stock_photo"
+      },
+      "explore_p": 0.0037277507964314205,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.5171608691486926,
+      "heldout_effect": -0.02115449622073022,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise leads on seller_rate: start_pr, ship_sp, stock_photo. Few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and ship_pr (joint test preferred), n_bids to fall with start_pr, and ship_pr to be tied to ship_sp. Row order is likely uninformative. Plan: a few joint dependence tests, then nominate only the strongest.",
+    "survey": "The data show weak structure overall. The most credible leads are seller_rate linked to start_pr, ship_sp and stock_photo (D38, D50, D53), and ship_sp linked to wheels (D52). The compression hit S27 (n_bids sorted, stock_photo kept) is a single lead with z near 4. It may be a chance result among 56 tests, but it is worth a check. The expected links of total_pr to wheels and cond, and of n_bids to start_pr, are absent in the pairwise screen. The joint profile gains are small and look like noise. Focused search plan: (1) dcor of seller_rate on start_pr, ship_sp and stock_photo jointly; (2) rank or dcor tests of seller_rate on start_pr, and of ship_sp on wheels; (3) a re-run of S27 with variants; (4) a few joint tests of total_pr on cond, ship_sp and wheels. Nominate only the few that are strongest and cleanest.",
+    "focused": "Leads: seller_rate depends on start_pr (strongest), ship_sp and stock_photo; ship_sp depends on wheels. The joint test did not beat the single start_pr test. Nominate F2, F3 and perhaps F4, plus S27 if wanted.",
+    "nomination": "seller_rate depends on start_pr, ship_sp and stock_photo.",
+    "report": "Nothing was confirmed. The three nominated links of seller_rate to start_pr, ship_sp and stock_photo had small held-out p-values. None of them met the corrected threshold, so I can't call them real. They may be weak real effects that this small sample can't establish, or they may be chance. The other expected structure, such as total_pr depending on wheels or cond, did not show up in the exploration part. The data give no confirmed evidence of structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated links of seller_rate to start_pr, ship_sp and stock_photo had small held-out p-values. None of them met the corrected threshold, so I can't call them real. They may be weak real effects that this small sample can't establish, or they may be chance. The other expected structure, such as total_pr depending on wheels or cond, did not show up in the exploration part. The data give no confirmed evidence of structure."
+}

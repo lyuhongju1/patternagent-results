@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e1d115f0da2af8f0",
+    "explore_hash": "f8cfc5eed7f3b52f",
+    "heldout_hash": "10a381dfbe3b373f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951967.442
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: categorical cat (4 levels), small integer int (0-4), three Gaussian-like columns g1, g3, g2 (g2 has a wider scale, maybe a linear mix of g1/g3 or heavy tails), and logn, a right-skewed log-normal-like column. I will look for dependence between columns (g2 related to g1/g3; logn or g-scale varying by cat or int), and for row-order structure (drift or clustering). Tests would use permute_all for column links and permute_rows for order effects, with sort_by cat/int or clustering to expose group-dependent structure. I'll keep the number of tests small to protect the significance threshold.",
+    "survey": "Nothing in the survey is significant. The best results (p about 0.08 to 0.15) are weak and consistent with noise, and they would not survive correction over 26 tests. The data may be close to independent columns. The only faint hints are a cluster structure linking cat/g1/g2 with int/g3/logn, and g1 varying with int. In the focused search I will run only a few targeted tests: g2 against g3 and g1 (possible linear or scale dependence) via sort_by with permute_column, and logn scale against cat. Otherwise I will accept the null.",
+    "focused": "No significant structure found; the data look like independent columns. The weak hints (g2 vs g3, g2 vs cat) did not strengthen on follow-up.",
+    "report": "No pattern was confirmed. In the exploration part, none of the tests came close to the corrected significance threshold. The columns behave as largely independent of each other, and the row order shows no structure. The faint hints, such as g2 varying with g3, did not strengthen on follow-up and are consistent with chance. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "No pattern was confirmed. In the exploration part, none of the tests came close to the corrected significance threshold. The columns behave as largely independent of each other, and the row order shows no structure. The faint hints, such as g2 varying with g3, did not strengthen on follow-up and are consistent with chance. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

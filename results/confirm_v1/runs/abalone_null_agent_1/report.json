@@ -1,0 +1,108 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797121075.498
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.003339108644234312,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.22945036442589697,
+      "heldout_effect": 3.6837664524719003,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S43",
+      "origin": "survey",
+      "test": "sort_by(by=['shucked_weight'],keep=['rings']) | permute_column(col=shucked_weight)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "shucked_weight"
+                ],
+                "keep": [
+                  "rings"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "shucked_weight"
+          }
+        }
+      },
+      "explore_p": 0.010383523304837236,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.5413616936541901,
+      "heldout_effect": 7.234679045434859,
+      "threshold": 0.005,
+      "n_null": 8,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; few nominations to keep threshold low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong monotone nonlinear dependence among size/weight columns, whole weight ~ sum of the other weights, rings increasing with size (esp. shell weight) with heteroscedasticity, infants smaller than M/F with M\u2248F, a height outlier, and no row-order structure. Plan: survey/screen, then joint dependence tests (whole_weight on three weights, rings on shell/diameter/height), sex vs size via permute_columns, row-order check; nominate few.",
+    "survey": "Pairwise structure is essentially absent (even length-diameter), so columns look independently scrambled; weak hits (sex-shucked S15, height-rings D35) are probably chance. Test joint dependence: triples of columns against whole_weight, rings, shucked_weight, etc. via multi-column dcor; whole_weight on the three other weights; rings on shell/diameter/height; recheck S15 and D35.",
+    "focused": "Joint tests show nothing. Only weak leads: sex vs shucked_weight (S15), shucked_weight vs rings (S43), height vs rings (rank). Likely mostly chance.",
+    "nomination": "Weak leads only: sex vs shucked weight, shucked weight vs rings.",
+    "report": "Nothing was confirmed. Both nominated leads, sex against shucked weight and shucked weight against rings, fell just short of the corrected held-out threshold, so they remain unproven. The pairwise and joint dependence tests on the exploration part showed no reliable structure, and the columns behave as if independently scrambled, with no size-weight relationships, no whole-weight additivity and no row-order effects. The held-out p-values were small, so the two leads are worth a larger follow-up, but this data supports no claim."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, sex against shucked weight and shucked weight against rings, fell just short of the corrected held-out threshold, so they remain unproven. The pairwise and joint dependence tests on the exploration part showed no reliable structure, and the columns behave as if independently scrambled, with no size-weight relationships, no whole-weight additivity and no row-order effects. The held-out p-values were small, so the two leads are worth a larger follow-up, but this data supports no claim."
+}

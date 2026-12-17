@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797417996.753
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering rows by length makes the shucked weight column slightly more compressible than in shuffled data, which hints at a weak link between length and shucked weight. The evidence is marginal and may not survive the multiple-testing correction."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; likely marginal against the correction.",
+  "confirmed": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering rows by length makes the shucked weight column slightly more compressible than in shuffled data, which hints at a weak link between length and shucked weight. The evidence is marginal and may not survive the multiple-testing correction."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong positive correlations among size and weight columns, rings moderately dependent on size (nonlinear), sex I smaller and younger than M/F, no row-order structure. Plan: confirm with survey, then a few joint dependence tests (rings on shell weight/length/height; whole weight on the other weights) and cluster compression.",
+    "survey": "Marginal structure looks absent (columns look independently shuffled); only S22 (length vs shucked_weight) is notable. Focused search: confirm S22 via dcor/rank; joint dcor tests of rings on (sex, diameter, shucked_weight), viscera_weight on (length, shucked_weight, diameter), shucked_weight on (sex, height, shell_weight), sex on (whole_weight, viscera_weight, shucked_weight), and row position vs viscera_weight. Keep m small.",
+    "focused": "No joint dependence found; data appears to be essentially independent columns. Nominate only S22 at most.",
+    "nomination": "At most a weak link between length and shucked_weight; otherwise no real structure.",
+    "report": "The table looks like independent columns, with none of the strong size, weight and age relationships that abalone data normally shows. The only lead was a weak link between length and shucked weight. It is marginal and may not stand after the correction. Joint dependence tests found nothing. Row order showed no clear structure. The focused search was small, so subtle joint effects could remain undetected."
+  },
+  "summary": "The table looks like independent columns, with none of the strong size, weight and age relationships that abalone data normally shows. The only lead was a weak link between length and shucked weight. It is marginal and may not stand after the correction. Joint dependence tests found nothing. Row order showed no clear structure. The focused search was small, so subtle joint effects could remain undetected."
+}

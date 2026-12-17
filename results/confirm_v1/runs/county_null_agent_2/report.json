@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797128402.954
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, metro, pop_change ; smoking_ban)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "metro",
+          "pop_change"
+        ],
+        "y": "smoking_ban"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.4377449632013066,
+      "heldout_effect": -0.01239488517203477,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint smoking ban",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise lead and the best joint lead.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "The table looks like US county data (county-level census figures), so I expect these links. Poverty should fall as median household income and per-capita income rise, and both incomes should move together. Unemployment should rise with poverty. Metro status should go with population, multi-unit housing and lower homeownership. pop2000, pop2010 and pop2017 should be almost collinear. pop_change should depend on metro status and on population growth between years. Smoking_ban should vary by state, and its missing values may cluster by state. Median_edu should relate to income. Rows may be ordered by state, so I'll check row-order structure with permute_rows. I'll start with the survey, then use dependence tests for joint effects: income on poverty plus unemployment, and homeownership on multi_unit plus metro. Last, I'll nominate a small number of the strongest results.",
+    "survey": "The survey and screen are weak overall. Surprisingly, the dcor values are tiny even for pairs I expected to be strongly linked (poverty with income, metro with multi_unit), so the data may be shuffled or synthetic with the usual pairwise structure removed. Possible leads: sort_by pop2017 (S5, z 2.8) and homeownership with unemployment (D79, p 0.0003, the only one that would survive a correction across 105 tests). The row-position links (D8 for multi_unit, and S1) are weak and may be chance. Everything else looks like noise.\n\nFor the focused search I will test: (1) joint dependence of homeownership on unemployment_rate plus metro and multi_unit; (2) joint dependence of median_hh_income on poverty, unemployment and per_capita_income; (3) pop2017 on pop2000 and pop2010, to see whether the S5 signal is a size-ordering effect; (4) pop_change on pop2010 and pop2017; (5) smoking_ban on metro and income; (6) D79 re-run with rank and linear statistics. Then I will nominate only a few, preferring the most complete joint test over its pairs.",
+    "focused": "Only homeownership with unemployment_rate (D79/F6) stands out. Smoking_ban depending on income and metro (F5) is a weaker lead. The rest looks like noise.",
+    "nomination": "Homeownership depends weakly on unemployment; smoking_ban may depend on income, metro status and pop_change.",
+    "report": "Nothing was confirmed. Two leads were nominated: homeownership with unemployment, and smoking_ban with income, metro status and population change. Both fell just short of the corrected threshold on held-out data. They were suggestive in the exploration part, but this data does not establish them as real. The rest of the survey, screen and focused search looked like noise. The tests were weak at detecting even expected links, such as poverty with income, so subtle structure may exist that this analysis could not resolve."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: homeownership with unemployment, and smoking_ban with income, metro status and population change. Both fell just short of the corrected threshold on held-out data. They were suggestive in the exploration part, but this data does not establish them as real. The rest of the survey, screen and focused search looked like noise. The tests were weak at detecting even expected links, such as poverty with income, so subtle structure may exist that this analysis could not resolve."
+}

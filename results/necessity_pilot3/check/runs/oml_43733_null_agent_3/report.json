@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400074.885
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 2.6751937869381753e-12,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.7548683038340271,
+      "heldout_effect": 0.011298917168837047,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "Confirm lead",
+      "description": null
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(by=['extreme_poverty']) | permute_column(col=extreme_poverty)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "extreme_poverty"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "extreme_poverty"
+          }
+        }
+      },
+      "explore_p": 0.0018158290389002885,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.37917388093037274,
+      "heldout_effect": 20.302502167367493,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "Re-run poverty compression lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Most consistent leads: extreme_poverty vs new_deaths_per_million (dcor, rank-supported) and extreme_poverty compression lead. Others looked like outlier artifacts.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Panel of country-day COVID data: expect country-constant attributes to be mutually dependent, derived columns (per-million, totals/smoothed) to be redundant, time trends in totals and stringency, and missingness tied to date and country. Look for non-trivial joint dependence (e.g. deaths on age/cardiovascular/date) beyond the trivial redundancies.",
+    "survey": "Survey is mostly null. The only notable compression lead is S52 (extreme_poverty), which may be chance or a country-level link. Strongest pairwise leads: tests_per_case vs population_density (D1432), total_cases vs total_deaths (D288, expected redundancy), new_deaths_per_million vs extreme_poverty (D816), and total_cases_per_million vs cardiovasc_death_rate (D635). Several of these could come from heavy tails or repeated country-level constants, so each needs a check. The joint-triple profile is dominated by sparse columns (icu/hosp patients, tests) with few complete rows, so those gains are probably small-sample artifacts. Focused search will: (1) test the top pairs with dcor, linear and rank; (2) test joint dependence of tests_per_case and of new_deaths_per_million on country attributes (population_density, extreme_poverty, median_age, cardiovasc_death_rate); (3) re-check extreme_poverty with compression tests. I'll nominate only what holds up under those checks.",
+    "focused": "Weak evidence overall. Dependence between extreme_poverty and new_deaths_per_million holds under dcor and, more weakly, rank; the joint dcor with median_age and cardiovasc_death_rate is also modest. The heavy-tail dcor leads (tests_per_case/density, cases/deaths) vanish under rank, so they are likely outlier artifacts. Expected links like life_expectancy/HDI are absent, so the table looks largely decoupled. Nominate F5 and perhaps F9 and F12.",
+    "nomination": "Extreme poverty relates to new deaths per million; other leads are likely artifacts.",
+    "report": "Nothing was confirmed. Both nominated tests, the link between extreme poverty and new deaths per million and the extreme-poverty compression lead, were suggestive on held-out data but missed the corrected threshold, so I treat them as unconfirmed. The other leads were mostly driven by extreme values and disappeared under rank-based checks. Columns that should be tightly related, such as life expectancy and human development index, showed no dependence, so no reliable structure was found in this table."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests, the link between extreme poverty and new deaths per million and the extreme-poverty compression lead, were suggestive on held-out data but missed the corrected threshold, so I treat them as unconfirmed. The other leads were mostly driven by extreme values and disappeared under rank-based checks. Columns that should be tightly related, such as life expectancy and human development index, showed no dependence, so no reliable structure was found in this table."
+}

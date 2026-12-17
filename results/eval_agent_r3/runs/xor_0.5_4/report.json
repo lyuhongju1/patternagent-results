@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "06a4e4c8db2980ad",
+    "explore_hash": "3391fed3193880c1",
+    "heldout_hash": "1230210d9d8282fd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959068.372
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns mostly independent noise, with possible planted structure. logn looks log-normal (heavy right tail, max about 26), so rank-based or sorted transforms are safer than raw values. g1 and g3 look roughly standard normal; g2 has a wider spread (about \u00b18) and may depend on g1 or g3 or on cat. cat has 4 levels and int has 5 levels centred on 2, so int may be binomial or Poisson-like. I would look for: (1) dependence between g2 and g1/g3 (correlation or a nonlinear link); (2) cat or int shifting the mean or variance of the numeric columns, which cluster or sort_by on cat could reveal; (3) row-order structure, tested with permute_rows, though this is unlikely if the rows are i.i.d. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found one weak lead: g2 linked to cat (sorting by g2 and keeping cat saved bits, p about 0.001). It would not clear the multiple-testing bar after 26 tests, so it needs a follow-up. Everything else looks like noise. Row order shows no structure. g1 and g3 show no link to g2. The focused search should test whether cat shifts g2's mean or variance, using a few targeted tests: sort_by cat keeping g2 with permute_column on g2, and sort_by g2 with more bins keeping cat. It should also check whether logn relates to g2 in scale (heteroscedasticity) with the same sort and keep pattern. I will keep the test count small.",
+    "focused": "The g2\u2013cat link is weak and probably does not survive the multiple-testing correction. It reached p of about 0.002 in two tests, short of the threshold. It shows up only when sorting by g2 and not when sorting by cat, so it may be a tail or variance effect. Otherwise the data looks like independent noise.",
+    "report": "No pattern was confirmed. The one lead was a weak link between g2 and cat. It appeared only when rows were sorted by g2, and it did not clear the multiple-testing threshold, so nothing went to confirmation. Row order, the other column pairs, and clustering showed nothing beyond chance. The data is consistent with independent columns. A subtle g2\u2013cat effect, such as a tail or spread difference, cannot be ruled out but is not supported by this evidence."
+  },
+  "summary": "No pattern was confirmed. The one lead was a weak link between g2 and cat. It appeared only when rows were sorted by g2, and it did not clear the multiple-testing threshold, so nothing went to confirmation. Row order, the other column pairs, and clustering showed nothing beyond chance. The data is consistent with independent columns. A subtle g2\u2013cat effect, such as a tail or spread difference, cannot be ruled out but is not supported by this evidence."
+}

@@ -1,0 +1,243 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ae2602afbba10f3f",
+    "explore_hash": "d21e84f3828e16e6",
+    "heldout_hash": "dba872bc2371c9f1",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797237693.234
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(pclass, sex ; survived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "pclass",
+          "sex"
+        ],
+        "y": "survived"
+      },
+      "explore_p": 3.8954576874829575e-99,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.782684853082122,
+      "heldout_effect": 0.571430074437198,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Rank-based joint dependence of survival on sex and class.",
+      "description": "Whether a passenger survived depends jointly on their sex and passenger class, and this dependence is far stronger than what either variable alone would produce. Together these two factors capture the core of who lived and who died."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "rank(parch, pclass, sibsp ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "parch",
+          "pclass",
+          "sibsp"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.015507874821051e-179,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 17.672080566444425,
+      "heldout_effect": 0.7285879936193077,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test the economic bundle: does class plus family size jointly explain fare (rank version).",
+      "description": "A passenger's fare (the ticket price) is explained very well by a single economic bundle: their passenger class together with the size of their family group on board (number of siblings/spouses and parents/children). Class and family size jointly predict the fare far better than class alone."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(sibsp ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "sibsp"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 4.576879716444518e-52,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 10.054456807430826,
+      "heldout_effect": 0.38757150688646647,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether sibsp and parch jointly (family/party size) explain count of each other, confirming the family-structure cluster as one joint link.",
+      "description": "The number of siblings or spouses a passenger traveled with is closely linked to the number of parents or children traveling with them, confirming a single family-structure dimension underlies the two counts."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "sort_by(by=['sex', 'pclass']) | permute_column(col=survived)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex",
+                  "pclass"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "survived"
+          }
+        }
+      },
+      "explore_p": 6.561873598742477e-119,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 9.984236873216549,
+      "heldout_effect": 30.96668033557671,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Compression test: does sorting by sex then class order survival into blocks (survival concentrated by sex/class).",
+      "description": "Sorting passengers by sex and then by passenger class groups survivors into concentrated blocks, independently confirming that survival is strongly organized by the combination of sex and class."
+    }
+  ],
+  "nomination_reason": "Four tests capture the three confirmed structures most completely and independently. F11 (rank joint dependence of survival on sex and class) is the survival mechanism in a single test. F26 (rank joint dependence of fare on class plus family size) is the complete economic bundle, more complete than any pairwise fare link. F29 (rank sibsp with parch) confirms the family-size cluster. F18 (compression: sort by sex then class concentrates survival) is an independent fixed-transform confirmation of the survival gradient. Four nominations keeps the confirmation bar at 0.0025, well below the observed p-values.",
+  "confirmed": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(pclass, sex ; survived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "pclass",
+          "sex"
+        ],
+        "y": "survived"
+      },
+      "explore_p": 3.8954576874829575e-99,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.782684853082122,
+      "heldout_effect": 0.571430074437198,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Rank-based joint dependence of survival on sex and class.",
+      "description": "Whether a passenger survived depends jointly on their sex and passenger class, and this dependence is far stronger than what either variable alone would produce. Together these two factors capture the core of who lived and who died."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "rank(parch, pclass, sibsp ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "parch",
+          "pclass",
+          "sibsp"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.015507874821051e-179,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 17.672080566444425,
+      "heldout_effect": 0.7285879936193077,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test the economic bundle: does class plus family size jointly explain fare (rank version).",
+      "description": "A passenger's fare (the ticket price) is explained very well by a single economic bundle: their passenger class together with the size of their family group on board (number of siblings/spouses and parents/children). Class and family size jointly predict the fare far better than class alone."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(sibsp ; parch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "sibsp"
+        ],
+        "y": "parch"
+      },
+      "explore_p": 4.576879716444518e-52,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 10.054456807430826,
+      "heldout_effect": 0.38757150688646647,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether sibsp and parch jointly (family/party size) explain count of each other, confirming the family-structure cluster as one joint link.",
+      "description": "The number of siblings or spouses a passenger traveled with is closely linked to the number of parents or children traveling with them, confirming a single family-structure dimension underlies the two counts."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "sort_by(by=['sex', 'pclass']) | permute_column(col=survived)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex",
+                  "pclass"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "survived"
+          }
+        }
+      },
+      "explore_p": 6.561873598742477e-119,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 9.984236873216549,
+      "heldout_effect": 30.96668033557671,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Compression test: does sorting by sex then class order survival into blocks (survival concentrated by sex/class).",
+      "description": "Sorting passengers by sex and then by passenger class groups survivors into concentrated blocks, independently confirming that survival is strongly organized by the combination of sex and class."
+    }
+  ],
+  "api_calls": 16,
+  "hypotheses": {
+    "scoping": "This is the Titanic passenger dataset. I expect survival to depend strongly on sex (females survive more), pclass (lower/1st class survives more), and fare (higher fares survive more, itself tied to pclass). Age and deck also likely matter (children more likely to survive; deck correlates with class and fare). My plan: rely on the standard survey/screen for pairwise links, then use focused dependence tests to check joint dependence of survived on combinations like (pclass, sex) and (pclass, fare), and compression tests (sort_by survived, select interacting columns) to uncover the stronger multivariate structure.",
+    "survey": "Real structure is a socioeconomic gradient (pclass/fare/deck tightly linked) and a family-structure cluster (sibsp/parch), with survival driven chiefly by sex and then by class. Focused search should test: (1) joint dependence of survived on (sex, pclass) and on (sex, fare) to catch interactions beyond pairwise; (2) whether fare adds survival signal beyond pclass given their collinearity; (3) whether age's survival effect is non-monotonic (children), using rank/dcor; (4) confirm the pclass\u2013fare\u2013deck economic bundle as one joint structure rather than three separate links.",
+    "focused": "Focused search confirms three real structures and rules out others. (1) Survival depends jointly on sex and passenger class, with sex dominant; fare is redundant with class (rank joint survival statistic is identical with or without fare), and age contributes nothing to survival beyond sex/class. (2) Fare is a single economic bundle well explained by class plus family size (sibsp + parch) jointly, far better than class alone. (3) Family size is internally linked (sibsp with parch). Deck/embarked links are mostly collinear artifacts. Nominate the most complete single tests: rank joint (sex,pclass \u2192 survived), rank joint (pclass,sibsp,parch \u2192 fare), rank (sibsp \u2192 parch), and the compression test sorting by sex then class.",
+    "nomination": "Nominated four tests on the held-out part: the survival mechanism (rank joint sex+class), the economic bundle (rank joint class+family-size explaining fare), the family-size link (rank sibsp with parch), and an independent compression confirmation of the survival gradient.",
+    "report": "This is the Titanic passenger data, and it shows a clear, well-defined set of structures. Survival is driven primarily by two factors acting together \u2014 a passenger's sex and their passenger class \u2014 with sex the stronger of the two; fare does not add any survival information beyond class, and age contributes essentially nothing to survival once sex and class are accounted for. Separately, the ticket fare forms a single economic gradient well explained by passenger class combined with the size of a passenger's family group on board. Finally, the two family-size counts (siblings/spouses and parents/children) are themselves tightly linked, reflecting one underlying family-structure dimension. The remaining links among age, embarkation port, and deck are weak, collinear, or artifacts of missing data rather than independent structure."
+  },
+  "summary": "This is the Titanic passenger data, and it shows a clear, well-defined set of structures. Survival is driven primarily by two factors acting together \u2014 a passenger's sex and their passenger class \u2014 with sex the stronger of the two; fare does not add any survival information beyond class, and age contributes essentially nothing to survival once sex and class are accounted for. Separately, the ticket fare forms a single economic gradient well explained by passenger class combined with the size of a passenger's family group on board. Finally, the two family-size counts (siblings/spouses and parents/children) are themselves tightly linked, reflecting one underlying family-structure dimension. The remaining links among age, embarkation port, and deck are weak, collinear, or artifacts of missing data rather than independent structure."
+}

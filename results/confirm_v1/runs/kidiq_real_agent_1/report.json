@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0eecf8d938fa5bd3",
+    "explore_hash": "927a3df99e2c73a7",
+    "heldout_hash": "3a23e1f88b433c3e",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797128715.778
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 3.820259060501485e-55,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 10.01068440277979,
+      "heldout_effect": 0.3172233665004624,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "baseline",
+      "description": "Children's test scores are linked to their mother's IQ. Higher maternal IQ goes with higher kid scores. The link held on the held-out data."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 7.978197925369581e-51,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.00105412309663,
+      "heldout_effect": 0.2328299214346691,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "joint dependence",
+      "description": "Kid score also depends jointly on mother's IQ and whether the mother finished high school. This held on the held-out data. In the exploration data, adding the high school variable did not make the dependence stronger than mother's IQ alone. So it does not show an extra effect or an interaction."
+    }
+  ],
+  "nomination_reason": "Core kid_score~mom_iq dependence, and the joint test with mom_hs.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 3.820259060501485e-55,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 10.01068440277979,
+      "heldout_effect": 0.3172233665004624,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "baseline",
+      "description": "Children's test scores are linked to their mother's IQ. Higher maternal IQ goes with higher kid scores. The link held on the held-out data."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 7.978197925369581e-51,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.00105412309663,
+      "heldout_effect": 0.2328299214346691,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "joint dependence",
+      "description": "Kid score also depends jointly on mother's IQ and whether the mother finished high school. This held on the held-out data. In the exploration data, adding the high school variable did not make the dependence stronger than mother's IQ alone. So it does not show an extra effect or an interaction."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like the child cognitive test data. I expect kid_score to depend on mom_iq (positive) and mom_hs, possibly with an interaction in which the mom_iq slope differs by mom_hs. mom_work and mom_age are likely weak. I'll check this with dependence tests of kid_score on mom_iq, on mom_hs, and jointly on mom_iq and mom_hs, plus a few checks on mom_work and mom_age. Then I'll nominate only the strongest, most complete tests.",
+    "survey": "Real: kid_score depends on mom_iq (D7), and mom_hs relates to kid_score and mom_iq. Rows seem ordered along mom_iq and kid_score (D3, D1, S1), so row order carries structure; the row-order effect is probably a sorting artifact and not a separate finding. mom_work and mom_age look like chance, apart from mom_hs links. Focused search: joint dcor of kid_score on mom_iq + mom_hs (interaction), on mom_iq + mom_hs + mom_age or mom_work, and a check of the row-order structure. I'll nominate the most complete joint test, and perhaps the row-order test if it holds up.",
+    "focused": "kid_score depends strongly on mom_iq; adding mom_hs, age or work does not increase the dependence (excess is lower), so the single pair kid_score~mom_iq is the cleanest. Nominate that.",
+    "nomination": "kid_score rises with mom_iq; mom_hs adds a little.",
+    "report": "Kid score is clearly tied to mother's IQ, and this was confirmed on held-out data. The joint test with the high school variable was also confirmed, but it adds little beyond mother's IQ. Mother's age and work status showed no reliable link to kid score. Apparent row-order structure looks like a result of how the rows are sorted and was not tested for confirmation. The tests cannot show causation."
+  },
+  "summary": "Kid score is clearly tied to mother's IQ, and this was confirmed on held-out data. The joint test with the high school variable was also confirmed, but it adds little beyond mother's IQ. Mother's age and work status showed no reliable link to kid score. Apparent row-order structure looks like a result of how the rows are sorted and was not tested for confirmation. The tests cannot show causation."
+}

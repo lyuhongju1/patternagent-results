@@ -1,0 +1,83 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797123649.38
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "sharpen top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "repeat row-order structure test",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount with people_liable (dcor) and row-order structure.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "German-credit-like data. Expect credit_risk to depend on status, duration, credit_history, savings and amount, possibly jointly (duration, amount and installment_rate). Expect amount to be strongly linked with duration. Expect age to be linked with employment_duration, housing and property. Expect no row-order structure. Plan: survey, then joint dcor tests, then nominate a few strong, non-redundant tests.",
+    "survey": "The survey and screen look mostly weak, and the data may be partly scrambled. Leads, strongest first:\n1. S1 (row-order structure under permute_rows, p about 0.01). It could be real drift or ordering in the rows. D21 (credit_risk against row position) and D11 (present_residence against row position) point the same way. I'll test row order directly with sort_by or identity.\n2. D108 (amount with people_liable, z about 4) and D157 (personal_status_sex with age, z about 3.7). These are the strongest pairwise links and the most likely to be real. D108 is odd, so it may be an artifact of the heavy tail in amount.\n3. Weaker pairwise leads: duration with property, status with credit_risk, and credit_history with age. I'll treat these as possibly chance.\n\nNeither battery can see joint dependence. Focused tests:\n- credit_risk on (duration, amount, installment_rate)\n- credit_risk on (status, savings, credit_history)\n- amount on (duration, people_liable, job)\n- age on (personal_status_sex, employment_duration, housing)\n\nI'll also check row-position dependence for several columns.",
+    "focused": "Joint tests found nothing. The leads are amount with people_liable (dcor, and the rank version agrees), row-order structure (identity vs permute_rows), and a weaker personal_status_sex with age link. I'll nominate the amount-people_liable dcor and the row-order test.",
+    "nomination": "Nominated amount with people_liable and the row-order structure test.",
+    "report": "Nothing was confirmed. The two nominated leads were a link between loan amount and number of people liable, and structure in the row order. Both showed some signal on the held-out rows, but neither cleared the corrected threshold, so they remain suggestive and unproven. The joint tests of credit risk on loan terms and on account variables found nothing. No other pairwise link stood out beyond chance. With these data I can't claim any real structure."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads were a link between loan amount and number of people liable, and structure in the row order. Both showed some signal on the held-out rows, but neither cleared the corrected threshold, so they remain suggestive and unproven. The joint tests of credit risk on loan terms and on account variables found nothing. No other pairwise link stood out beyond chance. With these data I can't claim any real structure."
+}

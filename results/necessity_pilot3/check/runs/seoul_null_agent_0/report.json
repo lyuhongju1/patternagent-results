@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797378957.969
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only result that is significant after multiple-testing correction in the screen.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Seoul bike-sharing-like data. Expect: rentals depend nonlinearly on Hour (bimodal), on Temperature and Season, and are zero when Functioning_Day is No. Dew point is a joint function of Temperature and Humidity. Solar radiation depends on Hour and Season. Row order may carry time structure. Plan: dcor tests with joint x sets, plus a permute_rows compression test, then nominate a few of the strongest and most complete.",
+    "survey": "Only credible lead: Rented_Bike_Count varies with row position (drift/trend). Everything else looks like chance; columns look nearly independent. Focused search: characterize the row trend (rank/linear/dcor), and check a few joint tests (rentals on Hour+Temperature+Seasons, Dew point on Temperature+Humidity, Solar on Hour+Seasons). Nominate few tests, likely just the row-order effect.",
+    "focused": "Only the dcor dependence of Rented_Bike_Count on row position holds up. The rank version is weaker, so the pattern is likely non-monotone. Joint tests for rentals, dew point and solar radiation show nothing. I will nominate only the row-position dcor test.",
+    "nomination": "Rentals vary with row position.",
+    "report": "Nothing was confirmed. The one lead was a link between bike rentals and row position. It was strong on the exploration part but missed the confirmation threshold on the held-out part. The held-out result was suggestive but not conclusive, so it may be weak real structure or chance. The other tests found nothing: the joint tests of rentals, dew point and solar radiation, and the pairwise and survey tests. The data gives no reliable evidence of structure."
+  },
+  "summary": "Nothing was confirmed. The one lead was a link between bike rentals and row position. It was strong on the exploration part but missed the confirmation threshold on the held-out part. The held-out result was suggestive but not conclusive, so it may be weak real structure or chance. The other tests found nothing: the joint tests of rentals, dew point and solar radiation, and the pairwise and survey tests. The data gives no reliable evidence of structure."
+}

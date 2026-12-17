@@ -1,0 +1,107 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797304250.79
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Re-check strongest pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(credit_history, personal_status_sex, present_residence ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "credit_history",
+          "personal_status_sex",
+          "present_residence"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.3413674447527125e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.1539325825631863,
+      "heldout_effect": -0.003209289793629444,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Three-column age dependence",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Row-order structure",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount-people_liable, joint age dependence (more complete than the pairwise one), and row-order structure.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect credit_risk to depend on status, duration, credit_history, savings and amount. Expect a strong duration\u2013amount link and a joint link among amount, duration and installment_rate. Expect age to relate to employment, housing and job. Expect no row-order structure. I'll test joint dependence in the focused phase and nominate few tests.",
+    "survey": "Leads: (1) row-order structure (S1, weak row-position dcors); (2) amount vs people_liable; (3) personal_status_sex vs age, possibly jointly with credit_history; (4) joint dependence of duration on installment_rate and personal_status_sex; (5) credit_risk jointly on status, duration, amount. Most other pairwise and interaction hits are likely chance from many tests.",
+    "focused": "Best leads: amount vs people_liable (F1), age jointly on credit_history, personal_status_sex, present_residence (F8, more complete than F2), and weak row-order structure (F6). Joint risk and duration tests were null.",
+    "nomination": "Nominated F1, F8 and F6.",
+    "report": "Nothing was confirmed. The three nominated leads were loan amount against people liable, age against credit history, marital status and residence, and row-order structure. Each had a small held-out p-value, but none cleared the corrected threshold. They may be weak real effects that this sample is too small to confirm, or chance. The data does not show reliable structure in the other pairwise, joint or compression tests either. The joint tests of credit risk on status, duration and amount and of duration on instalment rate and marital status were null in exploration."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were loan amount against people liable, age against credit history, marital status and residence, and row-order structure. Each had a small held-out p-value, but none cleared the corrected threshold. They may be weak real effects that this sample is too small to confirm, or chance. The data does not show reliable structure in the other pairwise, joint or compression tests either. The joint tests of credit risk on status, duration and amount and of duration on instalment rate and marital status were null in exploration."
+}

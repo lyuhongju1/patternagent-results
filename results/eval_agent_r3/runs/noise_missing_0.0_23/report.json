@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0edfc8e0ff74a130",
+    "explore_hash": "ccc5a9874eaab8de",
+    "heldout_hash": "f4e212ef35151fbd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955978.559
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: categorical cat (4 levels), skewed positive logn (likely lognormal), ordinal int (0-4), and three Gaussian-like columns g1, g2, g3 (g2 heavier-tailed). About 10% missing in each column. I expect mostly independent columns, with possible dependence among the g columns (correlation) or between cat and the numeric columns (group mean/scale differences), and possibly row-order structure (drift or blocks). Plan: test cross-column links with permute_all null, then sort_by cat or int to check group-dependent structure, and permute_rows to check row-order structure. Missingness may also be informative. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Survey found nothing significant; the best result (cluster on cat, g2, g1 with logn, int, g3 kept) is p about 0.07, and the rest look like noise. The data may be largely independent columns. If I test further, I would use a few targeted tests: g1 vs g2 and g1 vs g3 dependence (sort_by g1 keeping g2, cluster on the g columns), and logn vs g1 (the weak S15 hint). I will keep the test count low, since each test raises the bar.",
+    "focused": "No significant structure found. Extra tests gave only weak hints (logn vs g1/g2 around p 0.06, g-column clustering p 0.18), none near the corrected threshold. Data is consistent with independent columns.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data look consistent with largely independent columns and no row-order structure. A few weak hints appeared, such as a possible link between logn and the g columns, but they are well within what chance would produce given the number of tests. This does not show that no structure exists. Subtle effects could be missed at this sample size."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data look consistent with largely independent columns and no row-order structure. A few weak hints appeared, such as a possible link between logn and the g columns, but they are well within what chance would produce given the number of tests. This does not show that no structure exists. Subtle effects could be missed at this sample size."
+}

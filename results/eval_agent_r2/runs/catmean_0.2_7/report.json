@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac7077c4338aacc6",
+    "explore_hash": "63b812fa89ed83c3",
+    "heldout_hash": "5fb8c12e1a9177da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952280.87
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels), g1 and g3 look like standard normals, g2 and logn are heavy-tailed/skewed (g2 max ~47, logn max ~39), int is a small-count integer (0-4). I expect possible dependence between columns (e.g. g1 vs g3 correlation, cat shifting the means or variances of numeric columns, int related to logn or g2) rather than row-order structure, since rows are probably i.i.d. I will look for cat-conditioned differences via sort_by/cluster, and for pairwise links between numeric columns, using permute_all and permute_column nulls; also check row-order structure with permute_rows in case of drift.",
+    "survey": "Only weak signal: cat is linked to g3 (S9, p about 0.004, probably a shift in g3's mean or spread by category); it may not survive the corrected threshold. Other links (cat-logn, g2 or g3 sorted) are weak. No row-order structure. Focused search: a few targeted tests of cat vs g3, e.g. sort_by cat keep g3 with permute_columns or permute_column nulls, and cat with the heavy-tailed g2/logn; keep the number of tests small.",
+    "focused": "Weak cat-g3 link only; no further tests warranted given the correction cost.",
+    "report": "Nothing was confirmed. The only hint was a weak link between the category column and g3, and it did not pass the corrected threshold. The data show no reliable row-order structure and no reliable links between columns. This is consistent with mostly independent columns, though a small real effect cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between the category column and g3, and it did not pass the corrected threshold. The data show no reliable row-order structure and no reliable links between columns. This is consistent with mostly independent columns, though a small real effect cannot be ruled out."
+}

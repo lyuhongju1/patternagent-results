@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c0429400d115e402",
+    "explore_hash": "8e39fc8200ab1c59",
+    "heldout_hash": "a49db78d21a3def1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946924.065
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table: g1, g2, g3 are continuous (g2 heavy-tailed), logn is positive and skewed, int has 5 levels, cat has 4. I expect dependence between some columns (for example cat or int shifting the level or scale of the continuous columns, or correlation among g1, g2 and g3). Row order is probably not meaningful. I will test with sort_by on cat or int, with cluster, and with a few permute_column and permute_columns nulls, keeping the test count low.",
+    "survey": "Mostly null. Survey results are inconsistent and the p-values don't match the bits saved. Possible weak leads are g1 with cat and g2 with logn (a shared tail or scale effect). The focused search should run only a few targeted tests: cat-grouped sort with g1 and g2, and a g2/logn sort with permute_columns, each against a null that keeps the other structure. If those fail, I'll conclude there is no reliable structure.",
+    "focused": "The targeted tests on g2 with logn and on g1 with cat found nothing. The data looks like independent columns with no row-order structure. I'm stopping here to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so there were no candidates for the held-out check. The columns look independent of one another, and the row order carries no detectable structure. The leads I checked were g1 with cat, and g2 with logn. They did not hold up. This does not prove that no structure exists. Weak effects could be missed with this much data and so few targeted tests."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so there were no candidates for the held-out check. The columns look independent of one another, and the row order carries no detectable structure. The leads I checked were g1 with cat, and g2 with logn. They did not hold up. This does not prove that no structure exists. Weak effects could be missed with this much data and so few targeted tests."
+}

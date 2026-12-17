@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797381016.406
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint size/complexity",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete: joint CountStmt dependence (covers pair F6) and CountLine\u2013CountLineComment.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect redundant size/complexity metrics, possible additive identities among count columns, a shared missingness pattern, and repository/row-order grouping; look for joint dependence of severity and others on metric columns.",
+    "survey": "Survey is weak: only S37 (CountStmtDecl) is nominally significant, and it likely doesn't survive correction. The strongest pairwise dcor links are CountLine\u2013CountLineComment, CountStmt\u2013MaxCyclomaticModified, CountDeclClassMethod\u2013CountStmtExe, and CountLineBlank\u2013SumCyclomaticStrict. These are partly size-metric redundancy, and the missingness pattern may inflate them. The joint profile suggests additive or size relations: CountStmt on CountSemicolon plus MaxCyclomaticModified, CountLineComment on CountLine plus another column, TCC with comment and public-method counts. Focused search: run joint dcor tests for these triples, and test the strongest pairs (CountLine\u2013CountLineComment, CountStmt\u2013MaxCyclomaticModified) as the most complete descriptions. Also test repository against size columns. Nominate only a few that are strong and joint.",
+    "focused": "Robust leads: CountLine\u2013CountLineComment pair (F5), CountStmt\u2013MaxCyclomaticModified pair (F6), and the joint CountStmt on CountSemicolon+MaxCyclomaticModified (F1). Joint tests F2/F4 are weaker; F3/F7 failed.",
+    "nomination": "Size/complexity metrics are dependent: CountStmt on semicolons and max cyclomatic; line comments on line count.",
+    "report": "Nothing was confirmed. Both nominated tests were suggestive on the held-out part but fell just short of the corrected threshold. These were the link between statement count and semicolons plus maximum cyclomatic complexity, and the link between total lines and comment lines. They are plausible size-metric redundancy but not established. The survey showed no reliable row-order or repository structure, and the other joint leads did not hold up in the focused search."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests were suggestive on the held-out part but fell just short of the corrected threshold. These were the link between statement count and semicolons plus maximum cyclomatic complexity, and the link between total lines and comment lines. They are plausible size-metric redundancy but not established. The survey showed no reliable row-order or repository structure, and the other joint leads did not hold up in the focused search."
+}

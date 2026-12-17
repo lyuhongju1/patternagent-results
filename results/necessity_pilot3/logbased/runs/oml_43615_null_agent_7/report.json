@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797422082.865
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage is weakly but reliably linked to how many monsters they killed. The relationship is non-linear and small."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of deaths is weakly linked to monster kills, which fits the different roles players take, such as junglers. The effect is small."
+    },
+    {
+      "id": "D3073",
+      "origin": "screen",
+      "test": "dcor(team_kpm ; wpm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "team_kpm"
+        ],
+        "y": "wpm"
+      },
+      "explore_p": 3.7788492504024954e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Team kills per minute is weakly linked to wards placed per minute. The effect is small and not linear."
+    }
+  ],
+  "nomination_reason": "Strongest screen pairs; the only ones with p far below the Bonferroni bar. Effects are small.",
+  "confirmed": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage is weakly but reliably linked to how many monsters they killed. The relationship is non-linear and small."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of deaths is weakly linked to monster kills, which fits the different roles players take, such as junglers. The effect is small."
+    },
+    {
+      "id": "D3073",
+      "origin": "screen",
+      "test": "dcor(team_kpm ; wpm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "team_kpm"
+        ],
+        "y": "wpm"
+      },
+      "explore_p": 3.7788492504024954e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Team kills per minute is weakly linked to wards placed per minute. The effect is small and not linear."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Esports match data. Expect definitional identities (dpm, cspm, golddiff = gold - opp_gold), block-wise missingness (team rows vs player rows, objective columns), and real dependence of result on early gold/xp diffs, towers and kills. Also expect joint effects, e.g. gamelength on teamkills and teamdeaths. Plan: use the survey and screen, then a few focused joint dependence tests, and report only the most complete non-trivial ones.",
+    "survey": "Survey is null after correction; screen effects are tiny or small-n artifacts (sparse objective columns, high-cardinality categories). Test focused joint hypotheses: result ~ golddiffat15+xpdiffat15+csdiffat15; gamelength ~ teamkills+teamdeaths; result ~ towers+opp_towers+barons; kills ~ deaths+assists; row-order vs patch/date; re-check damageshare~monsterkills.",
+    "focused": "Early-diff, KDA and kills-length hypotheses are null; row order is null. Only damageshare~monsterkills (a screen pair) is significant, though its effect is small.",
+    "nomination": "Weak dependences among damageshare, deaths, monsterkills, team_kpm and wpm. Everything else looks null.",
+    "report": "The data shows a few weak, non-linear links between player-level stats: damage share and monster kills, deaths and monster kills, and team kill rate and ward rate. The compression survey found nothing that survived correction. The hypotheses I expected to be real were not supported: win or loss against early gold, xp and cs leads, game length against total kills, and win or loss against kills, deaths and assists. I found no row-order structure. The patterns I did find are small and may owe something to role differences. The strong-looking joint effects in the profile came from sparse or high-cardinality columns, and I treated them as artifacts."
+  },
+  "summary": "The data shows a few weak, non-linear links between player-level stats: damage share and monster kills, deaths and monster kills, and team kill rate and ward rate. The compression survey found nothing that survived correction. The hypotheses I expected to be real were not supported: win or loss against early gold, xp and cs leads, game length against total kills, and win or loss against kills, deaths and assists. I found no row-order structure. The patterns I did find are small and may owe something to role differences. The strong-looking joint effects in the profile came from sparse or high-cardinality columns, and I treated them as artifacts."
+}

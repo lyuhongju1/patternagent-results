@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "54ca38773bbcd2c9",
+    "explore_hash": "492d189bdad0d9a9",
+    "heldout_hash": "8205359d340b7002",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950156.782
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns: g1, g2, g3 look like Gaussian-ish continuous variables (g2 has wider spread, possibly heavier tails or scaled), logn is positive and right-skewed (lognormal-like, max about 31), int is a 5-level ordinal, and cat is a 4-level categorical. Row order is probably arbitrary, so I expect no row-order structure. I would look for (1) dependence between the continuous columns (correlations among g1, g2, g3, possibly nonlinear such as g2 depending on g1 squared or on the variance of g3), (2) dependence of the continuous columns on cat or int (group-specific means or spreads), (3) a possible cluster structure that sorting by cat/int or k-means would expose, and (4) the link between logn and the others (scale or heteroscedasticity). Tests use permute_all or permute_columns nulls to check cross-column links, and permute_rows only for row-order structure. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: some are tiny while bits saved are negative or z is near zero, so they are unreliable. The only results with consistent positive bits and decent z are S19 (g2 sorted, with cat kept; z 3.8), S15 (logn sorted, with int kept; z 2.5), and weakly S12 (g3 with cat) and S20 (g1 with int, z 5.2 but p 0.19). That hints at a possible link between cat and g2/g3 (group-specific location or scale) and between int and logn or g1. The row order looks random. In the focused search I'll run a few targeted tests: sort_by cat then keep the continuous columns, with permute_column(cat) or permute_columns of cat, to check group-mean or spread differences in g2, g3 and g1. I'll also run int against logn and g1, and pairwise g-column links using permute_all. I'll keep the test count small to hold the multiple-testing bar.",
+    "focused": "Targeted tests of cat, int and g1 against the other columns found nothing significant. The data looks like independent columns with no row-order structure. No finding is expected.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests looked at links between the categorical and ordinal columns and the continuous ones, at links among the continuous columns, and at row-order structure. None cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns in arbitrary row order. This does not rule out weak structure. Only a small set of tests was run, and the test count raised the bar for each one."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests looked at links between the categorical and ordinal columns and the continuous ones, at links among the continuous columns, and at row-order structure. None cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns in arbitrary row order. This does not rule out weak structure. Only a small set of tests was run, and the test count raised the bar for each one."
+}

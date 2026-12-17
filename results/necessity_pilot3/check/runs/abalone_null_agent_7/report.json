@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418035.808
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.3554926243638865,
+      "heldout_effect": -0.030283550142475146,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "Height-rings monotone check",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only consistent lead: height-rings (D35, F7, with F3 including height). Nominating one keeps the threshold high.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Abalone-like data. Expect strong nonlinear dependence among size and weight columns, rings increasing with size (shell weight most), infants smaller than M and F, M and F near-identical, height outliers, and no row-order structure. I'll test joint dependence of rings on several size columns, sex against size and rings, and row order.",
+    "survey": "Columns look largely decoupled (size columns nearly independent, unlike real abalone), so any signal is weak. Leads to test: (1) sex affects shucked_weight (and possibly viscera/shell weight); (2) rings depend on shucked_weight and/or height; (3) joint dependence of rings on (height, whole_weight) or (length, diameter), and height on (shucked_weight, rings). Most other results look like chance. Check a sex-sorted compression test over all weights as the more complete description.",
+    "focused": "Mostly noise. Only weak lead: height and rings (rank dependence F7, dcor D35), plus height on (shucked_weight, rings) F3. Sex effect on weights not reproduced by dcor. Nominate F7 and possibly F3/D35.",
+    "nomination": "Height weakly and monotonically related to rings; everything else likely noise.",
+    "report": "Nothing was confirmed. The nominated height-rings lead missed the held-out threshold, so it is at most a suggestion. Other leads (sex and weights, shucked weight and rings, joint dependence of one column on two or three others) did not hold up even on the exploration part. The columns look nearly independent of each other, and there is no row-order structure. The data shows no reliable structure that I can report."
+  },
+  "summary": "Nothing was confirmed. The nominated height-rings lead missed the held-out threshold, so it is at most a suggestion. Other leads (sex and weights, shucked weight and rings, joint dependence of one column on two or three others) did not hold up even on the exploration part. The columns look nearly independent of each other, and there is no row-order structure. The data shows no reliable structure that I can report."
+}

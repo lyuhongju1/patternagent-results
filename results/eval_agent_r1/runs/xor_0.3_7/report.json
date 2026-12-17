@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d90173fe53ac49c9",
+    "explore_hash": "5d2d6b4de19d67a0",
+    "heldout_hash": "c2f47b358eeb2724",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945105.966
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (a 4-level categorical, a 0-4 integer, three roughly Gaussian columns g1-g3, and a lognormal-like skewed column logn). g2 has a wider range, so it may be a mix or a combination of other columns. I would look for (1) dependence between columns, for example g-columns that shift or change variance by cat or int, or g2 as a function of g1 and g3; (2) possible clusters of rows; (3) row-order structure such as drift or runs, which permute_rows would test. I would use null models that keep marginals, such as permute_all for between-column links and permute_rows for order. Rows are probably i.i.d. apart from planted column links, so I expect little order structure.",
+    "survey": "Nothing in the survey is significant. The closest hits are weak: g1 sorted against itself (S5, a large bit saving but a modest p, which hints at a non-Gaussian or heavy-tailed g1 or a link between g1 and another column), cat-related sorts, and a k=4 cluster on cat/g3/logn. The row order looks random (permute_rows shows nothing). The focused search should be small, to keep the correction low. I would test: (1) g1 against g2 (sort_by g1 keeping g2) and g1 against the others with permute_columns, in case the link is in variance rather than mean; (2) cat against g2/g3 with sort_by cat, to check for group shifts; (3) a cluster test on all the numeric columns with permute_all. I expect that the data may be mostly null.",
+    "focused": "The only notable result is a link between g1 and the other columns (p about 0.001). It misses the corrected threshold, and it is not in g2 or g3. It may lie in cat, int or logn, but I did not confirm that. The rest looks like noise.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out check. The row order showed no structure. The closest hint was a possible link between g1 and the other columns, but it was not strong enough once the number of tests was counted, and it was not located in g2 or g3. The data is consistent with mostly independent columns. A weak g1 link can't be ruled out, but this analysis doesn't support it."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out check. The row order showed no structure. The closest hint was a possible link between g1 and the other columns, but it was not strong enough once the number of tests was counted, and it was not located in g2 or g3. The data is consistent with mostly independent columns. A weak g1 link can't be ruled out, but this analysis doesn't support it."
+}

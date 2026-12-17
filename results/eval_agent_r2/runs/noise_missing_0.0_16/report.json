@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c32cd9eda038fd48",
+    "explore_hash": "822e4dc06bf6bbc6",
+    "heldout_hash": "ab6d9ccbeee85fe8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951022.664
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed-type table of 1400 rows and 6 columns, with roughly 10% of values missing in each column. logn looks log-normal and right-skewed. g1, g2 and g3 look roughly Gaussian, though g2 has heavy tails. int is a small ordinal with 5 levels, and cat has 4 categories. I'll look for dependence between columns, such as correlations among g1, g2 and g3, or g2 variance or location depending on cat or int. I'll also check whether logn relates to cat or int. Row-order structure, like drift or blocks, is possible but less likely. Tests would use permute_all or permute_columns as the null for column links, and permute_rows for order. I'll also try sorting by cat or int, or clustering, to expose group structure. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The strongest lead is S25. Clustering rows on logn, int and cat, then compressing g1, g2 and g3, beats shuffling those three columns. That suggests the g columns' distribution (variance or location) depends on a latent group defined by logn, int and cat. It is only weakly significant, p about 0.008, and it will not clear the corrected threshold unless a sharper test does better. The sort_by tests on g3 and g2 against their own permutation (S7, S3) save many bits but are not significant. They could reflect heavy tails or skew that the sorting exploits, rather than real structure. Row order shows nothing (S1). I'll run a few targeted follow-ups. First, cluster with different k, or on subsets such as int plus cat or logn alone, keeping one g column at a time. Second, sort by cat or int and keep the g columns, using permute_columns as the null. Third, check the g1, g2, g3 links with each other using permute_columns. I'll keep the number of tests small, and I expect that the data may be mostly null.",
+    "focused": "The only lead is the cluster of logn/int/cat predicting the g columns (p about 0.008). It does not clear the corrected threshold, which is about 0.01 divided by 28. The reverse direction, clustering on the g columns, shows nothing. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. The one lead was weak: grouping rows by logn, int and cat seemed to predict the g columns a little. It did not pass the corrected threshold, so it went no further. No row-order structure appeared, and no other column links stood out. Clustering on the g columns to predict logn showed nothing. Overall the data looks consistent with mostly independent columns, with no reliable pattern found."
+  },
+  "summary": "Nothing was confirmed. The one lead was weak: grouping rows by logn, int and cat seemed to predict the g columns a little. It did not pass the corrected threshold, so it went no further. No row-order structure appeared, and no other column links stood out. Clustering on the g columns to predict logn showed nothing. Overall the data looks consistent with mostly independent columns, with no reliable pattern found."
+}

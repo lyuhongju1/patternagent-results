@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6ab47b928e90b9d1",
+    "explore_hash": "7cf6eeb33c08c852",
+    "heldout_hash": "2a790cde305aaf3a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942207.684
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: g1, g2, g3 (continuous, roughly Gaussian-like), cat (4 levels), int (0-4), and logn (positive, skewed). I expect missingness of about 10% in each column, probably at random. g2 and logn have the same number of missing values and unique counts, so logn may be a deterministic transform of g2, such as an exponential. That would be a strong column-to-column link. I would also look for links between cat or int and the continuous columns, such as group-mean shifts. Finally I would look for correlations among g1, g2 and g3, and for any row-order structure such as drift or blocks. I plan to test column links with permute_columns/permute_column nulls, sorting by cat or int, and clustering. I will test row-order structure with permute_rows, and I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The strongest signal is that int is linked to the other columns: sorting by int saves bits against shuffling int. The gain is partly carried by g3 and logn, so int may shift the mean or spread of g3 or logn. A link between cat and int is weaker. I will run a few targeted tests. First, sort by int with a permute_column(int) null, keeping g3 and g2, to see which columns int is linked to. Second, test cat against int. Third, check g1 against g3. I will not run any more tests on the row order, since identity | permute_rows was null. I will keep the number of tests small. The g2 and logn columns look redundant, so I will not test them against each other.",
+    "focused": "The int column is linked to the others, mainly in the survey test S4 with all columns kept. The follow-up tests on subsets of columns (g2/logn, g3/g1) were each only weakly positive and not significant, so the link seems spread across several columns and not tied to one. I found nothing else.",
+    "report": "No pattern was confirmed. The only hint was a possible link between the integer column and the other columns, but it was not strong enough to pass the multiple-testing bar. Follow-up tests on subsets of columns were also weak, and nothing was carried to confirmation. Row order, the categorical column, and the continuous columns showed no reliable structure. The data is consistent with noise on the tests I ran, though that does not rule out a weak link that these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The only hint was a possible link between the integer column and the other columns, but it was not strong enough to pass the multiple-testing bar. Follow-up tests on subsets of columns were also weak, and nothing was carried to confirmation. Row order, the categorical column, and the continuous columns showed no reliable structure. The data is consistent with noise on the tests I ran, though that does not rule out a weak link that these tests could not detect."
+}

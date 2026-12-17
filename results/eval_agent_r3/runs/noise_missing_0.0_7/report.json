@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fc8bfd71ef4591a6",
+    "explore_hash": "a23cafbf7326e95b",
+    "heldout_hash": "40ad42d0a0f6b02b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955651.896
+  },
+  "n_tests": 26,
+  "n_survey": 26,
+  "n_focused": 0,
+  "explore_threshold": 0.0003846153846153846,
+  "alpha": 0.01,
+  "api_calls": 4,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mixed columns with about 10% missing values per column. g1 and g3 look roughly Gaussian. g2 has a wider range and may be heavy-tailed or a mix. logn is positive and skewed, so it is probably log-normal. int is an ordinal 0-4 and cat has 4 levels. Likely structure: dependence between columns, such as g2 depending on g1 or g3 or on cat or int, or logn varying by cat. There may also be cluster structure or row-order structure such as drift or blocks. I will start with the fixed survey. Then I will use permute_column and permute_columns nulls to test specific links, sort_by on cat or int, and permute_rows for order effects. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result, S23, has p of about 0.06, and it is weak against the 26-test threshold. S1 is a weak hint of row-order structure. The data may be close to independent noise. If I run more tests, I will keep them few. One option is a cluster-based test on the g2/logn/cat group versus the others. The other is a row-order test using permute_rows after sorting, or a check for drift in g1. I expect that most of these will find nothing.",
+    "focused": "The survey showed no signal that holds up. The best result had p of about 0.06, and the threshold gets stricter with every test I add. I am running no focused tests and expect no confirmed findings. The data looks like independent columns without structure.",
+    "report": "No pattern was confirmed. The survey found no result that cleared the significance bar. The strongest hints were weak: a possible link between one group of columns and the others, and a possible row-order effect. Neither was strong enough to follow up. I ran no focused tests, so these hints are untested rather than ruled out. The data is consistent with mostly independent columns and no row-order structure, but it does not prove that. Smaller effects could still be present."
+  },
+  "summary": "No pattern was confirmed. The survey found no result that cleared the significance bar. The strongest hints were weak: a possible link between one group of columns and the others, and a possible row-order effect. Neither was strong enough to follow up. I ran no focused tests, so these hints are untested rather than ruled out. The data is consistent with mostly independent columns and no row-order structure, but it does not prove that. Smaller effects could still be present."
+}

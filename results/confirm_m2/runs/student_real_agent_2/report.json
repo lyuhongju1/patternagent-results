@@ -1,0 +1,295 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0921ab09eb69f0cf",
+    "explore_hash": "c7b66863cf083141",
+    "heldout_hash": "b0af02a82f0931f9",
+    "n_explore": 277,
+    "n_heldout": 118,
+    "created": 1797234036.995
+  },
+  "n_survey": 36,
+  "n_screen": 561,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(G1, G2 ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "G1",
+          "G2"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.796268440992936,
+      "heldout_effect": 0.7363010690837687,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Joint dependence of final grade on both prior grades together.",
+      "description": "The final grade depends jointly on the two earlier-period grades (G1 and G2) together, and this dependence holds up on freshly held-out students. This is the strongest relationship in the data and reflects that prior performance strongly predicts the final outcome."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "sort_by(by=['G2']) | permute_columns(cols=['G1', 'G3'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "G2"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "G1",
+              "G3"
+            ]
+          }
+        }
+      },
+      "explore_p": 1.1872947468452807e-118,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 10.781897463774774,
+      "heldout_effect": 225.259089295384,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Whether sorting by G2 jointly aligns both other grade columns.",
+      "description": "The three grade columns share a common underlying ordering: sorting students by the second-period grade brings both the first-period and final grades into roughly the same order, confirming that all three grades move together as a single tight cluster."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Dalc, goout ; Walc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Dalc",
+          "goout"
+        ],
+        "y": "Walc"
+      },
+      "explore_p": 5.049584488055738e-90,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.246498445319776,
+      "heldout_effect": 0.36288084014380595,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Joint dependence of weekend alcohol on weekday alcohol and socializing.",
+      "description": "Weekend alcohol consumption depends jointly on weekday alcohol consumption and how often the student goes out socially, forming a coherent lifestyle cluster that reproduces on held-out data."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Fedu, Medu ; Mjob)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Fedu",
+          "Medu"
+        ],
+        "y": "Mjob"
+      },
+      "explore_p": 4.986214201135461e-50,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 7.131283658601441,
+      "heldout_effect": 0.2237818909942028,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether mother's job depends jointly on both parents' education.",
+      "description": "The mother's occupation depends jointly on both parents' education levels, reflecting a parental-background cluster in which the parents' schooling is mutually correlated with each other and with maternal employment type."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(absences, failures, studytime ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "absences",
+          "failures",
+          "studytime"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 2.101884444047418e-11,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 7.224151458825459,
+      "heldout_effect": 0.20796386346319393,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether the non-grade academic predictors jointly predict the final grade.",
+      "description": "The final grade depends jointly on the non-grade academic indicators \u2014 past failures, absences, and weekly study time \u2014 a relationship that is real but much weaker than the dependence on prior grades, indicating these factors matter but are secondary."
+    }
+  ],
+  "nomination_reason": "F1 captures the core grade structure (final grade depends jointly on both prior grades); F15 corroborates via compression that all three grade columns share a common ordering. F5 captures the lifestyle cluster (weekend drinking depends on weekday drinking and going out). F6 captures the parental-background cluster (mother's occupation depends on both parents' education). F11 captures the non-grade academic predictors (failures, absences, studytime jointly predict the final grade). These five are the most complete, distinct, and robust structures; narrower variants are subsumed, and each stands on its own held-out test.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(G1, G2 ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "G1",
+          "G2"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.796268440992936,
+      "heldout_effect": 0.7363010690837687,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Joint dependence of final grade on both prior grades together.",
+      "description": "The final grade depends jointly on the two earlier-period grades (G1 and G2) together, and this dependence holds up on freshly held-out students. This is the strongest relationship in the data and reflects that prior performance strongly predicts the final outcome."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "sort_by(by=['G2']) | permute_columns(cols=['G1', 'G3'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "G2"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "G1",
+              "G3"
+            ]
+          }
+        }
+      },
+      "explore_p": 1.1872947468452807e-118,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 10.781897463774774,
+      "heldout_effect": 225.259089295384,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Whether sorting by G2 jointly aligns both other grade columns.",
+      "description": "The three grade columns share a common underlying ordering: sorting students by the second-period grade brings both the first-period and final grades into roughly the same order, confirming that all three grades move together as a single tight cluster."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Dalc, goout ; Walc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Dalc",
+          "goout"
+        ],
+        "y": "Walc"
+      },
+      "explore_p": 5.049584488055738e-90,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.246498445319776,
+      "heldout_effect": 0.36288084014380595,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Joint dependence of weekend alcohol on weekday alcohol and socializing.",
+      "description": "Weekend alcohol consumption depends jointly on weekday alcohol consumption and how often the student goes out socially, forming a coherent lifestyle cluster that reproduces on held-out data."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Fedu, Medu ; Mjob)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Fedu",
+          "Medu"
+        ],
+        "y": "Mjob"
+      },
+      "explore_p": 4.986214201135461e-50,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 7.131283658601441,
+      "heldout_effect": 0.2237818909942028,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether mother's job depends jointly on both parents' education.",
+      "description": "The mother's occupation depends jointly on both parents' education levels, reflecting a parental-background cluster in which the parents' schooling is mutually correlated with each other and with maternal employment type."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(absences, failures, studytime ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "absences",
+          "failures",
+          "studytime"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 2.101884444047418e-11,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 7.224151458825459,
+      "heldout_effect": 0.20796386346319393,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Whether the non-grade academic predictors jointly predict the final grade.",
+      "description": "The final grade depends jointly on the non-grade academic indicators \u2014 past failures, absences, and weekly study time \u2014 a relationship that is real but much weaker than the dependence on prior grades, indicating these factors matter but are secondary."
+    }
+  ],
+  "api_calls": 15,
+  "hypotheses": {
+    "scoping": "The dominating structure is strong dependence among the three grade columns (G1, G2, G3), with G3 predictable from earlier grades and from academic/background predictors like failures, studytime, and absences; lifestyle and family attributes form their own correlated blocks but likely associate with grades only weakly.",
+    "survey": "Real structure: (1) a dominant, tightly-coupled grade cluster \u2014 G2\u2194G3, G1\u2194G2, G1\u2194G3; (2) a lifestyle cluster Dalc/Walc/goout/freetime; (3) a parental-background cluster Medu/Fedu/Mjob/Fjob; (4) failures and studytime as academic predictors of grades. Many single-key survey hits (age, address, famsize, Mjob, etc.) are artifacts of the data being natively sorted by age/school, since row position correlates with age (dcor 0.799) and school. The focused search should test joint/multivariate structure: whether G3 depends on G2 plus other predictors (absences, failures, studytime) beyond G2 alone, whether Walc depends jointly on Dalc and goout, and whether G3 is itself compressible after sorting by G2 (using a null that isolates G3's link rather than shared row order).",
+    "focused": "The focused search confirms five distinct real structures, all strongly supported: (1) a tight three-way grade cluster where the final grade depends jointly on both prior grades (and all three share a common ordering); (2) a lifestyle cluster where weekend drinking depends on weekday drinking and going out; (3) a parental-background cluster (mother's occupation depending on both parents' education, with the two educations mutually correlated); (4) a non-grade academic predictor set (failures, absences, studytime) that jointly predicts the final grade but is dominated by the prior grades; and (5) genuine grade-to-grade compression along the row order. Many weak single-key survey hits were confirmed as artifacts of the data being natively ordered by age/school. Candidates to nominate: the joint grade dependence, the grade-cluster compression, the lifestyle joint dependence, the parental-background joint dependence, and the non-grade predictor joint dependence.",
+    "nomination": "Nominated five tests, each representing a distinct, robust structure to confirm on held-out data: the joint grade dependence (final grade on both prior grades), the shared grade ordering (compression), the lifestyle cluster (weekend drinking on weekday drinking and going out), the parental-background cluster (mother's occupation on both parents' education), and the non-grade academic predictors (failures/absences/studytime on the final grade).",
+    "report": "All five nominated findings confirmed on held-out data. The data shows a dominant, tightly-coupled grade structure (the final grade depends jointly on both earlier-period grades, and all three grades share a common ordering), plus three secondary but reproducible clusters: a lifestyle cluster (weekend drinking tied to weekday drinking and going out), a parental-background cluster (mother's occupation tied to both parents' education), and a set of academic indicators (failures, absences, study time) that weakly predict the final grade. What the data does not show: any strong independent role for the remaining background, family, or lifestyle variables on grades beyond these, and many apparent single-variable effects in the initial survey turned out to be artifacts of the data's native ordering by age and school."
+  },
+  "summary": "All five nominated findings confirmed on held-out data. The data shows a dominant, tightly-coupled grade structure (the final grade depends jointly on both earlier-period grades, and all three grades share a common ordering), plus three secondary but reproducible clusters: a lifestyle cluster (weekend drinking tied to weekday drinking and going out), a parental-background cluster (mother's occupation tied to both parents' education), and a set of academic indicators (failures, absences, study time) that weakly predict the final grade. What the data does not show: any strong independent role for the remaining background, family, or lifestyle variables on grades beyond these, and many apparent single-variable effects in the initial survey turned out to be artifacts of the data's native ordering by age and school."
+}

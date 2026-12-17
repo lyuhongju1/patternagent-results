@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797405765.551
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.005,
+      "n_null": 55,
+      "rationale": "time trend",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(new_tests_smoothed ; new_cases_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests_smoothed"
+        ],
+        "y": "new_cases_per_million"
+      },
+      "explore_p": 0.000136660606106879,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3089725986093066,
+      "heldout_effect": -0.010538391652229709,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "cases vs testing",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads with plausible mechanism (vaccination rising over time; testing vs cases). F3 relies on sparse overlap so omitted.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely OWID COVID data: strong country-level covariate correlations (HDI, life expectancy, GDP, age), trivial rescaling duplicates, structured missingness, possible row/date ordering; look for joint dependences (e.g. deaths on cases, age, vaccination) and nominate few complete tests.",
+    "survey": "Survey shows no convincing structure (compression p>0.06, row order weak). Pairwise dcor hits mostly involve sparse columns or scale effects and are suspect. Focused search: test plausible mechanisms with dependence tests - people_fully_vaccinated_per_hundred vs row (time) and vs aged_70_older/median_age/HDI jointly; new_cases_per_million vs new_tests_smoothed; new_deaths vs hosp_patients; country-covariate links (life_expectancy ~ HDI, GDP, median_age); then nominate only the few that stay strong.",
+    "focused": "Columns appear independently shuffled: obvious links (cases-deaths, life expectancy-HDI) show no dependence, so screen hits are likely chance. Weak leads: people_fully_vaccinated_per_hundred vs row, new_cases_per_million vs new_tests_smoothed, new_vaccinations_smoothed on hosp_patients+new_deaths. Nominate few or none.",
+    "nomination": "Mostly null; two weak leads nominated.",
+    "report": "Nothing was confirmed. Two weak leads were nominated: people_fully_vaccinated_per_hundred against row position, and new_cases_per_million against new_tests_smoothed. Both were suggestive on held-out data but missed the corrected threshold, so they are not established. The survey and screen mostly looked like chance, and several obvious relationships (cases vs deaths, life expectancy vs HDI) showed no dependence in this sample. The columns behave as if largely decoupled. The data does not show reliable structure, and it also does not rule out weak real effects. Larger samples or analysis within countries over time would be needed."
+  },
+  "summary": "Nothing was confirmed. Two weak leads were nominated: people_fully_vaccinated_per_hundred against row position, and new_cases_per_million against new_tests_smoothed. Both were suggestive on held-out data but missed the corrected threshold, so they are not established. The survey and screen mostly looked like chance, and several obvious relationships (cases vs deaths, life expectancy vs HDI) showed no dependence in this sample. The columns behave as if largely decoupled. The data does not show reliable structure, and it also does not rule out weak real effects. Larger samples or analysis within countries over time would be needed."
+}

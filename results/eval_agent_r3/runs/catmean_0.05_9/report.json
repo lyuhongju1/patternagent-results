@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "43af14926ea07772",
+    "explore_hash": "ed3d91a3351bff25",
+    "heldout_hash": "5afb9b4f83fb08c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957945.996
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: the columns int (5 levels) and cat (4 levels) are probably categorical groupers. g1 and g3 look like standard normals and may be correlated with each other or with the groupers. g2 is heavy-tailed and skewed, so it may have group-dependent scale or shift. logn is positive and skewed, so it may be log-normal and may depend on cat or int. I'll look for column-to-column links, for example whether g2 or logn varies by cat or int, and whether g1, g3 and g2 are related. I'll also check for row-order structure and for clusters. Rows may be exchangeable, in which case permute_rows would show nothing. I'll use few, targeted tests because every test raises the bar for the others.",
+    "survey": "Nothing in the survey is significant. The best p-values are about 0.06 (g3 by cat) and 0.08 (g1 by int), and neither survives correction. The data looks close to independent columns with exchangeable rows. The survey only covered pairs with one sorting key, so the focused search could try a few things it missed. First, scale or variance differences of g2 and logn across cat or int groups. Second, a joint sort by cat and int that keeps g1 and g3. Third, a link between g1 and g3, or between g2 and logn, using permute_all as the null. I'll run only a handful of tests to keep the correction mild, and I expect the likely result is no real pattern.",
+    "focused": "No pattern found. The extra tests showed nothing, and the data looks like independent columns with exchangeable rows. I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey and the two follow-up tests found no link between the columns and no structure in row order. The data is consistent with independent columns and exchangeable rows. This does not prove there is no structure. Weak effects could be too small for these tests to detect at this sample size, and I only tried a few kinds of transform."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey and the two follow-up tests found no link between the columns and no structure in row order. The data is consistent with independent columns and exchangeable rows. This does not prove there is no structure. Weak effects could be too small for these tests to detect at this sample size, and I only tried a few kinds of transform."
+}

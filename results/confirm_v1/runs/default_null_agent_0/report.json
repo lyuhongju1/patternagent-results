@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127888.051
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 1.1561233282989474,
+      "heldout_effect": 0.025716519435590987,
+      "threshold": 0.01,
+      "n_null": 29,
+      "rationale": "monotone check",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, monotone default~balance lead.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "The table looks like the Default credit-card data set: default (rare), student, balance, income. I expect default to depend strongly on balance, and possibly jointly on balance and student. I expect student to be linked to income (students have lower income) and perhaps to balance. I expect no row-order structure. I will use the survey to look for these links, then dependence tests in the focused phase: default against balance, student against income, and default against balance, student and income jointly. I will nominate only the few strongest and most complete tests.",
+    "survey": "Only default~balance (D6) looks real. The survey results are weak and probably chance, including row-order S1. Student~income is not visible pairwise. Focused search should test: default against balance and student jointly (interaction: at a given balance, students default less); default against balance, student and income jointly; student against balance and income jointly; and a rank or linear check of default~balance. Then nominate the strongest and most complete of these.",
+    "focused": "Default depends on balance, monotonically (rank test strongest). Joint tests with student and income add nothing. Nominate F3 (maybe D6).",
+    "nomination": "Default rises with balance.",
+    "report": "Nothing was confirmed. The one lead was that default goes with higher balance. It was strong in the exploration data. On held-out data it came close but missed the confirmation threshold. So I can't call it established here. The other tests found no solid links: student with income or balance, joint dependence of default on several columns, and row-order structure. I can't rule out a real but modest balance and default link. Confirming it would need more data."
+  },
+  "summary": "Nothing was confirmed. The one lead was that default goes with higher balance. It was strong in the exploration data. On held-out data it came close but missed the confirmation threshold. So I can't call it established here. The other tests found no solid links: student with income or balance, joint dependence of default on several columns, and row-order structure. I can't rule out a real but modest balance and default link. Confirming it would need more data."
+}

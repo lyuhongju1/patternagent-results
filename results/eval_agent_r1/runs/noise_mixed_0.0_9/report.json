@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ca665e5aa65098bc",
+    "explore_hash": "ce7bda92c521c5d4",
+    "heldout_hash": "a21cf0c7bc3b6351",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941917.242
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3, apparently Gaussian-like with different scales), one integer (0-4), one categorical (4 levels), and one heavy-tailed positive column (logn, probably lognormal). I expect little or no row-order structure (unless the rows are ordered by time). I would look for dependence between columns: for example the categorical or integer column shifting the mean or spread of g1, g2 or g3, correlation among the Gaussian columns, and logn relating to cat or int. I will test these with column-link nulls (permute_column, permute_columns) and with sort_by or cluster transforms. I will also run one row-order check with permute_rows. I will keep the number of tests small because each one raises the bar for all the others.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The best result is S26, where clustering on int, g3 and logn gives groups that differ in g2, g1 and cat (p about 0.008, which is not enough after 26 tests). S2 (g2 sorted, with g2 permuted) is weaker. Row order shows nothing (S1). My hypothesis is that a latent group structure, perhaps in the heavy-tailed logn and in g2's scale, links int, g3 and logn to g2, g1 and cat. One possibility is a variance difference in g2 by cluster. In the focused search I will run few tests. First, repeat the S26-style cluster test with a different k, or on logn and int only, keeping g2 and cat. Second, test whether cat or int shifts g2 or logn using permute_columns. If none of these is clearly significant, the data is probably mostly noise.",
+    "focused": "No result passes the corrected threshold. The repeat of the S26 test only reproduced its earlier numbers, with p about 0.008, which is not enough after 28 tests. The simpler int and logn cluster test showed nothing. The data looks mostly like independent columns.",
+    "report": "No pattern was confirmed. The exploration tests found no row-order structure and no clear links between columns that survived the multiple-testing correction. The one hint was a grouping on int, g3 and logn that seemed to separate g2, g1 and cat. It was not strong enough to pass, and a simpler follow-up did not support it. The data looks mostly like independent columns. This does not rule out weak structure that this sample is too small to detect."
+  },
+  "summary": "No pattern was confirmed. The exploration tests found no row-order structure and no clear links between columns that survived the multiple-testing correction. The one hint was a grouping on int, g3 and logn that seemed to separate g2, g1 and cat. It was not strong enough to pass, and a simpler follow-up did not support it. The data looks mostly like independent columns. This does not rule out weak structure that this sample is too small to detect."
+}

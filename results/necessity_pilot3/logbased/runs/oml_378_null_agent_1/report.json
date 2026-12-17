@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797385153.56
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D1581",
+      "origin": "screen",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 1.9715454163790793e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Labor-force status and industry are linked. This is probably because both are blank for the same people, mainly those outside the working population. It is a missing-data pattern more than a behavioral relationship."
+    },
+    {
+      "id": "D364",
+      "origin": "screen",
+      "test": "dcor(rent ; yngch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "rent"
+        ],
+        "y": "yngch"
+      },
+      "explore_p": 1.6504234124413387e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Rent and the age of the youngest child show a weak association. It is small in size and I have no explanation for it."
+    },
+    {
+      "id": "D479",
+      "origin": "screen",
+      "test": "dcor(nfams ; educrec)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "nfams"
+        ],
+        "y": "educrec"
+      },
+      "explore_p": 9.066803407831684e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of families in the household and the education level show a weak association. It is small in size and I have no explanation for it."
+    }
+  ],
+  "nomination_reason": "Only results with p well below the Bonferroni threshold; the rest looks like chance or missingness artifacts.",
+  "confirmed": [
+    {
+      "id": "D1581",
+      "origin": "screen",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 1.9715454163790793e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Labor-force status and industry are linked. This is probably because both are blank for the same people, mainly those outside the working population. It is a missing-data pattern more than a behavioral relationship."
+    },
+    {
+      "id": "D364",
+      "origin": "screen",
+      "test": "dcor(rent ; yngch)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "rent"
+        ],
+        "y": "yngch"
+      },
+      "explore_p": 1.6504234124413387e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Rent and the age of the youngest child show a weak association. It is small in size and I have no explanation for it."
+    },
+    {
+      "id": "D479",
+      "origin": "screen",
+      "test": "dcor(nfams ; educrec)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "nfams"
+        ],
+        "y": "educrec"
+      },
+      "explore_p": 9.066803407831684e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of families in the household and the education level show a weak association. It is small in size and I have no explanation for it."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect mostly definitional dependencies: family-pointer columns, income components summing to totals, co-missing employment/school blocks, housing value/rent vs ownership. Look for joint dependence (age+relateg -> marst/nchild, ftotinc+famsize -> poverty) in focused search; discount trivial redundancy.",
+    "survey": "Survey/screen mostly noise or missingness artifacts (labforce~ind1950 shared missingness; profile dominated by sparse high-missing columns). Focused tests: poverty ~ ftotinc+famsize; inctot ~ income components; rent/value ~ ownershg+income; momloc/sploc ~ relateg+age; movedin ~ migrat5g+ownershg; sei/occscore ~ educrec+age. Expect definitional links to be real, others chance.",
+    "focused": "Even definitional links (income components, poverty vs income) show no dependence, so columns look independently shuffled. No real structure found; nominate nothing or nearly nothing.",
+    "nomination": "Few, weak pairwise links; most of the table looks independent.",
+    "report": "The data shows a few weak pairwise associations. The clearest is the link between labor-force status and industry, which is probably a shared-missingness pattern. Two other small links involve rent and the age of the youngest child, and household family count and education. The data does not show the structure I expected from how the variables are defined. Income components did not predict total income, and income and family size did not predict poverty. Nothing appeared in row order or in joint dependence on two or three columns. Most of the table looks close to independent."
+  },
+  "summary": "The data shows a few weak pairwise associations. The clearest is the link between labor-force status and industry, which is probably a shared-missingness pattern. Two other small links involve rent and the age of the youngest child, and household family count and education. The data does not show the structure I expected from how the variables are defined. Income components did not predict total income, and income and family size did not predict poverty. Nothing appeared in row order or in joint dependence on two or three columns. Most of the table looks close to independent."
+}

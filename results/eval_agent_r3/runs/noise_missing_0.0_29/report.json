@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a159f8240ef8dec9",
+    "explore_hash": "bc83655dfd1fc1c2",
+    "heldout_hash": "f545824b0885b628",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956103.293
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six mixed columns (three Gaussian-like g1, g2, g3; an integer 0-4 column; a 4-level categorical; a right-skewed lognormal-like column), with about 10% missing values in each. Row order is probably random, so I expect little structure along rows. Likely patterns are links between columns, such as the categorical or integer column shifting the mean or spread of the Gaussian columns, and correlations among g1, g2 and g3. g2 has a heavy left tail (min near -28), which may be outliers or a nonlinear link. I will test column-link nulls (permute_column, permute_columns) with sort_by or cluster on cat and int, and I will check row-order structure with permute_rows. Because each test raises the multiple-testing bar, I will run only a few targeted tests.",
+    "survey": "The strongest lead is a link between g2 and g1. Sorting by g2 makes g1 compress better than it does after g2 is shuffled. This is S20, the only survey result near the bar. A second lead is g3 with g1, S11, which is weaker. g3 may also be linked to g2, since g1 is perhaps a shared partner. The int and cat links look weak or absent. Row order and logn look like noise. For the focused search I will test the g2-g1 link directly with a few variants. These are sort_by g2 with keep g1 and a permute_columns null, sort_by g1 with keep g2, and a version with g2 outliers handled by coarser bins. I will also test g3-g1 once. The g2 heavy left tail suggests the link may be nonlinear or driven by outliers. I will keep the number of tests small to protect the significance threshold.",
+    "focused": "The g2-g1 link from the survey did not replicate in the follow-up tests. The reverse direction and the paired-permutation version showed nothing. I have no confirmed structure to report. The data looks mostly like independent columns.",
+    "report": "No pattern was confirmed. One early lead linked g2 to g1, but it did not hold up in follow-up tests, and no candidate reached confirmation. The data looks like largely independent columns with no detectable row-order structure. This does not prove the columns are unrelated. Weak links could exist that this exploration part was too small to detect."
+  },
+  "summary": "No pattern was confirmed. One early lead linked g2 to g1, but it did not hold up in follow-up tests, and no candidate reached confirmation. The data looks like largely independent columns with no detectable row-order structure. This does not prove the columns are unrelated. Weak links could exist that this exploration part was too small to detect."
+}

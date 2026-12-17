@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6d8c51ac890e6e",
+    "explore_hash": "5ffaf31de9778e0b",
+    "heldout_hash": "237448c108669c5b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956962.384
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table with 6 columns: a small-integer column (int, 0-4), a categorical (cat: p,q,r,s), three roughly Gaussian columns (g1, g2, g3; g2 has a much wider spread), and a heavy-tailed positive column (logn, likely log-normal). I expect row order to be mostly arbitrary, so I don't expect structure along rows. Possible structure: dependence between columns, such as cat or int shifting the mean or variance of the g columns or logn, correlation among g1-g3, or cluster structure. I will look for these with column-link tests (permute_columns / permute_column nulls) and sort_by or cluster transforms, and I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The strongest lead is that int is linked to logn (sorting by int helps compress logn), probably a shift in level or spread of logn across int levels. Weaker leads: g3 with g2 (possibly a variance link, since g2 is wide), and int with g1. No sign of row-order structure or of cat links. Focused search: a few targeted tests of int against logn, such as a sort by int keeping logn, with permute_column on int as the null, and a check on whether the link is in the spread. Also g3 against g2, and int against g1, with a minimal number of tests to keep the significance bar low.",
+    "focused": "Joint tests did not strengthen the survey leads (int-logn, g3-g2); nothing beyond the survey's best lead appears robust. Stopping to avoid raising the bar.",
+    "report": "No pattern was confirmed. The exploration part gave a weak hint that the integer column is linked to the heavy-tailed positive column, and a weaker hint linking g3 to g2. Neither survived the multiple-testing threshold, and the follow-up joint tests did not strengthen them. The data show no detectable row-order structure and no detectable links involving the categorical column. They are consistent with mostly independent columns. This does not rule out small effects that these tests lacked the power to detect."
+  },
+  "summary": "No pattern was confirmed. The exploration part gave a weak hint that the integer column is linked to the heavy-tailed positive column, and a weaker hint linking g3 to g2. Neither survived the multiple-testing threshold, and the follow-up joint tests did not strengthen them. The data show no detectable row-order structure and no detectable links involving the categorical column. They are consistent with mostly independent columns. This does not rule out small effects that these tests lacked the power to detect."
+}

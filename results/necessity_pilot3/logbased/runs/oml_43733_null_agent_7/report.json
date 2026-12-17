@@ -1,0 +1,345 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797422940.062
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of tests per detected case depends on how densely populated a country is, in a non-linear way."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty, population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty",
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 2.0813733065003454e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of tests_per_case on density and poverty.",
+      "description": "Tests per case depends jointly on population density and extreme poverty. This is a more complete description of the density link, adding the poverty rate."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Daily deaths per million people are linked to the number of new tests performed that day."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_cases, new_tests ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases",
+          "new_tests"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 6.127449500149287e-15,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Deaths rate on tests and cases jointly.",
+      "description": "Daily deaths per million depend jointly on new tests and new cases. This is a more complete description than the tests-only link."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 6.706252535413897e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Cumulative cases vs deaths.",
+      "description": "Cumulative deaths are linked to cumulative cases across country-days, as expected for the pandemic."
+    },
+    {
+      "id": "D618",
+      "origin": "screen",
+      "test": "dcor(total_cases_per_million ; total_vaccinations)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases_per_million"
+        ],
+        "y": "total_vaccinations"
+      },
+      "explore_p": 1.8519986313620006e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Cumulative cases per million are linked to total vaccinations, in the few rows where vaccination data exist (early vaccine rollout)."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(__row__ ; new_cases_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "new_cases_per_million"
+      },
+      "explore_p": 5.500676515714206e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "New cases per million vary with row position, so the table's row order carries some weak time or country structure."
+    }
+  ],
+  "nomination_reason": "Smallest p-values, below the Bonferroni threshold for m=1838. Joint versions (F1, F4) included alongside their pairwise components.",
+  "confirmed": [
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of tests per detected case depends on how densely populated a country is, in a non-linear way."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty, population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty",
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 2.0813733065003454e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of tests_per_case on density and poverty.",
+      "description": "Tests per case depends jointly on population density and extreme poverty. This is a more complete description of the density link, adding the poverty rate."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Daily deaths per million people are linked to the number of new tests performed that day."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_cases, new_tests ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases",
+          "new_tests"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 6.127449500149287e-15,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Deaths rate on tests and cases jointly.",
+      "description": "Daily deaths per million depend jointly on new tests and new cases. This is a more complete description than the tests-only link."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 6.706252535413897e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Cumulative cases vs deaths.",
+      "description": "Cumulative deaths are linked to cumulative cases across country-days, as expected for the pandemic."
+    },
+    {
+      "id": "D618",
+      "origin": "screen",
+      "test": "dcor(total_cases_per_million ; total_vaccinations)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases_per_million"
+        ],
+        "y": "total_vaccinations"
+      },
+      "explore_p": 1.8519986313620006e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Cumulative cases per million are linked to total vaccinations, in the few rows where vaccination data exist (early vaccine rollout)."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(__row__ ; new_cases_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "new_cases_per_million"
+      },
+      "explore_p": 5.500676515714206e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "New cases per million vary with row position, so the table's row order carries some weak time or country structure."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect OWID COVID data: country-level static columns strongly inter-correlated, definitional links between raw and per-million columns, date-driven cumulative and wave structure, date-dependent missingness, and possible joint dependence (e.g. stringency or reproduction rate on date plus country traits). Will survey, then run joint dependence tests and sort/cluster compression tests, and report the most complete ones.",
+    "survey": "Most survey/profile results look like chance or small-sample artifacts of sparse columns. Candidate real structure: tests_per_case vs population_density (and poverty), new_deaths_per_million vs new_tests, total_cases vs total_deaths. Focused search: a few joint dependence tests (e.g. life_expectancy/HDI/median_age/GDP jointly; stringency on date plus country traits; tests_per_case on density plus poverty) and a couple of row-order tests, keeping m small.",
+    "focused": "Candidates: tests_per_case vs population_density (D1432), new_deaths_per_million vs new_tests/new_cases (D792, F4), total_cases vs total_deaths (F2). Stringency on date+life expectancy not supported.",
+    "nomination": "Nominated the strongest dependence results.",
+    "report": "The data shows a few dependences that survived correction. Tests per case relate to population density and poverty. Deaths per million relate to testing and case counts. Cumulative deaths follow cumulative cases. Cases per million are linked to vaccination totals in the sparse rollout rows. New cases per million vary weakly with row position. The effects are modest in size, and several rest on sparse or heavy-tailed columns, so they may partly reflect missingness or scale effects. Compression tests found nothing convincing. The wide set of joint-dependence screens was only lightly explored. The stringency index showed no joint dependence on date and life expectancy. Causal claims are not supported."
+  },
+  "summary": "The data shows a few dependences that survived correction. Tests per case relate to population density and poverty. Deaths per million relate to testing and case counts. Cumulative deaths follow cumulative cases. Cases per million are linked to vaccination totals in the sparse rollout rows. New cases per million vary weakly with row position. The effects are modest in size, and several rest on sparse or heavy-tailed columns, so they may partly reflect missingness or scale effects. Compression tests found nothing convincing. The wide set of joint-dependence screens was only lightly explored. The stringency index showed no joint dependence on date and life expectancy. Causal claims are not supported."
+}

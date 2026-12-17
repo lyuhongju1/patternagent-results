@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418514.367
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean_proximity labels compress slightly better than in shuffled data. This hints that nearby latitudes share similar proximity categories. The effect is weak, and a later check on the held-out rows should be treated as the deciding evidence."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; likely marginal against the Bonferroni threshold.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean_proximity labels compress slightly better than in shuffled data. This hints that nearby latitudes share similar proximity categories. The effect is weak, and a later check on the held-out rows should be treated as the deciding evidence."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "California housing: expect strong geography (lon/lat/ocean_proximity), strong links among rooms/bedrooms/population/households, house value driven by income and location (joint lon+lat effect), capped values, no row-order structure. Will test joint dependences with multi-column dcor.",
+    "survey": "Data looks mostly like independent columns (even expected links like income-value are absent). Only S28 (latitude vs ocean_proximity) is notable, and it doesn't clear the Bonferroni bar. Focused search: a few joint dcor tests (lon+lat -> ocean_proximity, lon+lat -> value, rooms+households -> bedrooms, income+lat+lon -> value) and a refined latitude->ocean_proximity compression test; keep the number of tests small.",
+    "focused": "No joint dependence found; data appears to be independent columns. Nothing worth nominating beyond possibly S28.",
+    "nomination": "Only S28 is nominated; the rest looks like noise.",
+    "report": "The table behaves almost like independent columns. The expected links, such as income with house value and the size columns with one another, did not appear. The one weak lead is a link between latitude and ocean proximity category. Joint tests on two or three columns found nothing, and neither did the row-order tests. I cannot claim any strong structure beyond that weak lead."
+  },
+  "summary": "The table behaves almost like independent columns. The expected links, such as income with house value and the size columns with one another, did not appear. The one weak lead is a link between latitude and ocean proximity category. Joint tests on two or three columns found nothing, and neither did the row-order tests. I cannot claim any strong structure beyond that weak lead."
+}

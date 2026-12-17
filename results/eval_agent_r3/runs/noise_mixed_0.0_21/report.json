@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a6b497e168a3e5ef",
+    "explore_hash": "9c2df654cc5e2db8",
+    "heldout_hash": "a349137aeccf92a9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953620.102
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3, likely Gaussian-like, g2 with a wider scale), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, log-normal-like). I expect possible dependence between columns, such as correlations among g1/g2/g3, or cat or int shifting the means or variance of the continuous columns or of logn. Row order may be exchangeable, but I'll check for drift or serial structure with permute_rows. Plan: use permute_all to look for any cross-column links, then sort_by or cluster on cat/int to localize them. Use permute_column or permute_columns to separate individual links from ones that remain after accounting for the others.",
+    "survey": "The only notable lead is S8: sorting by g3 and looking at g2 saves bits against a permuted g3. That suggests g2 depends on g3, perhaps through a nonlinear link or a variance link, since g2 has a much wider range. The p-value of 0.0019 is not below the corrected threshold, so this is unconfirmed. Everything else looks like noise. Row order looks exchangeable, and the cat, int and logn links look weak. For the focused search I'll run a few targeted tests on g2 vs g3: sort_by g3 keeping g2 with different bins, and with g1 as a possible mediator. I'll also try sort_by g1 keeping g2. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "A weak g3\u2192g2 link (g2 sorted by g3) appeared in the survey and was only weakly reproduced here. It doesn't clear the corrected threshold. I found no other structure. The data is probably mostly independent noise.",
+    "report": "Nothing was confirmed. The only lead was a possible weak link between g3 and g2. It was suggestive in the survey but did not clear the corrected threshold, and a follow-up test only partly supported it. No candidates reached confirmation. The data is consistent with independent columns in exchangeable row order. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The only lead was a possible weak link between g3 and g2. It was suggestive in the survey but did not clear the corrected threshold, and a follow-up test only partly supported it. No candidates reached confirmation. The data is consistent with independent columns in exchangeable row order. This does not rule out small effects that these tests were too weak to detect."
+}

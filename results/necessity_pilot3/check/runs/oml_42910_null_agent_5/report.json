@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797408024.446
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 13,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 103,
+      "rationale": "Row drift lead",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Recheck complete-column lead",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "sort_by(by=['o_rcs_p']) | permute_column(col=o_rcs_p)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "o_rcs_p"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "o_rcs_p"
+          }
+        }
+      },
+      "explore_p": 0.0010522719471415516,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 1.0784415439223005,
+      "heldout_effect": 140.22580809908686,
+      "threshold": 0.0033333333333333335,
+      "n_null": 14,
+      "rationale": "Recheck S76",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads that survived robustness checks: row drift in o_dep_2_e (rank-robust), i1 price/extra link, o_rcs_p sort structure. F5 dropped as not rank-robust and sparse.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Itinerary-like data (outbound leg plus up to three inbound legs). Expect missingness structure tied to legs/hops, price-vs-extra links within legs, cross-leg place/price links, and possibly joint dependence of delivery-type columns on price and hops. Will check via survey/screen, then joint dependence tests and a few compression tests, nominating few.",
+    "survey": "Most survey/screen hits look like chance (multiplicity, sparse columns inflating dcor). Leads to test: i1_rcs_p vs i1_rcf_1_e (complete columns), o_rcs_p sort lead, row-position drift in o_dep_2_e, i3_rcf_1_p vs o_rcf_2_p. Also joint dependence among complete columns (o_dlv_e on o_dlv_p/o_hops/legs; o_rcs_p on o_rcs_e/o_dlv_p) and missingness structure vs legs/hops, which the pairwise screen can't see. Joint hits built on sparse i2/i3 columns are likely artifacts.",
+    "focused": "Candidates: row-position drift in o_dep_2_e (F4, rank-robust F9), i1_rcs_p vs i1_rcf_1_e (F1, weaker under rank), i3_rcf_1_p vs o_rcf_2_p (F5, not rank-robust, sparse), o_rcs_p sort (F10). Joint tests on complete columns found nothing.",
+    "nomination": "Nominated three modest leads; expect most may fail confirmation.",
+    "report": "Nothing was confirmed. The three nominated leads were a row-order drift in one outbound extra column, a link between price and extra in the first inbound leg, and structure tied to outbound price. Each had a small held-out p-value, but none cleared the multiple-testing bar, so they stay suggestive only. The joint-dependence tests on complete columns found nothing. The strong joint effects in the exploratory profile came mostly from sparse, mostly missing columns and are probably artifacts. The data gives no confirmed evidence of structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were a row-order drift in one outbound extra column, a link between price and extra in the first inbound leg, and structure tied to outbound price. Each had a small held-out p-value, but none cleared the multiple-testing bar, so they stay suggestive only. The joint-dependence tests on complete columns found nothing. The strong joint effects in the exploratory profile came mostly from sparse, mostly missing columns and are probably artifacts. The data gives no confirmed evidence of structure."
+}

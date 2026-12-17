@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2cd6cfa67a73a643",
+    "explore_hash": "2e7e195dc3770e65",
+    "heldout_hash": "0580792fde438582",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945651.002
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type (three continuous Gaussian-like g1, g2, g3; an integer 0-4; a 4-level categorical; a right-skewed positive logn). g2 has a wide range, so it may be a mix or scaled combination of the others. I'd look for (1) links between columns, such as g2 depending on g1/g3, or the categorical or integer shifting the means of the continuous columns, using permute_columns/permute_column nulls; (2) row-order structure (drift or blocks) using permute_rows, which I consider less likely for an iid table; (3) cluster structure in the rank-transformed continuous columns; and (4) sorting by cat or int to expose group differences in logn. I'll keep the number of tests small to hold the multiple-testing bar low.",
+    "survey": "Only weak signal. The best result is S24: clustering on int, g2 and logn into 2 groups, with g3, cat and g1 compressing better in that order. It has p of about 0.008, which is above the corrected threshold for 26 tests. S14 (sorting by int, then g2) is a weaker hint that g2 depends on int. Row order shows no structure. My hypothesis is that int, g2 and logn share a hidden group or latent factor, and that it links to g2 (perhaps its variance, given the wide range) and to cat, g1 or g3. Focused search plan: a few targeted tests. (a) Cluster on int, g2 and logn with k=2, keeping only cat, then only g1, then only g3, to find which column carries the link. (b) Sort by int and keep g2, under permute_columns, to check for dependence of g2 on int. I'll keep the test count small.",
+    "focused": "Follow-ups to isolate which column carries the S24 link found nothing significant. Cat, g1 and g3 each gave weak, non-significant results on their own. The data looks close to independent columns with no confirmed structure.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found nothing that passed the corrected threshold, so no candidates went to the held-out check. One weak hint appeared: a joint grouping of the integer, g2 and logn columns seemed to relate to the other columns. Follow-ups did not isolate it to any single column, and it did not hold up. Row order showed no structure. The data is consistent with mostly independent columns. Weak links cannot be ruled out with this amount of data and this number of tests."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found nothing that passed the corrected threshold, so no candidates went to the held-out check. One weak hint appeared: a joint grouping of the integer, g2 and logn columns seemed to relate to the other columns. Follow-ups did not isolate it to any single column, and it did not hold up. Row order showed no structure. The data is consistent with mostly independent columns. Weak links cannot be ruled out with this amount of data and this number of tests."
+}

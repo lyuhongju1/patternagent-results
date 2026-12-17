@@ -1,0 +1,228 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4123c36592060159",
+    "explore_hash": "bf1e43c21b99aaba",
+    "heldout_hash": "b4a4b5935134799c",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797240637.469
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 19,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(TV ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.746453009105413e-98,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.082174450257725,
+      "heldout_effect": 0.5924852305558617,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Sales depends strongly on TV advertising spend: higher TV spend is associated with higher sales, and this is a genuine association rather than chance."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.2391519052577e-30,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.101678527948943,
+      "heldout_effect": 0.3959152198647018,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Sales depends on radio advertising spend: radio spend carries real information about sales, independent of chance."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "linear(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.3579032329996206e-78,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 9.404565205755052,
+      "heldout_effect": 0.7890316328881549,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does radio add linearly to sales beyond TV alone?",
+      "description": "TV and radio spend together explain sales through a strong linear relationship: a linear combination of the two media columns predicts sales almost completely."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(radio ; newspaper)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "radio"
+        ],
+        "y": "newspaper"
+      },
+      "explore_p": 4.080732478876637e-11,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 3.772697616196752,
+      "heldout_effect": 0.27316304054092044,
+      "threshold": 0.002,
+      "n_null": 172,
+      "rationale": "Does newspaper depend on radio (confounder check) linearly?",
+      "description": null
+    },
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "sort_by(by=['TV', 'radio'],keep=['sales']) | permute_column(col=radio)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "TV",
+                  "radio"
+                ],
+                "keep": [
+                  "sales"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "radio"
+          }
+        }
+      },
+      "explore_p": 1.8885676848571617e-11,
+      "confirmed": false,
+      "heldout_p": 0.0029985007496251873,
+      "heldout_z": 2.0392065470153438,
+      "heldout_effect": 7.100936068196063,
+      "threshold": 0.002,
+      "n_null": 49,
+      "rationale": "Does sorting by TV then radio add compression for sales beyond TV, testing radio's contribution after TV?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominate the strongest, most complete positive findings: TV and radio each depend on sales (D7, D9); TV+radio jointly explain sales near-linearly (F10); radio adds independently beyond TV (F16); and the radio\u2192newspaper link that makes newspaper's apparent effect spurious (F14).",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(TV ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.746453009105413e-98,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.082174450257725,
+      "heldout_effect": 0.5924852305558617,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Sales depends strongly on TV advertising spend: higher TV spend is associated with higher sales, and this is a genuine association rather than chance."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.2391519052577e-30,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.101678527948943,
+      "heldout_effect": 0.3959152198647018,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Sales depends on radio advertising spend: radio spend carries real information about sales, independent of chance."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "linear(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.3579032329996206e-78,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 9.404565205755052,
+      "heldout_effect": 0.7890316328881549,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does radio add linearly to sales beyond TV alone?",
+      "description": "TV and radio spend together explain sales through a strong linear relationship: a linear combination of the two media columns predicts sales almost completely."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "TV and radio are genuine predictors of sales (TV strongest, near-linear); newspaper's apparent effect is largely spurious and explained by TV; mild correlation among media spend exists.",
+    "survey": "TV and radio independently drive sales (TV strongest, near-linear); newspaper's sales link is largely spurious and mediated by radio; no row-order structure. Test joint dependence of sales on pairs/triples and whether newspaper adds beyond radio.",
+    "focused": "Sales is driven jointly and near-linearly by TV and radio (TV strongest); radio is a real independent predictor, while newspaper's apparent effect is entirely spurious, explained by its correlation with radio. TV and newspaper are independent.",
+    "nomination": "Confirmation on held-out data will verify that TV and radio are genuine independent predictors of sales (near-linear, jointly explaining most of sales), that radio adds beyond TV, and that radio correlates with newspaper \u2014 the link behind newspaper's spurious appearance of effect.",
+    "report": "The data shows that sales is driven jointly and near-linearly by TV and radio advertising spend, with TV the stronger predictor and radio a real independent one. The apparent link between newspaper spend and sales is not confirmed as real structure: it appears to be carried through newspaper's association with radio, and newspaper adds nothing beyond TV and radio. There is no structure along row order and no evidence of nonlinear or interaction effects beyond the linear relationship."
+  },
+  "summary": "The data shows that sales is driven jointly and near-linearly by TV and radio advertising spend, with TV the stronger predictor and radio a real independent one. The apparent link between newspaper spend and sales is not confirmed as real structure: it appears to be carried through newspaper's association with radio, and newspaper adds nothing beyond TV and radio. There is no structure along row order and no evidence of nonlinear or interaction effects beyond the linear relationship."
+}

@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "90ad4092f2685824",
+    "explore_hash": "fdd01568bc6e97bb",
+    "heldout_hash": "0efe6232280f25d8",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797127747.019
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(c02, c07 ; c08)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c07"
+        ],
+        "y": "c08"
+      },
+      "explore_p": 0.00018180472579423253,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.41629410435420616,
+      "heldout_effect": 0.010302630629427323,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "narrow pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with a strong p-value; the joint test is more complete than the c02-c08 pair.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "The table looks like the Carseats data. The columns are probably sales (c04), competitor price (c05), income (c01), advertising (c10), population (c06), price (c08), shelf-location quality (c02), age (c09), education (c07), and urban and US flags (c03 and c11). I expect real structure in a few places. Sales (c04) should fall as price (c08) rises. It should rise with advertising (c10). It should fall with age (c09). It should also be higher for Good shelf location (c02). Price (c08) should track competitor price (c05). I expect no row-order structure, since rows are likely independent. I will start with the survey and screen, then run joint dependence tests on c04 against combinations of c08, c10, c09 and c05. I will use dependence tests with c04 as y, and a compression test with permute_column on c02 to check its link with c04. I will nominate only the few strongest and most complete tests.",
+    "survey": "The survey and screen show nothing strong. The best leads are weak: c02 with c08 (S28, D27), c04 with c08 (D42), c07 with c08 (D57), and c01 with c05 (D15). All could be chance after correction. The expected Carseats effects (sales vs price, advertising, age) are not visible pairwise. Neither battery can see joint or interaction dependence, so the focused search should test the following. (1) c04 jointly on [c08, c10, c09], and on [c08, c02, c10]. (2) c08 jointly on [c05, c02, c07]. (3) c04 on c08 and c05 together, since sales may depend on the price difference. (4) c04 on c10 and c01. (5) c11 and c03 against pairs of numeric columns. Then I will nominate only the strongest few, preferring joint tests over their component pairs.",
+    "focused": "The best lead is that c08 depends jointly on c02 and c07 (F7). The pair c02-c08 (S28) is a weaker version of the same lead. Other leads are weak.",
+    "nomination": "c08 depends jointly on c02 and c07.",
+    "report": "Nothing was confirmed. The one nominated lead, c08 depending jointly on c02 and c07, was suggestive in the exploration part. On held-out data it did not pass the required threshold, though it came close. The survey and screen showed only weak pairwise signals, and the joint tests on the expected sales relationships found nothing. The data gives no reliable evidence of structure. The near-miss could be a weak real effect, but this data cannot establish it."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, c08 depending jointly on c02 and c07, was suggestive in the exploration part. On held-out data it did not pass the required threshold, though it came close. The survey and screen showed only weak pairwise signals, and the joint tests on the expected sales relationships found nothing. The data gives no reliable evidence of structure. The near-miss could be a weak real effect, but this data cannot establish it."
+}

@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126701.999
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5699412577121639,
+      "heldout_effect": -0.051409595933494756,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "monotone row trend in sales",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with nominal significance: sales trend with row position.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Sales depends strongly on TV, moderately on radio, with a likely TV x radio synergy (joint dependence); newspaper is probably irrelevant. No row-order structure expected. Plan: pairwise dependence tests, then joint TV+radio -> sales, and all three -> sales.",
+    "survey": "Nothing in the survey or screen is convincing. The smallest p-values (TV sorted vs newspaper, p about 0.06; row vs sales, p about 0.17) are probably chance. Surprisingly, TV-sales and radio-sales show no pairwise dependence, unlike the expected advertising data. So any structure may be joint or interaction-based, which pairwise tests can't see. Focused tests: dcor of sales on (TV, radio) jointly; on (TV, radio, newspaper); on (TV, newspaper) and (radio, newspaper); linear/rank checks for sales on TV and radio; and the row-order trend of sales (D4) with a permute_rows compression test. Nominate only what is strong in exploration.",
+    "focused": "No joint or pairwise dependence among TV, radio, newspaper and sales found. Only weak lead: sales drifts with row position (rank p about 0.03 in exploration, not strong). Nominate that at most.",
+    "nomination": "Only a weak row-order drift in sales is nominated; everything else looks like chance.",
+    "report": "Nothing was confirmed. The only lead was a weak drift of sales with row position. It was suggestive in exploration, and on the held-out part it came close to the threshold but did not pass it. The tests found no pairwise or joint dependence of sales on TV, radio or newspaper, and no link among the three spend columns. This does not show that no relationship exists. With this few rows, a weak effect or the row-order drift could easily go undetected or be chance."
+  },
+  "summary": "Nothing was confirmed. The only lead was a weak drift of sales with row position. It was suggestive in exploration, and on the held-out part it came close to the threshold but did not pass it. The tests found no pairwise or joint dependence of sales on TV, radio or newspaper, and no link among the three spend columns. This does not show that no relationship exists. With this few rows, a weak effect or the row-order drift could easily go undetected or be chance."
+}

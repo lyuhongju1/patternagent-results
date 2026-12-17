@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2e928202dab27d2f",
+    "explore_hash": "e6921b4fa73b440b",
+    "heldout_hash": "3b401dbcdd70efcd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948543.034
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with mixed types: logn (positive, right-skewed, likely lognormal), g1/g2/g3 (Gaussian-like, g2 with wider spread), cat (4 categories), int (0-4 counts). Likely rows are i.i.d., so I expect no row-order structure. I'd look for dependence between columns: correlations among g1/g2/g3 (g2's wide range suggests it may be a scaled mix or a sum of others), cat- or int-dependent shifts in the continuous columns, and logn linked to the others (e.g. its scale varying with cat). Possibly cluster structure. Tests: sort_by cat/int and cluster, using permute_column or permute_columns nulls so that only the cross-column links are tested. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows little robust structure. The p-values and bits saved disagree, and the p-values look odd: S21 has negative bits saved but a tiny p. I don't trust the p-values alone. The most credible signals are cat linked to g2 (S19, z 3.8, 53.7 bits saved) and logn linked to g2 (S12, z 2.9). A weaker candidate is g3 linked to int (S15, z 2.5). Row order shows nothing (S1 is negative). Focused search plan: a few targeted tests of whether g2's scale or location depends on cat, and on logn. Use sort_by cat keep g2 with permute_column cat, and sort_by logn keep g2 with permute_column logn. Possibly also test the cat/g2 link with a larger bins setting. I'll avoid g1 and row-order tests and keep the test count small to protect the significance threshold.",
+    "focused": "No supported structure. The cat to g2 link was weak and did not hold up when I re-ran it, and the logn to g2 link was not there. The data looks like independent columns, with no row-order structure. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out part. The data looks like independent columns with no row-order structure. A few weak hints appeared in the survey, such as g2 varying with cat and with logn. They did not hold up on follow-up and are most likely chance. The data does not show reliable links between columns, but this is not proof that none exist, since only a small number of tests were run."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out part. The data looks like independent columns with no row-order structure. A few weak hints appeared in the survey, such as g2 varying with cat and with logn. They did not hold up on follow-up and are most likely chance. The data does not show reliable links between columns, but this is not proof that none exist, since only a small number of tests were run."
+}

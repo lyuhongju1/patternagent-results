@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423457.918
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.0,
+      "heldout_effect": -0.05257496779236341,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "sharpen top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "recheck spore_print_color lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(bruises ; gill_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "bruises"
+        ],
+        "y": "gill_color"
+      },
+      "explore_p": 0.004476718547607907,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.735658041487413,
+      "heldout_effect": -0.016679871137503285,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "sharpen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three strongest leads; others look like chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Mushroom-like data: class strongly tied to odor, spore_print_color, gill_size, ring_type, bruises; redundant stalk color/surface pairs; stalk_root missingness possibly related to other columns; likely no row-order structure. Will test joint dependence of class on 2-3 columns and pairwise redundancies.",
+    "survey": "The data looks nearly independent, unlike the real mushroom data (class-odor is only weak), so it may be a shuffled or synthetic variant. Candidate leads, all weak: spore_print_color sorting (S21), gill_attachment-ring_number (D144), bruises-gill_color (D105), veil_color-ring_type, and stalk_root, which appears in many joint effects, probably because of its missing values (inflated dcor). The row-order test is null. Focused search will check these leads (S21, D144, D105), the stalk_root missingness against other columns, and a few joint dependences of class (for example odor with spore_print_color and gill_size). I expect most to be chance, so I will nominate only what is strong.",
+    "focused": "Data is mostly noise. Weak leads: gill_attachment-ring_number (p~0.0004), spore_print_color sort (p~0.003), bruises-gill_color (p~0.004). Joint class tests are null. I will nominate those three at most.",
+    "nomination": "Nominated three weak leads; expect possibly none to confirm.",
+    "report": "No finding was confirmed. I nominated three weak leads: gill attachment with ring number, a spore print color ordering effect, and bruises with gill color. On the held-out part each came close but missed the corrected threshold. They are suggestive at most and I can't call them real. The joint tests of class on several columns showed nothing, and there was no row-order structure. Overall the table looks close to independent noise. Any real effects are too weak to detect with this sample."
+  },
+  "summary": "No finding was confirmed. I nominated three weak leads: gill attachment with ring number, a spore print color ordering effect, and bruises with gill color. On the held-out part each came close but missed the corrected threshold. They are suggestive at most and I can't call them real. The joint tests of class on several columns showed nothing, and there was no row-order structure. Overall the table looks close to independent noise. Any real effects are too weak to detect with this sample."
+}

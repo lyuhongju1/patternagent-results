@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dcf627c3b9e0d62",
+    "explore_hash": "a8d75360aec1babd",
+    "heldout_hash": "0011d4f0d02d6ca6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944349.474
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 4.6515515984175096e-05,
+      "explore_bits_saved": 22.492302348660814,
+      "heldout_p": 0.40733800322893876,
+      "heldout_z": 0.8285872533662126,
+      "heldout_bits_saved": 10.068629580038305,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible dependencies: g2 has a heavy right tail (max 19 vs min -8.6), so it may be a mixture or scale-dependent on cat or g1/g3. logn looks log-normal/skewed and may relate to cat or int. I'll look for links between cat and the numeric columns (group-dependent location or scale), correlations among g1, g2, g3, and any row-order structure (drift or runs). Rows may be exchangeable, so I'll use permute_rows to check order and permute_all or permute_column to check column links, keeping the number of tests small.",
+    "survey": "The only strong signal is that g3 depends on cat (sorting by cat compresses g3 better than a shuffled cat). Other links with cat (logn, g1, int) look absent or weak. Focused search: check whether the cat-g3 link is a location shift or a spread difference, using sort_by cat with g3 kept and permute_column on cat. Also check whether it holds with other columns kept alongside g3. Secondary, weaker leads: g2 with int, and cluster structure linking g2/g3/logn to cat/g1/int. I'll run only a few targeted tests to keep the multiple-testing bar low.",
+    "focused": "g3 depends on cat; the link is consistent across framings. Nothing else pursued.",
+    "report": "No finding was confirmed. The one lead was a possible link between cat and g3. It did not hold on the held-out part, so it may be chance. The data show no reliable structure in row order, in links between columns, or in clusters. I can't rule out a small effect."
+  },
+  "summary": "No finding was confirmed. The one lead was a possible link between cat and g3. It did not hold on the held-out part, so it may be chance. The data show no reliable structure in row order, in links between columns, or in clusters. I can't rule out a small effect."
+}

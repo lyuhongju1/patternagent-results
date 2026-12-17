@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c30a607aab2ca006",
+    "explore_hash": "2ddc32a9f81cb69f",
+    "heldout_hash": "a7bb3201f2087cc1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950290.748
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: an integer (0-4), a 4-level category (p, q, r, s), three Gaussian-like columns (g1, g2, g3) and a skewed positive column (logn, probably log-normal). I expect the columns may be linked to each other, for example g2 may depend on g1 or g3 (it has a wider range), or logn and g-columns may vary with cat or int. I'll look for correlations between the numeric columns and for shifts in the numeric columns across cat and int groups. I'll test those with column-permutation nulls, which break links between columns. I'll also check row-order structure, such as drift or runs, with a row-permutation null. I expect the row order to be mostly random unless the survey shows otherwise. I'll keep the number of tests small, because each test raises the bar for the others.",
+    "survey": "The survey shows no clear structure. The p-values look odd. Several tiny p-values go with negative or near-zero bits saved and small z, so they are not trustworthy. The z-scores that look large, such as S20 (z 5.2) and S19 (z 3.8), have unremarkable p-values or modest bit savings. The most plausible leads are: (1) g2 varying with cat (S19), (2) logn varying with g1 (S15, z 2.5, 38.9 bits), and (3) g2 or g3 varying with int or logn. Row order (S1) shows nothing, so I expect rows to be exchangeable. In the focused search I will run a few targeted tests. First, sort by cat and keep g2 against permute_column on cat. Second, sort by g1 and keep logn against permute_column on g1. Third, perhaps a cluster of g2 and g3 against logn, with permute_columns. I'll keep the number of tests small to avoid raising the multiple-testing bar. If those fail, I'll conclude the data is mostly noise with independent columns.",
+    "focused": "Follow-up tests on the survey leads found nothing. g2 by cat and logn by g1 both gave non-significant results, so the earlier hints look like noise. I found no evidence of links between columns or of row-order structure, so I stopped testing to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The leads I followed up were g2 by category and logn by g1. Neither held up. The data looks like independent columns in random row order. This does not rule out weak or more complex structure that my small set of tests couldn't detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The leads I followed up were g2 by category and logn by g1. Neither held up. The data looks like independent columns in random row order. This does not rule out weak or more complex structure that my small set of tests couldn't detect."
+}

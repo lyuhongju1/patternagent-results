@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b5b01d87f32d3442",
+    "explore_hash": "9f9e78b7cfcc59de",
+    "heldout_hash": "23ce239b3943b822",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947596.34
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with mixed types: a count-like integer (int, 0-49, skewed with mean about 5), a heavy-tailed count (logn), three continuous columns (g1, g2, g3; g2 has a wider spread, so it may be a scaled or heavy-tailed variable), and a skewed categorical (cat, dominated by a and b). I don't know yet whether the rows have an order. I would look for three things. (1) Dependence between columns: for example, cat may shift the mean or variance of g1, g2 or g3, int and logn may be related, and g1 may be correlated with g3 or g2. (2) Row-order structure such as drift, runs or autocorrelation, tested with permute_rows. (3) Cluster or sort structure, such as sorting by cat or int and then checking whether the continuous columns compress better. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows no convincing structure. The smallest p-values belong to results that saved few bits or lost bits (S21, S13, S11), and the z-scores are small or inconsistent in sign. These look like artifacts of how the test statistic behaves, not real patterns. The best candidates are weak: S19 (sorting by g1 and keeping g3, which saves bits with z about 3.8) and S4 (sorting by g1). Both suggest a possible g1-g3 dependence. S12 (int with g3) and S15 (logn with cat) are marginal. Identity with permute_rows saved no bits, so I don't expect row-order structure.\n\nFor the focused search I plan a few targeted tests:\n1. g1 against g3: sort by g1, keep g3, under permute_column of g3 or permute_columns. This checks for a linear or monotone link.\n2. g2 against cat, since the heavy-tailed g2 may have a cat-dependent scale.\n3. int against logn, since both are counts.\n\nI'll keep the test count small. I expect most of these to come out null.",
+    "focused": "No structure found. The g1-g3, cat-g2 and int-logn tests were all non-significant. I think the columns are independent noise, with no cross-column links and no row-order structure.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold in exploration, so none went to the held-out part. The columns look like independent noise. I found no links between columns and no row-order structure. The tests I ran were limited, so weak or unusual structure may still exist that they could not detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold in exploration, so none went to the held-out part. The columns look like independent noise. I found no links between columns and no row-order structure. The tests I ran were limited, so weak or unusual structure may still exist that they could not detect."
+}

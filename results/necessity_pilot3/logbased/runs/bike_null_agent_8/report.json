@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797423553.287
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are statistically dependent. The link is a weak, general (not simple linear) association: days with similar temperatures tend to have similar humidity more than chance would give."
+    }
+  ],
+  "nomination_reason": "Only result with p far below 0.01/164; others are chance-level.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are statistically dependent. The link is a weak, general (not simple linear) association: days with similar temperatures tend to have similar humidity more than chance would give."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-rental data in time order: expect strong row-order autocorrelation/seasonality, redundant calendar columns, temp~atemp, cnt driven jointly by temp, yr, workingday, weathersit, hum. Will test joint dependence of cnt on 2-3 columns and row-order structure.",
+    "survey": "Only temp-hum (and maybe weathersit-temp) looks real; row order shows nothing; compression hits are likely chance. Focused search: joint dcor of hum on (temp, weathersit), cnt on (temp, yr, workingday), cnt on (temp, hum, windspeed), temp on (hum, weathersit, season), keeping tests few.",
+    "focused": "Only temp-hum pairwise dependence (D70) looks real; joint tests add nothing.",
+    "nomination": "Temperature and humidity are dependent; nothing else survives.",
+    "report": "The only structure that held up was a dependence between temperature and humidity. Row order, calendar links, and joint effects of several columns on rental count showed nothing beyond chance. Other borderline results, such as weather category with temperature, were not strong enough to survive the multiple-testing correction. The search could not see structure the tests were not built to detect. The tests I ran on joint dependence were few."
+  },
+  "summary": "The only structure that held up was a dependence between temperature and humidity. Row order, calendar links, and joint effects of several columns on rental count showed nothing beyond chance. Other borderline results, such as weather category with temperature, were not strong enough to survive the multiple-testing correction. The search could not see structure the tests were not built to detect. The tests I ran on joint dependence were few."
+}

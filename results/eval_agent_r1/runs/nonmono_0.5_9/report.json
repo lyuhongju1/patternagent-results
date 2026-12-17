@@ -1,0 +1,195 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d74aa68dddee0ab5",
+    "explore_hash": "a027669136bb6c61",
+    "heldout_hash": "5e0e70cb75c17f03",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943251.481
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.6660252119344595e-07,
+      "explore_bits_saved": 112.34241949735588,
+      "heldout_p": 5.856140008800794e-06,
+      "heldout_z": 4.531517805634605,
+      "heldout_bits_saved": 71.56340962200557,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "Ordering rows by g3 makes the whole table compress better than when g3 is shuffled. Values of g3 are tied to the other columns, most clearly g1. This held on the held-out data."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.547992130198454e-40,
+      "explore_bits_saved": 80.00174114676884,
+      "heldout_p": 3.4709136087085287e-31,
+      "heldout_z": 11.614678535279229,
+      "heldout_bits_saved": 58.50897367725793,
+      "heldout_threshold": 0.002,
+      "rationale": "Reverse direction of g1-g3 link.",
+      "description": "When rows are sorted by g3, g1 follows a smooth pattern along that ordering. Shuffling g1 destroys this. So g1 and g3 are linked, and the link replicated on held-out data."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.3343692715407548e-09,
+      "explore_bits_saved": 137.10127349134564,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.5602181933217216,
+      "heldout_bits_saved": 30.640616439142832,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018154566631547604,
+      "explore_bits_saved": 21.73762054119561,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.4065236593606252,
+      "heldout_bits_saved": 23.769676278192946,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0003299221260642929,
+      "explore_bits_saved": 22.779548927909673,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8531472334601768,
+      "heldout_bits_saved": 25.078087241669436,
+      "heldout_threshold": 0.002,
+      "rationale": "Check g3 depends on g1 when sorted by g1."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: an integer column (0-4), a heavy-tailed positive column (logn, likely lognormal), a categorical column (4 levels, imbalanced), and three Gaussian-like columns (g2 has a heavy left tail/outliers). Likely structure: dependence between columns (e.g. cat or int shifting the means or variances of g1/g2/g3, correlations among the g's, logn related to int), and possibly row-order structure (drift or clustering). I'll look for column links using permute_columns/permute_column nulls, sort_by on cat/int to expose group-wise differences, cluster for latent groups, and permute_rows for order effects. I'll keep the number of tests small to preserve the significance threshold.",
+    "survey": "g1 and g3 appear linked: sorting by g1 makes g3 compress better (S19), and the whole-table sort by g1 or g3 gains much (S4, S7), likely via the g1-g3 pair. A link from g1 to g2 is weaker (S18). Since g2 sorted gives nothing and cat/logn/int show nothing, the structure is probably a g1-g3 relation (correlation or nonlinear, maybe heteroscedastic) with g2 mostly independent apart from outliers. Focused tests: sort_by g1 keeping only g3 with permute_column g3 and permute_columns [g1,g3]; sort by g3 keeping g1; select [g1,g3] with a cluster; check g2 with g1 using sort_by g1 keep g2 and the outliers. Also a possible weak cluster structure over int, g1, g2 (S23) to check with a few tests. Keep the test count small.",
+    "focused": "g1 and g3 are linked: sorting by g3 makes g1 compress much better than shuffled g1, and the reverse direction is weaker but present. g2, cat, logn and int show no clear links.",
+    "report": "The confirmed structure is a link between g1 and g3. The reverse direction (sorting by g1) did not replicate. No reliable links were found for g2, cat, logn or int, and no row-order structure. The form of the g1-g3 relation was not characterised."
+  },
+  "summary": "The confirmed structure is a link between g1 and g3. The reverse direction (sorting by g1) did not replicate. No reliable links were found for g2, cat, logn or int, and no row-order structure. The form of the g1-g3 relation was not characterised."
+}

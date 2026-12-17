@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d41c1f1991e987",
+    "explore_hash": "5e0072340ebd4ead",
+    "heldout_hash": "aa1ef36de75115ae",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942452.755
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (g1, g2, g3 Gaussian-like, int with 5 levels, cat with 4 levels, logn lognormal/skewed), about 10% missing in each column. g2 has a wide range (heavy tails or larger variance), so it may depend on g1 or g3. I'll look for: (1) linear or nonlinear dependence among g1, g2, g3, tested with permute_columns or permute_column; (2) links between cat or int and the continuous columns, such as group-wise mean or variance shifts, tested after sorting by cat or int; (3) logn related to the other columns, perhaps through its log; (4) row-order structure such as drift or blocks, tested with permute_rows; (5) whether the missingness is related to other columns. I'd expect some columns to be independent noise, so I'll be careful with multiple testing and use few, targeted tests.",
+    "survey": "The survey found nothing significant. The smallest p was 0.12, and the best was logn sorted against a shuffled logn. That is probably only the heavy tail of logn, not a real link. The data may be mostly independent noise. If I search further, I will run only a few targeted tests, because each one raises the bar for all the others. Candidates: a nonlinear link such as variance of g2 depending on cat or int, using sort_by on cat or int with keep=g2; and logn against cat. I would not expect much from these.",
+    "focused": "No evidence of structure. The targeted tests of g2 against cat and int were null. The data look like independent columns, so I expect no confirmed findings.",
+    "report": "Nothing was confirmed. The survey and the two focused tests found no link between columns and no row-order structure beyond what shuffling produces. The data look like independent columns. The weak signal for the skewed column logn was not significant and did not become a candidate. This does not rule out weak or subtle structure that these tests could not detect with this amount of data."
+  },
+  "summary": "Nothing was confirmed. The survey and the two focused tests found no link between columns and no row-order structure beyond what shuffling produces. The data look like independent columns. The weak signal for the skewed column logn was not significant and did not become a candidate. This does not rule out weak or subtle structure that these tests could not detect with this amount of data."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "678d8cc215d92a1e",
+    "explore_hash": "345f360a571fc6a9",
+    "heldout_hash": "7cd7247193b260ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950708.043
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three continuous (g1, g2, g3, likely Gaussian-ish, g2 has a heavier left tail), a categorical column cat (4 levels, unbalanced), a small integer column int (0-4), and a skewed positive column logn (probably lognormal). I expect mostly independent columns, so the null is largely true. Possible structure: dependence between continuous columns (e.g. g1-g2 correlation), cat or int shifting the means of the continuous columns, logn tied to another column, or row-order effects (drift or blocks) if rows are time-ordered. I will check column-pair links using permute_columns / permute_column nulls, and row-order structure using permute_rows. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows nothing significant: the smallest p is about 0.09 and the bar after 26 tests is far lower. The data is probably close to independent columns with no row-order structure. The only faint hints are cat with logn, and g1 with cat. These are weak and probably noise. In the focused search I will run only a few tests the survey did not cover, such as logn by cat group means, g2 against g3 or g1 with a sorted pairing, and int against g-columns. I will accept the null if none of them clears the bar.",
+    "focused": "No evidence of structure. The cat and logn hint did not strengthen, and g2 and g3 show no dependence on g1. The data looks like independent columns, so I'm stopping to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. No test came close to the significance bar, and no candidates reached the held-out check. The survey and my follow-up tests found no link between columns and no row-order structure. The faintest hint was a possible link between the category column and the skewed positive column. It stayed weak when I re-ran it, so it is probably noise. The data is consistent with independent columns. This does not rule out small effects or structure the tests did not cover. I ran only a few follow-up tests, so weak or unusual patterns could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test came close to the significance bar, and no candidates reached the held-out check. The survey and my follow-up tests found no link between columns and no row-order structure. The faintest hint was a possible link between the category column and the skewed positive column. It stayed weak when I re-ran it, so it is probably noise. The data is consistent with independent columns. This does not rule out small effects or structure the tests did not cover. I ran only a few follow-up tests, so weak or unusual patterns could have been missed."
+}

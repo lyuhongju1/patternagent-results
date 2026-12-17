@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400548.93
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D144",
+      "origin": "screen",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.0,
+      "heldout_effect": -0.05257496779236341,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D105",
+      "origin": "screen",
+      "test": "dcor(bruises ; gill_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "bruises"
+        ],
+        "y": "gill_color"
+      },
+      "explore_p": 0.004476718547607907,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.735658041487413,
+      "heldout_effect": -0.016679871137503285,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads in exploration.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Mushroom-like data. Expect class to depend strongly on odor, with further dependence on spore_print_color, gill_size and ring_type, plus joint dependence on several columns. Expect redundant pairs among the stalk surface and color columns, and stalk_root missingness tied to other columns. No row-order structure. I'll test these with joint dependence tests and with compression tests using permute_columns.",
+    "survey": "Mostly null-looking data. Leads to test: spore_print_color structure; gill_attachment~ring_number; bruises~gill_color; joint dependence of class on odor, spore_print_color and gill_size, and on bruises with stalk_color_above_ring; and stalk_root joint effects, which may be a missingness artifact.",
+    "focused": "Only weak leads: gill_attachment~ring_number, bruises~gill_color, spore_print_color sort. Joint class dependences are null.",
+    "nomination": "Weak pairwise links: gill_attachment~ring_number, bruises~gill_color, spore_print_color row structure.",
+    "report": "Nothing was confirmed. Three weak leads from exploration were tested on held-out data: gill_attachment with ring_number, bruises with gill_color, and row structure in spore_print_color. None passed the corrected threshold. Their held-out p-values were small but not small enough, so they may be weak real effects or chance. I can't tell which from this data. Joint-dependence tests for class and the stalk_root effects showed nothing reliable. The data shows no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Three weak leads from exploration were tested on held-out data: gill_attachment with ring_number, bruises with gill_color, and row structure in spore_print_color. None passed the corrected threshold. Their held-out p-values were small but not small enough, so they may be weak real effects or chance. I can't tell which from this data. Joint-dependence tests for class and the stalk_root effects showed nothing reliable. The data shows no confirmed structure."
+}

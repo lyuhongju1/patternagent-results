@@ -1,0 +1,90 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc0f70baad0c1d0a",
+    "explore_hash": "086835b6e4a44af7",
+    "heldout_hash": "cf8df6d394ff8c08",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945802.224
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.833387926435821e-07,
+      "explore_bits_saved": 28.93557305909235,
+      "heldout_p": 0.3080380351207346,
+      "heldout_z": 1.0193474700842977,
+      "heldout_bits_saved": 15.41086563367071,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone have row-order structure?"
+    },
+    {
+      "id": "F31",
+      "origin": "focused",
+      "test": "select(cols=['g2', 'g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g2",
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00016743753999653614,
+      "explore_bits_saved": 25.562296978190716,
+      "heldout_p": 0.83933888601772,
+      "heldout_z": 0.20273919513310065,
+      "heldout_bits_saved": 3.332901401236086,
+      "heldout_threshold": 0.005,
+      "rationale": "Check whether g2 and g3 share row-order structure."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type. g1 and g3 look like standard normals, g2 is a wider-scale column (range about -16 to 24) that could depend on the others (e.g. scale or mean varying with cat or g1). logn is heavy-tailed, positive and probably log-normal. int is a small-count column (0-4) and cat has 4 unbalanced levels. I'd look for: (1) links between columns, such as g2 vs g1/g3 (linear or variance dependence) and g2 or logn varying by cat; (2) clusters of rows; (3) row-order structure (drift or blocks), tested with permute_rows. I'd use permute_all to detect any cross-column dependence, then narrower nulls (permute_column) to localize it. Few, targeted tests to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is row-order structure: identity | permute_rows (S1) saves bits, so rows are not exchangeable. This is probably drift, autocorrelation or blocks in one or more columns. The g3 and g2 results (S7, S8) may be a side effect of the same thing, or a g2-g1 link. Cross-column links via cat, int and logn look absent. Focused search plan: (1) test each column's row-order dependence separately, using select of one column with permute_rows, to find which of g1, g2, g3 or logn carries it; (2) test g2 against g1 and g3 with sort_by and permute_column, to see if the g2-g1 link is real or just order; (3) keep the number of tests small to keep the bar low.",
+    "focused": "The row-order structure is mainly in g3, which is autocorrelated or drifts along the row order. g2 may carry a weaker version. The other columns show no clear row-order effect.",
+    "report": "No pattern was confirmed. The exploration part suggested that rows are not exchangeable, with the signal mainly in one of the normal-like columns (g3) and possibly in g2. Neither result held on the held-out part, so these are best treated as chance findings or as effects too weak to confirm. The data shows no reliable links between columns and no reliable row-order structure. The tests were few, so a weak real effect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The exploration part suggested that rows are not exchangeable, with the signal mainly in one of the normal-like columns (g3) and possibly in g2. Neither result held on the held-out part, so these are best treated as chance findings or as effects too weak to confirm. The data shows no reliable links between columns and no reliable row-order structure. The tests were few, so a weak real effect cannot be ruled out."
+}

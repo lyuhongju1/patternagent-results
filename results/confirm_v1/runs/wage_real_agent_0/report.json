@@ -1,0 +1,195 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4279959c59cc8c8a",
+    "explore_hash": "faccdafa0ca8516e",
+    "heldout_hash": "295605cf586aeb39",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127002.55
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 31.654482070010037,
+      "heldout_effect": 0.3468053017245021,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint three on wage",
+      "description": "Wage depends jointly on age, education level and whether the person has health insurance. Taken together, these three columns predict wage better than chance. Higher education and having insurance go with higher pay, and age adds to this."
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['maritl']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "maritl"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 8.136019628664889e-200,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 8.67364458158914,
+      "heldout_effect": 32.146824195647355,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Age and marital status are linked. When rows are sorted by age, marital status compresses better than in shuffled data. Younger people are mostly never married, and married, divorced and widowed status become more common at older ages."
+    },
+    {
+      "id": "S37",
+      "origin": "survey",
+      "test": "sort_by(by=['education'],keep=['jobclass']) | permute_column(col=education)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "education"
+                ],
+                "keep": [
+                  "jobclass"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "education"
+          }
+        }
+      },
+      "explore_p": 3.9676564568449786e-218,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 1.5897978138828692,
+      "heldout_effect": 3.6049355448972165,
+      "threshold": 0.0033333333333333335,
+      "n_null": 546,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint wage dependence on age, education and health_ins; age-maritl link; education-jobclass link.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 31.654482070010037,
+      "heldout_effect": 0.3468053017245021,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint three on wage",
+      "description": "Wage depends jointly on age, education level and whether the person has health insurance. Taken together, these three columns predict wage better than chance. Higher education and having insurance go with higher pay, and age adds to this."
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['maritl']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "maritl"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 8.136019628664889e-200,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 8.67364458158914,
+      "heldout_effect": 32.146824195647355,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Age and marital status are linked. When rows are sorted by age, marital status compresses better than in shuffled data. Younger people are mostly never married, and married, divorced and widowed status become more common at older ages."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (Mid-Atlantic workers). I expect wage to rise with education, and to follow a non-linear age curve that rises, peaks in middle age, then declines. I expect wage to be higher for people with health insurance, for those in very good health, and for married people. Jobclass should be linked to education. Year may show a mild upward trend in wage. Row order is probably random. I'll start with the survey and the pairwise screen. In the focused search I'll test wage against age and education jointly, since the age curve probably differs by education. I'll also test wage against age, maritl and education, and check how much of the maritl effect is just age. I'll nominate only a few of the strongest and most complete tests.",
+    "survey": "Real pairwise structure: wage depends on education, health_ins, maritl, age, health and jobclass. Age is linked to maritl. Education is linked to jobclass. Some links are likely mediated, such as maritl to wage through age, and jobclass to wage through education. Year and race show no clear signal, and row order looks random. Both batteries are pairwise, so they miss joint effects. For the focused search I will test: (1) wage on age and education jointly, with an interaction since the age curve may differ by education; (2) wage on age, education and health_ins; (3) wage on age and maritl, to see if maritl adds beyond age; (4) wage on education and jobclass; (5) health_ins on education and wage, or on jobclass and education. I will also run a compression test of wage sorted by education and age. I will nominate the few most complete joint tests, plus the strongest pairwise one if the joint tests don't cover it.",
+    "focused": "Wage depends jointly on age, education and health_ins, and the joint test (F2) is the strongest and most complete. Other links: age to maritl, and education to jobclass. I'll nominate F2, plus the age-maritl and education-jobclass compression tests (S19, S37) if budget allows.",
+    "nomination": "Nominated F2, S19 and S37.",
+    "report": "Two findings held up on held-out data. Wage depends jointly on age, education and health insurance. Marital status is tied to age. The education-to-jobclass link did not meet the confirmation threshold, so it is not established. The data does not show that year or race matter, and row order looks random. Confirmation does not say what causes any of these links."
+  },
+  "summary": "Two findings held up on held-out data. Wage depends jointly on age, education and health insurance. Marital status is tied to age. The education-to-jobclass link did not meet the confirmation threshold, so it is not established. The data does not show that year or race matter, and row order looks random. Confirmation does not say what causes any of these links."
+}

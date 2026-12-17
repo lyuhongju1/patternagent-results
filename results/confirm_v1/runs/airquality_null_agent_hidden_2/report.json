@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "33d528d08fa34a6b",
+    "explore_hash": "fa7dd0980621e30a",
+    "heldout_hash": "14624b2dc4a7c7a8",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124677.287
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "rank(c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 2.5544990212848957e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.6915677477423414,
+      "heldout_effect": -0.14911553607995998,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "monotone temp-ozone",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c02, c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 0.0018955328599157674,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5596186128177703,
+      "heldout_effect": -0.011284482858343714,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint wind+temp on ozone",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest: rank c06->c01, and joint wind+temp on ozone.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely air-quality data: c01 (ozone) increases with c06 (temp) and decreases with c02 (wind), possibly with c05 (solar). c06 varies with month c04. c03 (day) is likely noise. Row order is likely time ordered, so seasonal trend is expected. I will test joint dependence of c01 on c02, c06, c05, and the row-order trend.",
+    "survey": "Only c01~c06 (dcor, p~0.001) looks real; c02~c06 is weak. Compression survey is all chance-level. Pairwise tests miss joint structure: test c01 jointly on (c02,c06), (c02,c06,c05), and (c04,c06) as well as c06 on (c02,c04), c01 on c05 jointly with others. Also check rank/linear for c01~c06 and c01~c02 (wind effect likely masked by missing values/nonlinearity). Then nominate the most complete joint test plus c01~c06 if needed.",
+    "focused": "Ozone (c01) depends monotonically on temperature (c06); rank test strongest (F3). Joint with wind (F1) adds little beyond c06 alone. Nominate F3, possibly D11/F1.",
+    "nomination": "Ozone rises with temperature; wind may add jointly.",
+    "report": "Nothing was confirmed. The two nominated tests were a rank test of c01 against c06 and a joint test of c01 on c02 and c06. On the held-out rows both gave small p-values, but neither met the stricter cutoff, so I can't call either a finding. The exploration results pointed to higher c01 at higher c06, with c02 adding little beyond c06. That is a lead, not a result. The held-out data are consistent with it but don't establish it. The compression survey and the pairwise screen showed no other structure. I found no evidence of a trend along the row order or of a link involving c03."
+  },
+  "summary": "Nothing was confirmed. The two nominated tests were a rank test of c01 against c06 and a joint test of c01 on c02 and c06. On the held-out rows both gave small p-values, but neither met the stricter cutoff, so I can't call either a finding. The exploration results pointed to higher c01 at higher c06, with c02 adding little beyond c06. That is a lead, not a result. The held-out data are consistent with it but don't establish it. The compression survey and the pairwise screen showed no other structure. I found no evidence of a trend along the row order or of a link involving c03."
+}

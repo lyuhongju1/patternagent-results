@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0e276c7d5d87dac6",
+    "explore_hash": "677ba0d67f48c22d",
+    "heldout_hash": "854b54170f2e189b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944328.629
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: an integer column (0-4) and a categorical column (p,q,r,s, unbalanced), three roughly Gaussian columns (g1, g3, g2; g2 has a heavier spread/left tail), and a skewed log-normal-like column (logn). Likely structure is dependence between columns (e.g. g's correlated with each other, or means/variances of g's varying by cat or int, logn related to cat/int), rather than row-order structure, since rows look i.i.d. I will test column links with permute_all and permute_columns nulls, sorting by cat/int to expose group-dependent structure, and clustering on the g columns. I will also check row-order structure briefly with permute_rows, and keep the number of tests small to preserve the multiple-testing threshold.",
+    "survey": "The survey shows no significant result: the best p is about 0.09 and nothing survives correction for 26 tests. The data looks mostly like independent columns with no row-order structure. There are weak hints, none reliable: (a) cat with g2 and g3; (b) g1, g2 and g3 with logn when sorted; (c) a cluster on int, g1, g2 that carries cat, g3 and logn. For the focused search I will run only a few targeted tests: (1) the g1, g2 and g3 links with each other, using permute_columns on pairs, since the survey did not test g-to-g links directly. (2) logn against cat and int, via sort_by cat and keep logn with a permute_column null, and (3) a cluster on g1, g2, g3 with keep logn and cat. I expect a null result and will not overclaim.",
+    "focused": "No pattern reaches significance after correction. The best result is a weak, non-significant hint that the clusters in g1, g2 and g3 carry information about logn, cat and int (p about 0.06). The direct g1 link to g2 and g3 is absent. The data is probably mostly independent columns.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out check. The columns look largely independent of one another, and the row order shows no structure. A few weak hints appeared, for example the g columns clustering in a way that relates to the other columns, and cat relating to g2 and g3. None was strong enough to separate from chance. The data does not show that these links are absent, only that this search found no reliable evidence of them. Few tests were run, so a small real effect could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out check. The columns look largely independent of one another, and the row order shows no structure. A few weak hints appeared, for example the g columns clustering in a way that relates to the other columns, and cat relating to g2 and g3. None was strong enough to separate from chance. The data does not show that these links are absent, only that this search found no reliable evidence of them. Few tests were run, so a small real effect could have been missed."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ddf3513bc86e5167",
+    "explore_hash": "350c4eb213de3b13",
+    "heldout_hash": "ceebb0ffb3e48b23",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949583.13
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly standard normal, possibly correlated with each other. g2 has a wide range (min -22, max 14), so it may be a function of g1 and g3, such as a product or a heavy-tailed mix. logn is log-normal and skewed, so rank-based or sorted structure may matter. int (5 levels) and cat (4 levels) may be linked to each other or to the continuous columns, for example through shifts in mean or variance by group. Row order may carry no structure, but I'll check it. I plan to test column links with permute_columns and permute_column, and group structure with sort_by and cluster, then check for row-order effects with permute_rows.",
+    "survey": "The survey shows little that is convincing. The p-values are odd: several have tiny p but negative or near-zero bits saved and small z, so they are likely artifacts of the compression comparison and not real structure. S19 (sort by g1, keep cat, permute g1) has a decent z of 3.8 with positive bits. That hints at a g1-cat link, perhaps a mean or variance shift in g1 by category. S20 has a large z of 5.2 for int sorted with logn kept, but its p is poor, so it is unreliable. Row order looks unstructured (S1 is negative). In the focused search I'll test a few targeted links: g1 vs cat, logn vs int, and g2 vs g1 and g3 (a possible product or variance link). I'll use permute_column nulls and keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "No evidence of real structure found. The targeted tests of int vs logn and cat vs g1 were not significant, so I expect the columns to be effectively independent noise.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The few small p-values in the survey came with negative or negligible savings and are best treated as artifacts. A few tests with a large z had poor p-values. The data looks like independent columns with no detectable structure. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The few small p-values in the survey came with negative or negligible savings and are best treated as artifacts. A few tests with a large z had poor p-values. The data looks like independent columns with no detectable structure. This does not rule out weak effects that these tests were too coarse to detect."
+}

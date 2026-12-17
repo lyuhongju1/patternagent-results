@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2803e25861077d33",
+    "explore_hash": "a5f9a91b1b50d793",
+    "heldout_hash": "3954bed8dd1175b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947970.304
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three continuous (g1, g2, g3, likely Gaussian-ish, g2 has a wider scale), a skewed positive column (logn, lognormal-like), a 5-level integer and a 4-level categorical. I expect mostly independent columns, so the null is largely true. Things to look for: correlations between the Gaussian columns (possibly g2 with g1 or g3, with heavy tails suggesting a scale or mixture link), dependence of continuous columns on cat or int (group mean/variance differences), logn related to cat or int, and row-order structure (drift or runs) in the current order. I'll use column-specific permutation nulls to test links and permute_rows for order, and keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows little convincing structure. P-values are odd: some tiny p-values go with negative or near-zero bits and small z, so they look like artifacts of the compression comparison and not real savings. The most plausible signal is logn with g2 (sorting by logn then keeping g2: z of about 3.8, 61 bits saved), possibly a scale or heavy-tail link where g2's spread depends on logn. g3 with g2 (z of about 2.9) and int with g1 (z of about 2.5) are weaker. Cat with g1 has a large z but a poor p. Row order shows nothing. For the focused search I will run a few targeted tests: sort by logn keeping g2 with permute_columns or permute_column on g2, a g3-to-g2 check, and one test of g2 against logn with a stronger bin setting. I'll keep the test count small. The default expectation is that most columns are independent.",
+    "focused": "Targeted follow-ups on g2 versus logn and g2 versus g3 showed nothing significant. The data looks like independent columns with no detectable structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable link between columns and no row-order structure. A few survey hints, such as a possible tie between logn and g2, did not hold up in the focused tests. The data looks consistent with independent columns. This does not rule out weak structure the tests were too small to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable link between columns and no row-order structure. A few survey hints, such as a possible tie between logn and g2, did not hold up in the focused tests. The data looks consistent with independent columns. This does not rule out weak structure the tests were too small to detect."
+}

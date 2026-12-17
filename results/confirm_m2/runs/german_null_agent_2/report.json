@@ -1,0 +1,138 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797236517.596
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.0037476577139287947,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "sort_by(by=['savings']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "savings"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.09230769230769231,
+      "confirmed": false,
+      "heldout_p": 0.0037476577139287947,
+      "heldout_z": -0.09996740655147497,
+      "heldout_effect": -4.440304569074215,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "Check whether row order is driven by savings.",
+      "description": null
+    },
+    {
+      "id": "D108",
+      "origin": "screen",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D157",
+      "origin": "screen",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.0025,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The clearest real structures: S1 (serial row-order structure) and its driver F30 (rows ordered by savings); D108 (strong amount~people_liable association); D157 (age~personal_status_sex association). Keeping to 4 tests lowers the confirmation bar versus padding with weak leads.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Categorical loan attributes (status, credit_history, savings, employment_duration, purpose) depend on the binary credit_risk target, with possible joint/interaction effects among two or three predictors that pairwise tests would miss; continuous amount/age effects are weaker and monotone.",
+    "survey": "Three leads to test: (1) row order carries real serial structure (S1) \u2014 find which column(s) order the rows; (2) credit_risk depends jointly on combinations like status+credit_history, credit_history+savings/duration, rather than marginally; (3) confirm the strong pairwise links amount~people_liable and age~personal_status_sex.",
+    "focused": "The strongest real structures are: (1) the rows are ordered by savings (serial structure, S1/F30); (2) a strong amount~people_liable association; (3) an age~personal_status_sex association. credit_risk shows only weak, if any, dependence on the loan attributes even jointly.",
+    "nomination": "Four tests nominated for confirmation: the row-order serial structure (S1), its identified driver savings (F30), and two strong pairwise associations (amount~people_liable D108, age~personal_status_sex D157).",
+    "report": "None of the nominated effects survived confirmation on held-out data. The exploration phase suggested three kinds of structure \u2014 a serial ordering of rows (apparently driven by savings), a strong association between loan amount and the number of people liable, and an age/profile association with personal status \u2014 but all of these were just short of the confirmation threshold and cannot be considered real. No finding is reportable. The apparent pairwise links among the credit attributes, and the weak dependence of credit risk on any single or joint set of predictors, likewise remain unconfirmed, so the data provides no reliable evidence of any reproducible structure beyond chance."
+  },
+  "summary": "None of the nominated effects survived confirmation on held-out data. The exploration phase suggested three kinds of structure \u2014 a serial ordering of rows (apparently driven by savings), a strong association between loan amount and the number of people liable, and an age/profile association with personal status \u2014 but all of these were just short of the confirmation threshold and cannot be considered real. No finding is reportable. The apparent pairwise links among the credit attributes, and the weak dependence of credit risk on any single or joint set of predictors, likewise remain unconfirmed, so the data provides no reliable evidence of any reproducible structure beyond chance."
+}

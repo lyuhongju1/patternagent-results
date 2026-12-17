@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37d192bc2c3801b9",
+    "explore_hash": "3286cb7da2283bf5",
+    "heldout_hash": "742abf960bc0a603",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951618.992
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three continuous (g1, g2, g3, roughly Gaussian, g2 wider), one integer (0-4), one categorical (4 levels, p most common), and a skewed positive column (logn, likely lognormal). I expect possible dependence between columns, e.g. g2 or logn varying with cat or int, and correlations among g1, g2, g3. Row order may carry no structure, but I'll check for drift or blocks. Plan: use permute_all as the null to test cross-column links, then follow up with sorting or clustering by cat/int and permute_column/permute_columns nulls to isolate which column pairs drive any signal. I'll keep the number of tests small to preserve the significance threshold.",
+    "survey": "Nothing in the survey passes the multiple-testing bar. The best result is S23, where clustering rows on the g-columns (k=2) helps compress int, cat and logn. Its p is about 0.018, which is only suggestive. Sorting by g1, g2 or cat also shows weak hints, but those could be marginal-distribution effects. The weak hint is that the g-columns jointly define subgroups (a mixture or correlation among g1, g2, g3) that relate to cat, int or logn. Row order shows no structure. For the focused search I will run a few targeted tests. One is cluster k=2 or 3 on g1, g2 and g3 with permute_columns against the other columns. Another is the g-columns' mutual correlation, using permute_all with a g-only select. A third is cat versus g1 using sort_by with cat as the key. I will keep the test count low. Expect mostly null.",
+    "focused": "No evidence of structure. The g columns look independent of each other, and the S23 hint did not replicate with k=3. Likely all noise.",
+    "report": "No pattern was confirmed. The survey and follow-up tests found no link among the g columns, no link between the g columns and the other columns that survived multiple-testing correction, and no row-order structure. The one weak hint did not hold up when I varied the cluster count. The data is consistent with independent columns, but small effects could still be missed with this many rows and this few tests."
+  },
+  "summary": "No pattern was confirmed. The survey and follow-up tests found no link among the g columns, no link between the g columns and the other columns that survived multiple-testing correction, and no row-order structure. The one weak hint did not hold up when I varied the cluster count. The data is consistent with independent columns, but small effects could still be missed with this many rows and this few tests."
+}

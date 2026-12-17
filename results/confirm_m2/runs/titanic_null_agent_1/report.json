@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797237973.437
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.24474679831999316,
+      "heldout_effect": 0.006545066281489292,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "Reconfirm fare-embarked link alone.",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "rank(deck ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "deck"
+        ],
+        "y": "age"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.889190291885082,
+      "heldout_effect": -0.08106600875903341,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Rank version of the deck-age link.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two clearest, cleanest structures found. F20 (dcor embargoed-fare, z~3.96) is strong and robust across raw/rank and compression checks. F19 (rank deck-age, z=2.64) captures the deck-age link. Keeping to two nominations lowers the confirmation bar; these are the leads most likely to be real and hold up on held-out data.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This is the Titanic dataset. I expect strong dependence of survival on sex (females more likely to survive), pclass (higher class survived more), and an interaction between them (women in first/second class especially). I also expect fare and deck to be linked to pclass (higher class \u2192 higher fare, more likely to have a deck recorded), age to be missing for lower classes and correlated with pclass, and sibsp/parch to describe family groups. I would look for: (1) dependence tests of survived against sex, pclass, fare, age; (2) joint dependence of survived on sex+pclass together; (3) links among the non-target columns (pclass\u2194fare/deck/embarked) via compression tests with permute_columns nulls; (4) row-order structure, which I expect to be weak/absent here.",
+    "survey": "The screen shows almost no signal linking survived to sex/pclass (D10, D11 near null), which is surprising for Titanic \u2014 survival may be effectively independent here, or depend only through an interaction. The clearest real structures are: (1) fare depends strongly on embarked (D43, z=3.74), likely also on pclass; (2) age relates to deck (D35, z=2.94); (3) sex relates to deck/pclass composition (S31). Focused search should test: joint dependence of fare on pclass+embarked together; dependence of survived on sex+pclass jointly (interaction); age vs deck restricted to non-missing deck; and sex/pclass links via compression with permute_columns nulls.",
+    "focused": "The focused search confirms two genuine structures and finds no survival signal at all. (1) Fare depends strongly on embarkation port, and only on that (adding pclass does not help; pclass alone is null). (2) Age depends on deck (both raw dcor and rank version significant), i.e. passengers on different decks have systematically different ages. Notably, survival shows no dependence on sex, class, fare, or anything else tested \u2014 it appears effectively independent of all available predictors here. Row order and family (sibsp/parch) show no structure. I will nominate the two clean, strongest leads: fare~embarked and age~deck.",
+    "nomination": "Nominate F20 (distance correlation of fare on embarkation port) and F19 (rank distance correlation of age on deck) as the two findings to confirm on held-out data, at threshold 0.005.",
+    "report": "No finding was confirmed on the held-out data, though the two nominated leads both fell just short of the confirmation bar. The exploration data points weakly toward two relationships \u2014 fare tending to differ by embarkation port, and passenger age differing across deck \u2014 but neither held up as genuinely replicable signal. Most strikingly, survival showed no dependence on any measured characteristic, including sex, passenger class, fare, or family size, and there was no structure along the row order. In short, this dataset appears essentially structureless given what we probed: no effect on survival and only marginal, non-reproducible associations among the other columns."
+  },
+  "summary": "No finding was confirmed on the held-out data, though the two nominated leads both fell just short of the confirmation bar. The exploration data points weakly toward two relationships \u2014 fare tending to differ by embarkation port, and passenger age differing across deck \u2014 but neither held up as genuinely replicable signal. Most strikingly, survival showed no dependence on any measured characteristic, including sex, passenger class, fare, or family size, and there was no structure along the row order. In short, this dataset appears essentially structureless given what we probed: no effect on survival and only marginal, non-reproducible associations among the other columns."
+}

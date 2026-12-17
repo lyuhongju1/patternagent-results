@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797310441.458
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 1,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default is weakly associated with whether a person has a housing loan. The link is small and a pairwise dependence, not a joint effect."
+    }
+  ],
+  "nomination_reason": "Only nominally strong result (default vs housing).",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default is weakly associated with whether a person has a housing loan. The link is small and a pairwise dependence, not a joint effect."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing data. I expect these structures: (1) pdays, previous and poutcome are tied together, since pdays = -1 goes with previous = 0 and poutcome unknown. (2) contact, month and day are linked, and so are job, education and age. (3) housing, loan and balance are linked to each other. (4) y depends on duration, poutcome, month and contact, possibly jointly. I will start with the survey and pairwise screen. In the focused search I will run a few joint dependence tests on y and on duration with 2-3 predictors, plus column-group permutation tests. I will keep the number of tests small to limit the Bonferroni cost.",
+    "survey": "Almost nothing stands out. Only D77 (default and housing) is nominally strong, with p of about 0.0002. With roughly 175 logged tests the Bonferroni bar is about 6e-5, so it probably fails. The survey results and the joint-effect profile look like chance, because their p-values are spread evenly and the profile is not a test. The known bank structure (pdays, previous and poutcome; contact and month) was not flagged, which suggests this sample may be shuffled or weakly structured. For the focused search I will spend very few tests: joint dcor of y on duration, poutcome and month; housing on loan and contact; and possibly a repeat of default and housing. I will nominate only results that are clearly strong.",
+    "focused": "Nothing joint found. Only D77 (default and housing) is a candidate, and it probably fails the Bonferroni bar.",
+    "nomination": "Only default and housing shows a link; it may not survive correction.",
+    "report": "The only candidate structure is a weak link between credit default and housing loan. The survey, the other pairwise screens and the one joint test I ran on the outcome column showed nothing beyond chance. I did not use most of the focused-search budget, so joint effects of three columns on one were barely explored."
+  },
+  "summary": "The only candidate structure is a weak link between credit default and housing loan. The survey, the other pairwise screens and the one joint test I ran on the outcome column showed nothing beyond chance. I did not use most of the focused-search budget, so joint effects of three columns on one were barely explored."
+}

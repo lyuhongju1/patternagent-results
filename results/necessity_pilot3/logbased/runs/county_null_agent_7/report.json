@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418750.17
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rates differ across counties with different median education levels. The link is weak but beyond what shuffling would produce. It is not a simple straight-line relationship, and it does not show cause."
+    }
+  ],
+  "nomination_reason": "Strongest result (p about 1e-4). It is the only one likely to clear the Bonferroni threshold. F1 is weaker and adds nothing beyond D81.",
+  "confirmed": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rates differ across counties with different median education levels. The link is weak but beyond what shuffling would produce. It is not a simple straight-line relationship, and it does not show cause."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "US county data: expect strong income/poverty/education/unemployment links, metro with multi_unit and homeownership, collinear population columns, state-level smoking_ban structure, possible row grouping by state. Will test joint dependences with few targeted focused tests.",
+    "survey": "The survey is weak overall. The only strong result is homeownership against median_edu (p about 1e-4), and homeownership against unemployment_rate is borderline. The data look like shuffled county data with most of the usual links (income/poverty, population columns) absent. Everything else is probably chance: the row-order result is marginal, the joint-effect profile is a selection from many triples, and the state results are noisy. The focused search will run a few targeted tests. First, dependence of homeownership on median_edu and unemployment_rate jointly. Second, dependence of homeownership on multi_unit and metro. Third, a check of whether poverty depends on median_edu and smoking_ban. I will nominate only the results that hold up strongly.",
+    "focused": "Homeownership vs median_edu (D81) is the main lead. The joint test with unemployment adds nothing over it. The poverty lead was chance.",
+    "nomination": "Homeownership depends on median education level.",
+    "report": "The one finding I nominated is a weak link between homeownership and median education level. I found little else. Most of the other survey, screen and joint-effect results look like chance. The expected income, poverty and population links did not show up as strong. I did not search many higher-order interactions, so subtle structure there could be missed."
+  },
+  "summary": "The one finding I nominated is a weak link between homeownership and median education level. I found little else. Most of the other survey, screen and joint-effect results look like chance. The expected income, poverty and population links did not show up as strong. I did not search many higher-order interactions, so subtle structure there could be missed."
+}

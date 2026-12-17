@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e56bfbe381b13089",
+    "explore_hash": "68e915500df0f1dc",
+    "heldout_hash": "447d2acb6fe34376",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950344.797
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden links. Columns: int (0-4 ordinal), logn (right-skewed, lognormal-like), g1, g2, g3 (Gaussian-like; g2 has wider spread, so it may be a mix or scaled combination of g1/g3), cat (4 levels). I'll look for: dependence between cat/int and the continuous columns (group-shifted means or variances), linear or nonlinear correlation among g1, g2, g3, and logn's link to the others. I'll also check for row-order structure (drift or autocorrelation) with permute_rows. I'll use column-restricted nulls to separate these, and keep the number of tests small to keep the correction mild.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to negative or tiny bit savings and z-scores near zero, so they are likely artifacts of the p-value calculation. The most plausible leads are g1 sorted with g3 kept (z 3.8, 67 bits saved) and g1 sorted alone (76 bits saved), but neither is clearly significant. Possible weak links are g1-g3, and logn-cat. Row order shows nothing (S1 negative). In the focused search I will run a few targeted tests: g1 vs g3 with permute_columns or permute_column, and a check for a nonlinear or variance link such as g2 against cat. I will also try logn against cat. I will keep the test count low. If nothing passes, I will report no confirmed pattern.",
+    "focused": "No evidence of structure; g1-g3 lead did not replicate (p 0.54). Likely independent columns; expect no confirmed findings.",
+    "report": "No pattern was confirmed. The fixed survey and two follow-up tests found no link between columns and no row-order structure that survived the shuffle comparisons. The one lead, a weak g1-g3 link, did not hold up in the follow-up. The data looks like independent columns. That does not rule out weak effects that these few tests had too little power to detect."
+  },
+  "summary": "No pattern was confirmed. The fixed survey and two follow-up tests found no link between columns and no row-order structure that survived the shuffle comparisons. The one lead, a weak g1-g3 link, did not hold up in the follow-up. The data looks like independent columns. That does not rule out weak effects that these few tests had too little power to detect."
+}

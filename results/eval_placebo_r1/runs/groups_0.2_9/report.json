@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86076109d4e6a6be",
+    "explore_hash": "a737c4a12a1dae45",
+    "heldout_hash": "2578043a36a9f54b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949617.32
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a 4-level categorical (cat), a small-integer column (int), a heavy-tailed positive column (logn, likely lognormal), and three roughly Gaussian columns (g1, g2, g3; g2 has heavy negative outliers). Likely structure: dependence between columns, e.g. cat or int shifting the means or variances of the g columns, or correlations among g1-g3. Row order may carry drift or clustering. I'll check cross-column links using permute_all as the null. I'll also use sort_by and cluster to find group structure, and permute_rows for row-order structure. I'll keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "The survey shows little convincing structure. The p-values are odd: several tiny p-values go with negative or near-zero bits saved and small z, so those look like artifacts of the compressor's noise rather than real effects. The most plausible signals are small and tied to specific column pairs: int vs g2 (S15, z about 2.5), logn vs g1 (S19, z about 3.8), and cat vs g1 (S12, z about 2.9). g3 vs g2 has the largest z (S20) but a large p. g2's heavy tails may inflate the variance of these tests. For the focused search I'll run a few targeted tests: sort by int or cat with g2 kept, using permute_columns to preserve g-column joint structure; and a g1-g2-g3 correlation check via sort_by on one g column keeping the other two, with permute_all as the null. I'll keep the number of tests small because every test raises the bar.",
+    "focused": "No reliable structure found. The follow-up on logn vs g1 did not replicate, and g1 shows no link to g2 and g3 together. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. Across the survey and a small number of follow-up tests, I found no pattern that survived correction for multiple testing. The columns look independent of each other, with no detectable structure in row order. A few survey results looked mildly interesting but did not replicate when retested. This does not rule out weak effects, because the tests had limited power with this sample size."
+  },
+  "summary": "Nothing was confirmed. Across the survey and a small number of follow-up tests, I found no pattern that survived correction for multiple testing. The columns look independent of each other, with no detectable structure in row order. A few survey results looked mildly interesting but did not replicate when retested. This does not rule out weak effects, because the tests had limited power with this sample size."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37f7191f5d035f09",
+    "explore_hash": "490c8031ba76e35a",
+    "heldout_hash": "cf73ff6d1c6b0b13",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956434.237
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous g1, g2, g3; count-like int; categorical cat dominated by a and b; heavy-tailed count logn). g2 has a heavy right tail, so it may depend on other columns through its scale. Possible patterns: dependence between g columns (correlation or shared scale), cat or int linked to the continuous columns (group-wise shifts), and row-order structure such as drift or blocks. I'll check these with column-link nulls (permute_column, permute_columns) and a row-order null (permute_rows), using sort_by or cluster transforms. I'll keep the number of tests small to hold the multiple-testing bar.",
+    "survey": "The survey found nothing significant. The best hits were g2 sorted against cat (p about 0.06) and a cluster on g1/int/cat predicting g2/g3/logn (p about 0.09). Both are weak and would not survive correction. The data may be mostly noise. If I search further, I'll run a few targeted tests: whether g2's scale or tail depends on cat (a vs the other levels), and whether g2 and logn are linked. I'll keep the number of tests small and expect that there may be no real pattern.",
+    "focused": "No evidence of structure. The one targeted test, g2 by cat, was null, and the survey results were also non-significant. I stopped here to avoid raising the multiple-testing bar. The data looks like independent columns.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The survey and the one focused test found no reliable links between columns and no row-order structure. The data is consistent with independent columns. This does not rule out weak effects: the best survey hints, in g2 and its link to cat, were small and not significant. Only a few follow-up tests were run."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The survey and the one focused test found no reliable links between columns and no row-order structure. The data is consistent with independent columns. This does not rule out weak effects: the best survey hints, in g2 and its link to cat, were small and not significant. Only a few follow-up tests were run."
+}

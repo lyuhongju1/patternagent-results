@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395572.338
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they have a housing loan. The link is small and was the only pairwise signal to stand out from chance."
+    }
+  ],
+  "nomination_reason": "Only result with a small p-value (0.00019); it may still not survive the correction.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they have a housing loan. The link is small and was the only pairwise signal to stand out from chance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing dataset. I expect these structures: poutcome, pdays and previous are tightly linked (pdays = -1 when previous = 0 and poutcome is unknown). Contact and month are linked. Job is linked to education and age, and marital to age. The target y should depend on duration, poutcome and month. Balance may depend on age and job. Housing may depend jointly on month and contact. I'll start with the survey and the pairwise screen. In the focused search I'll test joint dependence of y on duration, poutcome and month, and of housing on month and contact. I'll also check row-order structure with permute_rows. I'll report only the most complete tests that survive the correction.",
+    "survey": "Little is clearly real. The survey has nothing significant. In the screen only default-housing (D77) looks promising, and it may be chance given the 153 tests. The joint-effect profile is dominated by job and month, but those triples are unreliable because both are high-cardinality categoricals, which inflates dcor. This is probably a subsample of the bank marketing data with the known dependencies weak or shuffled. The focused search should be small: (1) re-test default vs housing; (2) joint dependence of housing on age and campaign; (3) y on housing and poutcome; (4) campaign on loan and y; (5) age on duration and y. Everything else should be treated as chance.",
+    "focused": "The focused tests show no significant joint structure. The only candidate worth nominating is the default-housing pairwise result, which is weak.",
+    "nomination": "Only default-housing is nominated. It is weak and may not survive.",
+    "report": "The data shows at most one weak link, between credit default and housing loan. The compression survey, the row-order tests and the few joint-dependence tests I ran found nothing significant. This does not rule out structure the tests did not reach. Many triples, especially those involving job and month, were left unexamined, and the exploratory profile's apparent joint effects are likely inflated by high-cardinality categorical columns."
+  },
+  "summary": "The data shows at most one weak link, between credit default and housing loan. The compression survey, the row-order tests and the few joint-dependence tests I ran found nothing significant. This does not rule out structure the tests did not reach. Many triples, especially those involving job and month, were left unexamined, and the exploratory profile's apparent joint effects are likely inflated by high-cardinality categorical columns."
+}

@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797378791.576
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.3201573028230121,
+      "heldout_effect": 0.007035155022230552,
+      "threshold": 0.01,
+      "n_null": 18,
+      "rationale": "sharpen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, reproducible lead: fare depends on embarked.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival to depend strongly on sex and pclass, with an interaction between them, and on age (children survive more). Expect fare to track pclass, deck to be present mainly for first class, and sibsp and parch to be correlated. Plan: joint dependence tests of survived on sex, pclass and age, plus checks on the pclass, fare and deck links.",
+    "survey": "Only fare-embarked is a credible pairwise lead. Standard Titanic links (sex/pclass to survival, pclass to fare) are absent, so any remaining structure is probably joint or interaction-based. Focused tests: survived on (sex, pclass, age), survived on (sex, pclass, fare), fare on (pclass, embarked, sex), age on (sex, sibsp, parch), and survived on (sibsp, parch, age). I'll also sharpen fare-embarked. Deck-based joint results are likely noise from heavy missingness.",
+    "focused": "Only fare-embarked dependence (dcor) holds up. The joint survival tests are null. Nominate F4.",
+    "nomination": "Fare differs by port of embarkation; nothing else is credible.",
+    "report": "Nothing was confirmed. The one lead was that fare differs by port of embarkation. It was strong on the exploration part. On the held-out part it came close to the threshold but did not pass, so it counts as suggestive and not established. Joint tests of survival against sex, class, age, fare and family size showed nothing. The compression survey and the pairwise screen found nothing else that was reliable. The data gives no confirmed evidence of structure."
+  },
+  "summary": "Nothing was confirmed. The one lead was that fare differs by port of embarkation. It was strong on the exploration part. On the held-out part it came close to the threshold but did not pass, so it counts as suggestive and not established. Joint tests of survival against sex, class, age, fare and family size showed nothing. The compression survey and the pairwise screen found nothing else that was reliable. The data gives no confirmed evidence of structure."
+}

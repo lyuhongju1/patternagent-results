@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797422977.216
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.2156769315768648e-11,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3041684284515622,
+      "heldout_effect": -0.016735145231820542,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "recheck strongest lead",
+      "description": null
+    },
+    {
+      "id": "D816",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; extreme_poverty)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "extreme_poverty"
+      },
+      "explore_p": 4.204070462012297e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.715907743942826,
+      "heldout_effect": 0.016456983098916966,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads; fewer nominations lower the bar.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "OWID COVID data: expect strong trivial structure (country-constant covariates, derived per-million/smoothed columns, cumulative totals vs date). Look for non-trivial joint dependence, e.g. deaths per million on median_age/date/cases, and stringency vs date. Nominate few, most complete tests.",
+    "survey": "Likely real: tests_per_case vs population_density (strongest), total_cases~total_deaths (trivial), new_deaths_per_million~extreme_poverty, total_cases_per_million~cardiovasc_death_rate. Sparse-column dcor and the joint profile are mostly small-overlap artifacts; sort_by compression hits are weak. Focused search: joint dcor for tests_per_case on density+gdp/HDI, deaths per million on poverty+median_age, cases per million on cardiovasc+date/age, stringency on date+continent, deaths_per_million on cases_per_million+median_age; recheck S52.",
+    "focused": "Best candidates: dcor(population_density; tests_per_case) (F1, replicated strongly), dcor(new_deaths_per_million; extreme_poverty) from the screen (D816). Joint tests added nothing beyond the pairs; others look chance.",
+    "nomination": "tests_per_case depends on population_density; new_deaths_per_million on extreme_poverty.",
+    "report": "Nothing was confirmed. Two leads, testing intensity (tests per case) against population density and new deaths per million against extreme poverty, were suggestive on the held-out data but did not pass the corrected threshold. The p-values were just above it. I cannot call either one real. The remaining survey, screen and joint-dependence results look like chance or small-sample artifacts of sparse columns and country-constant covariates. The data show no firmly established structure beyond the obvious derived relationships."
+  },
+  "summary": "Nothing was confirmed. Two leads, testing intensity (tests per case) against population density and new deaths per million against extreme poverty, were suggestive on the held-out data but did not pass the corrected threshold. The p-values were just above it. I cannot call either one real. The remaining survey, screen and joint-dependence results look like chance or small-sample artifacts of sparse columns and country-constant covariates. The data show no firmly established structure beyond the obvious derived relationships."
+}

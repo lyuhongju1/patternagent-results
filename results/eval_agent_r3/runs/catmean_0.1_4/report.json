@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aff15133c31dd299",
+    "explore_hash": "9bd61a61262dac40",
+    "heldout_hash": "22c523c02d918fc4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957972.627
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with six columns: three continuous (g1, g2, g3), one small integer (int), one categorical (cat, 4 levels) and one skewed positive column (logn, probably log-normal). I have no evidence yet of structure. I expect the main candidates to be dependence between columns, such as g2 scaling with g1 or g3, or cat or int shifting the continuous columns' means or spreads. A skewed logn may depend on cat. Row order may carry drift or autocorrelation, though that is less likely. In the survey I will look at column-to-column links using permute_all, and at row-order structure using permute_rows. In the focused search I will sort or cluster by cat or int and test the continuous columns against column-wise shuffles. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "Nothing in the survey clears the bar. The best result is logn vs g3 (p about 0.006), and it would need to beat roughly 0.01 divided by the total number of tests, so it does not. The rest look like noise. The data may be close to independent columns. The weak hints are a link between logn and g3, and a joint link among g1, cat and logn. Focused search should be small. I would test logn vs g3 once with a different sort setup, for example sort_by logn with a coarse bin, keeping g3, under permute_column on g3. I would also test cat vs logn and g3 with a cluster. If neither holds, I will report no confirmed structure.",
+    "focused": "The only candidate is a weak link between logn and g3. Sorting by logn makes g3 compress slightly better than shuffles. This was p about 0.0015 when g3 was shuffled. That is above the corrected threshold, so I expect no confirmed finding. I stopped after one test to keep the bar low.",
+    "report": "No pattern was confirmed. The survey and the one focused test found nothing that passed the corrected significance threshold, so nothing went to held-out confirmation. A weak hint of a link between logn and g3 appeared but did not clear the bar, and it may be chance. The data look like largely independent columns with no detectable row-order structure. This does not rule out small effects that this number of rows and these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the one focused test found nothing that passed the corrected significance threshold, so nothing went to held-out confirmation. A weak hint of a link between logn and g3 appeared but did not clear the bar, and it may be chance. The data look like largely independent columns with no detectable row-order structure. This does not rule out small effects that this number of rows and these tests could not detect."
+}

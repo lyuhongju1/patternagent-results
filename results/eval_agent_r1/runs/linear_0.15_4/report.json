@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2a793adccd3af10b",
+    "explore_hash": "f82f430881182271",
+    "heldout_hash": "18f7d0a080e833cc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942856.361
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S8",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00015508171413151957,
+      "explore_bits_saved": 23.27747985654605,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.402517783027974,
+      "heldout_bits_saved": 8.082926467437574,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1', 'g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0003489848639887794,
+      "explore_bits_saved": 24.482170154469713,
+      "heldout_p": 0.3384615384615385,
+      "heldout_z": 1.1790630410532206,
+      "heldout_bits_saved": 6.922670558551545,
+      "heldout_threshold": 0.005,
+      "rationale": "g3 ordering with g1 and g2 jointly."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three Gaussian-like numerics (g1, g2, g3), a 4-level categorical (cat), a 5-level integer (int, mean ~2, maybe binomial), and a skewed lognormal-like column (logn). Expect possible dependence between numeric columns (g1/g2/g3 correlation, g2 has heavy tails/scale that may depend on g1 or cat), cat- or int-dependent shifts in the numerics, and possibly heteroscedasticity. Row order is likely i.i.d., so I don't expect structure along rows. I'll look for column links (permute_all null) and cat/int-conditioned structure via sort_by or cluster, while keeping the number of tests small.",
+    "survey": "The strongest signal is a g3\u2013g1 link (sorting by g3 makes g1 more compressible, S8), with g1 sorted alone also nominally significant (S3), suggesting a dependence between g1 and g3, possibly nonlinear or a smooth relationship. Other links (cat, int, logn, g2) look null. Focused search: test g1\u2013g3 more directly, e.g. select g1,g3 with sort_by g3 vs permute_column g3, sort by g1 keeping g3, and a possible variance/nonlinear relation. Also maybe a g2 link with g1/g3 jointly. Keep the number of tests small to preserve the multiple-testing bar.",
+    "focused": "g3 is linked to g1 (sorting by g3 makes g1 compress better); the reverse direction is not significant. Reported as a g3\u2013g1 dependence.",
+    "report": "No pattern was confirmed. The exploration part showed an apparent link between g3 and g1, but it did not hold on the held-out part, so it is most likely chance. The data shows no reliable structure in row order, in the categorical or integer columns, or between the numeric columns. The search was small, so weak effects could still be present and undetected."
+  },
+  "summary": "No pattern was confirmed. The exploration part showed an apparent link between g3 and g1, but it did not hold on the held-out part, so it is most likely chance. The data shows no reliable structure in row order, in the categorical or integer columns, or between the numeric columns. The search was small, so weak effects could still be present and undetected."
+}

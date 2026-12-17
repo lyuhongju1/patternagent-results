@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5fc7f3152fdc0b64",
+    "explore_hash": "13be27db6702e017",
+    "heldout_hash": "57aab3dcac55c0c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797392225.73
+  },
+  "n_survey": 114,
+  "n_screen": 5995,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "S53",
+      "origin": "survey",
+      "test": "sort_by(by=['rightFootGoals']) | permute_column(col=rightFootGoals)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "rightFootGoals"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "rightFootGoals"
+          }
+        }
+      },
+      "explore_p": 0.0044758776982927895,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.9245359195410752,
+      "heldout_effect": -79.54270027898019,
+      "threshold": 0.01,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead (rightFootGoals sort), most likely chance; nominating alone keeps threshold at full 0.01.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect mostly definitional identities (passes, goals splits, shots, duels), block missingness tied to season/data availability, goalkeeper vs outfield blocks, and minutes/appearances driving counts. Plan: survey, cluster tests with permute_columns nulls, joint dependence tests (e.g. rating on several stats); nominate few non-trivial results.",
+    "survey": "Survey and screen mostly chance/sparsity artefacts (high-missing columns inflate dcor and joint gains). Focused search: (1) rating jointly on minutesPlayed, goals, accuratePasses (well-populated columns); (2) season/team dependence of missingness and of volume stats; (3) goalkeeper block coherence (saves, goalsConceded, cleanSheet vs minutes); (4) re-check rightFootGoals lead. Nominate few, most complete tests.",
+    "focused": "Even definitional pairs (accuratePasses vs totalPasses, goals vs goal types) show no dependence, so the columns look independently shuffled. No credible structure found; the rightFootGoals lead is weak and likely chance. I would nominate at most that one lead, or nothing.",
+    "nomination": "Data look like independently shuffled columns; only the rightFootGoals lead is nominated and may well fail.",
+    "report": "Nothing was confirmed. The one nominated lead, a link between right-foot goals and the other columns, did not pass on held-out data; its held-out p-value was just above the threshold, so it is not evidence of structure. The survey, the pairwise screen and the focused tests found no reliable structure. Even columns that should be tied by definition, such as accurate passes and total passes, showed no dependence in the exploration part. That suggests the columns behave as if independently shuffled. The screen's small p-values and the large joint gains came mostly from sparse, heavily missing columns, which inflate distance correlation. This analysis does not show that no structure exists. It only shows that none was detected with these tests at this sample size."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a link between right-foot goals and the other columns, did not pass on held-out data; its held-out p-value was just above the threshold, so it is not evidence of structure. The survey, the pairwise screen and the focused tests found no reliable structure. Even columns that should be tied by definition, such as accurate passes and total passes, showed no dependence in the exploration part. That suggests the columns behave as if independently shuffled. The screen's small p-values and the large joint gains came mostly from sparse, heavily missing columns, which inflate distance correlation. This analysis does not show that no structure exists. It only shows that none was detected with these tests at this sample size."
+}

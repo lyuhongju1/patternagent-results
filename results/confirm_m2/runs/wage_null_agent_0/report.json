@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797241829.165
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "linear(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.7119012556309959,
+      "heldout_effect": 0.015415873406756545,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Linear relation between row position and age, checking monotone ordering.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two robust findings are row-order encoding age (D2, dcor of row position vs age, the strongest single result) and the marital-status/race association (D25). I add F18 (linear dependence of row position on age) as an independent statistic confirming the row-ordering structure. All three reproduced cleanly in exploration with substantial z-scores.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "Wage is the central response, predicted by age (nonlinearly), year, education (strongly), jobclass, health, and health_ins, with possible interactions among predictors; maritl and race are likely weak or redundant.",
+    "survey": "The dominant structure is row ordering: rows are sorted by age (likely year then age), making row position a proxy for age. Secondary candidate structures are a year trend in wage, an age gradient in race, a marital-status/race association, and mild socioeconomic links (education\u2192health, jobclass\u2192health). Wage\u2192predictor links are weak pairwise but may be nonlinear or interaction-driven, so the focused search should use rank/linear dependence and joint multi-column tests.",
+    "focused": "Two real structures exist: (1) row order encodes age (rows are sorted by age), and (2) marital status and race are associated. All wage\u2192predictor links are weak or absent in the exploration data.",
+    "nomination": "The two structures to confirm on held-out data are (1) row order encoding age, tested via distance correlation of row position with age and linear dependence of row position on age, and (2) the association between marital status and race.",
+    "report": "No structure was confirmed. The exploration-phase leads (row ordering by age and a marital-status/race association) failed to replicate on held-out data, and wage showed no reliable dependence on any predictor. The data carries no evidence of real internal structure beyond what chance would produce."
+  },
+  "summary": "No structure was confirmed. The exploration-phase leads (row ordering by age and a marital-status/race association) failed to replicate on held-out data, and wage showed no reliable dependence on any predictor. The data carries no evidence of real internal structure beyond what chance would produce."
+}

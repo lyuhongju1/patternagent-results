@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bca3bb4ffbf11acb",
+    "explore_hash": "5c80436d3a071af9",
+    "heldout_hash": "fb2b321816e49aba",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946277.863
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.3460704139680974e-32,
+      "explore_bits_saved": 296.2632429125115,
+      "heldout_p": 5.3637329872063295e-08,
+      "heldout_z": 5.438810956362096,
+      "heldout_bits_saved": 160.5168424646854,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than with rows shuffled, so the order of rows carries structure. The single-column tests show this comes from the g3 column."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.27987708114637e-186,
+      "explore_bits_saved": 211.46180169497984,
+      "heldout_p": 1.9656375175281698e-23,
+      "heldout_z": 9.97476624412361,
+      "heldout_bits_saved": 55.73173621461001,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own has structure along the row order. Neighbouring values are related, as in a slow drift or autocorrelation, rather than being independent draws. This held on the held-out part of the data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns of mixed types: three continuous (g1, g2, g3, roughly Gaussian, though g2 has a much larger scale), an integer column with 5 levels, a five-level-ish categorical column, and a heavy-tailed log-normal column. I expect the columns to be mostly independent. The row order is probably random, so permute_rows tests should show nothing. If there are real patterns, I expect them in the links between columns. Candidates are a g1\u2013g3 correlation, g2 depending on g1 or g3 through its scale (variance), the cat or int column shifting the means of the continuous columns, and logn relating to cat or int. I will use the survey results to pick a few targeted tests: sort_by or cluster on the suspect columns, tested against permute_column or permute_columns nulls. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only strong result is S1: identity against permute_rows saves a lot. That means the row order carries structure, such as autocorrelation, drift or blocks, in at least one column. The cross-column tests show nothing significant, so the columns look mostly independent of each other. S6, logn sorted against a logn permutation, is marginal. It may just be the heavy tail or a sign of order structure in logn. For the focused search I will find which column carries the row-order structure, using the identity transform with permute_rows, or select on a single column. The candidates are g1, g2, g3, logn, int and cat. I will also check whether it is a smooth trend or a periodic pattern. I will run only a few tests to keep the correction small.",
+    "focused": "The row-order structure is in g3, which is strongly autocorrelated or smoothly drifting along the row order. The other columns show no order structure. logn is marginal and not significant. The columns look independent of each other.",
+    "report": "The data has one confirmed pattern: g3 depends on row order, and the whole-table order signal comes from it. The other columns (g1, g2, int, cat, logn) showed no reliable order structure. No reliable links between columns were found. The tests did not characterise the exact form of the g3 dependence, such as a trend, a cycle or autocorrelation. Weak effects could be missed."
+  },
+  "summary": "The data has one confirmed pattern: g3 depends on row order, and the whole-table order signal comes from it. The other columns (g1, g2, int, cat, logn) showed no reliable order structure. No reliable links between columns were found. The tests did not characterise the exact form of the g3 dependence, such as a trend, a cycle or autocorrelation. Weak effects could be missed."
+}

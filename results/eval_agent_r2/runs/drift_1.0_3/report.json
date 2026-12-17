@@ -1,0 +1,85 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c065913e8705735d",
+    "explore_hash": "56e46c7b1a144b01",
+    "heldout_hash": "f0d82f4b36284c46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953275.17
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00014507780175287068,
+      "explore_bits_saved": 101.36921361843633,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.6246885321364952,
+      "heldout_bits_saved": 48.352556698433546,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.1187887402935737e-20,
+      "explore_bits_saved": 45.90286369970818,
+      "heldout_p": 0.034148177779232645,
+      "heldout_z": 2.1183176152242513,
+      "heldout_bits_saved": 9.897731892765933,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3, g2 look like continuous numeric columns (g2 has wide range, possibly heavy-tailed or a mixture; logn is positive and skewed, likely lognormal). Possible links: g1/g3/g2 correlated with each other, and the categorical 'cat' (imbalanced, 4 levels) or the integer 'int' (5 levels) may shift the means or variances of the numeric columns. Row order may be random, so I expect little row-order structure. I will look for column-to-column dependence (permute_all vs. structure), cat-conditional differences via sort_by or cluster, and check row-order structure with permute_rows. I will be cautious with the number of tests to keep the multiple-testing bar low.",
+    "survey": "The only strong signal is row-order structure: identity vs permute_rows saved bits with a small p. Column-to-column links look absent or weak. So the rows are probably ordered, for example with drift, autocorrelation, or regimes in one or more columns. Next I will check which column carries it. I will run identity or select of a single column against permute_rows, starting with g2, logn, g1 and g3, and also int and cat. The search is for a slow trend or serial dependence. I will keep the number of tests small to keep the correction low.",
+    "focused": "g3 has strong row-order structure (serial dependence or drift). g1 has weaker row-order structure, which is borderline after correction. g2, logn, cat and int show none. Cross-column links were not found.",
+    "report": "No pattern was confirmed. The exploration part pointed to row-order structure, mostly in one of the numeric columns, g3. On the held-out part that signal was weaker and did not meet the bar. It is a lead, not a finding. No links between columns showed up, and the other columns showed no row-order structure. The data is consistent with mostly unstructured columns, though a weak order effect in g3 may exist and would need more data to settle."
+  },
+  "summary": "No pattern was confirmed. The exploration part pointed to row-order structure, mostly in one of the numeric columns, g3. On the held-out part that signal was weaker and did not meet the bar. It is a lead, not a finding. No links between columns showed up, and the other columns showed no row-order structure. The data is consistent with mostly unstructured columns, though a weak order effect in g3 may exist and would need more data to settle."
+}

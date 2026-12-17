@@ -1,0 +1,214 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eab1ad5a3fbd6e21",
+    "explore_hash": "86da58aa8e8b4334",
+    "heldout_hash": "7022d9eab8196313",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944195.23
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.2430468882524822e-121,
+      "explore_bits_saved": 156.8034996869428,
+      "heldout_p": 3.4434924425323226e-05,
+      "heldout_z": 4.141960775255469,
+      "heldout_bits_saved": 61.007374357119716,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "When rows are ordered by g1, the g3 column becomes more compressible than it is after g1 is shuffled. g1 and g3 are therefore linked. This held on the held-out data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g3']) > sort_by(by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g3"
+              ]
+            }
+          },
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.661680433532966e-109,
+      "explore_bits_saved": 157.1759346126937,
+      "heldout_p": 0.000608621825029587,
+      "heldout_z": 3.427742780784743,
+      "heldout_bits_saved": 57.200913383793704,
+      "heldout_threshold": 0.002,
+      "rationale": "Check the g1-g3 link directly with g3 permuted.",
+      "description": "Looking at g1 and g3 alone and ordering by g1, g3 follows g1 more closely than a shuffled g3 does. This confirms the g1-g3 link and held on the held-out data."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g3']) > sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g3"
+              ]
+            }
+          },
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 234.02432919833154,
+      "heldout_p": 2.84992947056283e-29,
+      "heldout_z": 11.231684432620197,
+      "heldout_bits_saved": 68.20183583205471,
+      "heldout_threshold": 0.002,
+      "rationale": "Check the reverse direction of the g1-g3 link.",
+      "description": "Ordering by g3 makes g1 compress better than a shuffled g1 does. The g1-g3 link therefore shows in both directions, and it held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 7.853509711693526e-09,
+      "explore_bits_saved": 141.6689412891683,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.71019344765812,
+      "heldout_bits_saved": 83.86350659184791,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 5.257215633283533e-27,
+      "explore_bits_saved": 213.27763102856625,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.070661268806417,
+      "heldout_bits_saved": 33.121118405644665,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 1400 rows with columns int (0-4), g1, g2, g3 (Gaussian-like, g2 heavy-tailed), logn (skewed, positive), cat (4 levels, p/q/r/s). I can't say yet whether rows are ordered. I would look for (1) links between columns, such as cat or int shifting the means or spread of g1, g2, g3 and logn, or correlations among the g columns, tested with permute_column or permute_columns; (2) row-order structure such as drift or runs, tested with permute_rows; (3) clustered subgroups, tested after sorting by cat or int. I'll run the fixed survey first, then add a few targeted follow-ups. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The strongest signal is a link between g1 and g3. Sorting by g1 and keeping g3 saves many bits, and sorting by g3 with g3 permuted also saves bits. Sorting by g1 with other columns kept (cat, g2, logn) shows almost nothing, so the link looks specific to the g1-g3 pair. It may be nonlinear, such as a curve or a variance dependence, because sorting exposes it while a plain correlation might not. A weaker hint is that the cluster on g1, logn, g3 with k=2 helps predict int, g2 and cat, which probably comes from the same g1-g3 structure. There is no evidence of row-order structure, and int, cat, g2 and logn look unrelated to the rest. Focused tests: (1) select g1 and g3, sort by g1, compare against permute_column on g3 to check the direction and the shape; (2) the same with sort by g3 and g1 kept; (3) sort by g1 with a finer bin count, to see whether the dependence is monotonic or local; (4) maybe a check of whether g1 and g3 together relate to logn. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are strongly linked, and the link shows up in both directions. The other columns show no robust link in the survey. I'm stopping here to keep the multiple-testing bar low.",
+    "report": "The data shows one confirmed structure: g1 and g3 are linked, and the link appears whichever column is used to order the rows. The data does not show confirmed links from int, cat, g2 or logn to the other columns, or any structure in the row order. Single-column sort results were not confirmed on the held-out data. I did not test the shape of the g1-g3 link, so I can't say whether it is a straight line or a curve."
+  },
+  "summary": "The data shows one confirmed structure: g1 and g3 are linked, and the link appears whichever column is used to order the rows. The data does not show confirmed links from int, cat, g2 or logn to the other columns, or any structure in the row order. Single-column sort results were not confirmed on the held-out data. I did not test the shape of the g1-g3 link, so I can't say whether it is a straight line or a curve."
+}

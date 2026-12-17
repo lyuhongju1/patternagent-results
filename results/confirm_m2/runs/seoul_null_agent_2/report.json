@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239925.204
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.19571868845841559,
+      "heldout_effect": 0.001661489384179024,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "linear(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0006521627236457857,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.1948533419556422,
+      "heldout_effect": 0.019433628240230944,
+      "threshold": 0.0033333333333333335,
+      "n_null": 12,
+      "rationale": "Test for a linear trend in count along row order.",
+      "description": null
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "rank(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.6490410885861867,
+      "heldout_effect": 0.017945723274348083,
+      "threshold": 0.0033333333333333335,
+      "n_null": 15,
+      "rationale": "Test for a monotone trend in count along row order.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "All three test the same underlying structure \u2014 Rented_Bike_Count varying along row order (time) \u2014 but with complementary statistics: D1 (distance correlation, catches any shape), F11 (linear, catches monotone trend), F12 (rank). Nominating this tight, focused set keeps the bar low while fully confirming the one real signal found.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "This is bicycle-rental demand data (Seoul Bike Sharing style). I expect Rented_Bike_Count to be driven most strongly by Hour (strong time-of-day pattern: commuting peaks and low overnight demand), Temperature_C (more riders when warm, likely nonlinear), and Season (which captures temperature/sunlight jointly). Secondary drivers likely include Solar_Radiation_MJm2, Humidity_pct, Rainfall_mm, Snowfall_cm (bad weather suppresses demand), and the categorical flags Holiday and Functioning_Day. Many weather variables (Temperature, Dew_point, Solar_Radiation) will be correlated with each other, so some appear important only through confounds. I would verify with: (1) the fixed survey and pairwise screen for marginal links, (2) focused dependence tests of Rented_Bike_Count on Hour jointly with Temperature (an interaction: temperature matters more at certain hours) and on Season, and (3) compression tests sorting by Hour and by Season to confirm row-order structure.",
+    "survey": "The strongest and clearest signal is D1 (distance correlation of row position with Rented_Bike_Count, p\u22481e-5), indicating real structure along the row/time axis \u2014 the data is likely a chronological hourly series and demand varies smoothly over time. Strikingly, the expected strong single-variable predictors (Hour, Temperature, Season) fail to show up as marginal effects in the pairwise screen (all p>0.4), and the only survey lead is a weak Humidity sort (S5, p=0.035). This suggests the demand relationship is mostly conditional or interactive rather than marginal \u2014 for example, temperature or solar radiation matter mainly at certain hours, or hour matters only in combination with weather. The focused search should test: (1) joint/interaction dependence of Rented_Bike_Count on Hour together with Temperature_C, and on Hour together with Solar_Radiation_MJm2, (2) nonlinear (rank) dependence of Rented_Bike_Count on Hour, Temperature_C, and Solar_Radiation_MJm2 individually and jointly, (3) the time-series structure along row order (autocorrelation/seasonal pattern), and (4) whether Season carries information beyond Temperature.",
+    "focused": "The only real structure is a temporal trend: Rented_Bike_Count depends on row position (the row order is the underlying time series). The linear test F11 (p\u22480.00065) and rank test F12 (p\u22480.031), plus the pairwise dcor D1 (p\u22481e-5), all show the count varying with row position, while every weather/calendar variable \u2014 individual or joint, marginal or rank/linear \u2014 shows no dependence on the count. The count column itself (F24) and sorting by count (F30) are not compressible beyond shuffles, confirming the signal is specifically the relationship between count and row order rather than anything in the other columns.",
+    "nomination": "Bicycle rental count varies systematically with row order (the underlying time axis), and this is the only structure present; no weather or calendar variable predicts the count individually or jointly.",
+    "report": "No finding survived confirmation on held-out data. The exploration part showed a hint of Rented_Bike_Count varying with row order, but this did not replicate on the held-out part, so there is no evidence of any reliable structure: neither the time/row order nor any weather or calendar variable (Hour, Temperature, Season, etc.) predicts bike-rental count. The data appears essentially featureless with respect to the relationships tested."
+  },
+  "summary": "No finding survived confirmation on held-out data. The exploration part showed a hint of Rented_Bike_Count varying with row order, but this did not replicate on the held-out part, so there is no evidence of any reliable structure: neither the time/row order nor any weather or calendar variable (Hour, Temperature, Season, etc.) predicts bike-rental count. The data appears essentially featureless with respect to the relationships tested."
+}

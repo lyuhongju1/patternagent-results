@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1b5bc8eee2599f21",
+    "explore_hash": "c24d751f01836168",
+    "heldout_hash": "c3a3a693e6af987c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955729.718
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with roughly 10% missing values each. g1 and g3 look Gaussian, logn is heavy-tailed (log-normal), g2 has a wider spread and may depend on g1/g3 or on cat/int. I'd look for: (1) links between g2 and g1/g3 (e.g. g2 as a function or sum of them), (2) cat or int shifting the means or variances of the numeric columns, (3) row-order structure (drift or blocks) via permute_rows, (4) missingness that depends on other columns. Use few, targeted tests because each one raises the bar for the rest.",
+    "survey": "The survey shows little. The best result is g2 sorted against g3, at p=0.005. That is above the corrected threshold for 26 tests (about 0.0004), so it is a weak hint of a g2-g3 link, possibly nonlinear or variance-based, since g2 is wide. Clustering on g2, logn and g3 also hints at something, and logn against g1 is weak. Row order shows no structure. In the focused search I would run a few targeted tests: g2 vs g3 with finer or coarser binning, g2 sorted by g3 with permute_columns, and g2 and g3 together against g1 or logn. I would avoid broad fishing, since each test raises the bar.",
+    "focused": "No confirmed structure. The g2-g3 hint from the survey did not replicate in a stronger form, and the follow-ups were not significant. The data looks mostly independent.",
+    "report": "Nothing was confirmed. A weak hint of a link between g2 and g3 appeared in the survey, but it did not pass the corrected threshold and did not strengthen in follow-up tests. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. A weak hint of a link between g2 and g3 appeared in the survey, but it did not pass the corrected threshold and did not strengthen in follow-up tests. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

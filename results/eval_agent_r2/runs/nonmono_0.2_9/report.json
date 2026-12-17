@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bad7b798a91fa8b7",
+    "explore_hash": "c9c39030627521c9",
+    "heldout_hash": "17e0573bca8f0916",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951916.027
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows, 6 columns: a small integer (0-4), a heavy-tailed positive column (logn, likely lognormal), three continuous columns (g1, g2, g3; g1 and g3 look roughly standard normal, g2 has a heavy right tail and may be a mix or scale-dependent on other columns), and a 4-level categorical. I expect possible dependence between columns, such as g2 related to g1/g3 or to cat/int (group-dependent mean or variance), and possibly g2 being a nonlinear function of another column. Row order may be exchangeable, so I expect little structure along the row order. I will look for column-column links using permute_all and permute_column nulls, and for group-structure by sorting on cat or int and by clustering. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Weak evidence overall; nothing survives correction yet. The best lead is int linked to g1 (sorting by int then compressing g1 beat the shuffled-int null), with a weaker hint of g3 linked to g1 and int linked to g3. A possible mean or variance shift of g1 across int levels, perhaps non-monotone. Cluster results hint at joint structure between (logn, g2, g1) and (int, g3, cat). Focused search should run a few targeted tests: sort by int with g1 kept, with larger bin counts; sort by g3 keeping g1; and a cluster on g1/g3/int. Keep the test count small, because each one raises the bar. Row order appears exchangeable (permute_rows gave nothing).",
+    "focused": "No pattern passes the corrected threshold. The int-to-g1 link seen in the survey is weak, and the follow-up with g1 and g3 together did not strengthen it. The g3-to-g1 link is also unconfirmed. The data looks mostly like independent columns with exchangeable rows.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The strongest hints were a weak link between the integer column and g1, and a weaker one between g3 and g1. Neither held up under follow-up, and both are consistent with chance given the number of tests run. The data looks like largely independent columns with exchangeable row order. This does not prove there is no structure. Weak effects could be present that this sample size and this number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The strongest hints were a weak link between the integer column and g1, and a weaker one between g3 and g1. Neither held up under follow-up, and both are consistent with chance given the number of tests run. The data looks like largely independent columns with exchangeable row order. This does not prove there is no structure. Weak effects could be present that this sample size and this number of tests could not detect."
+}

@@ -1,0 +1,217 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0ba7a9f2992c5d83",
+    "explore_hash": "bf6f5dc1d46c950a",
+    "heldout_hash": "8433f1d0b924266a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797240203.852
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 23,
+  "nominated": [
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(population, total_bedrooms, total_rooms ; households)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "households"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 68.98690097596904,
+      "heldout_effect": 0.8741089735150165,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint dependence of households on the other three block-size counts.",
+      "description": "The four block-size variables are one tightly coupled group. Given total_rooms, total_bedrooms, and population together, the number of households in a block is nearly determined: these are the same underlying community sized in different ways (dwellings, bedrooms, people, households), so households carries almost no information beyond the other three."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 36.47321377361613,
+      "heldout_effect": 0.5207990643839701,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Quantify dependence of house value on income alone as a baseline.",
+      "description": "Median income strongly and near-monotonically predicts median house value: richer neighborhoods have more expensive homes, and this link is one of the strongest signals in the data."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(latitude, longitude ; ocean_proximity)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "latitude",
+          "longitude"
+        ],
+        "y": "ocean_proximity"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 22.945417300565445,
+      "heldout_effect": 0.38514960983365837,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether ocean proximity is a joint function of geographic location.",
+      "description": "Ocean proximity is a joint function of geographic position. Longitude and latitude together determine which proximity category a block belongs to (coastal, inland, near bay, island), reflecting the coastal geography of California."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(median_income, ocean_proximity ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income",
+          "ocean_proximity"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 34.92243153255478,
+      "heldout_effect": 0.4281679865711791,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether proximity category adds to income in predicting house value.",
+      "description": "Income and ocean proximity together describe median house value more thoroughly than income alone. A block's price level is set primarily by local income, with its coastal-vs-inland location adding further information about value."
+    }
+  ],
+  "nomination_reason": "Four distinct real structures, each represented by its most complete single test: (F10) the block-size counts jointly determine households; (F3) median_income determines median_house_value; (F2) geographic position determines ocean_proximity; (F5) income plus ocean proximity give the fullest description of house value. Each had essentially zero exploration p-value and should hold up out of sample.",
+  "confirmed": [
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(population, total_bedrooms, total_rooms ; households)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population",
+          "total_bedrooms",
+          "total_rooms"
+        ],
+        "y": "households"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 68.98690097596904,
+      "heldout_effect": 0.8741089735150165,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint dependence of households on the other three block-size counts.",
+      "description": "The four block-size variables are one tightly coupled group. Given total_rooms, total_bedrooms, and population together, the number of households in a block is nearly determined: these are the same underlying community sized in different ways (dwellings, bedrooms, people, households), so households carries almost no information beyond the other three."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 36.47321377361613,
+      "heldout_effect": 0.5207990643839701,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Quantify dependence of house value on income alone as a baseline.",
+      "description": "Median income strongly and near-monotonically predicts median house value: richer neighborhoods have more expensive homes, and this link is one of the strongest signals in the data."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(latitude, longitude ; ocean_proximity)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "latitude",
+          "longitude"
+        ],
+        "y": "ocean_proximity"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 22.945417300565445,
+      "heldout_effect": 0.38514960983365837,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether ocean proximity is a joint function of geographic location.",
+      "description": "Ocean proximity is a joint function of geographic position. Longitude and latitude together determine which proximity category a block belongs to (coastal, inland, near bay, island), reflecting the coastal geography of California."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(median_income, ocean_proximity ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income",
+          "ocean_proximity"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 34.92243153255478,
+      "heldout_effect": 0.4281679865711791,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Test whether proximity category adds to income in predicting house value.",
+      "description": "Income and ocean proximity together describe median house value more thoroughly than income alone. A block's price level is set primarily by local income, with its coastal-vs-inland location adding further information about value."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This is the California housing dataset. I expect strong geographic structure: longitude and latitude jointly determine ocean_proximity and, more weakly, housing values, with clear clustering of high-value homes near the coast. I expect median_income to be a strong predictor of median_house_value (a classic near-linear relationship). I also expect the four household-size counts (total_rooms, total_bedrooms, population, households) to be highly correlated with one another, since they measure the same underlying block size. median_house_value is likely right-censored near the top. I would look for this with: (1) a clustering/compression test on longitude+latitude against an independent-column shuffle, revealing geographic cohesion; (2) dependence tests of median_house_value on median_income (and on the household counts); (3) pairwise dependence among the four count columns; and (4) a test of ocean_proximity against location.",
+    "survey": "The four block-size counts (total_rooms, total_bedrooms, population, households) form one tightly interdependent group; median_income is a strong but nonlinear predictor of median_house_value; and longitude/latitude jointly define ocean_proximity and geography. The pairwise screen confirms each of these as marginal/linear links. What neither battery sees is joint or interactive structure, which is where I suspect the real signal lies: (1) median_house_value depends nonlinearly on location (longitude+latitude jointly), beyond the weak marginal latitude/longitude effects the screen found; (2) ocean_proximity is a geographic clustering of longitude+latitude; and (3) the income\u2192value relationship may itself be modulated by location. I will test these with joint dependence tests and a geographic clustering/compression test, then nominate the most complete single test of each structure.",
+    "focused": "The focused search confirms four real structures that the pairwise screen understated or missed. (1) The four block-size counts form one tightly coupled group: households is almost fully determined by total_rooms, total_bedrooms, and population jointly (dcor\u22480.96), far beyond any single pair. (2) median_house_value depends strongly and near-monotonically on median_income (rank dependence and linear correlation both \u22480.66), so the income\u2192value link is essentially the standard California housing relationship. (3) ocean_proximity is a joint function of geographic position: longitude+latitude together determine the proximity category (dcor\u22480.49), and a 5-cluster fit on location compresses ocean_proximity markedly. (4) Predictably, adding ocean_proximity and location to income gives the most complete description of house value (dcor with income+proximity+latitude \u22480.50). I will nominate one representative-and-most-complete test of each structure.",
+    "nomination": "I nominated four tests, one per independent structure: the block-size count interdependence (F10), income determining house value (F3), geography determining ocean proximity (F2), and income-plus-proximity jointly describing house value (F5). At most four tests keeps the confirmation bar low; all four had essentially zero exploration p-values, so I expect all to confirm.",
+    "report": "The data shows four clear, confirmed structures. The four block-size counts are one tightly coupled group, with households nearly determined by rooms, bedrooms, and population jointly. Ocean proximity is a joint function of geographic position, reflecting California's coastal geography. Median income strongly and near-monotonically predicts median house value, and this is the strongest price signal in the data. Finally, income together with ocean proximity describes house value more fully than income alone, meaning location adds real information about price beyond local wealth. What the data does not show is any strong role for housing age in determining value, nor any meaningful linear-only pricing model beyond the monotonic income relationship."
+  },
+  "summary": "The data shows four clear, confirmed structures. The four block-size counts are one tightly coupled group, with households nearly determined by rooms, bedrooms, and population jointly. Ocean proximity is a joint function of geographic position, reflecting California's coastal geography. Median income strongly and near-monotonically predicts median house value, and this is the strongest price signal in the data. Finally, income together with ocean proximity describes house value more fully than income alone, meaning location adds real information about price beyond local wealth. What the data does not show is any strong role for housing age in determining value, nor any meaningful linear-only pricing model beyond the monotonic income relationship."
+}

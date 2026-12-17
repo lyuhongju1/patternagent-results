@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "678d8cc215d92a1e",
+    "explore_hash": "345f360a571fc6a9",
+    "heldout_hash": "7cd7247193b260ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941969.468
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three continuous (g1, g2, g3, likely Gaussian-ish, g2 has a heavier left tail), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, likely log-normal). I expect mostly independent columns, so permute_all should show little. I'd look for: dependence of the continuous columns on cat or int (group mean/scale differences), correlations among g1, g2, g3, and logn; row-order structure (drift or blocks) via permute_rows. I'd prioritize sort_by/cluster tests keyed on cat and int, tested with permute_column or permute_columns nulls, and keep the number of tests small to preserve the significance threshold.",
+    "survey": "The survey shows nothing significant; the smallest p is 0.09, far above the corrected threshold. The data looks close to independent columns with no row-order structure. The weak hints (cat with logn, g1 with cat) are probably noise. In the focused search I would run only a few targeted tests that the survey did not cover, such as logn grouped by cat or int, and g2 or g1 scale by cat. I would also try a g1-g2-g3 correlation test with a permute_all null. Keep the count small, and accept a null result if nothing clears the bar.",
+    "focused": "No evidence of structure. Cross-column dependence under permute_all is null, and the cat-logn hint repeated at the same weak level without reaching significance. The data is most likely independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test came close to the corrected threshold, and no candidates went to confirmation. The data looks like independent columns with no detectable row-order structure or cross-column dependence. A faint hint linking the category column to the skewed positive column did not strengthen when retested, so it is most likely noise. This does not rule out small effects that this sample and this small set of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test came close to the corrected threshold, and no candidates went to confirmation. The data looks like independent columns with no detectable row-order structure or cross-column dependence. A faint hint linking the category column to the skewed positive column did not strengthen when retested, so it is most likely noise. This does not rule out small effects that this sample and this small set of tests could not detect."
+}

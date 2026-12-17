@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b932fc8dd63a583b",
+    "explore_hash": "65eb8918fde72722",
+    "heldout_hash": "381b746fa1e92cac",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127287.863
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c05)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c05"
+      },
+      "explore_p": 9.619115670442927e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.5730957980570345,
+      "heldout_effect": 0.005580257746262904,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "confirm row-age trend",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c03 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.00010137210817316863,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.3303876209862273,
+      "heldout_effect": -0.011397764850610462,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "confirm race-marital link",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: age vs row position, race vs marital status.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like the Wage dataset: c01 is job class, c02 year, c03 race, c04 health insurance, c05 age, c06 health, c07 marital status, c08 education and c09 wage. I expect c09 to depend on education (c08) and on age (c05), and the age effect is probably non-linear, rising and then falling. I also expect marital status to relate to age, and insurance (c04) to relate to wage and education. Job class (c01) likely relates to education and wage. Year should have only a weak link to wage. I will check these with dependence tests of c09 on c08, c05, and jointly on c05 and c08. I will also use compression tests with permute_column to look for the other pairwise links. I will nominate only the few strongest and most complete tests.",
+    "survey": "Two leads stand out. First, c05 (age) varies with row position (D5), so the rows may be ordered or drifting in age. Second, race and marital status are linked (D28). Everything else in the survey is weak and probably chance. The expected wage links (c09 with education and age) did not show up pairwise, so the focused search should test joint dependence of c09 on (c05, c08), (c05, c02) and (c08, c04), and of c05 on row position with c02. I will also test c03 against c07 and c05 together, since marital status depends on age. Finally I will check whether the row-position trend in c05 is a monotone drift or a block structure. I will nominate only the strongest few.",
+    "focused": "Two leads are worth nominating: age varies with row position (F1) and race is linked to marital status (F5). The joint wage tests found nothing. The row-wage link is weak.",
+    "nomination": "Age drifts with row order, and race is linked to marital status.",
+    "report": "Nothing was confirmed. Two leads from exploration were age varying with row order, and race linked to marital status. Both were suggestive on the held-out part but did not pass the corrected threshold, so they cannot be called real. The expected links, such as wage with education and age, did not appear in this data. This data gives no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Two leads from exploration were age varying with row order, and race linked to marital status. Both were suggestive on the held-out part but did not pass the corrected threshold, so they cannot be called real. The expected links, such as wage with education and age, did not appear in this data. This data gives no confirmed structure."
+}

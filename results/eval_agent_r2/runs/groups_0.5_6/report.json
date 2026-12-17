@@ -1,0 +1,103 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9d5619fb1b343671",
+    "explore_hash": "229ed4fc2c3a9eb3",
+    "heldout_hash": "bde0b32ca289bfd3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952583.687
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 9.196126181290859e-05,
+      "explore_bits_saved": 23.872759382540607,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.6858063259265748,
+      "heldout_bits_saved": 9.55717977244558,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(bins=4,by=['g1', 'g3'],keep=['g2']) | permute_columns(cols=['g2'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 4,
+              "by": [
+                "g1",
+                "g3"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g2"
+          ]
+        }
+      },
+      "explore_p": 0.00025374960254630295,
+      "explore_bits_saved": 21.176073711195386,
+      "heldout_p": 0.05753423004833812,
+      "heldout_z": 1.899230090404947,
+      "heldout_bits_saved": 10.15600155057109,
+      "heldout_threshold": 0.005,
+      "rationale": "Check whether g2 depends jointly on g1 and g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with three continuous columns (g1, g2, g3, roughly Gaussian; g2 has wider spread), a 4-level categorical (cat), a skewed positive column (logn, likely lognormal) and a small integer column (int, 0-4). I expect possible linear or nonlinear dependence among g1, g2, g3 (g2 might be a combination of g1 and g3, given its larger variance), and possible links between cat or int and the continuous columns (group-dependent means or variances, logn varying by cat). Row order is probably unstructured, but I will check for drift or autocorrelation with permute_rows. Plan: use permute_all as a baseline for any dependence, then use permute_column or permute_columns to test whether cat/int/logn add structure beyond the Gaussian correlations. Sorting by cat or clustering on the g columns are the main follow-up transforms.",
+    "survey": "g2 appears to depend on g3, g1 and logn. g3 sorted against g2 is the strongest signal. logn against g2 and g1 against g2 are weaker. cat and int look independent of everything, and row order shows no structure. For the focused search I will test g2 against g3 with a few variants: a nonlinear or variance relation (sort by g3 with more bins, keep g2), and g2 given g1 and g3 together (sort_by on g1 and g3, keep g2). I will also check whether logn adds anything to g2 beyond g3, using permute_column on logn after sorting on g3 and logn. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "g2 is linked to g3, and probably to g1 and logn. The tests are consistent with that. Only g3 and g1 together against g2 came close to the threshold; g3 alone in the survey was stronger. cat and int show nothing.",
+    "report": "No finding was confirmed. In the exploration part, g2 looked related to g3, and perhaps to g1 and logn. On the held-out part those links did not reach significance: the direction was the same but weak. That is suggestive at most, not established. The categorical and integer columns and the row order showed no structure. The data are consistent with mostly independent columns, with at most a weak dependence of g2 on g3 and g1 that would need more data to settle."
+  },
+  "summary": "No finding was confirmed. In the exploration part, g2 looked related to g3, and perhaps to g1 and logn. On the held-out part those links did not reach significance: the direction was the same but weak. That is suggestive at most, not established. The categorical and integer columns and the row order showed no structure. The data are consistent with mostly independent columns, with at most a weak dependence of g2 on g3 and g1 that would need more data to settle."
+}

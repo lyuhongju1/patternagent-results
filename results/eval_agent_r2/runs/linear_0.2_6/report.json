@@ -1,0 +1,162 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5562b05717f6dfb",
+    "explore_hash": "4f6d1061a125c23f",
+    "heldout_hash": "99cc13a5f4115f12",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951705.467
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.772692119038e-05,
+      "explore_bits_saved": 78.95731357227487,
+      "heldout_p": 1.0,
+      "heldout_z": -0.18504363471965685,
+      "heldout_bits_saved": -2.5316114334200392,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.687122610870985e-10,
+      "explore_bits_saved": 40.31994648646105,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.7254102827246294,
+      "heldout_bits_saved": 9.412302040866962,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.2778973542543165e-09,
+      "explore_bits_saved": 39.94200018493848,
+      "heldout_p": 0.15384615384615385,
+      "heldout_z": 1.7468128118714563,
+      "heldout_bits_saved": 8.834015009775612,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check g1-g3 link by shuffling g3 instead of g1."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.742418546808849e-09,
+      "explore_bits_saved": 34.74409312625539,
+      "heldout_p": 0.10121756015160155,
+      "heldout_z": 1.638979351215448,
+      "heldout_bits_saved": 9.013924960000168,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check symmetry of g1-g3 link with g3 as sort key."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows: categorical cat (4 levels), heavy-tailed positive logn (likely lognormal or similar), Gaussian-like g1, g3, wide-range g2 (possibly a combination or heavier-spread variable), and a small-integer column int (5 levels). Likely structure: dependence between columns (e.g. g1 and g3 correlated, g2 or logn varying by cat, int related to cat or a Gaussian column), and possibly row-order structure such as drift or clustering. I will look for column links using permute_columns/permute_column nulls, group differences by cat via sort_by, cluster structure, and row-order dependence with permute_rows. Without having run tests, I make no claims yet.",
+    "survey": "The clear signal is a link between g1 and g3: sorting by g1 makes g3 compress better than when g1 is shuffled. The sorted-by-g1 whole table also saves bits, probably through the same pair. The g1 link to g2 and int is weak or absent. The link may be nonlinear, since g1 and g3 are both roughly Gaussian and a linear correlation would be only one possibility. Focused tests: (1) sort_by g1 keeping g3 with different bin counts, against permute_columns of g1 and g3 together or permute_column g3. (2) The same with g3 as the sort key, which checks symmetry. (3) A check of whether g2 or logn depend on the g1/g3 pair, for example sort by g1 then g3 and keep g2. Weaker leads are the cluster tests on cat, g1 and g2, which keep logn, g3 and int. These could reflect the g1-g3 link and are not independent evidence. I expect no row-order structure and no cat structure. I will run few tests to keep the multiple-testing bar low.",
+    "focused": "g1 and g3 are linked, symmetrically, confirmed by shuffling either column. No other links were tested.",
+    "report": "No finding was confirmed. The exploration part suggested a link between g1 and g3. On held-out data it saved bits in the same direction but weakly, and it did not reach the significance bar. The whole-table sort by g1 did not hold up at all. The data does not give reliable evidence of any structure. The g1\u2013g3 link stays a lead that would need more data to settle."
+  },
+  "summary": "No finding was confirmed. The exploration part suggested a link between g1 and g3. On held-out data it saved bits in the same direction but weakly, and it did not reach the significance bar. The whole-table sort by g1 did not hold up at all. The data does not give reliable evidence of any structure. The g1\u2013g3 link stays a lead that would need more data to settle."
+}

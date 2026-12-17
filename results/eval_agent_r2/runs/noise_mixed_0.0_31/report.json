@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "075c6e5b431e8117",
+    "explore_hash": "eb1ca27ab45ba79f",
+    "heldout_hash": "4241492eed849bf4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950846.021
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian-like continuous columns; g2 has a wider range, so it may be a mix or a heavy-tailed combination of g1 and g3. logn looks log-normal and skewed. int (5 levels) and cat (4 levels) are discrete. I will look for dependence between columns, such as g2 tracking g1 and g3 or logn varying with cat or int, and for any row-order structure. I do not expect row-order structure unless the survey shows it. Tests that use permute_columns or permute_column on single columns are the right way to separate real links from marginal shape.",
+    "survey": "The only notable signal is g1 sorted against a permuted g1. It saves bits when all the other columns are kept, but not when only int, cat or logn is kept. That points to a link between g1 and g2 or g3, since those columns were not kept in the narrower runs. g2 also shows weak savings, which could be a g1-g2 relation or just its heavy tails. Nothing else stands out. Focused search: test g1 against g2 and g3 with sort_by g1 keeping g2 or g3, using permute_column on g1. Also test permute_columns of g1 and g2 together. Keep the number of tests small.",
+    "focused": "Weak, unconfirmed hint of a g1-g3 link (the survey's g1 result fell when only other columns were kept). Nothing passes the corrected threshold; likely mostly noise.",
+    "report": "No pattern was confirmed. The survey showed one mild hint involving g1, and the follow-up tests did not hold it up. Nothing reached the corrected threshold, so no candidate went to confirmation. The data is consistent with mostly independent columns and no row-order structure. This does not rule out weak links that these tests were too few or too blunt to detect."
+  },
+  "summary": "No pattern was confirmed. The survey showed one mild hint involving g1, and the follow-up tests did not hold it up. Nothing reached the corrected threshold, so no candidate went to confirmation. The data is consistent with mostly independent columns and no row-order structure. This does not rule out weak links that these tests were too few or too blunt to detect."
+}

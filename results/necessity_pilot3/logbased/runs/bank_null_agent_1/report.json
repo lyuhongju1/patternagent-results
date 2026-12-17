@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384272.247
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a client has credit in default is weakly linked to whether they have a housing loan. The link is small, and it was the only pairwise result that stood out from chance."
+    }
+  ],
+  "nomination_reason": "Only result with a small p (0.00019). It may still miss the Bonferroni bar.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a client has credit in default is weakly linked to whether they have a housing loan. The link is small, and it was the only pairwise result that stood out from chance."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing dataset. I expect these structures: poutcome, pdays and previous are tied together (pdays = -1 when previous = 0 and poutcome is unknown); month and day, and contact and month, are linked; job is linked to education and age; marital is linked to age; y depends on duration, poutcome and month; housing depends on month and age; balance depends on age and job. I will begin with the survey and the pairwise screen. Then I'll run joint dependence tests, for example y on duration with poutcome, and housing on month with age. I'll report only the strongest and most complete tests.",
+    "survey": "The data looks close to independent noise. Only default-housing in the screen is notable (p=0.00019). With 153 screen tests and 22 survey tests in the log, it may not survive Bonferroni. The survey shows nothing. The joint-effect profile is dominated by job and month, which have many levels. That inflates dcor, so those results are probably chance. Focused search plan: use few tests. (1) Re-test default-housing. (2) Test one or two joint dependences, such as housing on age and campaign, and y on housing and poutcome. (3) Possibly test row-order structure for poutcome. I expect little real structure.",
+    "focused": "Joint tests show nothing significant. The only candidate is default-housing from the screen (D77).",
+    "nomination": "Only default-housing is a candidate; everything else looks like noise.",
+    "report": "The table is mostly consistent with independent columns. The one candidate is a weak link between default status and housing loan. The survey tests, the other pairwise screens and the two joint-dependence tests I ran found nothing reliable. The job and month joint effects in the exploratory profile are probably artifacts of those columns having many levels. This search cannot rule out weak or highly specific structure."
+  },
+  "summary": "The table is mostly consistent with independent columns. The one candidate is a weak link between default status and housing loan. The survey tests, the other pairwise screens and the two joint-dependence tests I ran found nothing reliable. The job and month joint effects in the exploratory profile are probably artifacts of those columns having many levels. This search cannot rule out weak or highly specific structure."
+}

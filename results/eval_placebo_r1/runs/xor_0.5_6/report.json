@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e6de5a7b87f762b9",
+    "explore_hash": "3e90c685a3dbcd32",
+    "heldout_hash": "4d22968f52624915",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950038.267
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a positive, right-skewed (log-normal-like) variable. cat is a 4-level categorical with unequal frequencies. int is a small integer from 0 to 4. g1, g2 and g3 look like Gaussian-ish continuous columns, and g2 has a much larger spread. I have no evidence of row-order structure, so I'd first expect rows to be exchangeable. I would look for dependence between columns: cat or int shifting the mean or variance of logn, g2 or the g columns. I would also look for correlations among g1, g2 and g3, and for cluster structure. Row-order or drift effects are a lower-priority check using permute_rows. Tests should use column-preserving nulls such as permute_all, so that only cross-column links count. I will keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The survey shows no convincing structure. The p-values are inconsistent with the z-scores and bits saved. Several tiny p-values go with negative or near-zero savings, so I don't trust them. The nominally strongest positive results are weak: g2 sorted with g3 kept (z 3.8), and cat sorted with int kept (z 2.5). Those could be chance given the number of tests. Row order shows no structure (identity with permute_rows saved negative bits). My working hypothesis is that the columns are mostly independent and the rows exchangeable. In the focused search I'll run a few targeted tests. First, whether g2's spread or location depends on g3, or on logn or cat (sort_by g2 keeping g3, with permute_column g2). Second, whether int is linked to cat (sort_by cat keeping int, with permute_column cat). Third, a check of g1 against g3 or g2. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "The follow-up tests found nothing. The g2\u2013g3 link and the cat\u2013int link did not reproduce. I conclude there is no detectable structure, and the survey hits were probably chance.",
+    "report": "No pattern was confirmed. The survey and two follow-up tests found no link between columns that survived the multiple-testing threshold, and no row-order structure. The apparent hits in the survey were inconsistent and most likely chance. This does not rule out weak structure that these tests were too few or too coarse to detect. It only means the data gave no reliable evidence of any."
+  },
+  "summary": "No pattern was confirmed. The survey and two follow-up tests found no link between columns that survived the multiple-testing threshold, and no row-order structure. The apparent hits in the survey were inconsistent and most likely chance. This does not rule out weak structure that these tests were too few or too coarse to detect. It only means the data gave no reliable evidence of any."
+}

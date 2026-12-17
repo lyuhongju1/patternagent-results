@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea80961669b905bf",
+    "explore_hash": "1543041331324a4e",
+    "heldout_hash": "03c4dc7ccefe7204",
+    "n_explore": 241,
+    "n_heldout": 103,
+    "created": 1797049023.976
+  },
+  "n_survey": 31,
+  "n_screen": 28,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D4",
+      "origin": "screen",
+      "test": "dcor(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 8.344245880142574e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Bill depth is related to a row's position in the table. Bill depth values change systematically along the row order, which a shuffled order would not produce."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "linear(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 1.0155939380393181e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is row effect on bill depth linear trend?",
+      "description": "The row-position effect on bill depth is largely a straight-line drift. Bill depth tends to move steadily in one direction as you go down the table."
+    }
+  ],
+  "nomination_reason": "Bill depth trends with row position; the any-dependence and linear tests agree. Nothing else survives.",
+  "confirmed": [
+    {
+      "id": "D4",
+      "origin": "screen",
+      "test": "dcor(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 8.344245880142574e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Bill depth is related to a row's position in the table. Bill depth values change systematically along the row order, which a shuffled order would not produce."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "linear(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 1.0155939380393181e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is row effect on bill depth linear trend?",
+      "description": "The row-position effect on bill depth is largely a straight-line drift. Bill depth tends to move steadily in one direction as you go down the table."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Palmer penguins-like data: species strongly determines the measurements and island; flipper length, body mass and bill length are correlated; males are larger than females; bill depth relates differently within and across species. I expect no row-order structure.",
+    "survey": "Most columns look mutually independent; the only strong lead is bill_depth varying with row position (D4, S1). Focused search: characterize that row effect (linear/rank/dcor, joint with island/species), and test joint dependences (body_mass on flipper+species+sex, bill_depth on species+island, bill_length on species+sex) that pairwise tests miss.",
+    "focused": "Only real structure: bill_depth drifts monotonically/linearly with row position. Joint tests of other columns show nothing.",
+    "nomination": "Bill depth drifts with row order.",
+    "report": "The data shows one real pattern: bill depth drifts steadily with row position. The other columns showed no reliable links to each other, in pairs or in joint tests. This includes the species, island, sex and size relationships I expected from penguin data. Those links are either absent or too weak to detect here. Other weak leads were treated as chance."
+  },
+  "summary": "The data shows one real pattern: bill depth drifts steadily with row position. The other columns showed no reliable links to each other, in pairs or in joint tests. This includes the species, island, sex and size relationships I expected from penguin data. Those links are either absent or too weak to detect here. Other weak leads were treated as chance."
+}

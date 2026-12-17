@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "db728e11cc505a36",
+    "explore_hash": "bb98aa31fcfe9c3c",
+    "heldout_hash": "28f73f17245360f2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953225.405
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 (Gaussian-like) may be correlated with each other; g2 has a wider spread, possibly a linear combination of g1 and g3 plus noise. logn is skewed (log-normal), possibly tied to cat or int. cat and int may be related, or may shift the continuous columns' means. Row order is probably unstructured (i.i.d.), but I'll check for drift or blocks. I'll look for: pairwise links among g1/g2/g3, cat/int group effects on the continuous columns, and row-order structure, using permute_all and permute_column nulls to isolate each link.",
+    "survey": "Nothing in the survey is significant after correction. The weak hints are g3 linked to logn (S11) and the group {cat, g2, g1} linked to {g3, int, logn} through clustering (S24). The first could be a nonlinear or heteroscedastic g3-logn link; the second may come from the same g3-logn link or from cat. Row order looks i.i.d. I will run only a few targeted tests: g3 versus logn with permute_column on g3, and cat versus g3 and logn, with a small number of tests to keep the correction light. The default expectation is that the data is mostly noise.",
+    "focused": "No test came near the corrected threshold. The g3-logn and cat-g3/logn hints stay weak. The data is most likely noise with no real structure.",
+    "report": "No pattern was confirmed. Weak hints linked g3 to logn, and cat to g3 and logn, but none came near the corrected threshold, so they are consistent with chance. Row order showed no structure. The data looks like independent columns with no detectable links. A subtle or nonlinear effect could still exist, since the tests had limited power with this many rows."
+  },
+  "summary": "No pattern was confirmed. Weak hints linked g3 to logn, and cat to g3 and logn, but none came near the corrected threshold, so they are consistent with chance. Row order showed no structure. The data looks like independent columns with no detectable links. A subtle or nonlinear effect could still exist, since the tests had limited power with this many rows."
+}

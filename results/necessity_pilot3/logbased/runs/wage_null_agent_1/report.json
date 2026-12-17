@@ -1,0 +1,199 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384437.568
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage is not independent of row position: it varies along the row order in a way that is not a simple steady trend."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "race jointly on age and year",
+      "description": "Race depends jointly on age and year. The mix of races shifts with age and survey year together, which a single pairwise comparison only partly shows."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['race']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "race"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 0.00041086471283070493,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by age, race compresses better than in shuffled data, so age and race are linked."
+    }
+  ],
+  "nomination_reason": "Strongest leads: wage vs row position, race on age+year, age-race sorted compression. D12 is subsumed by F1.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage is not independent of row position: it varies along the row order in a way that is not a simple steady trend."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "race jointly on age and year",
+      "description": "Race depends jointly on age and year. The mix of races shifts with age and survey year together, which a single pairwise comparison only partly shows."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['race']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "race"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 0.00041086471283070493,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by age, race compresses better than in shuffled data, so age and race are linked."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Wage data: expect wage to depend on education (strong), age (nonlinear), and weakly on jobclass, health, health_ins, maritl and year. Possible joint age x education effects on wage. Predictor-predictor links such as age-maritl are also likely. I expect no row-order structure. I'll test these with joint dependence tests, using few, targeted tests.",
+    "survey": "Mostly null data. Candidates: wage drifts along row order (D9); age-race and year-race links (S20, D12). Then test joint dependence: wage on (year, education, age), race on (age, year), maritl on (year, age, health). Row-order effects in other columns are also worth a check.",
+    "focused": "Leads: wage varies along row order non-monotonically (D9); race depends jointly on age and year (F1); S20 age-race. Wage shows no joint dependence on education, age and year.",
+    "nomination": "Nominated D9, F1, S20.",
+    "report": "The data shows weak structure. Wage varies along the row order, and race is linked to age, and to age and year together. It does not show the usual strong links of wage to education, age or the other columns. Those links, and the other pairwise and joint tests I ran, look like chance here."
+  },
+  "summary": "The data shows weak structure. Wage varies along the row order, and race is linked to age, and to age and year together. It does not show the usual strong links of wage to education, age or the other columns. Those links, and the other pairwise and joint tests I ran, look like chance here."
+}

@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "baa7e0c78f27a033",
+    "explore_hash": "9bb20b85fac42807",
+    "heldout_hash": "2330b26c524d0475",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128573.556
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(c02 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 5.590175262422239e-61,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.996250315979102,
+      "heldout_effect": 0.5164173380351812,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c10 and c02 are strongly linked. In the exploration part the relationship was monotone, so c10 tends to move in one direction as c02 rises."
+    },
+    {
+      "id": "D37",
+      "origin": "screen",
+      "test": "dcor(c04 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 3.84861388135369e-39,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.120590845606056,
+      "heldout_effect": 0.448908542897209,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c04 and c07 are linked. The relationship is not a simple straight line, but it is broadly monotone in the exploration part."
+    },
+    {
+      "id": "D20",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 2.427806882475636e-25,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.3884402012877795,
+      "heldout_effect": 0.47671802956569514,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The distribution of c02 differs between the two groups of c03, so c03 membership is associated with the level of c02."
+    }
+  ],
+  "nomination_reason": "Strongest, most robust pairwise links: c02-c10, c04-c07, c02-c03.",
+  "confirmed": [
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(c02 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 5.590175262422239e-61,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.996250315979102,
+      "heldout_effect": 0.5164173380351812,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c10 and c02 are strongly linked. In the exploration part the relationship was monotone, so c10 tends to move in one direction as c02 rises."
+    },
+    {
+      "id": "D37",
+      "origin": "screen",
+      "test": "dcor(c04 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 3.84861388135369e-39,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.120590845606056,
+      "heldout_effect": 0.448908542897209,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c04 and c07 are linked. The relationship is not a simple straight line, but it is broadly monotone in the exploration part."
+    },
+    {
+      "id": "D20",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 2.427806882475636e-25,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.3884402012877795,
+      "heldout_effect": 0.47671802956569514,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The distribution of c02 differs between the two groups of c03, so c03 membership is associated with the level of c02."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "With only 99 rows and 10 mixed columns (numeric, two binary categoricals, one 7-level categorical), I expect little structure. Likely candidates are monotone or nonlinear dependence between numeric columns (c01, c02, c04, c06, c07), and associations between categorical columns (c03, c08, c09) and numeric ones. c06 and c07 are heavy-tailed, so rank-based statistics suit them. Row order probably carries nothing, but I will check it. Plan: run the survey, then use dependence tests (dcor and rank) for pairwise leads. Next I will try joint dependence of one column on two or three others for interactions. I will nominate only a few of the strongest and most complete tests to keep the confirmation threshold low.",
+    "survey": "Survey: the strong compression hits (sort_by a column, permute that column) mostly reflect skewed or heavy-tailed marginals, not links to other columns. The row-order test is null. The credible pairwise links are c02-c10 (strongest), c04-c07, c02-c03, c03-c05, c03-c10, c05-c10, c02-c05, and c06-c07. The categorical c03 and c09 link to several numeric columns. These may be chains through c02 and c05 rather than independent effects. Focused search: (1) check c02-c10 and c04-c07 with rank and linear statistics to see whether they are monotone. (2) Test joint dependence of c10 on c02 with c03 and c05, to see if c03 and c05 add anything beyond c02. (3) Test c07 jointly on c04 and c06. (4) Test c02 jointly on c03 and c05. Nominate only a few of the strongest, most complete tests.",
+    "focused": "The core real links are c02-c10, which is strongly monotone, and c04-c07, which is moderately monotone. The joint tests add little beyond the pairs, so c03 and c05 look like secondary links through c02. I will nominate c02-c10 (dcor or rank) and c04-c07, and possibly c02-c03.",
+    "nomination": "c10 depends on c02 (monotone), c07 on c04, and c02 differs by c03 level.",
+    "report": "Three links were confirmed on held-out data: c02 with c10, c04 with c07, and c02 with c03. Other leads were not nominated. These include links of c03, c05 and c09 to other columns, which may be indirect through c02. The strong compression results mostly reflect skewed single columns. Row order showed nothing. Joint dependence on several columns added nothing beyond the pairs."
+  },
+  "summary": "Three links were confirmed on held-out data: c02 with c10, c04 with c07, and c02 with c03. Other leads were not nominated. These include links of c03, c05 and c09 to other columns, which may be indirect through c02. The strong compression results mostly reflect skewed single columns. Row order showed nothing. Joint dependence on several columns added nothing beyond the pairs."
+}

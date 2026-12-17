@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "83bb20e9d9b1b2c5",
+    "explore_hash": "95f3c45e77adb3a6",
+    "heldout_hash": "ec1cd393d7fef573",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956793.552
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, 1400 rows, mixed types. g1, g2, g3 are continuous; g2 looks heavy-tailed (max about 36 with mean near 0), so it may be a scale mixture or have outliers. logn and int are skewed counts with many zeros. cat is dominated by level a, with a long tail of rare levels.\n\nI will look for three things. (1) Dependence between columns, for example cat shifting the distribution of g2, logn or int, or a correlation among g1, g2 and g3. I would test this with permute_columns or permute_column nulls. (2) Row-order structure, such as drift or runs. I would test it with sort_by or permute_rows. (3) Cluster structure, which I would check with cluster against permute_all.\n\nI will keep the number of tests small because each one raises the multiple-testing bar.",
+    "survey": "The survey shows little. Nothing is clearly significant after correction. The strongest result is a g2\u2013g3 link (sorting by g2 helps compress g3, z about 3). It could be a nonlinear or variance relationship, because g2 is heavy-tailed. Weaker hints involve logn with g1 and g3 with cat or logn. There is no evidence of row-order structure (permute_rows is null). Focused search plan, kept small: (1) retest g2 with g3 in both directions, for example sort_by g3 keeping g2 with permute_column on g3, and sort_by g2 keeping g3 with permute_columns. (2) Check whether g2's tails relate to cat or logn. (3) Possibly check logn against g1. I expect most of these to be null.",
+    "focused": "The g2\u2013g3 link is weak and does not reach the corrected threshold. The other results are null. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The only hint was a weak link between g2 and g3, where sorting by g2 helped compress g3. It did not pass the corrected threshold, so it was not carried to confirmation. I found no evidence of row-order structure, and no reliable dependence among the other columns. The data is consistent with mostly independent columns. This does not prove that no structure exists. The tests may have been too weak to detect small effects."
+  },
+  "summary": "No pattern was confirmed. The only hint was a weak link between g2 and g3, where sorting by g2 helped compress g3. It did not pass the corrected threshold, so it was not carried to confirmation. I found no evidence of row-order structure, and no reliable dependence among the other columns. The data is consistent with mostly independent columns. This does not prove that no structure exists. The tests may have been too weak to detect small effects."
+}

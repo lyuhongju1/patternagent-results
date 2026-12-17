@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "99e5181559dd326d",
+    "explore_hash": "809f1b6dd48023cc",
+    "heldout_hash": "785fc334d10435d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952953.427
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns to be mostly independent noise with possible planted structure: g1, g3, g2 are Gaussian-like and g2 has wider range (maybe a linear or nonlinear combination of g1/g3, or heavy tails). logn is skewed (lognormal-like), possibly tied to cat group means. int (0-4) may relate to cat or logn. Row order may carry drift or blocks. I will look for cross-column links (cat vs logn/g's, g2 vs g1,g3, int vs others) using permute_column/permute_columns nulls, plus row-order structure using permute_rows. Few, targeted tests to keep the multiple-testing bar low.",
+    "survey": "Survey shows no result clearing the corrected bar (about 0.01/26). The best is S26, a cluster of logn, g1 and g2 that compresses cat, int and g3 (p about 0.009), which hints at a link between the group (logn, g1, g2) and (cat, int, g3). Sorting by g1 also helps g3 (S20) and g1 itself (S5), so there may be a g1-g3 dependence, possibly nonlinear. Row order shows nothing. Focused search: a few targeted tests only. Try g1 vs g3 with sort_by g1 keeping g3 under permute_columns, and cluster with other k on (g1, g2) keeping g3. Otherwise the data is probably mostly independent noise.",
+    "focused": "No further evidence. The g1-g3 link is weak and not significant, and the cluster signal is not carried by g3. Likely the data is mostly noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey gave weak hints: a cluster link between logn, g1 and g2 and the other columns, and a possible g1-g3 dependence. Follow-up tests did not support either. The data looks like mostly independent columns with no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey gave weak hints: a cluster link between logn, g1 and g2 and the other columns, and a possible g1-g3 dependence. Follow-up tests did not support either. The data looks like mostly independent columns with no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

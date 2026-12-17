@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1e393b347c5ebcf1",
+    "explore_hash": "1376a8ff96867980",
+    "heldout_hash": "618cb14c229f4cc6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943100.508
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three Gaussian-like numerics (g1, g2, g3; g2 has a heavy left tail), a log-normal column (logn), a 4-level categorical (cat), and a small integer (int, 0-4). I expect mostly independent columns, with possible dependence between numerics (g1/g3 correlation, g2 outliers) and between cat and numerics or int. Row order is probably random, so I expect little structure under permute_rows. I will look for column links with permute_all, then check whether cat groups shift numeric columns (sort_by or cluster on cat/int), and I will check whether the g2 tail or logn skew ties to other columns.",
+    "survey": "The only notable lead is a g3-g1 link (sorting by g3 makes g1 compress better; p=0.0044, which is above the survey threshold of 0.01/26). It may be nonlinear, since a plain correlation would probably also show up elsewhere. The focused search should test it with a few targeted runs: sort_by g3 and keep g1 with permute_columns, and sort_by g1 and keep g3. I will also try finer bins. Everything else looks independent or noise, so I will keep the number of tests small to keep the correction low.",
+    "focused": "The g3-g1 lead is weak and one-directional. Sorting by g1 does not reproduce it, and the g3-sorted result (p=0.00165) does not clear the corrected threshold. Most likely the data is independent columns, with no confirmed structure.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out data. One weak lead tied g3 to g1, but it did not hold up under the multiple-testing correction and did not show when sorted from the g1 side. The data look like largely independent columns with no row-order structure. This does not prove there is no structure. Small or subtle effects could be missed with this sample size and this number of tests."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out data. One weak lead tied g3 to g1, but it did not hold up under the multiple-testing correction and did not show when sorted from the g1 side. The data look like largely independent columns with no row-order structure. This does not prove there is no structure. Small or subtle effects could be missed with this sample size and this number of tests."
+}

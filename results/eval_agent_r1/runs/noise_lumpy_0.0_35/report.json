@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bce62c6e483d9f6f",
+    "explore_hash": "d8330a4e2ce96944",
+    "heldout_hash": "73355dd55595d2d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942693.618
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type (a count \"int\", a heavy-tailed count \"logn\", a skewed categorical \"cat\" dominated by \"a\" and \"b\", and three continuous columns g1, g2, g3, with g2 having a wider spread). I don't know the row order yet, so I'll check it for drift or autocorrelation with permute_rows. The main thing to look for is dependence between columns. Likely candidates are correlation among g1, g2 and g3 (g2 may be a mix or sum of the others), cat affecting the means or spread of the continuous columns or the counts, and int and logn being linked to each other or to cat. I'll test these with column-level shuffles, such as permute_column on cat, and with sort_by or cluster. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Nothing in the survey is clearly real. The best result, S23, clusters on int, cat and g1 and then looks at logn, g3 and g2, with p about 0.003. That is above the 26-test threshold of about 0.0004, so it hasn't passed. The next best, S13, links logn to cat, with p about 0.01. Together they hint that cat and logn are linked, and that cat may also be linked to g3 and g2 (S17, S19). Row order shows nothing (S1). The continuous columns show no structure among themselves.\n\nFor the focused search I'll run a few targeted tests:\n1. Whether cat shifts g3 or g2, using sort_by cat with a permute_column null on cat. I'll also try select to restrict to cat, g2 and g3.\n2. Whether cat and logn are linked, using sort_by cat with keep=logn.\n3. A repeat of the k=2 cluster test, with different keep sets, to see whether S23 is a real latent group.\nI'll keep the number of tests small.",
+    "focused": "No pattern is convincingly real. The cat\u2013logn link did not hold up (p about 0.2). The cluster signal on int, cat and g1 showed up weakly in logn (p about 0.008), which is not enough given the number of tests run. The data is probably mostly independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. Some weak hints came up: a possible latent grouping linked to the logn column, and a possible link between cat and the continuous columns. None of them passed the corrected significance threshold, so none went to confirmation. Row order showed no structure. The data looks like largely independent columns, with no evidence of dependence between them."
+  },
+  "summary": "No pattern was confirmed. Some weak hints came up: a possible latent grouping linked to the logn column, and a possible link between cat and the continuous columns. None of them passed the corrected significance threshold, so none went to confirmation. Row order showed no structure. The data looks like largely independent columns, with no evidence of dependence between them."
+}

@@ -1,0 +1,125 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4123c36592060159",
+    "explore_hash": "bf1e43c21b99aaba",
+    "heldout_hash": "b4a4b5935134799c",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126660.846
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 6.634004707187176e-149,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.592404091775546,
+      "heldout_effect": 0.5972581369953487,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint dependence of sales on TV and radio",
+      "description": "Sales depend on TV and radio advertising spend taken together. Knowing both predicts sales better than either alone, and the dependence holds on held-out data."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "linear(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.3579032329996206e-78,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.439792957898383,
+      "heldout_effect": 0.7855440770284947,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Linear joint baseline",
+      "description": "A linear combination of TV and radio spend tracks sales very closely. Higher spend on either goes with higher sales, and this held up on held-out data."
+    }
+  ],
+  "nomination_reason": "Joint TV+radio dependence of sales (any form, and linear) is the most complete description; the pairwise tests are covered by it.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 6.634004707187176e-149,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.592404091775546,
+      "heldout_effect": 0.5972581369953487,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint dependence of sales on TV and radio",
+      "description": "Sales depend on TV and radio advertising spend taken together. Knowing both predicts sales better than either alone, and the dependence holds on held-out data."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "linear(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 1.3579032329996206e-78,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.439792957898383,
+      "heldout_effect": 0.7855440770284947,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Linear joint baseline",
+      "description": "A linear combination of TV and radio spend tracks sales very closely. Higher spend on either goes with higher sales, and this held up on held-out data."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Sales depends strongly on TV, and on radio, with a likely TV x radio interaction. Newspaper is probably irrelevant, or only weakly related to radio. Row order probably carries no structure. Plan: test sales jointly on TV and radio, check whether newspaper adds anything, and nominate the most complete joint test.",
+    "survey": "Real: sales depends on TV (D7, S8) and on radio (D9). Radio and newspaper are linked (D8), which probably explains the newspaper-sales link (D10) rather than a separate newspaper effect. TV and radio are independent of each other, so a joint effect on sales is not visible pairwise. Row order has no structure. Focused search: (1) dcor of sales on [TV, radio] jointly, to catch the interaction. (2) dcor of sales on [TV, radio, newspaper] to see whether newspaper adds anything. (3) dcor of sales on [radio, newspaper] to check whether the newspaper link is just radio. (4) A compression test with sort_by TV then radio, keeping sales, against permute_column(sales), as a check on the interaction. Nominate the joint TV-radio test if it clearly beats TV alone.",
+    "focused": "Sales depends jointly on TV and radio (F1 strongest; the linear fit is very high too). Newspaper adds nothing beyond them. Nominate F1, possibly with F4.",
+    "nomination": "Sales depends jointly on TV and radio.",
+    "report": "Sales are driven jointly by TV and radio spend, and the relationship is largely linear. Newspaper spend showed no contribution beyond its association with radio, and row order showed no structure. This is observational data, so these are associations rather than proof of causation. Possible interactions or non-linearity beyond the linear fit were not separately confirmed."
+  },
+  "summary": "Sales are driven jointly by TV and radio spend, and the relationship is largely linear. Newspaper spend showed no contribution beyond its association with radio, and row order showed no structure. This is observational data, so these are associations rather than proof of causation. Possible interactions or non-linearity beyond the linear fit were not separately confirmed."
+}

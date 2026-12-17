@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eef9d79fba55a6cb",
+    "explore_hash": "a5057f2c783429e5",
+    "heldout_hash": "9c19d250ccfcba06",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951127.025
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table (3 Gaussian-like columns g1, g2, g3, a skewed positive column logn, a 5-level integer column int, and a 4-level categorical cat) with about 10% missing per column. I can't confirm the structure from the summary alone. Likely candidates are dependence between columns, such as cat or int shifting the mean or spread of g1, g2, g3 or logn, and correlations among the Gaussian columns. g2 has heavy tails (min about -21), so look for variance differences by group. Row order may carry structure too, such as drift or blocks. I'll test column links with permute_columns/permute_column nulls, sorting or clustering by cat/int, and row-order structure with permute_rows. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant after correction. The best hints are weak: g1 sorted by logn, g2 or g3 (a possible nonlinear or heteroscedastic link, since g2 has heavy tails), and a possible g2/logn/cat cluster structure that shifts g3 and g1. Row order shows nothing, and int and cat look unrelated to the other columns. The data may be mostly noise. For the focused search I'd run a few targeted tests: sort_by g2 with a coarse bin and keep g1 and g3 together, sort by g3 keep g1, and a 2-cluster test on g2, g3 and g1. I'll use permute_column or permute_columns nulls, and keep the test count small so the threshold doesn't rise.",
+    "focused": "The re-run tests reproduced the survey results exactly and nothing reached significance. I found no reliable structure, so the data is most likely noise or very weakly dependent.",
+    "report": "No pattern was confirmed. In the exploration data, no test passed the corrected significance threshold, so nothing went to held-out confirmation. A few weak hints appeared, such as g1 varying with g2, g3 or logn, but none was strong enough to separate from chance. My two focused tests only repeated survey tests, so they added no new evidence. Row order, int and cat showed no link to the other columns. The data is consistent with noise or with dependence too weak to detect at this sample size. This does not prove there is no structure."
+  },
+  "summary": "No pattern was confirmed. In the exploration data, no test passed the corrected significance threshold, so nothing went to held-out confirmation. A few weak hints appeared, such as g1 varying with g2, g3 or logn, but none was strong enough to separate from chance. My two focused tests only repeated survey tests, so they added no new evidence. Row order, int and cat showed no link to the other columns. The data is consistent with noise or with dependence too weak to detect at this sample size. This does not prove there is no structure."
+}

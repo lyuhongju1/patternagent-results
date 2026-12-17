@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc0e3f9440bb3c2c",
+    "explore_hash": "82446e1a2089b8a2",
+    "heldout_hash": "7ec88bd162aa99fb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948172.338
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian (g2 wider), logn heavy-tailed (log-normal), cat a 4-level categorical and int a small count 0-4. Likely structure to look for: dependence between columns (e.g. g2 or logn varying by cat or int, correlations among g1/g2/g3), possibly clusters. Row order is probably not meaningful, so I expect no row-order structure. I'll test column links with permute_columns/permute_column nulls and sorting by cat/int, being sparing with tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while the bits saved are negative or the z is near zero, so they look like artifacts of the compressor and not real patterns. The only weakly suggestive hints are g2 sorted with int kept (z about 3.8) and logn sorted with g3 kept (z about 5.2, but p 0.19). Both are probably noise. The data look like independent columns with no row-order structure. In the focused search I will run a few targeted tests: g2 against int, logn against g3, and perhaps g3 against cat. I will keep the count small so the multiple-testing bar stays low, and expect mostly nulls.",
+    "focused": "Targeted follow-ups on the survey hints (g2 with int, logn with g3) show nothing. The data look like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing bar. The columns look independent of each other. The tests were limited: they covered only the sort-and-compress and clustering transforms in the fixed battery, plus two follow-ups. They cannot rule out weak or non-monotone dependencies."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing bar. The columns look independent of each other. The tests were limited: they covered only the sort-and-compress and clustering transforms in the fixed battery, plus two follow-ups. They cannot rule out weak or non-monotone dependencies."
+}

@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ff05f47e675cb954",
+    "explore_hash": "45127fc5ff536ec3",
+    "heldout_hash": "5af6f030bc50c2a5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797050244.967
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "D17",
+      "origin": "screen",
+      "test": "dcor(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.0001622496059993497,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5089667051738008,
+      "heldout_effect": -0.0032331458817999315,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['carat']) | permute_column(col=carat)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "carat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "carat"
+          }
+        }
+      },
+      "explore_p": 0.0004149173449129685,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 2.1300188297809566,
+      "heldout_effect": 42.855763625568216,
+      "threshold": 0.005,
+      "n_null": 62,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: carat\u2013x dependence and carat-sorted compression; others look like chance.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Diamonds-like data. Expect strong dependence among carat, x, y, z and price (nonlinear), depth determined jointly by z, x and y, weaker links of price with clarity and color given carat, and cut linked to depth and table. No row-order structure expected. Plan to use joint dependence tests and a few compression tests, then nominate few.",
+    "survey": "Pairwise structure is nearly absent; only carat\u2013x (and the carat sort compression S2) look real, weakly. Focused search should test joint dependence: carat on (x,y,z); depth on (x,y,z); price on (carat,x,y) and (carat,clarity,color); table on (depth,cut,carat); y on (x,z); plus sharpen carat\u2013x with rank/linear statistics.",
+    "focused": "Only carat\u2013x dependence looks real (dcor D17 strongest, rank also supports); S2 carat-sort compression is a related lead. No joint dependence found elsewhere.",
+    "nomination": "carat is weakly linked to x; nothing else holds up.",
+    "report": "Nothing was confirmed. The two nominated leads, a weak link between carat and x and a carat-ordering compression gain, were suggestive on the held-out part but missed the corrected threshold, so they are not established. Joint tests on sizes, depth, price, table and the grades found nothing, and there was no row-order structure. The strong relationships expected in a table like this (size to price, dimensions to carat) were essentially absent, so the data shows no reliable structure beyond a possible faint carat\u2013x link."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, a weak link between carat and x and a carat-ordering compression gain, were suggestive on the held-out part but missed the corrected threshold, so they are not established. Joint tests on sizes, depth, price, table and the grades found nothing, and there was no row-order structure. The strong relationships expected in a table like this (size to price, dimensions to carat) were essentially absent, so the data shows no reliable structure beyond a possible faint carat\u2013x link."
+}

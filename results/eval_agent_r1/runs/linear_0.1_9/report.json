@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d0e798be30802ef0",
+    "explore_hash": "8ead0b504bfc7d2f",
+    "heldout_hash": "9775703ab8a95e0c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942838.242
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['cat']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018984137498955617,
+      "explore_bits_saved": 10.904851071462417,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.7931941963775542,
+      "heldout_bits_saved": 5.99687305935322,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g1'],keep=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 2.6807845553137096e-05,
+      "explore_bits_saved": 10.781636513689136,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.721496466837326,
+      "heldout_bits_saved": 5.422391235247687,
+      "heldout_threshold": 0.005,
+      "rationale": "Replicate g1-cat link permuting cat instead."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types: three continuous (g1, g2, g3; g2 has a wider spread, possibly heavy tails or a scale mixture), a skewed positive column (logn, likely lognormal), a small integer (int, 5 levels) and a categorical (cat, 4 levels). Rows probably have no meaningful order, so I expect little from permute_rows. I'd look for dependence between columns: g1/g2/g3 correlated with each other, or with cat/int (group-dependent means or variances); int possibly related to cat or logn. I would test with sort_by or cluster on cat/int and compare against permute_all or permute_column nulls. I would also check for row-order drift or blocks in the continuous columns. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The only strong signal is S19: sorting by g1 makes cat compress better than a shuffled g1 does. That suggests the cat distribution depends on g1, for example the category mix or a category's share shifts across g1 values. Nothing else is notable. Row order shows no structure, and g2, g3, logn and int show no clear links. Focused search plan: (1) rerun the g1/cat link with variants, such as sort_by g1 with keep cat under permute_column(cat), and sort_by cat with keep g1, to confirm the direction and see whether it is mean-shift or tail-based. (2) Check whether the g1 dependence is a mean shift by cat or a variance difference, perhaps with cat as the sort key and g1 kept. (3) Optionally check whether int is related to cat, since int alone showed a weak signal. I'll keep the test count low.",
+    "focused": "Category depends on g1: when rows are sorted by g1, cat compresses better than shuffled cat. This was replicated with permuting cat (strongest result). The reverse direction (sort by cat, keep g1) showed nothing, so the link is probably in the category mix varying across g1 ranges (perhaps localized, e.g. in the tails) rather than a clear mean shift in g1 per category. Nothing else found.",
+    "report": "No finding was confirmed. The one candidate was a possible link between g1 and the category label. It did not hold on the held-out data, where it was weaker and not significant. It may be chance, or a weak effect this sample size can't settle. The data show no reliable row-order structure and no reliable links among the other columns. Nothing here can be called a real pattern."
+  },
+  "summary": "No finding was confirmed. The one candidate was a possible link between g1 and the category label. It did not hold on the held-out data, where it was weaker and not significant. It may be chance, or a weak effect this sample size can't settle. The data show no reliable row-order structure and no reliable links among the other columns. Nothing here can be called a real pattern."
+}

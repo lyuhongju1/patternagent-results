@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cb9664e25e3ba4bb",
+    "explore_hash": "03ae052b41725bf8",
+    "heldout_hash": "e3b03ac4f737c62d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946897.488
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with an ordinal int (0-4), a categorical cat (p, q, r, s), three roughly Gaussian columns g1, g2, g3, and a skewed positive column logn that looks log-normal. I don't know yet whether the rows are in a meaningful order, so I'll check for order structure with permute_rows. I'll look for links between columns using permute_all as the null: dependence of g1, g2 and g3 on each other (g2 has a wider spread and may be a mix or a scaled combination of the others), and group differences in the numeric columns by cat and by int. I'll also look for nonlinear or heteroscedastic relationships, such as spread in g2 varying with cat or int, and for cluster structure. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little that is convincing. Several p-values are small, but the bits saved are negative or the z is near zero, so they look like artifacts of the compressor or null (S21, S13, S11). The one result with a positive effect and a sizeable z is S19: sorting by g1 makes g2 more compressible (z 3.8, 23 bits). That suggests g2 depends on g1, possibly through a nonlinear link or a changing variance. S15, with g3 and cat, is weaker (z 2.5). The row order shows no structure (S1 is negative). Focused tests: (1) sort_by g1 keeping g2, against permute_columns of g1 and g2 together or permute_column of g2, to confirm the g1-g2 link. (2) g2 against g1 together with int or cat, to see whether the link is conditional. (3) g3 with cat. I'll run only a few tests to keep the correction small.",
+    "focused": "No confirmed structure. The follow-ups did not support the survey leads: g2 against g1 and cat against g3 both fail. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The survey and the two focused follow-ups found no structure that survived the multiple-testing threshold. The data looks like independent columns with no meaningful row order. The one lead, a possible link between g1 and g2, did not hold up when tested directly. This does not rule out weak or more complex structure that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two focused follow-ups found no structure that survived the multiple-testing threshold. The data looks like independent columns with no meaningful row order. The one lead, a possible link between g1 and g2, did not hold up when tested directly. This does not rule out weak or more complex structure that these tests could not detect."
+}

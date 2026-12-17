@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797420064.738
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(i3_rcf_1_p ; o_rcf_2_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i3_rcf_1_p"
+        ],
+        "y": "o_rcf_2_p"
+      },
+      "explore_p": 4.007215397987801e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.0033195756870107763,
+      "heldout_effect": -8.257876185316371e-05,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise leads that survived re-testing; others look like chance. Few nominations to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Flight-itinerary data. I expect structural dependence among hops, legs and missingness of the leg columns. I expect price and time totals to track their component legs, and some cross-journey links (outbound against inbound). I will test these and prefer joint tests over pairwise ones.",
+    "survey": "Most survey, screen and joint-profile hits look like chance. They come from many comparisons, and from heavy-tailed or mostly-missing columns that inflate dcor. The survey's top compression hits (S34, S76) are single-column and may be tail artefacts. Focused search should test structural, mechanistic joint dependences: legs and hops against leg presence and missingness, and each journey's total price (dlv_p) against its leg prices (rcs_p, dep_1_p, rcf_1_p) jointly. I will also check cross-journey price links (o against i1) and re-test the top pairwise leads D3978 and D297 once each.",
+    "focused": "The structural price and hops hypotheses were null. The pairwise leads (i3_rcf_1_p with o_rcf_2_p, and i1_rcs_p with i1_rcf_1_e) hold up under dcor but weaken under rank statistics. That points to tail-driven effects, so they are weak candidates. I will nominate few tests: F4, F7 and the survey's S34.",
+    "nomination": "Two weak, possibly tail-driven pairwise dependences nominated; the rest is likely chance.",
+    "report": "Nothing was confirmed. Both nominated pairwise dependences came close on the held-out part but missed the corrected threshold. They also weakened under rank-based statistics, which fits heavy-tailed columns rather than a real link. The structural checks I expected on the exploration part showed no dependence: total price against leg prices, hops across journeys, and legs against which inbound journeys are present. A test of hops against leg presence could not run because too few rows had values. The many weak hits in the survey, the screen and the joint-effect profile are consistent with chance from large numbers of comparisons. I found no reliable structure in this table. Two weak leads remain, and a larger sample would be needed to settle them."
+  },
+  "summary": "Nothing was confirmed. Both nominated pairwise dependences came close on the held-out part but missed the corrected threshold. They also weakened under rank-based statistics, which fits heavy-tailed columns rather than a real link. The structural checks I expected on the exploration part showed no dependence: total price against leg prices, hops across journeys, and legs against which inbound journeys are present. A test of hops against leg presence could not run because too few rows had values. The many weak hits in the survey, the screen and the joint-effect profile are consistent with chance from large numbers of comparisons. I found no reliable structure in this table. Two weak leads remain, and a larger sample would be needed to settle them."
+}

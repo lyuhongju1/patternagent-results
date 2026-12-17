@@ -1,0 +1,56 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797388076.968
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(dpm, gamelength, kills ; totalgold)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "dpm",
+          "gamelength",
+          "kills"
+        ],
+        "y": "totalgold"
+      },
+      "explore_p": 0.001196441017900478,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.709819233618193,
+      "heldout_effect": 0.011790177703524501,
+      "threshold": 0.01,
+      "n_null": 18,
+      "rationale": "economy link",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with a modest exploration p-value; a single nomination keeps the bar as low as possible.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Esports match data: expect derived-column identities (trivial), early-game diffs (gold/xp/cs at 10/15) predicting result, position-driven role stats, and possible row-order/league/patch clustering. Will test joint dependences and nominate few non-trivial ones.",
+    "survey": "Survey/screen mostly chance; sparse-column dcor hits and ban/champion triples are small-n artifacts. Test jointly: result ~ golddiffat15+xpdiffat15+csdiffat15 (and at10), totalgold ~ dpm+kills+gamelength, role (position) effects on cspm/wpm/monsterkills, and recheck csdiffat10/goldat10 sort leads.",
+    "focused": "Even obvious derived relations (dpm vs damage, totalgold vs earnedgold, result vs diffs/KDA) show no dependence, so columns look independently shuffled; only weak lead is totalgold ~ dpm+gamelength+kills (p~0.001, likely chance). Will nominate at most that.",
+    "nomination": "Little real structure found; F3 (totalgold jointly on dpm, gamelength, kills) is the only weak lead.",
+    "report": "Nothing was confirmed. The one nominated lead, total gold depending jointly on damage per minute, game length and kills, did not hold up on the held-out rows, though it came close to the threshold. The survey and screen results looked like chance, and the sparse-column and high-cardinality hits looked like small-sample artifacts. Several relations I expected from how the game works showed no dependence in the exploration rows: result against gold, XP and CS differences, result against kills, deaths and assists, and the derived pairs such as damage and damage per minute, and total gold and earned gold. This table gives no reliable evidence of structure, and the data may be shuffled or noisy. These checks cannot rule out weak effects."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, total gold depending jointly on damage per minute, game length and kills, did not hold up on the held-out rows, though it came close to the threshold. The survey and screen results looked like chance, and the sparse-column and high-cardinality hits looked like small-sample artifacts. Several relations I expected from how the game works showed no dependence in the exploration rows: result against gold, XP and CS differences, result against kills, deaths and assists, and the derived pairs such as damage and damage per minute, and total gold and earned gold. This table gives no reliable evidence of structure, and the data may be shuffled or noisy. These checks cannot rule out weak effects."
+}

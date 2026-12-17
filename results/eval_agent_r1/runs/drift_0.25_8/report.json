@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb441c401ea6556a",
+    "explore_hash": "3a9c1b237ce2333d",
+    "heldout_hash": "cc25f816d3a79cd5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945712.576
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with columns int (0-4 ordinal), cat (4 levels), g1/g3 (roughly standard normal), g2 (heavy-tailed, maybe a scale mixture or depends on other columns), logn (positive and skewed, log-normal-like). Likely rows are exchangeable, so I expect little row-order structure. I would look for dependence between columns: g2 or logn varying with cat or int, correlations among g1, g2 and g3, and possible cluster structure. I would also check for row-order drift. Tests will use permute_all as the baseline for column links, and permute_rows for order structure. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey is mostly null. Row order shows nothing, and pairwise sorts show nothing. The one lead is that clustering on g2, g3 and cat gives structure in int, g1 and logn (S26, S24). It is weak and doesn't clear the multiple-testing bar. The hypothesis is that g2, g3 and cat jointly define latent groups that shift int, g1 or logn. Possibly g2 is a heavy-tailed mixture. Focused tests: cluster on g2 and g3 only, and on g2 and cat. Keep only one column at a time (logn, g1 or int) to see which one carries the signal. Use permute_columns on the cluster inputs as the null. Keep the test count small.",
+    "focused": "No result is significant. The weak cluster lead is only suggestive: g1 gives a faint signal, and logn and int give none. The data looks mostly like independent columns, with no solid structure beyond noise.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to confirmation. There was a weak hint that g2, g3 and cat group the rows in a way that relates to g1. Follow-up tests did not strengthen it, so it is most likely noise. The data shows no evidence of row-order structure or of links between columns. This does not prove the columns are independent. Weak effects could be missed with this many rows and this few tests."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to confirmation. There was a weak hint that g2, g3 and cat group the rows in a way that relates to g1. Follow-up tests did not strengthen it, so it is most likely noise. The data shows no evidence of row-order structure or of links between columns. This does not prove the columns are independent. Weak effects could be missed with this many rows and this few tests."
+}

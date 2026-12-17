@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243501.554
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 21,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 0.00030858417501350037,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.8148209850681438,
+      "heldout_effect": 0.030674951874490895,
+      "threshold": 0.0033333333333333335,
+      "n_null": 31,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.526512053186299,
+      "heldout_effect": 0.016614758426573804,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Check whether the default-balance link is (near-)monotone, not merely general dependence.",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "linear(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 6.626150130209904e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.119396452926018,
+      "heldout_effect": 0.04221711159997463,
+      "threshold": 0.0033333333333333335,
+      "n_null": 45,
+      "rationale": "Check the linear component of default against balance.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The single robust structure is the dependence of default on balance. D6 captures general dependence; F1 and F2 show it is near-monotone and linear. Nominating only these three keeps the bar low and avoids diluting with null results.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "The outcome `default` depends primarily on `balance`, with a secondary or interactive role for `income` and `student`.",
+    "survey": "Default risk rises with balance; student status matters only jointly with balance (interaction), not marginally; income adds little beyond balance.",
+    "focused": "Default risk rises monotonically with balance; income and student status carry no dependence on default, either marginally or jointly with balance.",
+    "nomination": "Confirm that default depends on balance, monotonically and linearly; no other predictor carries real signal.",
+    "report": "None of the nominated findings survived confirmation on held-out data. In exploration, default status appeared to rise monotonically with account balance, with the rank and linear dependence components both looking strong, and income and student status showed no marginal or joint signal. But the balance\u2013default relationship did not reproduce on the held-out portion once the nomination-adjusted threshold was applied, so we cannot claim any real structure: the observed exploration signal is attributable to chance or to a balance effect too weak or unstable to confirm. The data therefore shows no reliably confirmable dependence among default, balance, income, and student status."
+  },
+  "summary": "None of the nominated findings survived confirmation on held-out data. In exploration, default status appeared to rise monotonically with account balance, with the rank and linear dependence components both looking strong, and income and student status showed no marginal or joint signal. But the balance\u2013default relationship did not reproduce on the held-out portion once the nomination-adjusted threshold was applied, so we cannot claim any real structure: the observed exploration signal is attributable to chance or to a balance effect too weak or unstable to confirm. The data therefore shows no reliably confirmable dependence among default, balance, income, and student status."
+}

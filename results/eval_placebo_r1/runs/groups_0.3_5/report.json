@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3521f19e21829f02",
+    "explore_hash": "f58518ecbb901135",
+    "heldout_hash": "e0de5b4993a34ce7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949656.815
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three Gaussian-like numerics (g1, g2, g3), a skewed positive column (logn, likely lognormal), a 5-level integer (int), and a 4-level category (cat). I expect possible dependence between the Gaussian columns (g2 has a wider range, so it may be a mix of the others), and between cat and the numeric columns (group-dependent means or scales). logn may relate to cat or int. Row order may be arbitrary, so I expect little structure along rows. I will look at cross-column links using permute_column and permute_columns nulls, and at cluster or sort_by transforms on cat or int, and not expect row-order structure unless permute_rows shows it.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: several have tiny p with negative or near-zero bits saved and z near zero, which is not credible evidence. The positive results are small and have inconsistent z. The best candidates are g3 sorted with g1 kept (S19, about 52 bits, z 3.8) and g2 with g1 kept (S12, z 2.9). These suggest a g1\u2013g3 or g1\u2013g2 link, but a modest one. A weak cat\u2013int link (S15, z 2.5) and a logn\u2013int link (S20, z 5.2 but p 0.19) are also possible. Row order looks random (S1 is negative). In the focused search I will test the g1\u2013g3, g1\u2013g2 and g2\u2013g3 links directly with permute_columns or permute_column nulls. I will also test logn against int and cat. I will keep the number of tests small, since each one raises the bar for all the others.",
+    "focused": "No pattern found. The targeted tests of g1 against g3 and g2, and of logn against int, gave weak and non-significant results. The data looks like independent columns with random row order.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The columns look mostly independent of each other, and the row order looks random. A few weak hints appeared, such as a possible link between g1 and g3 and one between logn and int. None held up under the multiple-testing correction. This does not rule out small effects that these tests could not detect with this amount of data."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The columns look mostly independent of each other, and the row order looks random. A few weak hints appeared, such as a possible link between g1 and g3 and one between logn and int. None held up under the multiple-testing correction. This does not rule out small effects that these tests could not detect with this amount of data."
+}

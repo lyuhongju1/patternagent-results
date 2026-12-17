@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797384486.253
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.7088138197940659,
+      "heldout_effect": -0.04952477114838062,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Sharpen Division-Errors lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.262552823768617,
+      "heldout_effect": -0.04321131052084093,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Row drift in PutOuts",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(CAtBat ; CWalks)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat"
+        ],
+        "y": "CWalks"
+      },
+      "explore_p": 0.0004078105575162063,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.058062070444983585,
+      "heldout_effect": 0.0007986443741327676,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Pair baseline",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads; F5 is weaker but plausible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Hitters-like data. Expect collinear career-total and season-stat blocks, Salary rising with Years and performance (nonlinear), League and NewLeague nearly identical, and fielding stats forming position-like clusters. Row order is probably uninformative. I'll test joint dependence of Salary on 2-3 predictors and nominate a few complete tests.",
+    "survey": "Test: (1) Errors depends on Division (maybe jointly with League/Assists); (2) PutOuts varies with row position (drift/blocks), and CRuns weakly; (3) CWalks depends on CAtBat, possibly jointly with Runs/Years; (4) League/NewLeague structure (one signal only). Everything else in the screen and the triple profile looks like chance, with Salary over-represented through selection.",
+    "focused": "Leads: Errors differs by Division (strongest); PutOuts trends with row position; CWalks depends on CAtBat (nonmonotone, weaker; adding Runs does not help). Nominate F1, F2, and maybe F5.",
+    "nomination": "Errors vary by Division; PutOuts drift along row order; CWalks relates to CAtBat.",
+    "report": "No finding was confirmed. Three leads from the exploration part were re-tested on held-out rows: Errors differing by Division, PutOuts drifting along row order, and CWalks relating to CAtBat. None met the corrected threshold. The held-out p-values were small but just above the bar, so these may be weak real effects or chance, and this data cannot tell which. Nothing else in the survey, screen or focused search was strong enough to nominate. The data gives no reliable evidence of structure beyond what chance would produce."
+  },
+  "summary": "No finding was confirmed. Three leads from the exploration part were re-tested on held-out rows: Errors differing by Division, PutOuts drifting along row order, and CWalks relating to CAtBat. None met the corrected threshold. The held-out p-values were small but just above the bar, so these may be weak real effects or chance, and this data cannot tell which. Nothing else in the survey, screen or focused search was strong enough to nominate. The data gives no reliable evidence of structure beyond what chance would produce."
+}

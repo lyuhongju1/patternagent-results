@@ -1,0 +1,267 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1242529e24d4b671",
+    "explore_hash": "87004a1adbac6312",
+    "heldout_hash": "9787aedbe692da51",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797120856.58
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 32.117662875695444,
+      "heldout_effect": 2120.4571698827604,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, in sex, size and rings, so the table compresses better in its given order than after shuffling whole rows. The order carries some leftover structure, such as the way the file was assembled."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(shell_weight, shucked_weight, viscera_weight ; whole_weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "shell_weight",
+          "shucked_weight",
+          "viscera_weight"
+        ],
+        "y": "whole_weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 61.611832705309475,
+      "heldout_effect": 0.9186092654904984,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Whole weight from component weights",
+      "description": "Whole weight is almost fully determined by the shucked, viscera and shell weights taken together. This is expected, since the whole animal is made up of these parts."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(diameter, height, shell_weight ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diameter",
+          "height",
+          "shell_weight"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 40.06017782326931,
+      "heldout_effect": 0.5589106904511341,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint dependence of rings on three size columns",
+      "description": "Rings, a proxy for age, depend on diameter, height and shell weight jointly. Larger animals tend to have more rings, but the link is only moderate, so size does not pin down age."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(bins=3,by=['sex', 'shell_weight'],keep=['rings']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "bins": 3,
+                "by": [
+                  "sex",
+                  "shell_weight"
+                ],
+                "keep": [
+                  "rings"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 1.0928517778341723e-18,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 11.653994994841256,
+      "heldout_effect": 104.82003974563213,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Does sex add info on rings beyond shell weight",
+      "description": "Sex carries information about rings beyond shell weight. At similar shell weights, the ring counts of infants, males and females differ."
+    }
+  ],
+  "nomination_reason": "Row-order structure (whole-table), joint whole_weight from components, joint rings from size, sex adds info on rings beyond shell weight.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 32.117662875695444,
+      "heldout_effect": 2120.4571698827604,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, in sex, size and rings, so the table compresses better in its given order than after shuffling whole rows. The order carries some leftover structure, such as the way the file was assembled."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(shell_weight, shucked_weight, viscera_weight ; whole_weight)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "shell_weight",
+          "shucked_weight",
+          "viscera_weight"
+        ],
+        "y": "whole_weight"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 61.611832705309475,
+      "heldout_effect": 0.9186092654904984,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Whole weight from component weights",
+      "description": "Whole weight is almost fully determined by the shucked, viscera and shell weights taken together. This is expected, since the whole animal is made up of these parts."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(diameter, height, shell_weight ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diameter",
+          "height",
+          "shell_weight"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 40.06017782326931,
+      "heldout_effect": 0.5589106904511341,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint dependence of rings on three size columns",
+      "description": "Rings, a proxy for age, depend on diameter, height and shell weight jointly. Larger animals tend to have more rings, but the link is only moderate, so size does not pin down age."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(bins=3,by=['sex', 'shell_weight'],keep=['rings']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "bins": 3,
+                "by": [
+                  "sex",
+                  "shell_weight"
+                ],
+                "keep": [
+                  "rings"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 1.0928517778341723e-18,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 11.653994994841256,
+      "heldout_effect": 104.82003974563213,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Does sex add info on rings beyond shell weight",
+      "description": "Sex carries information about rings beyond shell weight. At similar shell weights, the ring counts of infants, males and females differ."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong monotone size dependence among length, diameter, height and the weights; rings rise non-linearly with size (shell weight most); infants smaller than M/F with M and F similar; weights jointly near-additive; likely height outliers; no row-order structure. I'll check these with joint dependence tests and a few compression tests, then nominate a small number.",
+    "survey": "Pairwise results are the expected abalone size/growth correlations (not novel). Focus on: (1) row-order structure suggested by S1; (2) joint dependence of rings on shell_weight+height+diameter beyond pairs; (3) whether sex carries info on rings/size beyond size; (4) whole_weight as joint function of shucked, viscera, shell weights.",
+    "focused": "Row order is non-random (S1/F5, with local structure in sex, rings, length; a weak trend in rings). Whole weight is almost fully determined by the three component weights. Rings depend jointly on size, and sex adds some information beyond shell weight. The rest is the expected size correlation.",
+    "nomination": "Nominated: row-order structure, whole weight joint of components, rings joint on size, sex effect on rings.",
+    "report": "Four findings held up on the held-out rows. The table has leftover row-order structure. Whole weight is essentially the sum of its component weights. Rings depend only moderately on body size. Sex adds some information about rings beyond size. Not shown: causal claims, any detailed M versus F difference, and the exact form of the row-order pattern. The many pairwise size correlations are expected and were not tested separately in confirmation."
+  },
+  "summary": "Four findings held up on the held-out rows. The table has leftover row-order structure. Whole weight is essentially the sum of its component weights. Rings depend only moderately on body size. Sex adds some information about rings beyond size. Not shown: causal claims, any detailed M versus F difference, and the exact form of the row-order pattern. The many pairwise size correlations are expected and were not tested separately in confirmation."
+}

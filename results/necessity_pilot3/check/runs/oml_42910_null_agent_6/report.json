@@ -1,0 +1,133 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797414667.875
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(i3_rcf_1_p ; o_rcf_2_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i3_rcf_1_p"
+        ],
+        "y": "o_rcf_2_p"
+      },
+      "explore_p": 4.007215397987801e-08,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.0033195756870107763,
+      "heldout_effect": -8.257876185316371e-05,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "Re-test top screen hit",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.0025,
+      "n_null": 6,
+      "rationale": "Re-test second screen hit",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0025,
+      "n_null": 103,
+      "rationale": "Row drift lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "sort_by(by=['i2_rcf_1_e']) | permute_column(col=i2_rcf_1_e)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "i2_rcf_1_e"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "i2_rcf_1_e"
+          }
+        }
+      },
+      "explore_p": 3.2899953267377596e-05,
+      "confirmed": false,
+      "heldout_p": 0.0037476577139287947,
+      "heldout_z": -0.7449437560009132,
+      "heldout_effect": -51.22213610794279,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Re-run strongest survey lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads that survived re-testing; fewer nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Itinerary table (i1-i3 inbound legs, o outbound). Expect structural missingness tied to legs/hops, same-field correlations across legs, p-vs-e links within stages, and possible joint dependence of dlv_e on dlv_p and hops. Will check the survey and screen, then run joint dcor tests and row-order tests, and nominate a few.",
+    "survey": "Most hits look like chance or sparse-column artifacts. Weak leads: sort-by tests S34 (i2_rcf_1_e) and S76 (o_rcs_p); pairwise D3978 (i3_rcf_1_p vs o_rcf_2_p), D297 (i1_rcs_p vs i1_rcf_1_e), and drift of o_dep_2_e with row position. Focused search: re-test those, and test joint dependence among densely observed columns (dlv_e on dlv_p and hops for i1 and o, rcs_e on rcs_p and rcs-related columns). Skip the sparse-column triples from the profile. Nominate only the few that stay strong.",
+    "focused": "Re-runs are identical to the screen and survey. Candidates to nominate: i3_rcf_1_p vs o_rcf_2_p, i1_rcs_p vs i1_rcf_1_e, o_dep_2_e drift with row position, and the i2_rcf_1_e sort test. The joint dlv test was null.",
+    "nomination": "Nominated four leads: i3_rcf_1_p vs o_rcf_2_p, i1_rcs_p vs i1_rcf_1_e, o_dep_2_e vs row position, and the i2_rcf_1_e sort test.",
+    "report": "Nothing was confirmed. All four nominated leads failed on the held-out part: two cross-leg dependences between price and elapsed-type columns, a drift of one outbound column along row order, and a sort-based compression lead on one inbound column. The strongest exploration results were most likely chance from the large number of tests, or artifacts of sparse, mostly-missing columns. The data gave no reliable evidence of structure beyond the obvious missingness pattern tied to the number of legs, and that pattern was not tested here."
+  },
+  "summary": "Nothing was confirmed. All four nominated leads failed on the held-out part: two cross-leg dependences between price and elapsed-type columns, a drift of one outbound column along row order, and a sort-based compression lead on one inbound column. The strongest exploration results were most likely chance from the large number of tests, or artifacts of sparse, mostly-missing columns. The data gave no reliable evidence of structure beyond the obvious missingness pattern tied to the number of legs, and that pattern was not tested here."
+}

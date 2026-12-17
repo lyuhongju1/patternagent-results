@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10e108ebcc602c04",
+    "explore_hash": "944cc34907f8cb10",
+    "heldout_hash": "825a68b6296f74d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956932.576
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect mostly independent noise columns, with possible dependence among the three Gaussian-like columns (g1, g2, g3), such as correlation or a nonlinear link. g2 has a heavy left tail, which may mean outliers or a mixture. The categorical column (cat) and the small integer column (int) may shift the means or variances of the numeric columns. logn is skewed and positive, so it may depend on a category or on a scale. I'll look for column-to-column links first, using permute_columns and permute_column nulls. I'll also check for row-order structure, such as drift or blocks, using permute_rows. I'll treat any row-order effect with suspicion until a test supports it.",
+    "survey": "The only notable survey result is S3: sorting by cat and then permuting cat saves bits (p about 0.001). That is above the survey threshold but not clearly below the corrected bar. When cat is sorted with only one other column kept (int, g1, logn or g2), the savings are small, so the link may involve several columns at once or a specific column. The likeliest candidates are logn, whose scale or tail may depend on cat, and g2, whose heavy tail may depend on cat. The weaker g2-to-logn link (S22) is also worth a look. The focused search should run a small number of targeted tests: sort by cat and keep all other columns, with permute_column on cat. It should also try cat-sorted logn and g2 alone, and the g2 and logn pair sorted by g2. I'll avoid many broad tests, since each one raises the multiple-testing bar. The rest looks like noise.",
+    "focused": "Nothing further reached significance. The only signal is the cat link seen in S3, and the targeted follow-ups did not isolate it to a single column. It is probably weak or noise.",
+    "report": "Nothing was confirmed. The exploration tests found no pattern that held up after correcting for the number of tests, and no candidates went to the held-out part. The one hint was a possible link between the category column and the other columns. It was weak, it did not narrow to any single column in follow-up tests, and it did not reach the corrected threshold. The data is consistent with mostly independent columns and no row-order structure. This does not show that no structure exists. Weak effects could be missed with a modest number of rows and a limited number of tests."
+  },
+  "summary": "Nothing was confirmed. The exploration tests found no pattern that held up after correcting for the number of tests, and no candidates went to the held-out part. The one hint was a possible link between the category column and the other columns. It was weak, it did not narrow to any single column in follow-up tests, and it did not reach the corrected threshold. The data is consistent with mostly independent columns and no row-order structure. This does not show that no structure exists. Weak effects could be missed with a modest number of rows and a limited number of tests."
+}

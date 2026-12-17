@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ebddf246e01f2a41",
+    "explore_hash": "a54d1cd91e7d7260",
+    "heldout_hash": "dc18120d585c3e22",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942709.918
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't run any tests yet, so these are expectations from the schema only. The table has 6 columns: three continuous (g1, g2, g3), two count-like (logn, int) and one categorical (cat). The categorical column is dominated by level \"a\", with \"b\" second and a long tail of rare levels.\n\nWhat I expect:\n- Row order is probably arbitrary, so permute_rows should show little.\n- g2 has a much wider range than g1 and g3. It may depend on them, for example through a product or a variance that scales with another column.\n- logn is heavy-tailed, so it may depend on cat or on a Gaussian column.\n- int and logn may be related to each other.\n- cat may shift the mean or variance of the continuous columns.\n\nWhat I'll look for:\n- Links between columns, using permute_all as the null. Then I'll narrow with permute_column to see which columns carry the links.\n- Differences in g1, g2 and g3 across cat levels, using sort_by cat or cluster.\n- Monotone or nonlinear dependence of g2 on g1 and g3, using sort_by on one column and keeping the others.\n- Any row-order structure, using permute_rows.\n\nI'll keep the number of tests small because each one raises the bar for all the others.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.06, which doesn't clear the bar once 26 tests are counted. The data may be close to independent noise. Row order shows nothing (permute_rows p about 0.5).\n\nThe weak hints, in order:\n1. g3 and g1 may carry a faint link to the other columns. The g3 sort and the cluster on g3/int/cat both gave p of about 0.06. The g1 sort kept with g2 and with int also gave small positive savings.\n2. A cluster on g1/logn/g2 hinted at a link to g3/int/cat at k=4 but not at k=2. That points to something local rather than a broad two-group split.\n\nPlan for the focused search: run a few targeted tests, to keep the multiple-testing penalty small.\n- g1 against g2, for example a variance link. Sort by g1 and keep g2, with permute_column on g1.\n- g3 against g2 and int.\n- cat against the continuous columns, by sorting on cat and keeping g2, with permute_column on cat.\n\nIf none of these is significant, I'll conclude there is no reliable structure.",
+    "focused": "No confirmable structure found. g2 against cat showed nothing. g1 against g2 and g3 together gave a weak positive result (p about 0.03), which does not clear the corrected threshold across 28 tests. I judge the data to be mostly independent noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out part. The data look like largely independent columns with no reliable link between columns and no row-order structure. A few weak hints appeared, mainly g1 with g2 and g3, but they were not strong enough to separate from chance. The tests cannot rule out a small effect. They show only that no clear pattern was found."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out part. The data look like largely independent columns with no reliable link between columns and no row-order structure. A few weak hints appeared, mainly g1 with g2 and g3, but they were not strong enough to separate from chance. The tests cannot rule out a small effect. They show only that no clear pattern was found."
+}

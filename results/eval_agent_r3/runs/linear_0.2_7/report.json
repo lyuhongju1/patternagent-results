@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1f9c253d9bebb12d",
+    "explore_hash": "84a7ee69a44427d2",
+    "heldout_hash": "840ec90db4bf8b9f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957196.967
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.9033945142037739e-07,
+      "explore_bits_saved": 125.88651492541976,
+      "heldout_p": 0.012223073079247257,
+      "heldout_z": 2.505637881463117,
+      "heldout_bits_saved": 45.808393127912495,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 8.428005548903225e-09,
+      "explore_bits_saved": 33.736847808341736,
+      "heldout_p": 0.0363354546861254,
+      "heldout_z": 2.093153494200915,
+      "heldout_bits_saved": 10.216409605738136,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels), three continuous columns g1, g2, g3 (g2 has a wider spread, possibly correlated with g1/g3 or heteroscedastic by cat), a small-integer column int, and a skewed positive logn (log-normal). Likely structure: dependence between cat and the continuous columns (group mean/variance shifts), correlations among g1-g3, and possibly int related to cat. Row order may be random, so I expect little structure along rows. I will look at cluster/sort_by tests on cat and the g columns, tested against permute_column or permute_columns nulls, and check row-order structure with permute_rows once.",
+    "survey": "The g1\u2013g3 link is the main signal: sorting by g1 compresses g3 and sorting by g3 compresses the whole table, which suggests a dependence between g1 and g3. It may be nonlinear, since a linear relation would probably also have shown up in the other tests. g3 also has a weaker link to logn. Most other pairs, including cat and int, look like noise, and so does row order. Focused tests: (1) sort_by g1, keep g3, with several bin settings, against permute_column g1. (2) The reverse, sort_by g3 keep g1. (3) Whether g3 links to logn once g1 is accounted for, using permute_columns. I will keep the number of tests small, because each one raises the bar.",
+    "focused": "The g1\u2013g3 link is the main candidate, seen in both directions (S14 strongly, F27 weakly). I did not run more tests, to keep the threshold low. The joint permutation test F28 was uninformative, because permuting both columns together keeps their pairing. Everything else looks like noise.",
+    "report": "No finding was confirmed. Two candidates passed the exploration threshold. Both involved a possible link between g1 and g3, but neither held up on the held-out part at the required level. The held-out results leaned the same way as the exploration results, so a weak g1\u2013g3 dependence is possible, but the data does not establish it. The other links I checked showed nothing: cat, int and g2 against the other columns, and the row order. I make no claim of structure in this table."
+  },
+  "summary": "No finding was confirmed. Two candidates passed the exploration threshold. Both involved a possible link between g1 and g3, but neither held up on the held-out part at the required level. The held-out results leaned the same way as the exploration results, so a weak g1\u2013g3 dependence is possible, but the data does not establish it. The other links I checked showed nothing: cat, int and g2 against the other columns, and the row order. I make no claim of structure in this table."
+}

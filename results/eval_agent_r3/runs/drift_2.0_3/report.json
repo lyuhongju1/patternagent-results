@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "41c312d357895429",
+    "explore_hash": "cd87625d8a7316e1",
+    "heldout_hash": "653e05707616cf27",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959974.56
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.558330856803476e-24,
+      "explore_bits_saved": 268.937321457237,
+      "heldout_p": 9.228348268874501e-08,
+      "heldout_z": 5.341297855249759,
+      "heldout_bits_saved": 106.66089190297134,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table as a whole compresses better in its given row order than after shuffling whole rows, so neighbouring rows resemble each other. The follow-up tests trace this to a single column, g3."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 219.50503318024766,
+      "heldout_p": 2.2994131332846515e-71,
+      "heldout_z": 17.86276954143997,
+      "heldout_bits_saved": 85.09135049040833,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own compresses much better in its given order than when its rows are shuffled. Its values change gradually from row to row, as with a slow drift or serial correlation, rather than being independent draws. The pattern held on the held-out part of the data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Likely synthetic mixed table: Gaussian g1-g3 possibly correlated or with variance depending on cat/int; heavy-tailed logn possibly tied to cat; row order probably random. Check cross-column links via sort_by cat/int and clustering, with few tests.",
+    "survey": "Only the row-order test (identity | permute_rows) is significant, so the structure lies along row order (drift, autocorrelation, or blocks) and not in cross-column links. Sorting and clustering by other columns found nothing. Next, test which columns carry the order structure, using identity or select on a single column against permute_rows. Candidates are g2 (widest scale) and logn. Also check whether it is a smooth trend or a regime shift.",
+    "focused": "g3 has strong serial structure along row order (likely autocorrelation or a smooth trend). The other columns show no significant order structure. The cat result (p=0.004) is marginal against the corrected threshold.",
+    "report": "The confirmed structure is order dependence in g3, which behaves like a smooth or serially correlated series. The other columns showed no confirmed order structure. No links between columns were found: sorting or clustering by category, integer, g1, g2 or logn gave nothing. The weak signals in cat and int along row order did not pass the corrected threshold, so I treat them as unconfirmed."
+  },
+  "summary": "The confirmed structure is order dependence in g3, which behaves like a smooth or serially correlated series. The other columns showed no confirmed order structure. No links between columns were found: sorting or clustering by category, integer, g1, g2 or logn gave nothing. The weak signals in cat and int along row order did not pass the corrected threshold, so I treat them as unconfirmed."
+}

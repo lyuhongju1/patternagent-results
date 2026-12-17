@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "db7cc570221ca9bc",
+    "explore_hash": "ee577cee5a045889",
+    "heldout_hash": "0e3f13bee5eafa53",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947861.268
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: an integer count-like column (int), a heavy-tailed count (logn), a skewed categorical (cat, 'a' dominant), and three continuous columns g1, g2, g3 (g2 has a heavy tail/outliers). I expect possible dependence between columns (e.g. g1-g2-g3 correlation, or cat/int shifting the continuous columns' means or scale), and perhaps row-order structure if rows are sorted or clustered. I will look for column-column links using permute_all as the null, then check row-order structure with permute_rows, and for cat-driven structure with sort_by cat or cluster followed by permute_columns tests. I'm being cautious with the number of tests, since each one raises the bar.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several are tiny while bits saved is negative or z is near zero, which points to a noisy compression estimate and not to real signal. The only mildly consistent hints are these. (1) cat linked to g2: sort_by cat keeping g2 saved bits with z 3.8. This may reflect g2's heavy tail varying by category. (2) int and g3 linked to logn, and int linked to g2 (z about 2.9), which is weak. Rows look unordered, since permute_rows saved no bits. I will run a very small number of targeted tests: cat against g2 using permute_column on cat, and perhaps the scale of g2 by cat, as the multiple-testing bar rises with every test. The most likely truth is mostly independent columns with at most one weak link.",
+    "focused": "Follow-ups found nothing: the cat-g2 and int-logn links did not hold up. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The tests did not find reliable links between columns or any structure in row order. The few hints from the survey, such as category with the heavy-tailed continuous column and the two count columns with each other, did not hold up in follow-up tests. This does not prove the columns are independent. Weak or subtle structure could exist that these tests lacked the power to detect, and only a limited number of tests were run."
+  },
+  "summary": "No pattern was confirmed. The tests did not find reliable links between columns or any structure in row order. The few hints from the survey, such as category with the heavy-tailed continuous column and the two count columns with each other, did not hold up in follow-up tests. This does not prove the columns are independent. Weak or subtle structure could exist that these tests lacked the power to detect, and only a limited number of tests were run."
+}

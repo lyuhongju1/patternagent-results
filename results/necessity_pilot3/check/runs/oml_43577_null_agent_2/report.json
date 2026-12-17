@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797393345.074
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(my_team_4 ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 2.182192586636872e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3297977813453743,
+      "heldout_effect": 0.002925264333359684,
+      "threshold": 0.0033333333333333335,
+      "n_null": 10,
+      "rationale": "Top screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(time ; sr_start)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "time"
+        ],
+        "y": "sr_start"
+      },
+      "explore_p": 0.0007017651929692813,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.0661147072297705,
+      "heldout_effect": -0.005724963870430255,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "time of day vs SR",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Map determines role",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; F1 is weaker and the joint tests were null.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Personal Overwatch log. Expect row-order drift in SR and season, streak dependence in result, map-to-role links, and result tied to sr_delta and team SR difference. Several columns are mostly missing, and some duplicate others arithmetically. Plan: row-order compression tests, then targeted dependence tests, including joint ones. Nominate few.",
+    "survey": "Survey is weak: nothing is significant after correction. The top compression hit (my_team_2 sort) is likely teammate-name repetition, not a real structure. The joint profile is dominated by sparse columns (healing, scoped, offensive_assists, weapon_accuracy), which are over 90% missing. Their large dcor gains come from tiny samples and high-cardinality targets, so they are probably artifacts. The pairwise leads that look most plausible are result vs psychological_condition, map vs team_role, my_team_4 vs team_role, time vs sr_start, and row position vs time_left. Focused search plan: (1) dependence of result on psychological_condition; (2) map vs team_role; (3) row vs time_left and row vs sr_finish; (4) joint tests such as result on my_team_sr plus enemy_team_sr, and team_role on map plus round; (5) a streak/row-order test with permute_rows. Nominate only the few that are strong and robust.",
+    "focused": "Best leads: my_team_4 vs team_role (strongest), time vs sr_start, map vs team_role, and weaker result vs psychological_condition. Joint tests showed nothing extra.",
+    "nomination": "my_team_4 relates to team_role, time of day to starting SR, and map to role.",
+    "report": "Nothing was confirmed. The three nominated leads were my_team_4 with team_role, time of day with starting rating, and map with team_role. None passed the corrected held-out threshold. Their held-out p-values were small but identical to one another, so they were suggestive at best. The exploration-phase signals were weak. The joint-dependence results were dominated by sparse, mostly-missing columns and looked like artifacts. I can't claim any real structure in this table."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were my_team_4 with team_role, time of day with starting rating, and map with team_role. None passed the corrected held-out threshold. Their held-out p-values were small but identical to one another, so they were suggestive at best. The exploration-phase signals were weak. The joint-dependence results were dominated by sparse, mostly-missing columns and looked like artifacts. I can't claim any real structure in this table."
+}

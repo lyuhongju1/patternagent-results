@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ca665e5aa65098bc",
+    "explore_hash": "ce7bda92c521c5d4",
+    "heldout_hash": "a21cf0c7bc3b6351",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946483.22
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3, roughly Gaussian; g2 has a wider scale), a small integer (int, 5 levels), a categorical (cat, 4 levels) and a skewed positive column (logn, likely log-normal). I expect the main structure to be between-column dependence, not row order, so I would use permute_all and permute_column nulls. Candidates: cat or int shifting the mean or scale of g1, g2, g3 or logn; correlations among g1, g2, g3; and logn related to the other columns. I would also check for row-order structure (drift or blocks) with permute_rows. Sorting or clustering by cat or int could expose group differences. Since every test raises the bar, I will run only a few targeted tests.",
+    "survey": "The survey shows little. The p-values are odd: some are tiny while bits saved is negative or z is small, so they are unreliable. Positive results with decent z are S19 (g1 sorted, logn kept, z 3.8), S20 (g3 with cat, z 5.2 but p 0.19), S15 (int with cat, z 2.5) and S12 (g2 with logn, z 2.9). These hint at weak links of cat and logn to g1, g3 and int, but none is convincing. The focused search should be few and targeted. First, cat against g1, g2, g3 and logn using sort_by cat with permute_column cat. Second, logn against g1 and g3 (logn sorted, keeping g1 or g3). Third, the g1\u2013g3 and g2\u2013g3 correlations with permute_all. Row-order structure looks absent (S1 negative). I will avoid many tests to keep the correction bar low.",
+    "focused": "No supported structure found. Targeted tests of g3 against cat, and of cat and int against g1 and g3, showed nothing significant. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so there were no candidates for the held-out part. The columns look largely independent of each other, with no detectable row-order structure. Some survey p-values looked small, but the bits saved were negative or the effect sizes were small, so I treat them as artefacts. A weak link involving cat, logn or int may exist, but this data does not support it. The search was limited: I ran only a small number of focused tests."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so there were no candidates for the held-out part. The columns look largely independent of each other, with no detectable row-order structure. Some survey p-values looked small, but the bits saved were negative or the effect sizes were small, so I treat them as artefacts. A weak link involving cat, logn or int may exist, but this data does not support it. The search was limited: I ran only a small number of focused tests."
+}

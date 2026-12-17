@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1c1cf1155beb663f",
+    "explore_hash": "38be6ac50246655a",
+    "heldout_hash": "59e633a396167ce2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942240.881
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: three continuous (g1, g2, g3), one heavy-tailed positive (logn, likely log-normal), one small integer (int, 0-4) and one categorical (cat, 4 levels). About 10% of values are missing in each column, seemingly at random. g2 has a wider range than g1 and g3, which suggests it may depend on them or on cat. I expect most columns to be independent noise, but I will look for these things:\n- links between g1, g2 and g3, including nonlinear ones;\n- dependence of the continuous columns on cat or int, for example a shift in mean or variance by group;\n- any structure along row order, such as drift or blocks;\n- cluster structure across columns.\nI will use column-wise shuffles to test the links between columns, and row shuffles to test row order. I will keep the number of tests small to hold down the multiple-testing penalty.",
+    "survey": "Nothing in the survey passes the multiple-testing bar. The best result is g2 against g3 (S11, p about 0.009), which is not significant after correction. Weaker hints involve g2 against logn, and logn or int against g1. The cluster result on g2, logn and g3 is also weak. Overall the data looks mostly like independent noise. If I follow up, I will keep it to a few targeted tests:\n1. A repeat of the g2-g3 link, using sort_by g2 with g3 kept, with permute_columns on g2 and g3 as the null. A possible variance or nonlinear relation could show up here.\n2. g2 against logn.\n3. A cluster test on g2 and g3.\nI do not expect much to survive.",
+    "focused": "The focused search found no real structure. My one follow-up on the g2-g3 link was not significant, so the survey hint looks like chance. The data looks like independent noise.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, and no candidates went to the held-out part. The strongest survey hint was a link between g2 and g3. A direct follow-up test did not support it, so it looks like chance. The data is consistent with independent columns and no meaningful row-order structure. This does not prove that no structure exists. Only a small number of tests was run, and a weak effect could have gone undetected."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, and no candidates went to the held-out part. The strongest survey hint was a link between g2 and g3. A direct follow-up test did not support it, so it looks like chance. The data is consistent with independent columns and no meaningful row-order structure. This does not prove that no structure exists. Only a small number of tests was run, and a weak effect could have gone undetected."
+}

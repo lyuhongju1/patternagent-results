@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37f7191f5d035f09",
+    "explore_hash": "490c8031ba76e35a",
+    "heldout_hash": "cf73ff6d1c6b0b13",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942553.88
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like roughly standard Gaussians; g2 is heavy-tailed/skewed (max 22), possibly a mixture or scale tied to another column. int and logn are count-like (skewed, heavy tails), cat is imbalanced (a dominant, b second, a long tail). I would look for dependence between columns (e.g. g2 variance or level depending on cat or int; logn related to int or cat; g1 vs g3 correlation) using permute_column/permute_columns nulls, and for row-order structure (drift or runs) using permute_rows. Clusters by cat group may reveal mean/scale differences. With only 6 columns I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Survey shows nothing significant; the best hints (g2 sorted vs cat, p about 0.06) are weak and consistent with noise. Data is likely mostly independent columns. If I test further, I'll do a few targeted tests: g2 (heavy tail) vs cat, since a g2 tail may be concentrated in rare cat levels, and a clustering on g2/g3 with cat kept. I will keep the number of tests small to preserve the significance bar, and accept a null result if nothing stands out.",
+    "focused": "No evidence of structure; the g2\u2013cat link tested null. Columns appear independent, so I stopped to keep the bar low.",
+    "report": "No pattern was confirmed. The survey and the one follow-up test found nothing that beat the shuffled copies after correcting for the number of tests. The weak hints, such as a possible link between g2 and the category column, were consistent with chance, and the follow-up on that link also came out null. The data look like mostly independent columns with no row-order structure. This does not rule out small effects that this sample was too small to detect, or structure the chosen transforms could not express."
+  },
+  "summary": "No pattern was confirmed. The survey and the one follow-up test found nothing that beat the shuffled copies after correcting for the number of tests. The weak hints, such as a possible link between g2 and the category column, were consistent with chance, and the follow-up on that link also came out null. The data look like mostly independent columns with no row-order structure. This does not rule out small effects that this sample was too small to detect, or structure the chosen transforms could not express."
+}

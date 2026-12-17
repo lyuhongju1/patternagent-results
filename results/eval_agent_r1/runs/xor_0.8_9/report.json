@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c101d264719d4eca",
+    "explore_hash": "efc09376deaa3a98",
+    "heldout_hash": "31dc21e409dae78d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945373.331
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with a categorical column (cat, 4 levels), three roughly Gaussian columns (g1, g2, g3), a heavy-tailed positive column (logn, probably log-normal), and a small ordinal integer (int, 0-4). Likely structure: dependence between columns, such as g columns correlated with each other, or cat/int shifting the means or variances of the numeric columns. g2 has a heavy left tail, so there may be outliers or a mixture. Row order may carry structure, such as drift or clustering, but I consider this less likely. I would look for the following. First, cross-column links, using permute_all as the null and sort_by cat or int. Second, cluster structure. Third, row-order structure, using permute_rows as the null. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Nothing in the survey is significant. The best result, S24, has p of about 0.05, and the next best, S8 (cat vs g3), has p of about 0.06. Both are weak and would not survive correction. S8 hints that g3 may differ by cat level, for example in mean or variance. S24 hints that g3, g2 and int cluster together in a way that relates to cat, g1 and logn. There is no sign of row-order structure (S1 is null). My plan is a few targeted tests. First, test whether the g3 distribution depends on cat, using sort_by cat keeping g3 with permute_column on cat, and also a variant with a different bin setting. Second, test whether g2 and g3 jointly depend on cat. Third, try a cluster on g3, g2 and logn with the permute_columns null. I will keep the number of tests small. The data may well be mostly noise.",
+    "focused": "The follow-up tests found nothing. g3 and g2 do not depend on cat or int. The data looks like noise or independent columns, and I have no candidate that survives correction.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that beat the shuffled copies after correction for multiple testing. The strongest hints were weak: g3 may differ by category, and g3, g2 and int may cluster in some way. Neither held up in follow-up tests, and nothing reached confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that a dataset of this size is too small to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that beat the shuffled copies after correction for multiple testing. The strongest hints were weak: g3 may differ by category, and g3, g2 and int may cluster in some way. Neither held up in follow-up tests, and nothing reached confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that a dataset of this size is too small to detect."
+}

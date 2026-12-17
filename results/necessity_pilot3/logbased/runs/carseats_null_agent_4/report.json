@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797401072.853
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US yes/no column compresses better than it does after Population is shuffled. Neighbouring stores in Population order tend to share the same US value more than chance would give. A plain distance-correlation test of US against Population found nothing, so this is a local grouping of US values along the Population scale, not a smooth overall trend."
+    }
+  ],
+  "nomination_reason": "Only result that clears the Bonferroni bar; F4 is an identical re-run, so nominating one avoids splitting alpha.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US yes/no column compresses better than it does after Population is shuffled. Neighbouring stores in Population order tend to share the same US value more than chance would give. A plain distance-correlation test of US against Population found nothing, so this is a local grouping of US values along the Population scale, not a smooth overall trend."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Carseats-like structure: Sales falls with Price, rises with good ShelveLoc and Advertising, falls with Age; CompPrice tracks Price; possibly a joint Sales dependence on Price and CompPrice; Advertising differs by US. Other columns likely noise, and no row-order structure. I will check these with pairwise and joint dependence tests.",
+    "survey": "Only S52 (Population ordering vs US) looks real; the rest is consistent with chance. Focused tests: US vs Population (+Urban) dependence; Sales jointly on Price/ShelveLoc/Advertising; CompPrice jointly on Sales/ShelveLoc; a few other multi-column interactions. Keep the test count small.",
+    "focused": "Only the Population-sorted US lead (S52/F4) is significant; dcor finds no ordinary dependence of US on Population, so it is a local/runs-type structure. Joint Sales tests show nothing. Nominate S52 (or F4, same test).",
+    "nomination": "Population-sorted US structure is the only real finding.",
+    "report": "The data shows one real structure: the US flag is locally clustered along the Population ordering. It shows no reliable pairwise or joint dependence among the other columns, and no row-order structure. The textbook relationships, such as Sales falling with Price or rising with good shelf location, were not detected here. The weaker leads were consistent with chance after correction."
+  },
+  "summary": "The data shows one real structure: the US flag is locally clustered along the Population ordering. It shows no reliable pairwise or joint dependence among the other columns, and no row-order structure. The textbook relationships, such as Sales falling with Price or rising with good shelf location, were not detected here. The weaker leads were consistent with chance after correction."
+}

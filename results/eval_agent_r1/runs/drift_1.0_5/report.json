@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "32d31cde433145f7",
+    "explore_hash": "da97f7fb4455d3ba",
+    "heldout_hash": "eb11987d62430367",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945898.635
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.574521664635234e-16,
+      "explore_bits_saved": 49.40743848522925,
+      "heldout_p": 0.7384615384615385,
+      "heldout_z": 0.3841808219617182,
+      "heldout_bits_saved": 5.844623668243912,
+      "heldout_threshold": 0.01,
+      "rationale": "Check whether g3 carries row-order structure."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns, with possible structure: logn is heavy-tailed (lognormal-like), g1/g3 look Gaussian, g2 has a heavy negative tail (possibly correlated with logn or g1). The int and cat columns may be linked to each other or shift the continuous columns' distributions. I will look for column-to-column links (cat/int vs continuous, g2 vs logn) using permute_all and permute_column nulls, and for row-order structure using permute_rows (sorting by int/cat, clusters). I will keep the number of tests small to preserve the significance threshold.",
+    "survey": "The only notable signal is row-order structure (identity | permute_rows, p about 0.003), suggesting drift or autocorrelation along row order in some column. It is borderline against the survey's multiple-testing threshold. The sort_by g2 result is weaker. Column-to-column links look absent. Focused search: test row-order structure per column with permute_rows, e.g. select single columns (g2, logn, g1, g3) under identity | permute_rows, to find which column carries it. Also test g2 vs its neighbours. Keep the number of tests small.",
+    "focused": "g3 has strong row-order structure (autocorrelation or drift along row order); other columns show none. Other links are absent.",
+    "report": "No pattern was confirmed. The one strong candidate was row-order structure in g3. It did not hold on the held-out part, so it is not a reliable finding. It may have been a chance feature of the exploration part or something specific to it. The other columns showed no convincing row-order structure and no convincing links between columns. The data is consistent with mostly independent columns, though weak effects could have gone undetected."
+  },
+  "summary": "No pattern was confirmed. The one strong candidate was row-order structure in g3. It did not hold on the held-out part, so it is not a reliable finding. It may have been a chance feature of the exploration part or something specific to it. The other columns showed no convincing row-order structure and no convincing links between columns. The data is consistent with mostly independent columns, though weak effects could have gone undetected."
+}

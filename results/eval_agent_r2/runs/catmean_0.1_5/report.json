@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4a89deb183ec4c37",
+    "explore_hash": "f71b274333d0deb7",
+    "heldout_hash": "436e9d604b9e127a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952199.014
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden structure. g1 and g3 look roughly standard normal. g2 has a heavy left tail (min near -29), so it may be a scale mixture or depend on cat. logn is positive and right-skewed, probably lognormal, with a possible link to cat or g2. int has 5 levels and may be linked to cat. I'll look for three things: (1) dependence of the numeric columns on cat, such as group-specific means or variances, (2) correlations among g1, g2, g3 and logn, and (3) row-order structure such as drift or autocorrelation, using permute_rows. I'll start with sort_by/cluster tests against permute_all and permute_column nulls, and I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best p-value is 0.06 and it does not survive correction for 26 tests. The data look close to independent noise. The weak hints are that g3 and g1 may depend on logn or cat, and that g3 may depend on int. These could be variance or scale effects, which a sort-and-compress test would catch poorly. The focused search will use a few targeted tests. First, sort by logn and keep g3 and g1 together, with permute_columns as the null. Second, sort by cat and keep g3, and check whether g2's heavy tail depends on cat. I expect most of these to be null, and I will keep the number of tests small.",
+    "focused": "Weak evidence at best. g1 and g3 may depend on logn (p about 0.06, not significant after correction). No dependence on cat. The data look like noise, so I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test passed the corrected significance threshold, so no candidates went to confirmation. The data look like independent columns without row-order structure. There were faint hints that g1 and g3 relate to logn, but they were not significant and I would not treat them as real. This does not rule out small effects. The tests were few and the sample is modest."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected significance threshold, so no candidates went to confirmation. The data look like independent columns without row-order structure. There were faint hints that g1 and g3 relate to logn, but they were not significant and I would not treat them as real. This does not rule out small effects. The tests were few and the sample is modest."
+}

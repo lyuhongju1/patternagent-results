@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "29e225b315702192",
+    "explore_hash": "63b6f71d496e604c",
+    "heldout_hash": "e07d70f219296bbb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945931.215
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 4.25469692472083e-24,
+      "explore_bits_saved": 61.315174933187336,
+      "heldout_p": 0.012962207688523283,
+      "heldout_z": 2.484805932506201,
+      "heldout_bits_saved": 15.153401852293882,
+      "heldout_threshold": 0.01,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect possible cross-column dependence (g1/g2/g3 correlations, cat/int shifting means or variances, logn scale effects) and possible row-order structure. Will check these with a few targeted tests after the survey.",
+    "survey": "The strongest signal is row-order structure (identity | permute_rows, p about 0.001), which suggests drift or autocorrelation along the row order in one or more columns. Next I would test which column carries it, using permute_rows on select of single columns, mainly g1, g2 and logn. S3 (sort by g1, permute g1) is also suggestive, but g1 sorted alone is a weak test because it mostly measures the marginal distribution. Everything else looks like noise, so cross-column links look weak. I would keep the number of follow-up tests small to keep the correction low.",
+    "focused": "g3 has strong row-order structure (autocorrelation or smooth drift along the row order). The other columns show none on their own.",
+    "report": "No finding was confirmed. The one candidate was row-order structure in g3. It was very strong in the exploration part. On the held-out part it saved bits in the same direction but did not meet the confirmation bar, so it stays unconfirmed. It is a lead worth following up, not an established pattern. The other columns showed no row-order structure, and the survey found no convincing links between columns or group structure. The data is mostly consistent with independent columns and no row-order effects, apart from the unconfirmed g3 lead."
+  },
+  "summary": "No finding was confirmed. The one candidate was row-order structure in g3. It was very strong in the exploration part. On the held-out part it saved bits in the same direction but did not meet the confirmation bar, so it stays unconfirmed. It is a lead worth following up, not an established pattern. The other columns showed no row-order structure, and the survey found no convincing links between columns or group structure. The data is mostly consistent with independent columns and no row-order effects, apart from the unconfirmed g3 lead."
+}

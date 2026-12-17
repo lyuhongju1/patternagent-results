@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6479d3a3c0be3437",
+    "explore_hash": "eea457e06ba78502",
+    "heldout_hash": "ec253643753b6c9c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953185.641
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible dependence between some of them. g1 and g3 look like standard normals, and g2 has a wider spread, possibly a mix or a linear function of g1 and g3 plus noise. logn is right-skewed (log-normal), and int and cat are discrete. I would look for: (1) pairwise links between the continuous columns, especially g2 against g1 and g3; (2) links between cat or int and the continuous columns, such as shifts in mean or variance by group; (3) row-order structure, which I think is unlikely as the rows are probably i.i.d. I will start with column-link tests using permute_column and permute_columns, and sort or cluster transforms. I will keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "Nothing in the survey is significant after correction. The best signals are weak: g1 sorted against g2, g3, int, cat, logn (S6), and a 2-cluster split on g3/int/g1 that carries information about g2/logn/cat (S23). There is no row-order structure (S1). Most likely the data is mostly independent noise. g2 has heavy tails (min -15), so any link may be in variance rather than mean, e.g. g2 spread depending on g1/g3 or cat. In the focused search I will run a few targeted tests: g2 sorted by g1 or g3 with keep=g2 under permute_column, a cluster on g1/g3 with keep=g2, and cat or int against g2 variance. I will keep the number of tests small.",
+    "focused": "No significant structure found. The targeted tests of g2 against g1 and against clusters of g1/g3 gave only weak, uncorrected signals. The data looks like independent columns.",
+    "report": "No pattern was confirmed. None of the survey or focused tests passed the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. The tests did not rule out weak links, for example in the spread of g2. The data gives no evidence for them."
+  },
+  "summary": "No pattern was confirmed. None of the survey or focused tests passed the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. The tests did not rule out weak links, for example in the spread of g2. The data gives no evidence for them."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ee349bcb8de188e0",
+    "explore_hash": "f105466d105c99da",
+    "heldout_hash": "872f19443fecf643",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947357.93
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns: three Gaussian-like columns (g1, g2, g3), one categorical (cat, 4 levels), one lognormal-like (logn, heavy right tail) and one small integer (int, 0-4). About 10% of each column is missing. I don't know yet whether the columns are linked. I expect some of g1, g2 and g3 may be correlated, since g2 has a much wider range and could be a scaled mix of the others. cat may shift the means of the numeric columns, and int may depend on cat or on logn. Row order may carry no structure, but I'll check for drift or blocks with permute_rows. I'll look for pairwise links first, using permute_all as the null. Then I'll test cat-conditioned structure with sort_by or cluster. I'll keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: some are tiny while bits saved are negative or z is near zero, so I don't trust them. Cases with positive bits and a decent z are S19 (cat vs int, z 3.8), S15 (g3 sorted, logn kept, z 2.5) and S12 (g1 vs int, z 2.9). None of these is strong, and S20 (g2 vs logn, z 5.2) has a large p, so it is probably a heavy-tail artifact. My best guess is that the columns are mostly independent noise. The one candidate worth testing is a link between cat and int, for example int's distribution depending on cat. I will also try a possible g3-logn link, and heteroscedasticity in g2, whose scale could depend on cat or logn. I'll run a few targeted tests, such as sort_by cat keeping int with permute_columns, and sort_by logn keeping g2. This keeps the multiple-testing penalty small.",
+    "focused": "Neither targeted test found a link. cat to int and logn to g2 both failed. The data looks like independent columns with no row-order structure. I'm stopping here to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data looks like independent columns. The tests did not show that nothing is there. They only found nothing that held up, and small or specific effects could have been missed."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. The data looks like independent columns. The tests did not show that nothing is there. They only found nothing that held up, and small or specific effects could have been missed."
+}

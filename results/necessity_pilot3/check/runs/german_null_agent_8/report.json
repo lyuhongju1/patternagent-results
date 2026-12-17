@@ -1,0 +1,83 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797423526.525
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "confirm pair",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "row-order structure (S1) repeat",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount~people_liable and the row-order structure. The age~personal_status_sex pair is weaker, so I left it out to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "German-credit-like data. Expect credit_risk to depend on status, credit_history, duration, amount and savings; amount and duration to be positively related; age to relate to employment, housing and job; no row-order structure. Plan: look at the survey and screen, run joint dependence tests of risk on 2-3 columns, then nominate a few strong, non-redundant tests.",
+    "survey": "Few strong signals. Candidates: (1) amount~people_liable, (2) age~personal_status_sex, (3) possible row-order structure (S1) whose source column is unknown, (4) credit_risk jointly on status+savings, and on duration+amount+installment_rate. Most other screen and profile hits look like chance. Focused search: confirm the pairs, localize the row-order signal by select + permute_rows on column subsets and by dcor of __row__ against each column, and test the joint dependence of credit_risk.",
+    "focused": "Best leads: amount~people_liable (F3, strong) and the whole-table row-order signal (F5/S1). age~personal_status_sex is weaker. The joint risk tests found nothing. The row-order signal is not localized to the numeric or the categorical subsets.",
+    "nomination": "Nominated amount~people_liable and whole-table row-order structure.",
+    "report": "No finding was confirmed. I nominated two leads: a link between loan amount and number of people liable, and some structure along the row order. Each had a small p-value on the held-out part, but neither cleared the stricter threshold set by nominating two tests. Both are suggestive and could be real but weak effects. The data do not establish either one. The joint dependence tests of credit risk on status and savings, and on the loan terms, showed nothing. The other screen and profile hits look like chance from running many tests. A larger sample would be needed to settle the two near-misses."
+  },
+  "summary": "No finding was confirmed. I nominated two leads: a link between loan amount and number of people liable, and some structure along the row order. Each had a small p-value on the held-out part, but neither cleared the stricter threshold set by nominating two tests. Both are suggestive and could be real but weak effects. The data do not establish either one. The joint dependence tests of credit risk on status and savings, and on the loan terms, showed nothing. The other screen and profile hits look like chance from running many tests. A larger sample would be needed to settle the two near-misses."
+}

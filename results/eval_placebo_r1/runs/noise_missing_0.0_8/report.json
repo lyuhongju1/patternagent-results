@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "641c4502ffb83762",
+    "explore_hash": "8900cb7893328662",
+    "heldout_hash": "aaeb92abd8ebce5e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946986.45
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: about 10% missing values in every column, probably at random. g1 and g3 look like roughly standard normal columns, and g2 has a wider range with a skew. logn is positive and heavy-tailed. It may be an exponential of another column, since g2 and logn share the same missing count and the same number of unique values. If so, g2 and logn are tightly linked and a monotone relation between them would compress well. cat has 4 levels and int has 5 levels. They may be related to the continuous columns through group-dependent means, so I will look for column dependence on cat and int. I will also check for row-order structure, such as drift or blocks, using permute_rows. Plan: use permute_all to test cross-column links, then sort_by cat or int, or cluster, with permute_column or permute_columns as the null to separate specific links from marginal structure. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows little. The p-values are odd: some are tiny while bits_saved is negative and z is near zero, so they look like artifacts of the test statistic and not real signal. The only results with positive savings and reasonable z are weak: sorting by int with g3 kept (z 3.8), sorting by g2 with g3 kept (z 2.9), and sorting by cat with logn kept (z 2.5). I suspect most columns are independent noise, with missing values at random. The one candidate worth testing is a link between int and the continuous columns, mainly g3. The other candidate is a link between cat and logn or g2. For the focused search I would run a small number of targeted tests. First, sort_by int, keeping g3 and g2, against permute_columns. Second, sort_by cat, keeping g2 and logn. Third, a check of the g2/logn relationship. Because logn and g2 have identical missingness, logn may be a deterministic function of g2, but that would be a trivial finding. I will keep the test count low, because every test raises the bar for the rest.",
+    "focused": "No evidence of real structure. The targeted follow-ups on cat with g2/logn and on int with g3/g2 were not significant. The data looks like independent columns with random missingness.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The survey and the two follow-up tests found no reliable link between columns and no row-order structure. The data is consistent with independent columns and random missing values. This does not prove there is no structure. Only a small number of tests were run, and weak or nonlinear effects could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The survey and the two follow-up tests found no reliable link between columns and no row-order structure. The data is consistent with independent columns and random missing values. This does not prove there is no structure. Only a small number of tests were run, and weak or nonlinear effects could have been missed."
+}

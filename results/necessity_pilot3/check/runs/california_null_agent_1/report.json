@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384358.916
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.1335655551765755,
+      "heldout_effect": -0.01870834723985902,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "combine two leads",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint test of longitude and total_rooms on house value is the most complete and strongest lead; it covers both pairwise leads.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "California housing: expect strong geography (lon/lat) to ocean_proximity and house value links, income to value dependence, strong collinearity among rooms/bedrooms/population/households. Plan: joint dependence tests (lon+lat -> value, income+lat -> value), then nominate a few complete tests.",
+    "survey": "Data looks mostly null. Weak leads: value~total_rooms and value~longitude (dcor). Test joint dependence of median_house_value on (longitude, latitude), (longitude, total_rooms), (total_rooms, bedrooms, households); rank/linear variants of the two leads. Nominate only the few that stay strong.",
+    "focused": "Weak dependence of median_house_value on total_rooms and on longitude; the joint test (longitude, total_rooms) is the most complete (F2). Nothing else stands out.",
+    "nomination": "House value depends weakly on longitude and total_rooms jointly.",
+    "report": "Nothing was confirmed. The one nominated lead, a weak joint dependence of house value on longitude and total rooms, did not pass on held-out data: it came close but missed the threshold. The survey and screen otherwise looked like chance, and I found no reliable structure. Expected links such as income to value and location to ocean proximity were absent. The data may have been decoupled across columns, though it may also hold effects too weak to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a weak joint dependence of house value on longitude and total rooms, did not pass on held-out data: it came close but missed the threshold. The survey and screen otherwise looked like chance, and I found no reliable structure. Expected links such as income to value and location to ocean proximity were absent. The data may have been decoupled across columns, though it may also hold effects too weak to detect at this sample size."
+}

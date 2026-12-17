@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac5ddb45db3fe76b",
+    "explore_hash": "80862bb5f9bf1a58",
+    "heldout_hash": "49d858c03ba1d27c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949202.379
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g2, g3 are continuous and may be correlated, possibly with g2 a scaled or nonlinear function of g1 or g3 because its range is much wider. The cat and int columns may relate to the continuous ones, for example through group-dependent means or variances. logn is skewed and positive, so I'd look at its link to the others on a rank basis. Row order may carry structure (drift or blocks), though I expect little. I'll look for links between columns using column-wise permutation nulls, group structure through sort_by on cat and clustering, and row-order structure with permute_rows. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved are negative or z is near zero, so they look like artifacts of the compressor or null rather than real patterns. The only mildly consistent hints are int linked to g2 (z about 3.8 but small bits), cat linked to logn (z about 2.5), and g1 linked to logn (z about 5 but p 0.19). Most likely the data is largely independent columns with at most weak group-dependent scale effects, for example logn or g2 variance varying by cat or int. In the focused search I'll run a few targeted tests: sort by cat or int with keep=logn or g2 against permute_column, and perhaps g1 with logn. I'll keep the number of tests small and treat the survey p-values with caution.",
+    "focused": "Targeted follow-ups on g1 with logn and int with g2 found nothing. The data looks like independent columns with no detectable structure. I do not expect confirmed findings.",
+    "report": "Nothing was confirmed. The survey and the few follow-up tests found no reliable structure: no links between columns, no group effects, and no row-order structure. A few survey results had small p-values but saved no bits or had inconsistent effect sizes, and I read these as artifacts. The data is consistent with independent columns. This does not rule out weak effects that the available rows and the small number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the few follow-up tests found no reliable structure: no links between columns, no group effects, and no row-order structure. A few survey results had small p-values but saved no bits or had inconsistent effect sizes, and I read these as artifacts. The data is consistent with independent columns. This does not rule out weak effects that the available rows and the small number of tests could not detect."
+}

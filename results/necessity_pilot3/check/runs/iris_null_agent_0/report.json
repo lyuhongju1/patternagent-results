@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7722a99ba61b76ba",
+    "explore_hash": "a8c7620ab67a058c",
+    "heldout_hash": "6ca7b61e5da809d1",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797378776.793
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['petal_length']) | permute_column(col=petal_length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "petal_length"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "petal_length"
+          }
+        }
+      },
+      "explore_p": 0.06910679718266739,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.6067891820842095,
+      "heldout_effect": 8.730180823132741,
+      "threshold": 0.01,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead (sort by petal_length); nominate one to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the Iris data. I expect strong dependence between the petal and sepal measurements, especially petal_length with petal_width and with sepal_length. I expect species to separate clearly on the petal measurements, and setosa to form a distinct cluster. Sepal_width should be weaker, and it should relate to the others mainly within species. If the rows are ordered by species, row position should also show structure. I would look for these with cluster and sort_by compression tests against permute_columns shuffles, and with dependence tests on petal_length against the other columns. I would nominate only a few of the strongest tests.",
+    "survey": "Nothing here looks real. The known iris links, such as petal_length with petal_width and species with the petal measurements, are absent. The column pairs show no dependence, and some distance correlations fall below their shuffles. That suggests the columns were decoupled from one another. The best survey results (S4, S2 on sorting by petal_length and sepal_length) are weak and probably chance. The joint-effect gains are small and are the maximum over 30 triples, so they are probably chance too. For the focused search I will run a few joint tests, mainly sepal_width on sepal_length and petal_length, and species on sepal_width and petal_length. I will also run a cluster test against permute_all to look for multivariate structure, and a sorted-by-petal_length test. I expect to nominate few or none.",
+    "focused": "The focused tests found no structure. The joint tests and the cluster test were all null. I have no strong candidates to nominate.",
+    "nomination": "Likely no real structure; S4 is a long shot.",
+    "report": "Nothing was confirmed. The one nominated lead, sorting rows by petal length, was weak in exploration. On the held-out rows it came close but missed the threshold, so it is not a finding. The survey, the pairwise screen and the joint and cluster tests showed no reliable structure among the measurements, species or row order. The data does not show the strong petal and species relationships one might expect from this kind of table. This does not rule out small effects that a small sample could not detect."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, sorting rows by petal length, was weak in exploration. On the held-out rows it came close but missed the threshold, so it is not a finding. The survey, the pairwise screen and the joint and cluster tests showed no reliable structure among the measurements, species or row order. The data does not show the strong petal and species relationships one might expect from this kind of table. This does not rule out small effects that a small sample could not detect."
+}

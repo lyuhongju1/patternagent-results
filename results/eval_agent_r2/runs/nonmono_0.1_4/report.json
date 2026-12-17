@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b5be3e4a526f324b",
+    "explore_hash": "b2898c5f209df965",
+    "heldout_hash": "a8721d0af1ec9ead",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951816.761
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with three continuous columns that look Gaussian (g1, g2, g3; g2 has a wider spread), one integer column with 5 levels (int), one heavy-tailed positive column (logn, likely lognormal), and a 4-level categorical (cat). I have no way to know row order matters, so I expect no row-order structure. I would look for dependence between columns: correlations among g1, g2, g3 (g2 might be a mix or sum of the others), differences in the continuous columns across cat or int levels, and whether logn scale depends on cat or int. Tests use permute_columns or permute_column to isolate cross-column links, and sort_by or cluster to expose group structure. Row-order structure with permute_rows is a lower priority.",
+    "survey": "Nothing in the survey is significant after correction. The best results are weak: sorting by g1, int and g3 gives some savings against single-column shuffles, but all p-values are above 0.04 and the keep-restricted variants show little. The signal is probably some mild link of g1, int or g3 with the other columns, or noise. Row order shows nothing, and logn and cat look independent of everything. I will run only a few targeted tests: the rest-of-table link of g1 and of int using permute_column, and a possible g1-g3 or int-g3 relation. If those give nothing, I will report no real pattern.",
+    "focused": "No pattern survives. The g1 result is weak and was already seen in the survey. The joint int and g3 link shows nothing. The data looks like independent columns.",
+    "report": "No pattern was confirmed. Nothing in the exploration part passed the corrected threshold, so no candidates reached the held-out part. The weak hints seen when sorting by one column, mainly g1 and also int and g3, were not strong enough to count and are consistent with chance. The data look like independent columns with no row-order structure. This does not rule out small effects that the tests here were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. Nothing in the exploration part passed the corrected threshold, so no candidates reached the held-out part. The weak hints seen when sorting by one column, mainly g1 and also int and g3, were not strong enough to count and are consistent with chance. The data look like independent columns with no row-order structure. This does not rule out small effects that the tests here were too weak to detect."
+}

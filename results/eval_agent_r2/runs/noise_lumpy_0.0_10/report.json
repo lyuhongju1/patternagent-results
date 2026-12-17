@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6ff7240b0f6f20b6",
+    "explore_hash": "b027ca01440779f0",
+    "heldout_hash": "d676fdf115344852",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951268.34
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: cat is heavily skewed (a, b dominate, many rare levels); int and logn look like skewed count columns (small mean, long tail), possibly linked to cat. g1, g2, g3 are continuous and probably Gaussian-like; g2 has a wider range and may be heavy-tailed or correlated with g1/g3 or depend on cat. I'll look for: (1) dependence of the numeric columns on cat (cluster/sort by cat), (2) correlations among g1, g2, g3 and with int/logn, (3) row-order structure (drift or runs) via permute_rows, and (4) count-column links to the continuous ones. I expect many nulls, so I'll keep the number of tests small.",
+    "survey": "The only notable survey signal is g3 linked to logn (sorting by g3 compresses logn better than the shuffle, p about 0.001, roughly at the corrected threshold of 0.01/26). A weaker hint is the cluster on int, g3, logn separating cat, g2 and g1 (p about 0.017), which probably comes from the same g3-logn link. Everything else looks null, including row order. Focused search: test g3 vs logn directly with different bins, and with int, using permute_column(g3) or permute_columns. Also check whether the link is monotone or only in the tails (heavy-tailed logn). Keep the number of tests small.",
+    "focused": "Follow-ups did not reinforce the g3-logn link; the survey hit looks like a weak or chance signal. No confirmed structure expected.",
+    "report": "No pattern was confirmed. The survey showed one weak hint of a link between g3 and logn, but it did not survive the follow-up tests or the multiple-testing threshold. No candidates reached confirmation. The data shows no reliable row-order structure and no reliable links between columns. This does not prove that none exist. Only a limited set of transforms was tried, and small effects would be missed with this many rows."
+  },
+  "summary": "No pattern was confirmed. The survey showed one weak hint of a link between g3 and logn, but it did not survive the follow-up tests or the multiple-testing threshold. No candidates reached confirmation. The data shows no reliable row-order structure and no reliable links between columns. This does not prove that none exist. Only a limited set of transforms was tried, and small effects would be missed with this many rows."
+}

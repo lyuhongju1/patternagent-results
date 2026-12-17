@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "009910abae8e0846",
+    "explore_hash": "718de8fa98408b17",
+    "heldout_hash": "23f21b15c4e500c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942676.313
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with mixed types. \"logn\" looks heavy-tailed, mostly small counts with a few extreme values, up to 305. \"int\" is a count-like integer. g1, g2 and g3 are continuous and roughly Gaussian but on different scales. \"cat\" is a skewed categorical with 12 levels, dominated by \"a\" and \"b\".\n\nI expect most columns to be independent noise. What I would look for:\n- Links between cat and the numeric columns, such as group-specific means or scales in g1-g3, or different logn/int levels by category. These are the most likely real structure.\n- Dependence among g1, g2 and g3, such as correlation or shared clusters. g2 has a much wider range, so it could be a scaled mixture.\n- Relations between logn and int, such as heavy-tail co-movement.\n- Row-order effects such as drift or blocks. These would be tested with permute_rows, but I consider them less likely.\n\nPlanned tests: sort or cluster by cat and check compression against permute_column or permute_columns nulls. Also cluster on the g columns and test against permute_all. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing significant. The best result has an uncorrected p of 0.154, and the bar after 26 tests is far lower. The data looks like independent noise at the level of pairwise sorts, row order and coarse clusters. The weak hints are g1 sorted against g3 (S18) and a 4-cluster split on logn, g1 and g3 (S25). Both are consistent with chance. I will run only a few targeted tests that the survey did not cover, to keep the multiple-testing bar low:\n- Whether cat levels carry different structure in g1-g3 (g2 scale, say), using sort_by cat with keep on g columns against permute_column of cat.\n- Whether g1 and g3 are linked, tested directly with select on those two columns against permute_all.\nIf none passes, I will conclude the data is null.",
+    "focused": "No significant structure found. The g1\u2013g3 link is weak (p about 0.06 uncorrected) and does not clear the corrected bar. g2 shows no dependence on cat. The data is most likely independent noise.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no structure that beat the shuffled copies once the number of tests was accounted for. The one weak hint was a possible link between g1 and g3, which did not reach the threshold, so no candidate went to confirmation. The data looks consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no structure that beat the shuffled copies once the number of tests was accounted for. The one weak hint was a possible link between g1 and g3, which did not reach the threshold, so no candidate went to confirmation. The data looks consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389847.358
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage is related to row position: wages drift or vary along the order of the table rather than being scattered at random. The pattern is not a simple steady rise or fall."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of race on year and age",
+      "description": "The racial makeup of respondents depends jointly on survey year and age. This describes the link more completely than year alone."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00287304638825629,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The mix of race categories shifts from one survey year to another."
+    }
+  ],
+  "nomination_reason": "Strongest signals: wage vs row position; race vs year and age jointly; race vs year.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(__row__ ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.00012653111909796886,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Wage is related to row position: wages drift or vary along the order of the table rather than being scattered at random. The pattern is not a simple steady rise or fall."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.0002885144011081158,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of race on year and age",
+      "description": "The racial makeup of respondents depends jointly on survey year and age. This describes the link more completely than year alone."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(year ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "year"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00287304638825629,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The mix of race categories shifts from one survey year to another."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect wage to depend on education, non-linearly on age (rise then decline), and on marital status, health insurance and health, with overlap among these. Expect age to be linked to marital status. Expect no row-order structure. Plan: a few joint dependence tests on wage (age with education, age with maritl), kept few to limit the multiple-testing penalty.",
+    "survey": "The data doesn't look like the original Wage data. The education-wage and age-wage links are absent pairwise. The candidates that stand out are: (1) wage depends on row position, a trend or drift along the row order (D9, the strongest); (2) year is linked to race (D12); (3) age is linked to race, seen when rows are sorted by age (S20). The rest looks like chance. The joint-effect profile is dominated by education and wage and is probably weak noise. The focused search will: confirm wage against row position with dcor and rank; test year with race; test age with race; try a few joint tests such as wage on year and education, and wage on row with education. It will also check for local or periodic row structure in wage, such as sorting by row and looking at wage. I will keep the number of tests small.",
+    "focused": "Candidates: wage varies with row position in a non-monotone way (D9); race is linked to year (D12) and jointly to year and age (F2). Education and year do not jointly explain wage.",
+    "nomination": "Wage varies along row order; race composition varies with year and age.",
+    "report": "The confirmed structure is small. Wage varies along the row order. The racial mix of respondents shifts with survey year, and with year and age together. The expected links did not show up: wage did not depend clearly on education, age or the other columns, and nothing turned up in the other column pairs. The other survey and screen results looked like chance."
+  },
+  "summary": "The confirmed structure is small. Wage varies along the row order. The racial mix of respondents shifts with survey year, and with year and age together. The expected links did not show up: wage did not depend clearly on education, age or the other columns, and nothing turned up in the other column pairs. The other survey and screen results looked like chance."
+}

@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797404770.154
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(wardskilled ; monsterkillsenemyjungle)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "wardskilled"
+        ],
+        "y": "monsterkillsenemyjungle"
+      },
+      "explore_p": 4.0838653483840535e-09,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.3728749595329983,
+      "heldout_effect": 0.01544422952911606,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.1418543642573588e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.10279719306743959,
+      "heldout_effect": 0.0017892355593609466,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "third screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest dcor leads (z>5); nominate few to keep the bar low. F9 dropped since its rank version is null.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Esports match data: expect arithmetic identities (dpm, per-minute stats, diff columns), result driven by early gold/xp/cs diffs and objectives, block missingness tied to position/league, and gameid-linked repeated rows. Plan: survey, joint dependence tests for result on diffs, row-order test, then nominate few non-trivial findings.",
+    "survey": "Survey/screen mostly chance: weak sort tests, small-excess dcor pairs, and joint-profile gains that are overfit artifacts from sparse/high-cardinality columns (bans, champion, team, dragon-type counts). Possible real: gold/xp/cs relations (goldat15~opp_goldat15, dpm~totalgold). Focused search: joint dependence of result on (golddiffat15,xpdiffat15,csdiffat15), (golddiffat10,xpdiffat10,csdiffat10), (kills,deaths,assists); gamelength on early diffs; gold relations; avoiding sparse columns.",
+    "focused": "Joint tests of result on early diffs and KDA are null; rank test of goldat15~opp_goldat15 null, so the dcor hits are likely outlier/heavy-tail artifacts. Only weak candidates: wardskilled~monsterkillsenemyjungle (F8), goldat15~opp_goldat15 (F9).",
+    "nomination": "Weak dcor links wardskilled~monsterkillsenemyjungle and damageshare~monsterkills may be real; most else is chance.",
+    "report": "No finding was confirmed. Both nominated links (wardskilled with monsterkillsenemyjungle, damageshare with monsterkills) fell just short of the held-out threshold. That is suggestive of weak dependence but not evidence. The joint tests I expected to work (result on early gold, xp and cs differences, and on kills, deaths and assists) showed nothing. The apparent joint effects in the exploratory profile came from sparse or high-cardinality columns and are most likely artifacts. The data does not show row-order structure or cluster structure. Any real dependence in this table is too weak for the exploration sample to detect reliably."
+  },
+  "summary": "No finding was confirmed. Both nominated links (wardskilled with monsterkillsenemyjungle, damageshare with monsterkills) fell just short of the held-out threshold. That is suggestive of weak dependence but not evidence. The joint tests I expected to work (result on early gold, xp and cs differences, and on kills, deaths and assists) showed nothing. The apparent joint effects in the exploratory profile came from sparse or high-cardinality columns and are most likely artifacts. The data does not show row-order structure or cluster structure. Any real dependence in this table is too weak for the exploration sample to detect reliably."
+}

@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7fc51d0b76be7a11",
+    "explore_hash": "effbb7968d60470a",
+    "heldout_hash": "398540ad5ac519e1",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797127514.96
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c05 ; c18)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05"
+        ],
+        "y": "c18"
+      },
+      "explore_p": 8.013786991131472e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.16699713804023653,
+      "heldout_effect": -0.006067755029716904,
+      "threshold": 0.0025,
+      "n_null": 5,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c01 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 9.691857610903652e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -3.759747687458265,
+      "heldout_effect": -0.01379351788875699,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c14)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c14"
+      },
+      "explore_p": 0.00039580924752965926,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -2.2766346134510447,
+      "heldout_effect": -0.010960981908891443,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "recheck drift",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c02 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.002013689223170831,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.6712128212085177,
+      "heldout_effect": -0.04825911116945229,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "recheck lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads with small p-values.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect mostly count-like numeric columns with heavy skew, likely strong monotone/pairwise dependencies among size-related columns (e.g. c04, c05, c08, c16, c18 as correlated magnitudes), and possibly group differences by the binary columns c06, c10, c12. c20 has missing values that may relate to other columns. Row order may carry little structure. I'll start with the survey and pairwise screen, then use focused tests for joint dependence (e.g. a column explained by two or three others via interaction) and check weak leads, nominating only a few robust ones.",
+    "survey": "Survey is weak: only c10 sort (p~0.06) is near-suggestive. Pairwise leads: c05-c18, c01-c06, row-c14 (drift in c14 along row order), c02-c11, c16-c17. All modest effect sizes; several may be chance among 210 tests. Focused search should: recheck these leads directly (dcor c05~c18, c01~c06, __row__~c14, c02~c11, c16~c17), and test joint dependence of a column on pairs/triples, e.g. c18 on c05,c11,c03; c16 on c12,c14,c17; c19 on c10,c12,c05; c17 on c06,c16,c07, which pairwise tests miss. Nominate only the strongest few.",
+    "focused": "Leads: c05~c18, c01~c06, row~c14 drift, c02~c11 pairwise; joint c03,c05,c11 on c18 not clearly better than pair. Nominate the strongest pairs.",
+    "nomination": "Four pairwise dependencies: c05-c18, c01-c06, row-c14, c02-c11.",
+    "report": "Nothing was confirmed. The four nominated pairwise leads looked promising on the exploration rows but none passed the stricter held-out threshold. They may be weak real effects or chance, and this data cannot tell which. The survey and the joint tests showed no other clear structure. I can't claim any reliable pattern in this table."
+  },
+  "summary": "Nothing was confirmed. The four nominated pairwise leads looked promising on the exploration rows but none passed the stricter held-out threshold. They may be weak real effects or chance, and this data cannot tell which. The survey and the joint tests showed no other clear structure. I can't claim any reliable pattern in this table."
+}

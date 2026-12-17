@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea6bbaf8ea3f4ab3",
+    "explore_hash": "4681a45dc612ddfa",
+    "heldout_hash": "1917acbcb7212d73",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956820.15
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like roughly standard normal columns, probably independent noise. logn is positive and right-skewed (lognormal-like), so it may need a log transform, and its heavy tail may link to other columns. g2 has a wide range with outliers (min -13, max 30), so it may have heteroscedastic or heavy-tailed behavior that depends on cat or on logn. cat has 4 unbalanced levels and int has 5 levels, so they may shift the means or variances of the numeric columns. I'll look for dependence between cat/int and the numeric columns, for g2's scale depending on logn or cat, for correlations among g1, g3 and g2, and for row-order structure such as drift or runs. I'll use column-wise permutation nulls to test links to specific columns, and a row-permutation null to test order structure. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey found nothing significant. The best result was a cluster on logn, cat and int that sorted g1, g3 and g2 (p about 0.09). That is weak and would not survive correction. The row-order test was null, so I see no drift or runs. The sorts by a single column were also null. The data may well be mostly independent noise. In the focused search I will run a few targeted tests that the survey does not cover. (1) Does g2's scale or value depend on cat or int? I will sort by cat and int together and keep g2, with a permute_columns null. (2) Are g1, g3 and g2 linked to each other? I will use permute_all with a sort on g1 and g3 that keeps g2. (3) Does the survey's one weak lead, the logn, cat and int cluster, hold up with a different k? I will keep the number of tests small to keep the significance bar low.",
+    "focused": "Neither targeted test found anything. g2 shows no link to cat and int together, or to g1 and g3 together. With the survey also null, I conclude the data is most likely independent columns with no real structure. I do not expect any confirmed finding.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no structure in the row order that beat shuffled copies. The data looks like independent columns, so any single-column shape (such as the skew in logn or the unequal category sizes) is not evidence of a pattern here. The tests were limited. They covered only the sorts and clusters tried, so weak or unusual structure could have been missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no structure in the row order that beat shuffled copies. The data looks like independent columns, so any single-column shape (such as the skew in logn or the unequal category sizes) is not evidence of a pattern here. The tests were limited. They covered only the sorts and clusters tried, so weak or unusual structure could have been missed."
+}

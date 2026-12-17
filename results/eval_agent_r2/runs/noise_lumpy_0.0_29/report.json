@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12a514596b9a88b8",
+    "explore_hash": "060f7d6c2667c49a",
+    "heldout_hash": "229f239215f49040",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951419.853
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect a mix of structure. cat is skewed: a and b dominate, with a long tail of rare levels. That suggests cat may relate to the numeric columns, for example shifted means or variances by category. g1, g3 and g2 look Gaussian-like. g2 has a much wider range, so it may be a combination of g1 and g3 or have heavy tails. logn is a count-like column with a skewed shape, and int is an integer column with 50 levels. I'll look for three things. First, cross-column links such as g2 depending on g1 and g3, or numeric columns depending on cat. Second, row-order structure such as drift or blocks, tested with permute_rows. Third, dependence between the count columns int and logn. I expect row order to be mostly unstructured unless the survey shows otherwise.",
+    "survey": "The survey found nothing significant. The best result had p of about 0.2, and the others look like noise. The default hypothesis is that the data is mostly independent columns with no row-order structure. The survey was coarse, though. It only looked at sorting and at k-means clusters, so it would miss two kinds of structure. One is a variance or scale link, such as g2 spread depending on cat or on g1 and g3. The other is a nonlinear or interaction link between g2 and the other columns. I will run a few targeted tests: g2 sorted by cat with all other columns kept, a sort by g1 with g3 coarse-binned and g2 kept, and an int/logn link. I will keep the number of tests small so the multiple-testing bar stays low. If those also show nothing, I will report no confirmed patterns.",
+    "focused": "The extra targeted tests, g2 against g1 and g3 together and int against logn, found nothing. I find no evidence of structure. The data looks like independent columns with no row-order effects.",
+    "report": "No pattern was confirmed. In the exploration tests, none of the links between columns, row-order effects or cluster structure beat what the shuffles produced by chance. The data is consistent with independent columns in random row order. The tests covered sorting, clustering and a few targeted interaction checks. They could miss weak or unusual structure that those transforms don't capture."
+  },
+  "summary": "No pattern was confirmed. In the exploration tests, none of the links between columns, row-order effects or cluster structure beat what the shuffles produced by chance. The data is consistent with independent columns in random row order. The tests covered sorting, clustering and a few targeted interaction checks. They could miss weak or unusual structure that those transforms don't capture."
+}

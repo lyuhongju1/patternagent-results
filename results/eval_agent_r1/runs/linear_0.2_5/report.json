@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8dae359813ba056a",
+    "explore_hash": "a04ad76dc135c0cf",
+    "heldout_hash": "0a1793fda5ba25b8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942919.474
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00011577799584305475,
+      "explore_bits_saved": 73.44063923594513,
+      "heldout_p": 0.49230769230769234,
+      "heldout_z": 0.721291267854662,
+      "heldout_bits_saved": 13.01701499603223,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.203749691840413e-09,
+      "explore_bits_saved": 34.04077407313525,
+      "heldout_p": 0.4,
+      "heldout_z": 0.9508746817264757,
+      "heldout_bits_saved": 13.158822081543349,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_all",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_all",
+        "params": {}
+      },
+      "explore_p": 7.110309072699062e-07,
+      "explore_bits_saved": 36.84808864987281,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 1.1183446783036783,
+      "heldout_bits_saved": 17.43227975070249,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Confirm g3-g1 link against full shuffle."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 to be roughly Gaussian (g2 with larger variance), possibly with correlations among them or dependence on cat (4 levels, imbalanced). logn is positive and right-skewed (log-normal), and may relate to cat or to the g columns. int has 5 levels centered near 2 and may be independent or tied to cat. Row order is probably random, but I will check for it. I will look for: pairwise links between the numeric columns, differences in the numeric columns across cat groups (e.g. g2 variance by cat), links between logn and cat or int, and drift along row order. Tests will use permute_all for column links and permute_rows for order. The number of tests will stay small to keep the significance threshold loose.",
+    "survey": "The g3-g1 link is the main signal (S11, and S6 is weaker but suggestive). It may be nonlinear, since a linear correlation would likely also show up with g2. Focused search: check whether g1 depends on g3 via a nonlinear or variance relationship, using sort_by g3 and keeping g1 under permute_column g3 and permute_all. Also check whether g1 and g3 together relate to g2 by sorting on both, with bins. Secondary, weak leads: g2 with logn (S14). Everything else looks independent. Few tests, to keep the threshold loose.",
+    "focused": "g1 and g3 are linked (F27, S11); g2 not tied to them. Other columns appear independent.",
+    "report": "No pattern was confirmed. A link between g1 and g3 looked promising in the exploration part, but it did not hold on the held-out part. The held-out results did not reach significance, so it may have been chance or too weak to detect. The other columns (g2, cat, logn, int) and the row order showed no reliable structure. The data is consistent with independent columns, but weak effects cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. A link between g1 and g3 looked promising in the exploration part, but it did not hold on the held-out part. The held-out results did not reach significance, so it may have been chance or too weak to detect. The other columns (g2, cat, logn, int) and the row order showed no reliable structure. The data is consistent with independent columns, but weak effects cannot be ruled out."
+}

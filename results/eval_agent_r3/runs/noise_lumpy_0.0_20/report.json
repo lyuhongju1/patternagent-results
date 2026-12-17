@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9c5f91fc351517a",
+    "explore_hash": "de74434a05abbdfd",
+    "heldout_hash": "9da1927979de7aa2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956499.498
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: three continuous columns (g1, g2, g3), likely related to each other, e.g. g2 depending on g1 or g3 (correlation or nonlinear link). The categorical column \"cat\" is skewed (a and b dominate) and may shift the continuous columns' distributions. \"logn\" looks like a heavy-tailed count and \"int\" a bounded integer; both may be tied to cat or to the continuous columns. Row order is probably random, so I expect little structure along rows. I will look at cross-column links with column-permutation nulls, and use sort_by or cluster on cat/g1 to check group-wise structure. I will use few tests to keep the multiple-testing bar low.",
+    "survey": "The only notable signal is a link between logn and g3 (sorting by logn makes g3 compress better, p about 0.003, which is not yet below the corrected bar). A weaker hint is int with g3. The focused search should test logn and g3 more directly: sort_by logn with bins, keeping g3 and possibly int, against permute_column(logn) and permute_columns. It should also check whether the link is carried by the heavy-tailed outliers in logn or by cat groups. I will keep the number of tests small. Everything else looks like independent noise, and row order shows no structure.",
+    "focused": "g3 is linked to logn. Sorting by logn and permuting g3 gives a significant result. This is my one focused test, and I stop to keep the correction low.",
+    "report": "Nothing was confirmed. The one lead was a possible link between the count-like column logn and g3. It did not pass the corrected threshold for confirmation, so it cannot be called a real pattern. The other tests showed no row-order structure and no clear links among the remaining columns. The data is consistent with mostly independent columns, though a weak logn\u2013g3 link is not ruled out."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible link between the count-like column logn and g3. It did not pass the corrected threshold for confirmation, so it cannot be called a real pattern. The other tests showed no row-order structure and no clear links among the remaining columns. The data is consistent with mostly independent columns, though a weak logn\u2013g3 link is not ruled out."
+}

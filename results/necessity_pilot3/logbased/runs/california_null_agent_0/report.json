@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797378961.292
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by latitude gave a slight compression gain in the ocean_proximity column, which hints at a weak link between north-south position and distance from the coast. The effect is small and may be chance."
+    }
+  ],
+  "nomination_reason": "Only result with a small p-value; probably chance but a single nomination costs little.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by latitude gave a slight compression gain in the ocean_proximity column, which hints at a weak link between north-south position and distance from the coast. The effect is small and may be chance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "California housing: strong geography (lon/lat/ocean_proximity) links, strong collinearity among rooms/bedrooms/population/households, house value driven by income and location jointly. No row-order structure expected.",
+    "survey": "Data looks largely null/shuffled; survey hits (S28 latitude->ocean_proximity) are likely chance given m>100. Focused tests: joint dcor of house value on (lon,lat,income); ocean_proximity on (lon,lat); bedrooms on rooms/households/population. Expect nothing; report none if null.",
+    "focused": "No real structure found; data appears to be independent columns. Nothing worth nominating beyond possibly S28, likely chance.",
+    "nomination": "Likely no real structure; S28 nominated as a long shot.",
+    "report": "The data shows almost no structure. The columns behave as if shuffled independently, so even expected links such as income to house value, or rooms to households, were absent. The one tentative lead is a weak link between latitude and ocean proximity. It is not strong evidence. The focused joint-dependence tests found nothing. The search did not cover subset-specific effects, and it did not cover most three-way interactions."
+  },
+  "summary": "The data shows almost no structure. The columns behave as if shuffled independently, so even expected links such as income to house value, or rooms to households, were absent. The one tentative lead is a weak link between latitude and ocean proximity. It is not strong evidence. The focused joint-dependence tests found nothing. The search did not cover subset-specific effects, and it did not cover most three-way interactions."
+}

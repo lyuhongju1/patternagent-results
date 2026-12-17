@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d15ebce67959925d",
+    "explore_hash": "2123f547693d136f",
+    "heldout_hash": "77f4017af7213dab",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796941900.477
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns (g1, g3 look roughly Gaussian; logn is skewed, log-normal-like; g2 has a heavy right tail, maybe driven by a group or by another column). Likely structures: dependence between cat/int and the continuous columns (e.g. g2 or logn varying by cat), possible correlation or nonlinear links among g1, g2, g3, and possibly row-order structure. I will look at column-link tests (permute_column / permute_columns) with sort_by or cluster on cat, int and g1, and check row order with permute_rows. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "Only S5 stands out: sorting by g1 and then permuting g1 saves bits, which means g1 is linked to some other column. It is not yet significant after correction. S21 and S20 show no link to g2 or cat. So the link is probably to g3, logn or int, or to several columns jointly, and may be nonlinear. Next I'll test g1 against g3, logn and int, each with sort_by g1 and permute_column g1, plus a joint test with permute_columns. Nothing suggests row-order structure. I'll keep the number of tests small.",
+    "focused": "The only hint is a weak link between g1 and the pair logn and int. It is not significant after correction. Most likely the data is noise.",
+    "report": "No pattern was confirmed. The exploration tests did not give a result that passed the corrected threshold, so nothing went to the held-out part. One weak hint appeared: g1 may be loosely linked to logn and int. It did not survive correction for the number of tests, so it should be treated as probably chance. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The exploration tests did not give a result that passed the corrected threshold, so nothing went to the held-out part. One weak hint appeared: g1 may be loosely linked to logn and int. It did not survive correction for the number of tests, so it should be treated as probably chance. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

@@ -1,0 +1,164 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "77fb73331fabd7ca",
+    "explore_hash": "5ccc82025f481878",
+    "heldout_hash": "7898089f963794a6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944494.766
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.107522603689069e-09,
+      "explore_bits_saved": 87.87319633000516,
+      "heldout_p": 1.178425707478294e-06,
+      "heldout_z": 4.859231007285348,
+      "heldout_bits_saved": 63.3666583814811,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting rows by category makes the table compress better than when category labels are shuffled. Category is tied to the values in the other columns, and g3 is the main part of that tie."
+    },
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.4625831839971575e-08,
+      "explore_bits_saved": 100.59858025657377,
+      "heldout_p": 7.86307873381775e-12,
+      "heldout_z": 6.841020891158014,
+      "heldout_bits_saved": 111.96540923759676,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting by g3 compresses better than the shuffled version of g3. The g3 column has structure that sorting exposes, and this structure holds beyond what shuffling g3 alone preserves. The tests did not show which other column it relates to."
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 3.0150597177225482e-50,
+      "explore_bits_saved": 108.49317734698889,
+      "heldout_p": 2.0465508303170687e-51,
+      "heldout_z": 15.084553277278479,
+      "heldout_bits_saved": 77.87991303764102,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "The g3 values differ systematically by category. Grouping rows by category makes g3 much more compressible than it is with shuffled category labels. This is the strongest and clearest pattern in the data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3', 'g2']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 2.0394341739030517e-41,
+      "explore_bits_saved": 90.42561382091662,
+      "heldout_p": 2.385473464269378e-07,
+      "heldout_z": 5.166477152924834,
+      "heldout_bits_saved": 28.71473046249048,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether cat links to g3 and g2 jointly.",
+      "description": "Grouping by category still helps when g2 is kept alongside g3. This is consistent with the g3 link. It does not show that g2 has a category link of its own."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't run any tests yet, so these are expectations from the column summaries only.\n\n- The table has 6 columns: a 4-level categorical (cat), three continuous columns (g1, g2, g3), a skewed positive column (logn) and a 5-level integer (int).\n- g2 has a heavy left tail (min about -46), and logn looks right-skewed. Either could be an outlier or heavy-tailed process.\n- g3 has a nonzero mean, so it may be shifted by category.\n- I expect cross-column links. The most likely are cat affecting the means or variances of g1, g2, g3 and logn, correlation among the g columns, and int related to cat or logn.\n- Row-order structure (drift or blocks) is less likely. I'll check it with permute_rows.\n\nPlanned tests:\n- Sort or cluster by cat, then compare against permute_column or permute_columns nulls to isolate the cat links.\n- Sort by int or logn and compare against permute_all, to look for monotone relationships.\n- Check g1, g2 and g3 pairwise for correlation or nonlinear dependence.\n- Check the row order with permute_rows.",
+    "survey": "The clearest result is that cat is linked to g3: the g3 values differ by category. This is S9 and, more weakly, S2. S4 suggests g3 has structure of its own that sorting exposes. It may be a skewed or multimodal distribution, or a mixture, because its mean is offset. I'd check this with a g3 sort against permute_all.\n\nA weaker lead is g2 with logn (S20, p about 0.008). It is not clearly significant once the multiple-testing correction is applied. It could be a variance or tail link, since g2 has a heavy left tail.\n\nI see no sign of row-order structure, and no sign that g1 or int link to the other columns.\n\nFocused tests to run:\n1. Sort by cat and keep g3, against permute_columns on cat and g3 together, to confirm the link.\n2. Sort by g3 and keep logn or g2, with the g3 shuffle, to check for a heteroscedastic link.\n3. A repeat of g2 with logn, using a different bin setting.\n4. A few cheap cluster tests, no more than that, to keep the correction small.",
+    "focused": "The cat to g3 link is strong and holds when g2 is added. The g2 to logn link did not hold up when re-tested with different bins, so it is probably noise. I found nothing else worth further tests.",
+    "report": "The data shows one robust pattern: category is linked to g3, whose values differ by category. That pattern held in the held-out data. g3 also has structure when sorted by itself. I found no evidence of row-order structure. g1, logn and int showed no links to other columns. A weak g2 to logn lead did not hold up on retest. The tests cannot say what form the category differences take, such as shifts in mean or in spread."
+  },
+  "summary": "The data shows one robust pattern: category is linked to g3, whose values differ by category. That pattern held in the held-out data. g3 also has structure when sorted by itself. I found no evidence of row-order structure. g1, logn and int showed no links to other columns. A weak g2 to logn lead did not hold up on retest. The tests cannot say what form the category differences take, such as shifts in mean or in spread."
+}

@@ -1,0 +1,281 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1a88f0c38ae22f27",
+    "explore_hash": "862545e90dd9e39d",
+    "heldout_hash": "6f6b63c69c49373b",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797123781.813
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(atemp, mnth, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "atemp",
+          "mnth",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.05498077135418,
+      "heldout_effect": 0.5361698761049511,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint cnt dependence on atemp, yr, mnth",
+      "description": "Daily rental count depends jointly on perceived temperature, month and year. It follows the seasonal cycle and is higher in the second year."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.28816451658163,
+      "heldout_effect": 0.533770648713336,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint cnt dependence on temp, yr, hum",
+      "description": "Rental count depends jointly on temperature, humidity and year. Warmer days and the later year go with more rentals. This largely overlaps the finding on temperature, month and year."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(holiday, weekday ; workingday)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "holiday",
+          "weekday"
+        ],
+        "y": "workingday"
+      },
+      "explore_p": 5.6306131969057785e-67,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.24132210867208,
+      "heldout_effect": 0.3654772220060886,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "workingday determined by weekday and holiday",
+      "description": "Whether a day is a working day is largely determined by the day of the week together with the holiday flag. Weekends and holidays are not working days. This is a calendar rule and not a discovery about behaviour."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(season, weathersit, windspeed ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "season",
+          "weathersit",
+          "windspeed"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 5.51683892309384e-236,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.08324588880551,
+      "heldout_effect": 0.39307630829687373,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "hum joint on weathersit, windspeed, season",
+      "description": "Humidity depends jointly on season, weather situation and wind speed. Worse weather categories go with higher humidity, and humidity also varies with the season."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 35.6403448673499,
+      "heldout_effect": 1476.8015032467256,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The rows are in time order, and neighbouring rows resemble each other. Year, month, season, temperature and rental count all drift smoothly along the row order, so the table is a time series."
+    }
+  ],
+  "nomination_reason": "Most complete joint tests, each with a very strong effect on the exploration part; S1 covers the row-order structure.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(atemp, mnth, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "atemp",
+          "mnth",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.05498077135418,
+      "heldout_effect": 0.5361698761049511,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint cnt dependence on atemp, yr, mnth",
+      "description": "Daily rental count depends jointly on perceived temperature, month and year. It follows the seasonal cycle and is higher in the second year."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.28816451658163,
+      "heldout_effect": 0.533770648713336,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint cnt dependence on temp, yr, hum",
+      "description": "Rental count depends jointly on temperature, humidity and year. Warmer days and the later year go with more rentals. This largely overlaps the finding on temperature, month and year."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(holiday, weekday ; workingday)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "holiday",
+          "weekday"
+        ],
+        "y": "workingday"
+      },
+      "explore_p": 5.6306131969057785e-67,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.24132210867208,
+      "heldout_effect": 0.3654772220060886,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "workingday determined by weekday and holiday",
+      "description": "Whether a day is a working day is largely determined by the day of the week together with the holiday flag. Weekends and holidays are not working days. This is a calendar rule and not a discovery about behaviour."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(season, weathersit, windspeed ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "season",
+          "weathersit",
+          "windspeed"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 5.51683892309384e-236,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.08324588880551,
+      "heldout_effect": 0.39307630829687373,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "hum joint on weathersit, windspeed, season",
+      "description": "Humidity depends jointly on season, weather situation and wind speed. Worse weather categories go with higher humidity, and humidity also varies with the season."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 35.6403448673499,
+      "heldout_effect": 1476.8015032467256,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The rows are in time order, and neighbouring rows resemble each other. Year, month, season, temperature and rental count all drift smoothly along the row order, so the table is a time series."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the daily bike-sharing data. I expect these structures:\n- cnt depends strongly on temp and atemp, which are nearly duplicates of each other.\n- cnt depends on season and mnth, which are redundant with each other.\n- cnt rises from yr 0 to yr 1.\n- cnt is lower when weathersit is bad, and also when hum is high.\n- workingday is determined by weekday and holiday.\n- hum and weathersit are linked.\n- The rows may be in time order, so there may be row-order structure: mnth and season drift smoothly, and temp is autocorrelated.\n\nPlan:\n1. Run dependence tests of cnt on temp, on yr, and jointly on (temp, yr, hum).\n2. Run a joint test of workingday on weekday and holiday.\n3. Run a row-order test with permute_rows.\n4. Nominate only the most complete joint tests.",
+    "survey": "Real structure, from the survey and screen:\n- Rows are in time order. S1 and the row-position dcor with yr, cnt, mnth, season and temp all show this. This is the dominant structure.\n- temp and atemp are near duplicates.\n- season is nested with mnth.\n- cnt depends on temp/atemp, yr and season.\n- weathersit is linked to hum.\n- workingday is derived from weekday and holiday.\n- hum and windspeed are weakly linked.\n\nProbably chance: the weak keep-column survey tests (holiday, workingday, windspeed) and anything with p above 0.01.\n\nWhat the batteries cannot see is joint dependence. Hypotheses for the focused search:\n1. cnt depends jointly on (temp, yr, and row position or mnth). The trend of cnt over time is a year effect plus a seasonal effect. This is stronger than any single pair.\n2. cnt depends on (atemp, yr, hum), with weathersit and hum lowering cnt beyond temperature.\n3. workingday is determined jointly by weekday and holiday. This is a joint test of two columns.\n4. hum depends jointly on weathersit and another column such as windspeed or season.\n5. cnt depends on (temp, windspeed, hum), an interaction of weather variables.\n6. Row order: permute_rows on the identity table, as in S1, is a broad test. It is probably redundant with the narrower tests that name specific columns.\n\nI will nominate only a few of the most complete joint tests, and skip near-duplicate pairs such as temp and atemp.",
+    "focused": "The joint tests all hold up on the exploration part. Leads to nominate:\n- F2: cnt depends jointly on atemp, mnth and yr. It is the strongest and most complete.\n- F1: cnt depends jointly on temp, yr and hum.\n- F3: workingday depends jointly on weekday and holiday.\n- F4: hum depends jointly on season, weathersit and windspeed.\n- S1: row-order structure.\n\nI did not run the remaining focused tests.",
+    "nomination": "Nominated: F2, F1, F3, F4 and S1. I expect all of them to replicate.",
+    "report": "The data is a daily time series of bike rentals with weather and calendar columns. All five nominated findings were confirmed on held-out data.\n- The rows are time-ordered.\n- Rental count follows temperature, season and year, with a growth trend between the two years.\n- Humidity is tied to the weather category and the season.\n- Working day follows from weekday and holiday.\n\nThe confirmed findings do not give effect sizes beyond the reported statistics. I did not confirm any separate role for wind speed or for individual weekdays in rental count. Several of the confirmed relationships are partly redundant, since temperature and perceived temperature are near duplicates, and season is nested with month."
+  },
+  "summary": "The data is a daily time series of bike rentals with weather and calendar columns. All five nominated findings were confirmed on held-out data.\n- The rows are time-ordered.\n- Rental count follows temperature, season and year, with a growth trend between the two years.\n- Humidity is tied to the weather category and the season.\n- Working day follows from weekday and holiday.\n\nThe confirmed findings do not give effect sizes beyond the reported statistics. I did not confirm any separate role for wind speed or for individual weekdays in rental count. Several of the confirmed relationships are partly redundant, since temperature and perceived temperature are near duplicates, and season is nested with month."
+}

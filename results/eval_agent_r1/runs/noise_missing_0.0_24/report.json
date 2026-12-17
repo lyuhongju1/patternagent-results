@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a1d1e655a3e0d63",
+    "explore_hash": "087c1fc71929857d",
+    "heldout_hash": "b4a56212290b11c0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942347.248
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table with about 10% missing values per column, probably missing at random. Likely structure is column dependence rather than row-order effects. Candidates are a link between g2 and logn or cat, group effects of cat or int on the numeric columns, and a g1-g3 correlation. Row-order structure is possible but less likely. Plan: a few targeted tests with permute_all, permute_column and permute_rows, and few tests overall.",
+    "survey": "The survey found nothing significant. The best p was 0.12, and the threshold after 26 tests is far lower. The data looks close to independent columns with no row-order structure. The small positive savings from sorting by logn, g2 or int with the other columns dropped are likely just the compressor exploiting sorted marginals, not real links. The pairwise and cluster tests with kept columns were also null. The focused search should run only a few tests: possibly g2 magnitude against logn (a variance link), and g1 against g3 with permute_all. If those are null too, the conclusion is no real pattern.",
+    "focused": "The two focused tests were null. The logn sort gave p about 0.15 and the g1 sort gave p about 0.5. No evidence of real structure, so I stopped to avoid raising the threshold.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search cleared the corrected significance threshold, so no candidates reached the held-out part. The data is consistent with independent columns and no row-order structure. The tests did not show links between the numeric columns and logn, int or cat, or links among g1, g2 and g3. This does not prove that no structure exists. Weak effects would be too small for these tests to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search cleared the corrected significance threshold, so no candidates reached the held-out part. The data is consistent with independent columns and no row-order structure. The tests did not show links between the numeric columns and logn, int or cat, or links among g1, g2 and g3. This does not prove that no structure exists. Weak effects would be too small for these tests to detect at this sample size."
+}

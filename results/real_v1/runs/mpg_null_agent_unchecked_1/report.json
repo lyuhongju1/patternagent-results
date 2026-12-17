@@ -1,0 +1,197 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "18221f6fea2be57c",
+    "explore_hash": "7d717f2cde4811a6",
+    "heldout_hash": "076f674cb19e82a3",
+    "n_explore": 279,
+    "n_heldout": 119,
+    "created": 1797049410.431
+  },
+  "n_survey": 39,
+  "n_screen": 36,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(by=['horsepower'],keep=['origin']) | permute_column(col=horsepower)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "horsepower"
+                ],
+                "keep": [
+                  "origin"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "horsepower"
+          }
+        }
+      },
+      "explore_p": 0.0005252768260024834,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck the top survey lead",
+      "description": "Ordering cars by horsepower makes the origin column more compressible than in shuffles, so horsepower and region of origin are linked."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(weight ; origin)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weight"
+        ],
+        "y": "origin"
+      },
+      "explore_p": 0.0007448347928687307,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck weight-origin",
+      "description": "Weight depends on origin: cars from different regions differ in their weight distribution."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(mpg ; cylinders)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mpg"
+        ],
+        "y": "cylinders"
+      },
+      "explore_p": 0.0012012260836909282,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck mpg-cylinders",
+      "description": "Fuel economy (mpg) depends on the number of cylinders, a non-linear association."
+    }
+  ],
+  "nomination_reason": "Strongest leads (p around 0.001 or lower). Displacement-weight is weaker, so I left it out to keep the correction small.",
+  "confirmed": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(by=['horsepower'],keep=['origin']) | permute_column(col=horsepower)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "horsepower"
+                ],
+                "keep": [
+                  "origin"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "horsepower"
+          }
+        }
+      },
+      "explore_p": 0.0005252768260024834,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck the top survey lead",
+      "description": "Ordering cars by horsepower makes the origin column more compressible than in shuffles, so horsepower and region of origin are linked."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(weight ; origin)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weight"
+        ],
+        "y": "origin"
+      },
+      "explore_p": 0.0007448347928687307,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck weight-origin",
+      "description": "Weight depends on origin: cars from different regions differ in their weight distribution."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(mpg ; cylinders)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mpg"
+        ],
+        "y": "cylinders"
+      },
+      "explore_p": 0.0012012260836909282,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck mpg-cylinders",
+      "description": "Fuel economy (mpg) depends on the number of cylinders, a non-linear association."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect strong monotone links among mpg, displacement, horsepower, weight and cylinders. mpg should rise with model_year and differ by origin. Acceleration should relate to horsepower and weight. Joint dependence of mpg on weight, year and origin is likely. Row order may carry structure.",
+    "survey": "Surprisingly, the classic strong links (mpg vs weight, displacement, horsepower) are absent in the pairwise screen, so the data seems to have been altered. The leads are weak and mostly chance. Possibly real: weight vs origin, mpg vs cylinders, displacement vs weight, and horsepower sorted with origin. Next I will test joint dependence: mpg on (weight, displacement, horsepower), mpg on (cylinders, model_year, origin), acceleration on (horsepower, weight, displacement), horsepower on (cylinders, displacement, weight), and weight on (origin, cylinders, displacement). I will also re-check the weak pairs and row-order links to model_year and cylinders.",
+    "focused": "Joint tests found nothing. The leads are weight-origin, mpg-cylinders, horsepower-origin (compression) and displacement-weight. Repeating them gave identical results, so they are not independent confirmation. Basic monotone links such as weight-mpg are absent, so the table looks column-scrambled. Nominate the top leads only.",
+    "nomination": "Candidate links: horsepower with origin, weight with origin, mpg with cylinders.",
+    "report": "The data shows modest links between origin and both weight and horsepower, and between cylinders and mpg. It does not show the usual strong links among mpg, weight, displacement and horsepower. Joint tests on groups of three columns found nothing, and row order carries no clear structure. The remaining leads are weak and may be chance."
+  },
+  "summary": "The data shows modest links between origin and both weight and horsepower, and between cylinders and mpg. It does not show the usual strong links among mpg, weight, displacement and horsepower. Joint tests on groups of three columns found nothing, and row order carries no clear structure. The remaining leads are weak and may be chance."
+}

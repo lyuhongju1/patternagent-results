@@ -1,0 +1,245 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1a88f0c38ae22f27",
+    "explore_hash": "862545e90dd9e39d",
+    "heldout_hash": "6f6b63c69c49373b",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797236909.087
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 29,
+  "nominated": [
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "rank(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 1.8525008949720852e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.120782772647473,
+      "heldout_effect": 0.7389191828751253,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint of temperature, year and month for cnt.",
+      "description": "Bike rental count depends jointly and monotonically on month, temperature, and year together; the combination captures more structure than any individual predictor, reflecting a nonlinear temperature response plus a year-over-year growth trend superimposed on a seasonal cycle."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 6.763622724827285e-256,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.702325407031353,
+      "heldout_effect": 0.5926313263814678,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does year add explanatory value for cnt beyond temperature (year-over-year growth trend)?",
+      "description": "Rental count depends jointly on temperature and year. The year term carries information beyond temperature \u2014 a growth trend between the two years \u2014 and temperature carries information beyond year, together supplying most of the explanatory power."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 2.8388265818654795e-133,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.06724156283198,
+      "heldout_effect": 0.7595344845992895,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based check of yr beyond temp (nonlinear trend).",
+      "description": "The relationship of rental count to temperature and year is monotone (nonlinear but rank-preserving): treating it via ranks strengthens the joint dependence, indicating a curved rather than strictly linear response to temperature."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.62550666069935,
+      "heldout_effect": 0.531800620476362,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Full time+weather joint dependence for cnt.",
+      "description": "Rental count depends jointly on month, temperature, and year even measured linearly; the month and year terms remain informative alongside temperature, confirming the seasonal and annual-growth structure."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(holiday, weekday, workingday ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "holiday",
+          "weekday",
+          "workingday"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.1076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.2260275953308353,
+      "heldout_effect": -0.008212979409757917,
+      "threshold": 0.002,
+      "n_null": 4,
+      "rationale": "Do the day-type columns jointly predict cnt beyond what individual pairs showed?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominate the most complete and strongest descriptions of cnt's structure: the rank joint dependence on (month, temperature, year) and on (temperature, year), their dcor counterparts, and the day-type columns joint test (expected null) to document that holiday/workingday/weekday do not independently drive cnt.",
+  "confirmed": [
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "rank(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 1.8525008949720852e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.120782772647473,
+      "heldout_effect": 0.7389191828751253,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint of temperature, year and month for cnt.",
+      "description": "Bike rental count depends jointly and monotonically on month, temperature, and year together; the combination captures more structure than any individual predictor, reflecting a nonlinear temperature response plus a year-over-year growth trend superimposed on a seasonal cycle."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 6.763622724827285e-256,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.702325407031353,
+      "heldout_effect": 0.5926313263814678,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does year add explanatory value for cnt beyond temperature (year-over-year growth trend)?",
+      "description": "Rental count depends jointly on temperature and year. The year term carries information beyond temperature \u2014 a growth trend between the two years \u2014 and temperature carries information beyond year, together supplying most of the explanatory power."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 2.8388265818654795e-133,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.06724156283198,
+      "heldout_effect": 0.7595344845992895,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based check of yr beyond temp (nonlinear trend).",
+      "description": "The relationship of rental count to temperature and year is monotone (nonlinear but rank-preserving): treating it via ranks strengthens the joint dependence, indicating a curved rather than strictly linear response to temperature."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 25.62550666069935,
+      "heldout_effect": 0.531800620476362,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Full time+weather joint dependence for cnt.",
+      "description": "Rental count depends jointly on month, temperature, and year even measured linearly; the month and year terms remain informative alongside temperature, confirming the seasonal and annual-growth structure."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This looks like the classic Bike Sharing dataset: `cnt` (hourly/daily bike rental count) is the outcome. I expect structure both across columns and along rows: (1) strong pairwise links of `cnt` with temperature (`temp`, `atemp`, which are nearly collinear), season/month, weather situation, and workingday/holiday/weekday; (2) row-order structure via season/month and year (`yr`), since rentals follow a seasonal cycle and a growth trend between the two years. I would look for this first with a broad survey of compression tests (identity under permute-all, sorting by time-like keys, clustering) and a full pairwise dependence screen, then use focused tests for joint dependence (e.g. cnt on temp+weathersit+workingday jointly, or cnt on season+yr) and for interactions that pairwise screening misses.",
+    "survey": "Real structure confirmed by both batteries: (a) `cnt` rides strongly on temperature (`temp` and `atemp`, which are near-duplicates with dcor 0.99), season and month (strong collinearity season\u2194mnth), year (a growth trend, and clearly ordering rows), weathersit, and to a lesser degree humidity and windspeed; (b) a strong row-order/time structure driven by yr and season/month that a plain permute_rows/residuals reveal (identity vs permute_rows is the largest effect). The holiday/workingday/weekday effects are weak and mostly encode each other (they are structurally related columns). Focused search should test: (1) joint dependence of cnt on temperature together with weathersit/workingday/yr (beyond pairwise), and possible interactions (e.g. temperature \u00d7 workingday); (2) whether temp and atemp are redundant (one explains cnt holding the other); (3) nonlinear cnt~temperature and cnt~humidity shapes; (4) the year trend on cnt net of seasonal temperature.",
+    "focused": "The focused search confirms and sharpens the survey. The dominant structure is that `cnt` depends strongly on temperature and year jointly: the rank-based joint dependence of cnt on (temp, yr) reaches 0.815 (and adding month lifts it only marginally to 0.838), showing both a nonlinear temperature effect and a year-over-year growth trend. temp and atemp are redundant (adding atemp to temp does not move the statistic). Humidity and windspeed add little beyond temperature+year, and the day-type columns (holiday, workingday, weekday) are essentially uninformative for cnt (joint dcor 0.10, not significant) \u2014 their apparent pairwise signals were indirect. I will nominate the temperature+year joint-dependence test and the corresponding rank test, plus the month-augmented rank test, as the strongest, most complete descriptions.",
+    "nomination": "Nomination set chosen: the temperature+year joint dependence (dcor and rank) as the core finding, the month+temp+yr rank test as the fuller seasonal description, the month+temp+yr dcor test, and the day-type columns joint test expected to be null. Confirmation will run at 0.002 (0.01/5).",
+    "report": "The data is the classic bike-sharing style dataset. Rental count is driven primarily by temperature and year acting together: temperature has a nonlinear (monotone, curved) effect, and there is a year-over-year growth trend, all layered on a seasonal cycle captured by month. Feels-like temperature is redundant with actual temperature, humidity and wind add little once temperature is accounted for, and the day-type flags (holiday, workingday, weekday) carry no independent signal for rental count once the main predictors are present."
+  },
+  "summary": "The data is the classic bike-sharing style dataset. Rental count is driven primarily by temperature and year acting together: temperature has a nonlinear (monotone, curved) effect, and there is a year-over-year growth trend, all layered on a seasonal cycle captured by month. Feels-like temperature is redundant with actual temperature, humidity and wind add little once temperature is accounted for, and the day-type flags (holiday, workingday, weekday) carry no independent signal for rental count once the main predictors are present."
+}

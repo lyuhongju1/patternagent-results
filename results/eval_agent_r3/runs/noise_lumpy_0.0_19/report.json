@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aaefaf3db7714ecd",
+    "explore_hash": "a0737e4cf450f4da",
+    "heldout_hash": "b26e0c516d6fe746",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956478.545
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 look like continuous Gaussian-like columns (g2 has wider spread, possibly heavier tails or a mixture); logn is a skewed count-like column (name suggests log-normal or heavy-tailed, mostly small values with a max of 92); cat is a skewed categorical (a dominates, then b); int is a small-range integer. I'd expect most columns to be independent noise, so permute_all should show little. What I'd look for: (1) dependence between columns, such as g1/g2/g3 correlated with each other, or cat or int shifting the means of the numeric columns, tested with permute_column or permute_columns; (2) cluster structure in the numeric columns, which cluster then compress would reveal; (3) row-order structure, such as drift or runs in the identity order, tested with permute_rows; (4) a relation between logn and int or cat. I will keep the number of tests small, because each test raises the significance bar.",
+    "survey": "The strongest lead is a link between g1 and cat (sorting by g1 makes cat compress better than when g1 is permuted; p about 0.0008). A weaker lead is logn with cat (p about 0.011). Neither would clear a corrected threshold of 0.01/N unless N is small. The other results look like noise. Focused search: (1) retest the g1\u2192cat link with a variant, such as sorting by g1 with a few bins, or selecting only g1 and cat, under permute_column on cat or g1; (2) test logn\u2192cat the same way; (3) check whether the non-'a' categories cluster in a tail of g1, for example with cluster on g1 keeping cat. I will run only a handful of tests to keep the correction mild.",
+    "focused": "The g1 to cat link reappeared in a variant (permuting cat), but it is not strong enough to clear the corrected threshold. Sorting by cat to look at g1 showed nothing. I'm stopping here to avoid inflating the correction. The data is probably mostly independent noise, with at most a weak g1 to cat dependence.",
+    "report": "Nothing was confirmed. The only lead was a weak hint that the category column depends on g1. It did not clear the corrected significance bar, so no candidate went to the held-out part. A hint involving logn and the category column was weaker still. The other tests showed no row-order structure, no clustering and no links between columns. The data is consistent with independent columns. This does not rule out a small g1 to category effect, which this sample was too small to establish."
+  },
+  "summary": "Nothing was confirmed. The only lead was a weak hint that the category column depends on g1. It did not clear the corrected significance bar, so no candidate went to the held-out part. A hint involving logn and the category column was weaker still. The other tests showed no row-order structure, no clustering and no links between columns. The data is consistent with independent columns. This does not rule out a small g1 to category effect, which this sample was too small to establish."
+}

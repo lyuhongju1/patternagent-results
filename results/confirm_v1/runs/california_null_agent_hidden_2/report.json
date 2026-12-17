@@ -1,0 +1,56 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "027020bdf6a02cc0",
+    "explore_hash": "0ffbd26d1d007594",
+    "heldout_hash": "04c247882fa6ffde",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126600.47
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c01, c05, c08 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c05",
+          "c08"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.0368406377602593,
+      "heldout_effect": -0.011607101233714931,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "location and income on value",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Most plausible weak lead: a joint test of value on location and income. Nominating only one keeps the threshold as low as possible.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the California housing data. c01 is longitude, c05 is latitude, c02 is housing median age, c03 is total bedrooms, c04 is median house value, c06 is total rooms, c07 is households, c08 is median income, c09 is population, c10 is ocean proximity.\n\nI expect these structures:\n- Strong pairwise links among the count columns: rooms, bedrooms, households and population.\n- A near-deterministic link between longitude and latitude, because the coast runs diagonally.\n- Location and ocean proximity should be tied to each other.\n- House value should depend on median income and on location. The location effect is joint, since it needs longitude and latitude together.\n- Value is capped at 500001, which should show up as a ceiling.\n- Missing values in c07 are probably unrelated to the other columns.\n\nPlan: run dependence tests on c04 against (c08, c01, c05), and on c10 against c01 and c05. Run a few compression tests with permute_column and permute_columns nulls. Nominate only a few complete tests, preferring joint ones over their pairwise components.",
+    "survey": "The survey and screen show almost nothing. Even the obvious pairs (c03 with c06, c07 and c09; c01 with c05; c04 with c08) show no dependence, so the columns look as if they were shuffled independently. The few small p-values, S14, S35 and D38, are the kind of result chance produces among about 115 tests.\n\nPairwise tests cannot see joint structure, for example a column depending on an interaction of two or three others, or a hidden cluster.\n\nFor the focused search I will run joint dcor tests:\n- c04 on (c01, c05).\n- c04 on (c08, c01, c05).\n- c04 on (c02, c08, c05).\n- c10 on (c01, c05).\n- c08 on (c04, c02).\n- c03 on (c06, c07, c09).\n- c09 on (c03, c06, c07).\n- c07 on (c03, c06).\n\nI will also check the weak leads, c01 to c04 and c03 to c10. I will nominate only what is clearly strong, and nominate nothing if everything stays null.",
+    "focused": "No strong structure found. The joint tests give only weak, non-significant hints: F2 (c04 on c01, c05, c08), F5 (c08 on c02, c04) and F4 (c03 on c06, c07, c09). These are probably chance. If I nominate anything, it will be at most F2 as the most complete test, and I may nominate nothing.",
+    "nomination": "Only a weak joint lead, F2, goes to confirmation. Most likely it is chance.",
+    "report": "Nothing was confirmed. The one nominated lead was a joint dependence of house value on location and income. It did not pass on the held-out data. The survey, the pairwise screen and the joint tests showed no reliable structure. The columns behave as if they are largely independent of each other and of row order. The small exploration p-values were consistent with chance given how many tests were run. Obvious relationships, such as those among the count columns, were not detected. I make no claim of real structure."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead was a joint dependence of house value on location and income. It did not pass on the held-out data. The survey, the pairwise screen and the joint tests showed no reliable structure. The columns behave as if they are largely independent of each other and of row order. The small exploration p-values were consistent with chance given how many tests were run. Obvious relationships, such as those among the count columns, were not detected. I make no claim of real structure."
+}

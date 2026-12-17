@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797401168.881
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "single lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "single lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest consistent leads: seller_rate vs start_pr and vs ship_sp. Joint tests add little over singles.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr driven by wheels, cond and start_pr (joint); ship_pr driven by ship_sp; n_bids related to start_pr/duration; seller_rate mostly noise; no row-order structure. Will test joint dependences and nominate few strong leads.",
+    "survey": "Survey is mostly null; S27 (n_bids sorted vs stock_photo) is the only strong compression lead but looks odd/possibly chance. Screen leads concentrate on seller_rate: with start_pr, ship_sp, stock_photo; also ship_sp-wheels and cond-stock_photo. Expected total_pr~wheels/cond and n_bids~start_pr structure is absent. Focused search: dcor tests for seller_rate on (start_pr, ship_sp/stock_photo) jointly, ship_sp on wheels with others, cond-stock_photo, and re-run S27; nominate only those that stay strong.",
+    "focused": "seller_rate depends on start_pr (nonlinear/non-monotone) and on ship_sp; joint adds little. Candidates: F3, F5, F2.",
+    "nomination": "seller_rate relates to start_pr and ship_sp.",
+    "report": "No finding was confirmed. The two nominated leads, seller_rate against starting price and against shipping speed, looked promising in exploration. Both narrowly missed the held-out threshold, so they may be weak real effects or chance. The expected price, bid and row-order structure was not seen. The sample is too small to settle weak dependencies."
+  },
+  "summary": "No finding was confirmed. The two nominated leads, seller_rate against starting price and against shipping speed, looked promising in exploration. Both narrowly missed the held-out threshold, so they may be weak real effects or chance. The expected price, bid and row-order structure was not seen. The sample is too small to settle weak dependencies."
+}

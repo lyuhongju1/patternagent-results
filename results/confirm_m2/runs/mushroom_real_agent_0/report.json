@@ -1,0 +1,309 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "844a7a7ef6b63faa",
+    "explore_hash": "ddbd8b871a02adb7",
+    "heldout_hash": "5631e4c4671091d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797234853.033
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "select(cols=['class', 'odor']) > sort_by(by=['odor'],keep=['class']) | permute_column(col=class)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "class",
+                  "odor"
+                ]
+              }
+            },
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "odor"
+                ],
+                "keep": [
+                  "class"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "class"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 484.417995074384,
+      "heldout_effect": 476.66889309366593,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Sort rows by odor while keeping only class; measure class compressibility vs shuffled class to quantify how nearly odor determines class.",
+      "description": "Sorting the rows by odor makes the class column dramatically easier to compress than when class is independently shuffled, showing that odor almost completely determines class: given odor, the edible/poisonous label is nearly fixed. Because the class column's own row-order block structure is negligible, this is a real feature-to-class link, not a row-ordering artifact."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "rank(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 30.683003787944376,
+      "heldout_effect": 0.8584085690411757,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based dependence of class on odor, robust to any monotone reparametrization.",
+      "description": "On a rank-based distance-correlation scale, odor is nearly perfectly associated with class, confirming that a single categorical ordering of odor almost separates the two classes."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.29444941103574,
+      "heldout_effect": 0.6932474406731145,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Baseline single-predictor dependence of class on odor for comparison against joint tests.",
+      "description": "Distance correlation between odor and class is strong, confirming a robust, nonlinear dependence of the class label on odor alone."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 32.33106872411503,
+      "heldout_effect": 0.8173722026309427,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based joint dependence of class on odor and spore print color.",
+      "description": "Adding spore print color to odor raises the joint rank dependence on class only slightly, indicating spore print color is largely redundant with odor for determining class."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(gill_color, odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_color",
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 29.852811342498708,
+      "heldout_effect": 0.7737722893858167,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint dependence of class on odor, spore print color, gill color.",
+      "description": "Adding gill color and spore print color to odor raises the joint rank dependence on class only slightly, confirming that these strongly odor-correlated features add little beyond odor for determining class."
+    }
+  ],
+  "nomination_reason": "F19 is the cleanest evidence that sorting by odor makes class nearly deterministic (huge compressibility vs shuffled class). F5 (rank dcor odor\u2192class ~0.98) and F1 (dcor odor\u2192class) pin the strength of the single-predictor link on a scale. F6 and F8 test whether adding spore_print_color/gill_color raises the joint statistic beyond odor alone; if the increment is tiny, they establish redundancy. Five nominations keeps the confirmation bar at 0.002.",
+  "confirmed": [
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "select(cols=['class', 'odor']) > sort_by(by=['odor'],keep=['class']) | permute_column(col=class)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "class",
+                  "odor"
+                ]
+              }
+            },
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "odor"
+                ],
+                "keep": [
+                  "class"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "class"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 484.417995074384,
+      "heldout_effect": 476.66889309366593,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Sort rows by odor while keeping only class; measure class compressibility vs shuffled class to quantify how nearly odor determines class.",
+      "description": "Sorting the rows by odor makes the class column dramatically easier to compress than when class is independently shuffled, showing that odor almost completely determines class: given odor, the edible/poisonous label is nearly fixed. Because the class column's own row-order block structure is negligible, this is a real feature-to-class link, not a row-ordering artifact."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "rank(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 30.683003787944376,
+      "heldout_effect": 0.8584085690411757,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based dependence of class on odor, robust to any monotone reparametrization.",
+      "description": "On a rank-based distance-correlation scale, odor is nearly perfectly associated with class, confirming that a single categorical ordering of odor almost separates the two classes."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 39.29444941103574,
+      "heldout_effect": 0.6932474406731145,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Baseline single-predictor dependence of class on odor for comparison against joint tests.",
+      "description": "Distance correlation between odor and class is strong, confirming a robust, nonlinear dependence of the class label on odor alone."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 32.33106872411503,
+      "heldout_effect": 0.8173722026309427,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank-based joint dependence of class on odor and spore print color.",
+      "description": "Adding spore print color to odor raises the joint rank dependence on class only slightly, indicating spore print color is largely redundant with odor for determining class."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(gill_color, odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_color",
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 29.852811342498708,
+      "heldout_effect": 0.7737722893858167,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank joint dependence of class on odor, spore print color, gill color.",
+      "description": "Adding gill color and spore print color to odor raises the joint rank dependence on class only slightly, confirming that these strongly odor-correlated features add little beyond odor for determining class."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "This is a mushroom classification table: a binary class (e/p, likely edible vs poisonous) and 21 categorical feature columns. I expect the class to depend strongly on a few features (odor, spore print color, gill color, cap color, etc.), with some redundant/weak columns (veil_color, veil_type, gill_attachment, ring_number are near-constant). I will look for structure via compression tests that measure how much a transform (sorting by a feature, selecting a feature subset) improves compressibility over permuted null models, and via dependence tests (dcor/rank) between features and class, including joint tests to catch interactions the pairwise screen misses.",
+    "survey": "The clearest real structure is a nearly deterministic link from class to odor (D27 dcor=0.754, S7 saves ~9500 bits), with spore_print_color, ring_type, gill_color, habitat, stalk_root also strongly coupled to class and to each other. A second, separate artifact is strong row-order structure (S1 identity vs permute_rows, plus dcor(__row__; ...) large for class/spore_print_color/gill_color/stalk_root) \u2014 likely the rows were sorted/concatenated, not a substantive feature. Near-constant columns (veil_color, gill_attachment, ring_number) show tiny absolute bits despite tiny p-values, and their significance is probably driven by that ordering.\n\nFocused search should test: (1) whether a joint dependence of class on odor + spore_print_color (+ gill_color/gill_size) beats any single predictor, catching an interaction the pairwise screen misses; (2) whether odor alone already determines class (i.e., adding other features adds little); (3) whether the row-order effect trace to a sort by class/spore_print_color/stalk_root, so we do not mistake arrangement for substance.",
+    "focused": "The dominant real structure is that class is near-deterministically determined by odor alone: dcor(odor;class)=0.754, rank(odor;class)=0.977, and the linear canonical correlation is 0.977 \u2014 an essentially one-to-one odor\u2192class coding. Sorting rows by odor makes the class column hugely compressible vs a shuffled class (F19, ~1190 bits), while the class column's own row-order block structure is negligible (F27, z=3.75), so this is a genuine feature link, not a row-ordering artifact. Adding spore_print_color, gill_color, gill_size, or ring_type raises the joint statistic only marginally (joint rank reaches 0.990), meaning these features are largely redundant with odor and with each other. The row-order signals in the screen (dcor(__row__; ...)) trace to spore_print_color/gill_color/stalk_root being ordered, not to any additional information about class. Nominations should pin the near-deterministic odor\u2192class link and one joint test to show redundancy.",
+    "nomination": "Nominating tests that pin the near-deterministic odor\u2192class relationship (F19 compressibility, F5 rank dcor, F1 dcor) and two joint tests (F6 odor+spore_print_color, F8 odor+spore_print_color+gill_color) to show whether the extra features add anything beyond odor.",
+    "report": "This mushroom dataset shows one dominant, confirmed structure: the edible/poisonous class is nearly determined by odor alone. Sorting by odor makes the class label essentially fixed and highly compressible, and both distance-correlation and rank-based measures show a near-perfect single-feature association. Spore print color, gill color, and other features are individually associated with class but are largely redundant with odor \u2014 adding them raises the joint dependence only marginally. The strong row-order signals in the screen are artifacts of the data being sorted/concatenated (by class, spore print color, gill color, stalk root), not additional information about class. What the data does not show is any meaningful interaction among the redundant features that outperforms odor by itself as a predictor."
+  },
+  "summary": "This mushroom dataset shows one dominant, confirmed structure: the edible/poisonous class is nearly determined by odor alone. Sorting by odor makes the class label essentially fixed and highly compressible, and both distance-correlation and rank-based measures show a near-perfect single-feature association. Spore print color, gill color, and other features are individually associated with class but are largely redundant with odor \u2014 adding them raises the joint dependence only marginally. The strong row-order signals in the screen are artifacts of the data being sorted/concatenated (by class, spore print color, gill color, stalk root), not additional information about class. What the data does not show is any meaningful interaction among the redundant features that outperforms odor by itself as a predictor."
+}

@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7722a99ba61b76ba",
+    "explore_hash": "a8c7620ab67a058c",
+    "heldout_hash": "6ca7b61e5da809d1",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797237342.337
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['petal_length']) | permute_column(col=petal_length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "petal_length"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "petal_length"
+          }
+        }
+      },
+      "explore_p": 0.06910679718266739,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.6067891820842095,
+      "heldout_effect": 8.730180823132741,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(petal_width ; species)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "petal_width"
+        ],
+        "y": "species"
+      },
+      "explore_p": 0.15384615384615385,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.7443522750285669,
+      "heldout_effect": -0.05438911192668239,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Rank dependence of species on petal_width alone (monotone relationship).",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest, most distinct leads: S4 (sort-by petal_length under a permute-column null, the largest effect in the whole study, z=1.82) and F9 (rank dependence of species on petal_width, the clearest species signal, z=1.13). All other tests were null or negative or mere re-runs of these. Nominating only two keeps the per-test bar at 0.005, giving each a fair chance to confirm.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Iris-like data: three species separable by flower measurements, with petal_length and petal_width the strongest discriminators (setosa cleanly separated), and strong inter-measurement correlations. Joint dependence of species on petal measurements should exceed any pairwise effect.",
+    "survey": "No pairwise (marginal) structure survives in the screen \u2014 even petal\u2194species dependence is absent or negative, so the columns' pairwise links appear scrambled or only exist jointly. Real structure, if present, should be multivariate: (1) species depends jointly on combinations of measurements (esp. petal_length & petal_width), (2) the measurements form class-like clusters, (3) there is row-order structure along petal_length/sepal_length. Focused tests should check joint dcor/rank dependence of species on 2\u20133 measurement columns, cluster structure, and sort-then-keep arrangements.",
+    "focused": "After 30 focused tests, no multivariate structure survives: joint dcor/rank/linear dependence of species on any combination of measurements is null or negative, clustering recovers nothing, and sort-based arrangements are weak. The only consistently (weakly) positive signals are a rank dependence of species on petal_width and a row-order structure along petal_length, both plausibly chance. The data appear decorrelated/scrambled with little or no recoverable class structure.",
+    "nomination": "Confirm the two remaining leads: a row-order/sort structure along petal_length (S4) and a rank dependence of species on petal_width (F9). If neither holds up on the held-out data, the conclusion is that the table has no recoverable structure.",
+    "report": "No structure in this table was confirmed. Despite the data looking like the classic Iris dataset (four flower measurements plus a three-class species label), every test \u2014 pairwise, joint, clustering, and row-order \u2014 came back null or negative on the exploration part, and the two strongest remaining leads (a petal-length row-order effect and a petal-width versus species dependence) both failed to reproduce on the held-out data. The measurements appear mutually decorrelated and the species labels carry no recoverable dependence on them; the table shows no reliable relationship signals. What the data do not show is any consistent separability of the species by the measurements, any joint or cluster structure, or any reproducible ordering effect."
+  },
+  "summary": "No structure in this table was confirmed. Despite the data looking like the classic Iris dataset (four flower measurements plus a three-class species label), every test \u2014 pairwise, joint, clustering, and row-order \u2014 came back null or negative on the exploration part, and the two strongest remaining leads (a petal-length row-order effect and a petal-width versus species dependence) both failed to reproduce on the held-out data. The measurements appear mutually decorrelated and the species labels carry no recoverable dependence on them; the table shows no reliable relationship signals. What the data do not show is any consistent separability of the species by the measurements, any joint or cluster structure, or any reproducible ordering effect."
+}

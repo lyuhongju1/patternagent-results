@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6d8c51ac890e6e",
+    "explore_hash": "5ffaf31de9778e0b",
+    "heldout_hash": "237448c108669c5b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948054.052
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: an ordinal int (0-4), a categorical (p,q,r,s), three roughly Gaussian columns g1, g2, g3 (g2 has a much wider spread, maybe heavy tails or scale depending on a group), and a skewed positive logn column. I expect possible dependence between the categorical/int columns and the continuous ones (shifts in mean or variance by group), and possible correlations among g1-g3. Row order is probably arbitrary, so I expect little structure along rows. I'll look at cross-column links with permute_all as the null, then check whether sorting or clustering by cat/int reveals group-specific structure.",
+    "survey": "The survey shows no convincing structure. The small p-values sit on results with negative or tiny bits saved and low z, so they look like artifacts of the null's variance rather than real savings. The largest z values are S19 (g1 sorted, keep cat), S20 (logn sorted, keep g2) and S15 (g3 sorted, keep g2). Only S20 is large, and its p is 0.19, so it is not significant. A possible weak link is between g2 and logn or g3, perhaps a variance (scale) dependence that sorting would expose. I'll run a few targeted tests: sort by logn or g3 keeping g2, and cat or int grouping against g2 scale, each with permute_column. I'll keep the number of tests small because every test raises the bar, and I expect the data may be mostly noise.",
+    "focused": "The targeted check of g2 against logn found nothing. I found no structure in this data beyond noise, so I'm stopping to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. The survey and one follow-up test (g2 against logn) found no link between columns and no row-order structure that survived the shuffles. The few small p-values in the survey came with negative or negligible savings, so they look like artifacts of the null rather than structure. The data looks consistent with independent columns in arbitrary row order. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and one follow-up test (g2 against logn) found no link between columns and no row-order structure that survived the shuffles. The few small p-values in the survey came with negative or negligible savings, so they look like artifacts of the null rather than structure. The data looks consistent with independent columns in arbitrary row order. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b620d703815d5bee",
+    "explore_hash": "67e39aac91e05e8a",
+    "heldout_hash": "6ad58d17506ae542",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953205.747
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen the data beyond the schema, so these are expectations, not findings. The table has six columns: three continuous columns (g1, g2, g3), one categorical column (cat, 4 levels), one small-integer column (int, 0-4) and one skewed positive column (logn, probably log-normal). g2 has a long negative tail (min about -18.5), so it may be heavy-tailed or depend on another column. Rows may be unordered, so I expect little structure along the row order. I would look for these things:\n1. Dependence of g2 on cat or int, such as shifted means or variances by group.\n2. Correlation among g1, g2 and g3.\n3. A link between logn and cat or int.\n4. Any drift or clustering along the row order, which I would check with the permute_rows null.\nTests that permute columns, with the column links as the target, should separate real links from marginal structure. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The strongest signal is a link between cat and g3. Sorting by cat and keeping g3 saved bits against a shuffle of cat (S16), and the plain sort by cat (S3) agrees. S16 is the only result near the multiple-testing threshold. The most likely form is that g3's mean or spread differs between cat levels. A weaker lead is g3 sorted against itself (S7), which might mean g3 has some structure of its own. Next I will run a few targeted tests:\n1. cat sorted with g3 kept, against permute_column on g3, as a check on direction.\n2. The same test with a select on cat and g3 only.\n3. A check of whether g3 also depends on int or on g1/g2, using sort_by with keep=['g3'].\nI expect no row-order structure, since permute_rows was not significant, and I expect nothing in g1, g2 or logn. I will keep the test count low.",
+    "focused": "The follow-up tests did not support a cat\u2013g3 link. The direct test gave nothing, and the cat+int version was only weak. The survey lead S16 is probably chance or a very small effect. I have no further hypotheses worth the extra multiple-testing cost.",
+    "report": "No pattern was confirmed. The survey's best lead was a possible link between the category column and g3, but it did not clear the multiple-testing threshold. Follow-up tests did not support it. There was no sign of structure along the row order, and no sign that any other column pair was linked. The data look consistent with independent columns and no row-order structure. A small real effect cannot be ruled out, since the tests had limited power."
+  },
+  "summary": "No pattern was confirmed. The survey's best lead was a possible link between the category column and g3, but it did not clear the multiple-testing threshold. Follow-up tests did not support it. There was no sign of structure along the row order, and no sign that any other column pair was linked. The data look consistent with independent columns and no row-order structure. A small real effect cannot be ruled out, since the tests had limited power."
+}

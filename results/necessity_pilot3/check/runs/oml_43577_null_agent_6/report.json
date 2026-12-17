@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797416604.743
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(time ; sr_start)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "time"
+        ],
+        "y": "sr_start"
+      },
+      "explore_p": 0.0007017651929692813,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.0661147072297705,
+      "heldout_effect": -0.005724963870430255,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "time of day vs SR",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "map vs role",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(psychological_condition ; result)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "psychological_condition"
+        ],
+        "y": "result"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.5243999386869693,
+      "heldout_effect": -0.02651082903872358,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "mood vs outcome",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest plausible, non-artifact leads.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Overwatch match log. Expect row-order drift in SR/season/streaks, result depending on team SR difference, map linked to role, and character linked to season. Also expect trivial arithmetic links (sr_delta, team_sr_delta) that I won't nominate. Plan: row-order tests, then joint dependence tests, then nominate a few.",
+    "survey": "Survey is weak: nothing survives correction, and the row-order tests show no clear drift. In the screen, the strongest p-values involve high-cardinality name columns (my_team_4 with team_role, my_team_2 with enemy_team_4). Those look like artifacts of sparse categories. The two-column joint profile is dominated by sparse stat columns (healing, scoped, weapon_accuracy, offensive_assists) that have few non-missing rows, plus high-cardinality targets. That is probably small-sample inflation, so I'll ignore it.\n\nLeads worth testing:\n1. result vs psychological_condition (plausible mood and outcome link).\n2. map vs team_role (a structural link between map type and attack/defend).\n3. time of day vs sr_start.\n4. row position vs time_left, which would show a change in logging over time.\n5. round vs capscore.\n6. Joint dependence of result on my_team_sr and enemy_team_sr, or on team_sr_delta and streak_number. Pairwise tests could miss this.\n7. Character vs map or season.\n\nI'll nominate only the few that replicate cleanly in focused testing.",
+    "focused": "Leads to nominate: time of day vs sr_start (F4), map vs team_role (F2), and mood vs result (F1, weaker). The joint test of result on the two team SRs and streak found nothing. The row-position link with time_left did not hold up.",
+    "nomination": "Time of day relates to SR, map to role, mood to result.",
+    "report": "Nothing was confirmed. I nominated three leads: time of day with starting skill rating, map with team role, and mood with match result. None met the held-out threshold. Their held-out p-values were small but not below the corrected bar, so they are suggestive at most and I can't claim them. The other signals were weak or looked like artifacts. These were the sparse stat columns, the high-cardinality player-name columns and the row-order tests. The data gives no reliable evidence of real structure beyond the trivial arithmetic links between columns."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: time of day with starting skill rating, map with team role, and mood with match result. None met the held-out threshold. Their held-out p-values were small but not below the corrected bar, so they are suggestive at most and I can't claim them. The other signals were weak or looked like artifacts. These were the sparse stat columns, the high-cardinality player-name columns and the row-order tests. The data gives no reliable evidence of real structure beyond the trivial arithmetic links between columns."
+}

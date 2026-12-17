@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d771edde53b77f9",
+    "explore_hash": "1d2fccc971af9267",
+    "heldout_hash": "976e31d43dad12d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948227.961
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks like a heavy-tailed positive (log-normal-like) variable; g1, g2, g3 look like Gaussian-ish continuous columns, with g2 having wider spread and possibly heavy tails. The int and cat columns are low-cardinality. Rows are probably i.i.d., so I don't expect row-order structure. I'd look for dependence between columns: cat or int shifting the mean or scale of the continuous columns, correlations among g1/g2/g3, and logn tied to g2's spread. I'd test these by sorting rows by cat or int, or clustering, and compare against permute_columns and permute_column shuffles. I'll use few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are inconsistent with the z-scores and bits saved: tiny p-values go with negative or near-zero savings, and the large z-scores have large p-values. That pattern looks like noise, so the data may be mostly independent columns. The only hint is that sorting by g1 saves many bits (S4, about 90 bits), but the same sort with other columns kept (S17, S18) shows nothing. If I test further, I will use a few targeted checks: whether g2's spread depends on logn or cat (scale dependence, which a sort-based mean check could miss), and whether g1 links to g2 or g3 through a nonlinear relation. I'll run few tests and expect that nothing survives correction.",
+    "focused": "Targeted follow-ups (g2 against logn, g1/g2/g3 against cat) found nothing. The data looks like independent columns with no row-order structure, so I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the few focused tests did not find reliable structure beyond what shuffling produces. These tests covered links between columns and row-order structure. The columns look largely independent, and the rows look unordered. This does not rule out weak or more complex structure that the tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the few focused tests did not find reliable structure beyond what shuffling produces. These tests covered links between columns and row-order structure. The columns look largely independent, and the rows look unordered. This does not rule out weak or more complex structure that the tests could not detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5f417e276387f400",
+    "explore_hash": "150d45d9faddf3b8",
+    "heldout_hash": "45036ff846de897f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957105.529
+  },
+  "n_tests": 26,
+  "n_survey": 26,
+  "n_focused": 0,
+  "explore_threshold": 0.0003846153846153846,
+  "alpha": 0.01,
+  "api_calls": 4,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels), three continuous columns g1/g2/g3 (g2 looks wide-tailed, possibly correlated with g1/g3 or varying by cat), a small-integer column int (0-4), and a skewed positive logn (log-normal-like). I'd look for: dependence of the continuous columns on cat (group shifts or scale differences, esp. g2 outliers), correlations among g1, g2, g3, link between int and other columns, and any row-order structure (drift or blocks). Tests will use permute_all for cross-column links and permute_rows for order effects; I will be sparing with test count to keep the threshold manageable.",
+    "survey": "Survey shows nothing significant; the best (g2 sorted vs its own shuffle, 88 bits, p about 0.09) is likely just g2's heavy tails/outliers, not a link to other columns. Columns look mostly independent, with no row-order structure. I'd run only a few targeted follow-ups: g2 scale/outlier dependence on cat (sort by cat keeping g2 with permute_column cat was negative, so weak), and maybe g2 tail vs logn. Otherwise conclude likely null and avoid extra tests.",
+    "focused": "No follow-up tests run; survey showed no significant structure and extra tests would only raise the bar. Data appear to be independent columns with no row-order structure; g2's mild signal is likely heavy tails.",
+    "report": "Nothing was confirmed. The survey found no test that passed the corrected threshold, and I ran no follow-up tests. The columns look mostly independent of each other, with no detectable row-order structure. The strongest survey result was in the wide-tailed g2 column. It was only weak evidence, and it is most likely an effect of that column's heavy tails. I can't rule out small effects, because this survey was limited and I didn't probe further."
+  },
+  "summary": "Nothing was confirmed. The survey found no test that passed the corrected threshold, and I ran no follow-up tests. The columns look mostly independent of each other, with no detectable row-order structure. The strongest survey result was in the wide-tailed g2 column. It was only weak evidence, and it is most likely an effect of that column's heavy tails. I can't rule out small effects, because this survey was limited and I didn't probe further."
+}

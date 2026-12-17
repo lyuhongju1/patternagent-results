@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418618.64
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest leads: age against row position, and maritl against race.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic US workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins, and maritl (married higher, partly via age). A joint age \u00d7 education effect on wage is plausible. Year should have a small effect on wage. Row order is probably arbitrary. Plan: survey, then dependence tests of wage on education, age, and jointly on age + education + year, with permute_column nulls on wage. Nominate only the strongest few, preferring joint tests over pairwise ones.",
+    "survey": "The data does not show the strong wage~education/age effects of the original dataset. Two leads stand out. (1) Age depends on row position (D2, p~6e-5), so there is an ordering or drift in age. (2) Maritl and race are associated (D25, p~1.5e-4). Both are pairwise and may survive. The year/wage sort result (S18) is weak and probably chance. The rest of the screen looks like noise, and the joint-pair gains are all small and look like noise too. Focused search: sharpen the age~row relation (dcor, rank, and a compression test with permute_rows or sort by row); test maritl~race with a compression test; test wage jointly on age + education + year (or health_ins) for interactions; check whether the age~row effect is a local block structure, such as a shift in the age distribution along the rows. Nominate only a few tests.",
+    "focused": "Leads: age depends on row position (nonmonotone, so a local or periodic pattern), and maritl is associated with race. Everything else looks like noise.",
+    "nomination": "Age varies along row order, and maritl is associated with race.",
+    "report": "Nothing was confirmed. I nominated two leads: age varying with row position, and marital status being associated with race. Both had small p-values on the held-out part, but neither cleared the corrected threshold. They may be weak real effects, but this data does not establish them. The rest of the survey, screen and focused search showed nothing beyond chance. That includes the expected dependence of wage on education, age and other columns. I can't say whether those effects are absent or just too weak to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: age varying with row position, and marital status being associated with race. Both had small p-values on the held-out part, but neither cleared the corrected threshold. They may be weak real effects, but this data does not establish them. The rest of the survey, screen and focused search showed nothing beyond chance. That includes the expected dependence of wage on education, age and other columns. I can't say whether those effects are absent or just too weak to detect at this sample size."
+}

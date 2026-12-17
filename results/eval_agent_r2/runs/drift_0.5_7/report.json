@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5443c89b1d91bc84",
+    "explore_hash": "bd835872f9e01e48",
+    "heldout_hash": "0e1d77a3a030efe8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953254.549
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous Gaussian-like g1, g2, g3; a skewed positive logn; a 4-level categorical cat; a 5-level integer int). Likely candidates: dependence between continuous columns (g1, g2, g3 correlated, or g2 having scale tied to another column), cat or int shifting the means or spread of the continuous columns, and logn linked to cat. Row order is probably random, so I expect little structure along the row order. I will look for between-column links using column-wise permutation nulls, sorting by cat or int, clustering, and check that any link is beyond the marginals. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "Nothing in the survey is significant after correction. The best lead is a weak link between logn and g2, probably in the scale (spread) of g2 rather than the mean, since g2 has a wide range. Sorting by logn and keeping g2 saved some bits (p about 0.02), and a weaker lead links logn to int. Cat and row order show nothing. I will run a few targeted tests: sort_by logn with keep g2 under permute_column logn, with different bin counts, and a sort by int keeping g2 to check for a spread effect. I'll keep the test count low. The most likely truth is that the data is mostly independent noise.",
+    "focused": "No significant structure found. The logn\u2013g2 lead stayed weak under a different binning and did not reach the corrected threshold. The data is most likely independent noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The data looks like independent columns with no row-order structure. A weak hint linking logn to g2 showed up in the survey and did not strengthen on a follow-up. This does not rule out a small real effect. It means this data gives no evidence for one."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The data looks like independent columns with no row-order structure. A weak hint linking logn to g2 showed up in the survey and did not strengthen on a follow-up. This does not rule out a small real effect. It means this data gives no evidence for one."
+}

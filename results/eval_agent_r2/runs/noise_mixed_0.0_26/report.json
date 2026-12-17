@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "69be75884ed4eb7d",
+    "explore_hash": "5c838a5c2de2585e",
+    "heldout_hash": "2a3dfa841e03b583",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950808.398
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a positive, heavy-tailed (log-normal-like) column. cat is categorical with 4 unbalanced levels. int is a small-integer column with 5 levels. g1, g2 and g3 look roughly Gaussian, and g2 has a wider scale. I can't tell the structure from the summary alone. Possible patterns are dependence of the numeric columns on cat or int (group-dependent means or variances), correlations among g1, g2 and g3, and a link between logn and the other columns. Row order may also carry structure, such as drift or clusters, if the rows are ordered. Plan: check row-order structure with permute_rows. Then check links between columns with permute_all, and sort by cat or int to look for group effects. Cluster-based tests would be a later option. I'll keep the number of tests small because of the multiple-testing correction.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.04, and with 26 tests that is within chance. There is no evidence of row-order structure. Two weak hints are worth a few targeted tests: g1 sorted against the other columns (S4, S9), and a 2-cluster structure on logn, g1 and int that relates to cat, g2 and g3 (S23). Planned follow-ups: g1 versus logn, with permute_columns on those two to test the pairwise link. Then g1 versus g3 and g2 versus g3 for the Gaussian columns. Then cat versus the numeric columns, with a group-variance check on g2. I expect mostly noise, so I'll keep the number of tests small to avoid raising the significance bar.",
+    "focused": "No structure found. The survey hints did not hold up in targeted tests. The link between g1 and logn showed nothing, and neither did g2 against cat and g1. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The tests found no reliable structure in the exploration data. That covers row order, links between columns, and differences between groups. The weak hints from the survey did not hold up in follow-up tests, so they are most likely chance. This does not prove the columns are independent. Any real effects would be small, or of a kind the tests I ran could not detect."
+  },
+  "summary": "Nothing was confirmed. The tests found no reliable structure in the exploration data. That covers row order, links between columns, and differences between groups. The weak hints from the survey did not hold up in follow-up tests, so they are most likely chance. This does not prove the columns are independent. Any real effects would be small, or of a kind the tests I ran could not detect."
+}

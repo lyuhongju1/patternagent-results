@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7841db776fea3465",
+    "explore_hash": "500f5d2aa41e5940",
+    "heldout_hash": "3ff5f65e42293afb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949235.156
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 6.343677389179935e-06,
+      "explore_bits_saved": 19.228397250380112,
+      "heldout_p": 0.12966216025411376,
+      "heldout_z": 1.5154354711624503,
+      "heldout_bits_saved": 7.093367366666598,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns, mixed types: g1, g2, g3 are continuous, with g1 and g3 roughly standard normal and g2 wider with heavier tails. logn is positive and right-skewed, probably log-normal. cat has 4 levels and int has 5 levels. I will look for (1) correlations or nonlinear dependence among g1, g2 and g3, for example g2 depending on g1 and g3; (2) links between cat or int and the continuous columns, for example group-dependent means or variances; (3) cluster structure in the rank-transformed columns; (4) row-order structure, such as drift or autocorrelation, if the rows are ordered. I will test links with column-wise shuffles and test row order with whole-row permutation. I will use few, targeted tests because each one raises the significance bar.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved are negative or z is near zero. That pattern suggests the p-values are unreliable or the null is badly matched, so I am not treating them as evidence. The results with real positive z are modest and inconsistent. S19 (g2 vs int, z about 3.8, bits saved 15) and S12 (g3 vs int) hint that int may relate to the continuous columns. S15 (logn vs g1, z about 2.5) is a weaker hint. S20 (cat vs g1, z about 5.2) has a high p-value, so it is probably noise. Row order shows nothing, since permute_rows saved no bits. The data may be close to independent noise.\n\nFocused search plan, with few tests:\n1. g2 against int, by sorting on int and keeping g2, with permute_column on int.\n2. g1 against logn, from S15, tested again with a different shuffle.\n3. A joint test of the three Gaussian columns against each other, with permute_all as the null, to catch correlation between g1, g2 and g3.\n4. g2 against g1 and g3 jointly, to check whether g2 is a nonlinear function of them, for example a variance that depends on another column.",
+    "focused": "Both focused tests were null. The data looks like independent noise, with no reliable dependence between columns and no row-order structure. I have no candidate to send to confirmation.",
+    "report": "No pattern was confirmed. The one candidate that reached confirmation, a link between g3 and cat, did not hold on the held-out part. The exploration tests showed no reliable dependence among the columns and no row-order structure. The data is consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate that reached confirmation, a link between g3 and cat, did not hold on the held-out part. The exploration tests showed no reliable dependence among the columns and no row-order structure. The data is consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

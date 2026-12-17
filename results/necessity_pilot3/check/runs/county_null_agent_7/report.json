@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418754.117
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5288996342807705,
+      "heldout_effect": -0.006281892885716234,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "Sharpen top screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with a strong, replicated signal; nominating one keeps the bar lowest.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong economic links (poverty, income, unemployment), metro effects on housing and population, state effects on smoking_ban and on regional levels, and near-collinear population columns. Will test joint dependences and state or cluster structure, then nominate a few non-redundant, robust tests.",
+    "survey": "The data look close to noise: surprisingly weak dependence for county data. Likely real leads: sort by pop2017 (compression, possible heavy-tailed or row-order structure), homeownership-unemployment dependence (dcor, the strongest and the only one that survives multiplicity), and metro with smoking_ban. Row-position dependence of multi_unit is a weak lead. Joint profile effects are mostly state with other pairs (high-cardinality inflation) and likely chance. Focused search: test homeownership-unemployment with rank and linear statistics; metro and smoking_ban jointly against unemployment_rate; row-order tests for pop2017 and multi_unit; a few joint tests such as (poverty, homeownership) vs unemployment. Nominate only the few that hold up.",
+    "focused": "Only homeownership-unemployment dependence (nonlinear, dcor) stands out; the rest looks like chance.",
+    "nomination": "Homeownership and unemployment rate are dependent, in a nonlinear way.",
+    "report": "Nothing was confirmed. The one candidate, a nonlinear link between homeownership and unemployment rate, looked strong in exploration. On held-out data it came close to the threshold but did not pass it. It may be a weak real effect, but this data does not establish it. The other leads (population ordering, metro and smoking ban, and joint effects) were weak and look like chance. The expected links between income, poverty and the other columns were not detected at useful strength in this part of the data."
+  },
+  "summary": "Nothing was confirmed. The one candidate, a nonlinear link between homeownership and unemployment rate, looked strong in exploration. On held-out data it came close to the threshold but did not pass it. It may be a weak real effect, but this data does not establish it. The other leads (population ordering, metro and smoking ban, and joint effects) were weak and look like chance. The expected links between income, poverty and the other columns were not detected at useful strength in this part of the data."
+}

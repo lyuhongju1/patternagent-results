@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797418842.93
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(height ; father_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "height"
+        ],
+        "y": "father_education"
+      },
+      "explore_p": 0.0038449350151468073,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.3796838921254772,
+      "heldout_effect": -0.004428675144935272,
+      "threshold": 0.01,
+      "n_null": 9,
+      "rationale": "screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with p well below the rest; nominating one keeps the bar lowest.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Gelman \"earnings\" survey data. I expect these links: height with male and weight (strong); earn with male, height, education and age; education with mother_education and father_education (parental education columns correlate with each other). tense and angry should be correlated. Age may relate to exercise, walk and smokenow. Father_education has a max of 99, which is probably a missing-value code and could distort tests. I'll start with the survey and pairwise screen. Then I'll use focused tests for joint dependence, such as earn on male, height and education, and weight on height and male. I'll nominate only the strongest, most complete tests.",
+    "survey": "Very little looks real. No survey test is significant (best p about 0.12). In the screen, only height vs father_education stands out (p about 0.004). That is probably chance given 105 tests, and it may come from the 99 code in father_education. The expected strong links (height with male and weight, earn with male and education) are weak or absent, which is surprising. The data may have been altered, or the links may be nonlinear or joint. The joint-triple profile is a max over about 1000 triples, so its gains of about 0.02 to 0.06 are mostly selection noise. mother_education appears often, but I don't trust that. For the focused search I will run: (1) dcor of height on male and weight, (2) earn on male, height and education, (3) earn on age, education and male, (4) height on father_education, with a check after recoding 99 as missing if possible, (5) tense on angry, (6) weight on height, male and ethnicity, and (7) joint tests of mother_education and father_education on education. I will also run a few compression tests that cluster rows or sort by male and then compress the rest. I plan to nominate few tests, or none, unless something is clearly strong.",
+    "focused": "The data looks close to independent columns. Joint and known-link tests (height on male and weight, earn on male, height and education, tense with angry, education on parents' education) were all null. The only lead is height with father_education (p about 0.004), which is weak and may be chance. I will nominate only that one.",
+    "nomination": "Weak lead: height depends on father_education. Probably chance.",
+    "report": "Nothing was confirmed. The one lead, a link between height and father's education, did not pass on the held-out rows. Its held-out p-value was close to the threshold but above it, so it is suggestive at most. The survey, the pairwise screen and the joint tests found no reliable structure. The joint tests covered height on sex and weight, earnings on sex, height and education, and education on both parents' education. The data looks close to independent columns, and I found no evidence of dependence between them."
+  },
+  "summary": "Nothing was confirmed. The one lead, a link between height and father's education, did not pass on the held-out rows. Its held-out p-value was close to the threshold but above it, so it is suggestive at most. The survey, the pairwise screen and the joint tests found no reliable structure. The joint tests covered height on sex and weight, earnings on sex, height and education, and education on both parents' education. The data looks close to independent columns, and I found no evidence of dependence between them."
+}

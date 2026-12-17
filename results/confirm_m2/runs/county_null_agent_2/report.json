@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797244053.379
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "linear(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.0009144780893539031,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.9342655213067453,
+      "heldout_effect": -0.01868042008127761,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Get magnitude/direction of the standout homeownership-unemployment link.",
+      "description": null
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, metro ; smoking_ban)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "metro"
+        ],
+        "y": "smoking_ban"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -3.6686794619966046,
+      "heldout_effect": -0.016722223508686244,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Check whether smoking_ban depends jointly on metro and income (it showed in survey sort and pairwise screen).",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(metro ; smoking_ban)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "metro"
+        ],
+        "y": "smoking_ban"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.1495211843888273,
+      "heldout_effect": -0.04168868230814356,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Check the metro-smoking_ban link on ranks.",
+      "description": null
+    },
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F25 (linear homeownership\u2194unemployment_rate) is the single strongest dependence found, far above the field. F30 (smoking_ban jointly on metro + median household income) and F6 (rank metro\u2194smoking_ban) capture the only other consistent block, and D79 is the original pairwise form of the homeownership link. Four nominations keep the confirmation bar reasonably low while covering both distinct structural leads.",
+  "confirmed": [],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This looks like US county-level census/socioeconomic data. I expect strong column-to-column structure: the three population columns (2000/2010/2017) should be near-redundant with each other and with pop_change; the income columns (per_capita and median household) should track each other and track poverty inversely; homeownership and multi_unit should be anti-correlated; and median_edu/income/poverty should hang together as a socioeconomic block. There is also likely state-level clustering: counties in the same state share values beyond what the columns alone capture, so the state column (and possibly metro) should carry real group structure. I would look for these with compression tests (sort/cluster/select to expose correlated blocks) and dependence tests (dcor/rank between income, population, housing, and education columns), then check for state-level structure via cluster-on-columns and sort-by-state tests.",
+    "survey": "Focused search should test: (1) the homeownership\u2013unemployment_rate link, and whether it extends into a joint socioeconomic block with poverty/income/education; (2) the real cross-column structure behind sort-by-pop2017 \u2014 whether the three population columns are actually related and to which other columns each links; (3) the puzzling near-zero association between population columns and between the two income columns (checking rank/dcor directly and joint dependence); (4) urban-rural structure via metro/smoking_ban/income/education; and (5) any non-linear or joint dependence that pairwise tests miss.",
+    "focused": "The clearest real structure is a linear relationship between homeownership and unemployment_rate (linear z=3.1, far above everything else; also consistent rank/dcor signals). A second, weaker lead is that smoking_ban depends jointly on metro (urban status) and median household income (joint dcor z=2.3), and a bivariate metro\u2013smoking_ban link survives rank. Strikingly, the three population census columns are essentially unrelated to each other and to every other column (rank and linear correlations all near chance), and the two income columns are also near-independent of each other \u2014 so no socioeconomic \"block\" exists beyond a few isolated links. The earlier sort-by-pop2017 compression signal is row-ordering noise rather than a real cross-column link. I will nominate the homeownership\u2013unemployment linear link and the metro/income\u2013smoking_ban leads for confirmation.",
+    "nomination": "Nominate the two distinct leads for confirmation: the homeownership-unemployment linear relationship, and the smoking_ban dependence on metro and income.",
+    "report": "Nothing confirmed: none of the four nominated effects held up on held-out data, and none of the exploration leads \u2014 not even the initially promising homeownership\u2013unemployment linear link or the metro/income\u2013smoking_ban structure \u2014 survived. The honest conclusion is that this table shows no reproducible column-to-column or row-order structure that we could pin down. In particular, the population census columns and the income columns are essentially independent of each other, and the few apparent socioeconomic links were exploration-stage chance. The data appears close to independently structured across columns, with no confirmed signal to report."
+  },
+  "summary": "Nothing confirmed: none of the four nominated effects held up on held-out data, and none of the exploration leads \u2014 not even the initially promising homeownership\u2013unemployment linear link or the metro/income\u2013smoking_ban structure \u2014 survived. The honest conclusion is that this table shows no reproducible column-to-column or row-order structure that we could pin down. In particular, the population census columns and the income columns are essentially independent of each other, and the few apparent socioeconomic links were exploration-stage chance. The data appears close to independently structured across columns, with no confirmed signal to report."
+}

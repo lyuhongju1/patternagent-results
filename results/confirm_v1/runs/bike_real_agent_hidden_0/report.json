@@ -1,0 +1,233 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cc723f2e9ab9a925",
+    "explore_hash": "57fb2ba32408cc8c",
+    "heldout_hash": "38840954048e1108",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797123896.969
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 34.61113371879899,
+      "heldout_effect": 1469.0818616071856,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "Row order carries strong structure. Neighbouring rows resemble each other, as in a time-ordered series with trends and seasonal cycles, and shuffling the rows destroys it."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c08, c10, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08",
+          "c10",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 25.097579660886367,
+      "heldout_effect": 0.5317528076917125,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint drivers of count",
+      "description": "The count column (c07) depends jointly on the temperature column (c10), the year indicator (c12) and the month (c08). It is higher in warm months and later in the series. The three columns together describe it better than any one alone."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 12.4805145030626,
+      "heldout_effect": 0.36730072103425776,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "workday from weekday and holiday",
+      "description": "The working-day flag (c06) depends on weekday (c02) and the holiday flag (c01) together. This is a calendar rule: weekends and holidays are not working days."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c04, c09, c10 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04",
+          "c09",
+          "c10"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 2.2818712301697387e-158,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 19.87119609449598,
+      "heldout_effect": 0.39872570547749325,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "c03 from weather, wind, temp",
+      "description": "The column c03 depends jointly on the weather category (c04), windspeed (c09) and temperature (c10). It shifts with weather type and conditions, and the link is moderate."
+    }
+  ],
+  "nomination_reason": "Most complete, strong tests: row-order structure, joint count dependence, workday from weekday+holiday, c03 from weather/wind/temp.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 34.61113371879899,
+      "heldout_effect": 1469.0818616071856,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "Row order carries strong structure. Neighbouring rows resemble each other, as in a time-ordered series with trends and seasonal cycles, and shuffling the rows destroys it."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c08, c10, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08",
+          "c10",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 25.097579660886367,
+      "heldout_effect": 0.5317528076917125,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint drivers of count",
+      "description": "The count column (c07) depends jointly on the temperature column (c10), the year indicator (c12) and the month (c08). It is higher in warm months and later in the series. The three columns together describe it better than any one alone."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 12.4805145030626,
+      "heldout_effect": 0.36730072103425776,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "workday from weekday and holiday",
+      "description": "The working-day flag (c06) depends on weekday (c02) and the holiday flag (c01) together. This is a calendar rule: weekends and holidays are not working days."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c04, c09, c10 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04",
+          "c09",
+          "c10"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 2.2818712301697387e-158,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 19.87119609449598,
+      "heldout_effect": 0.39872570547749325,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "c03 from weather, wind, temp",
+      "description": "The column c03 depends jointly on the weather category (c04), windspeed (c09) and temperature (c10). It shifts with weather type and conditions, and the link is moderate."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely bike-sharing daily data in time order: expect c03~c05 redundancy, c08~c11 season/month, c07 (count) dependent on temperature, season, year, weather, humidity, plus strong row-order structure. c06 tied to c02/c01. Plan: row-order test, joint dependence tests of c07 on several columns, then nominate few complete tests.",
+    "survey": "Strong real: time-order structure (year step, count trend, seasonal cycles), c05~c10 near-duplicate (temp/atemp), c08~c11, c02/c06/c01 calendar links, c07 driven by temperature, year, season. c03 (humidity?) ~ c04 weather, weak c09 links. Focus on joint tests: c07 on [c10,c12,c08], c07 on [c10,c03,c04], c06 on [c02,c01], c04/c03 on [c03/c04,c09,c10], plus row-order compression tests of residual structure.",
+    "focused": "Joint tests confirm: c07 depends jointly on temperature (c10), year (c12), month (c08)/c03; c06 on c02,c01; c03/c04 linked with wind and temp. Nominate F1 (or F6), F3, row-order S1, and maybe F5.",
+    "nomination": "Time-ordered data with joint dependence of count on temperature/year/month, calendar link of c06, c03 tied to weather.",
+    "report": "Summary: the table looks like a time-ordered daily series with an overall trend and seasonal cycles. The count depends jointly on temperature, year and month. The working-day flag follows weekday and holiday. One more column follows weather, wind and temperature. All four findings held up on held-out data. Not tested or confirmed: the other pairwise links, such as the near-duplicate temperature columns and the month and season overlap, and causal direction."
+  },
+  "summary": "Summary: the table looks like a time-ordered daily series with an overall trend and seasonal cycles. The count depends jointly on temperature, year and month. The working-day flag follows weekday and holiday. One more column follows weather, wind and temperature. All four findings held up on held-out data. Not tested or confirmed: the other pairwise links, such as the near-duplicate temperature columns and the month and season overlap, and causal direction."
+}

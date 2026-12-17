@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e6de5a7b87f762b9",
+    "explore_hash": "3e90c685a3dbcd32",
+    "heldout_hash": "4d22968f52624915",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959105.972
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks log-normal/heavy-tailed (min 0.05, max 27, mean 1.7), g1 and g3 look roughly standard normal, g2 has a wider spread (about \u00b113), cat is a 4-level categorical with unequal frequencies, and int is a small integer from 0 to 4. I don't know the row order, so I'll check for order structure with permute_rows. I'll look for dependence between columns: whether cat or int shifts the distribution of logn, g2, g1 or g3, and whether the numeric columns correlate, for example g2 scaling with g1. I'll use permute_all as a baseline for any column link, and permute_column or permute_columns to test specific links. Clustering or sorting by cat should show up if groups differ. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The only notable survey result is a link between logn and g1: sorting by logn makes g1 compress better than shuffling logn does. This is S10, with p about 0.001. It would not clear the survey-wide correction without more evidence. The logn and g2 link (S9, S2) is weaker and might be the same effect, for example if the spread of g2 grows with logn. Nothing else stands out, and the row order shows no structure. For the focused search I'll test the logn and g1 link directly. I'll vary the binning, for example sort_by logn with a few different bins and keep g1, and test whether the link is in the mean or in the variance. I'll also check g2 against logn, and g1 and g2 together against logn with permute_columns. I'll keep the number of tests small.",
+    "focused": "The logn and g1 link from the survey (S10) is the only candidate. The follow-up with g2 added was weaker and not significant. The second null I used for the pair was uninformative, because permuting both columns together keeps the link. Nothing new is supported beyond S10, which probably won't clear the corrected threshold.",
+    "report": "Nothing was confirmed. The survey and focused tests found one weak hint, a possible link between logn and g1. It did not pass the corrected threshold, so it went to no confirmation and cannot be called a finding. The data show no reliable row-order structure and no reliable links between the categorical or integer columns and the numeric ones. The data are consistent with mostly independent columns. This does not rule out small effects that this sample was too small to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and focused tests found one weak hint, a possible link between logn and g1. It did not pass the corrected threshold, so it went to no confirmation and cannot be called a finding. The data show no reliable row-order structure and no reliable links between the categorical or integer columns and the numeric ones. The data are consistent with mostly independent columns. This does not rule out small effects that this sample was too small to detect."
+}

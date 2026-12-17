@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3c8aff5955e188be",
+    "explore_hash": "42e0f0b76f6fa0b7",
+    "heldout_hash": "cd141d04435b37b6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950089.01
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (three continuous Gaussian-like g1, g2, g3; an integer 0-4; a 4-level categorical; a right-skewed lognormal-like column). g2 has a wide range (heavy tails or larger scale), so it may depend on other columns (e.g. scale varying with cat or int, or correlation with g1/g3). I would look for: (1) links between columns, tested with permute_all, and then column-specific links using permute_column or permute_columns; (2) group structure, with sorting or clustering by cat or int, to find mean or variance shifts in g/logn; (3) row-order structure (drift or autocorrelation) using permute_rows, which I consider less likely if rows are iid. I will use few, targeted tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. Several p-values are small, but the bits saved are negative or tiny and the z-scores are inconsistent with the p-values. These look like artifacts of the compressor or the null, not real effects. The only mildly consistent signals are int vs logn (S19, z 3.8) and g2 vs cat (S20, z 5.2, but p 0.19). Both are weak. Row order shows nothing (S1 is negative). In the focused search I will run a small number of targeted tests: (1) whether logn varies with int (sort_by int, keep logn, null permute_column int); (2) whether g2's scale or location depends on cat (sort_by cat, keep g2, null permute_column cat); (3) possibly g2 vs g1 or g3 with permute_column. The likely truth is that the columns are independent noise, so I will keep the number of tests low.",
+    "focused": "No evidence of structure. The targeted tests (logn vs int, g2 vs cat) were null. The data appears to be independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction. The few small p-values in the survey came with negative or inconsistent savings, so they look like noise. The data is consistent with independent columns in random row order. This does not rule out weak or more complex structure that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction. The few small p-values in the survey came with negative or inconsistent savings, so they look like noise. The data is consistent with independent columns in random row order. This does not rule out weak or more complex structure that these tests could not detect."
+}

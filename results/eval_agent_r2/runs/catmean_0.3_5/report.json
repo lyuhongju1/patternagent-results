@@ -1,0 +1,126 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f422757f9570b15b",
+    "explore_hash": "f8fe768c06b57add",
+    "heldout_hash": "bdc16ddc7ba1d430",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952323.471
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 4.582274063754956e-15,
+      "explore_bits_saved": 100.75376474920995,
+      "heldout_p": 0.15384615384615385,
+      "heldout_z": 1.5044442212467086,
+      "heldout_bits_saved": 23.99094037730356,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00018035759873035674,
+      "explore_bits_saved": 87.02026041771751,
+      "heldout_p": 1.0,
+      "heldout_z": -0.6547015300182684,
+      "heldout_bits_saved": -21.12261540216423,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.0020759125696234e-05,
+      "explore_bits_saved": 30.535381371541916,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.33030166459331595,
+      "heldout_bits_saved": 1.6956154281970157,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is right-skewed (lognormal-like), g1/g2/g3 are continuous and may be correlated with each other (g2 has a heavy left tail). cat (4 levels) and int (5 levels) may relate to the continuous columns, e.g. shifting their means or variances. Row order may carry structure (drift or runs), but I have no evidence for that. I would look for: (1) dependence between columns, tested with permute_all against identity, or by sorting on cat or int; (2) cluster structure in g1-g3; (3) row-order structure, tested with permute_rows. I'll keep the number of tests small because each one raises the bar for the others.",
+    "survey": "The survey points to cat being linked to g3 (S15) and probably to other columns. S3 sorts by cat with all columns kept and shuffles cat, and it saved the most bits. Only g3 carried that link on its own: the g1, g2 and int variants were null. The signal may also come from logn, since the logn-only cat test hasn't been run (S8 kept cat when sorting by logn, which is a different test). S6 shows g3 linked to some other column. That may be cat, or it may be g3 with logn or g2, which I should check by sorting on g3 with keep set to logn or g2. Row order shows nothing (S1). Plan: (1) sort_by cat, keep logn, with permute_column cat; (2) sort_by g3, keep g2, and sort_by g3, keep g1, with permute_column g3; (3) maybe a cat-sorted check of g3 against permute_all. I will keep the test count small.",
+    "focused": "The cat-g3 link from the survey is the main candidate. cat is not linked to logn, and g3 is not linked to g2 or logn. Nothing new turned up in focused search, so I leave the survey result for confirmation.",
+    "report": "No findings were confirmed. Three survey results looked promising on the exploration part: a link between cat and the other columns, a link between cat and g3, and a link between g3 and the other columns. None held up on the held-out part. Follow-up tests found no other links. Row order showed no structure. The data is consistent with no detectable structure beyond the individual column distributions."
+  },
+  "summary": "No findings were confirmed. Three survey results looked promising on the exploration part: a link between cat and the other columns, a link between cat and g3, and a link between g3 and the other columns. None held up on the held-out part. Follow-up tests found no other links. Row order showed no structure. The data is consistent with no detectable structure beyond the individual column distributions."
+}

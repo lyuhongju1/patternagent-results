@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bca3bb4ffbf11acb",
+    "explore_hash": "5c80436d3a071af9",
+    "heldout_hash": "fb2b321816e49aba",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796960045.555
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.3460704139680974e-32,
+      "explore_bits_saved": 296.2632429125115,
+      "heldout_p": 5.3637329872063295e-08,
+      "heldout_z": 5.438810956362096,
+      "heldout_bits_saved": 160.5168424646854,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than after shuffling whole rows, so neighbouring rows resemble each other. The follow-up single-column tests trace this to one column, g3."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.27987708114637e-186,
+      "explore_bits_saved": 211.46180169497984,
+      "heldout_p": 1.9656375175281698e-23,
+      "heldout_z": 9.97476624412361,
+      "heldout_bits_saved": 55.73173621461001,
+      "heldout_threshold": 0.005,
+      "rationale": "row-order structure in g3",
+      "description": "The g3 column on its own is ordered along the rows: its values drift or persist from one row to the next instead of behaving like independent draws. Shuffling the row order removes this. It held on the held-out part."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g2, g3 are Gaussian-like numerics, but g2 has a much wider range than the others, so it may be a scaled or mixed variable. Candidates for links between columns are g3 with g1 or g2 (linear or nonlinear), and int or cat shifting the numeric columns. logn is skewed and positive, so it may depend on a group or on the scale of g2. Row order may carry nothing if the rows are exchangeable, but I will check for drift or blocks with permute_rows. I will look for cross-column dependence using permute_all and permute_column nulls. I will also try sorting by cat or int and clustering, then see whether the numeric columns compress better within groups. I will keep the number of tests small because each one raises the multiple-testing bar.",
+    "survey": "The only strong signal is row-order structure (identity vs permute_rows). Rows are not exchangeable: there is drift, autocorrelation, or blocks in one or more columns. Cross-column links look weak or absent. The sorted and clustered tests are all non-significant, and the nearest, logn sorted against itself, is marginal. Focused tests should therefore locate which column carries the row-order dependence. I will use select on single columns (g1, g2, g3, logn, int, cat) with permute_rows, or identity with permute_column. If the structure sits in one column, I will check whether it is smooth drift or a regime change. I will also check whether logn or g2 variance changes along the row order. I will run few tests to keep the bar low.",
+    "focused": "The row-order structure sits in g3, which is strongly ordered along the rows (drift or autocorrelation). logn shows only a marginal order effect. The other columns show none. Cross-column links appear absent.",
+    "report": "The data has one confirmed pattern: g3 has row-order structure, such as slow drift or autocorrelation, and this accounts for the whole-table row-order result. No other column showed reliable order structure. logn was only marginal and was not confirmed. The tests found no confirmed links between columns, or between columns and the int and cat groupings. This does not rule out weak links that these tests were too small to detect."
+  },
+  "summary": "The data has one confirmed pattern: g3 has row-order structure, such as slow drift or autocorrelation, and this accounts for the whole-table row-order result. No other column showed reliable order structure. logn was only marginal and was not confirmed. The tests found no confirmed links between columns, or between columns and the int and cat groupings. This does not rule out weak links that these tests were too small to detect."
+}

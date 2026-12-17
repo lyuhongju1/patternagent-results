@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e23caaea490f18db",
+    "explore_hash": "806f3f1786c26b95",
+    "heldout_hash": "b3b07fb55f4e7696",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956136.355
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows, 6 mixed columns (ordinal int 0-4, continuous g1/g2/g3, skewed positive logn, categorical cat), about 10% missing in each. I expect little row-order structure, since rows look like independent samples. The likeliest real structure is links between columns. g2 has a wide range and may depend on g1 or g3. logn is heavy-tailed and may depend on cat or int. int and cat may be linked to each other or to the continuous columns. I would test column links with permute_column and permute_columns, and sort or cluster on int or cat to see if the continuous columns have group structure. I would also run one permute_rows test for row-order drift. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only clear survey signal is S21: sorting by g3 makes cat compress better than when g3 is shuffled. This suggests cat depends on g3, for example category-specific g3 levels. It is not yet confirmed against the multiple-testing bar. S25 is weaker: clustering on int, logn and g1 gives groups that predict g2, g3 or cat, and the link may again be via g3 and cat. The int to g2 link (S8) is also weak. Focused search plan: (1) test cat against g3 directly with a different binning, such as sort_by g3 with more or fewer bins and keep cat, under permute_column on cat or g3; (2) check whether g2 or logn also relate to cat through the cat-to-g3 link; (3) follow up the int to g2 link with a sort_by int, keep g2 test. Row-order structure looks absent, so I will not test it further. I will run only a few tests to keep the correction small.",
+    "focused": "cat appears weakly linked to g3 (sorted by g3, cat compresses better), but the repeat test did not pass the corrected threshold. The reverse direction showed nothing. Little other structure found.",
+    "report": "Nothing was confirmed. The only hint was a weak link between g3 and the category column. It appeared when rows were sorted by g3, but it did not pass the corrected threshold, so it went to no confirmation. The data show no reliable row-order structure and no reliable links between columns. The hint may be chance, and a larger sample would be needed to tell."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between g3 and the category column. It appeared when rows were sorted by g3, but it did not pass the corrected threshold, so it went to no confirmation. The data show no reliable row-order structure and no reliable links between columns. The hint may be chance, and a larger sample would be needed to tell."
+}

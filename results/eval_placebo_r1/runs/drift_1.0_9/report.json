@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d6816d5c4fa067e1",
+    "explore_hash": "59ff22e7b52673be",
+    "heldout_hash": "0baeb2419cf6091b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950452.094
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.38324909184872e-07,
+      "explore_bits_saved": 127.23014652184429,
+      "heldout_p": 1.0,
+      "heldout_z": -0.02960774262724901,
+      "heldout_bits_saved": -0.5100883115883335,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly standard normal. g2 has a heavy left tail (min about -53), so it may be a function of g1 or g3, such as a nonlinear or product relation, or contain outliers. logn is log-normal and skewed. int (5 levels) and cat (4 levels, imbalanced) may relate to the continuous columns through group-wise shifts in mean or variance. I will look for dependence between columns (permute_all as the baseline), especially g2 against g1 and g3, and for group effects of int and cat on the continuous columns. I will also check row-order structure (permute_rows), such as drift or autocorrelation. I expect most column pairs to be independent, so the number of tests should stay small.",
+    "survey": "The survey shows little convincing structure. The small p-values sit next to negative or tiny bit savings and small z, so they look like artifacts of the compressor and null mismatch rather than real patterns. The most credible lead is S19: sorting by g1 and keeping logn saved bits with z of 3.8, which suggests logn depends on g1, perhaps through its scale or mean. S4 (sort by g1, keep all columns) is weaker support for the same link. S12 (g2 sorted, logn kept) is a secondary lead, since g2's heavy tail may tie to logn. The focused search will use few tests: sort_by g1 keeping logn, with permute_column on g1 and then on logn, and sort_by g2 keeping logn. I will also test g2's tail against g3 and g1 with permute_columns. The row-order test was null, so I expect no row-order structure.",
+    "focused": "No supported structure. Follow-up tests of logn against g1 and g2 gave small savings and non-significant p-values. The survey hits look like noise, so I'm reporting no pattern.",
+    "report": "No pattern was confirmed. The one candidate, row-order structure, did not hold on the held-out part. The follow-up tests on logn against g1 and g2 also showed nothing. The data look like independent columns with no detectable row-order structure. This does not rule out weak effects that this small set of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, row-order structure, did not hold on the held-out part. The follow-up tests on logn against g1 and g2 also showed nothing. The data look like independent columns with no detectable row-order structure. This does not rule out weak effects that this small set of tests could not detect."
+}

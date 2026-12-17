@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797244352.935
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "linear(ship_sp, start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "ship_sp",
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007283343921576055,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7212461034559152,
+      "heldout_effect": -0.023425737656166568,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Simplify the seller hub to start price and shipping method.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "linear(cond ; stock_photo)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "cond"
+        ],
+        "y": "stock_photo"
+      },
+      "explore_p": 0.0024945934992376953,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -28.991378028648253,
+      "heldout_effect": -0.10621013203647134,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Linear form of cond-stock_photo link.",
+      "description": null
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "rank(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.2554336969096134,
+      "heldout_effect": 0.02430025960219162,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Rank form of ship_sp-wheels link.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominate the three strongest, independently meaningful edges: the seller-type hub (seller_rate from shipping method and opening price jointly), the condition-to-stock-photo link, and the shipping-method-to-wheels link. Each is a genuine column-level relationship with high z in focused testing; no row-order structure was found. Keeping the list short lowers the confirmation bar for each.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "This looks like an eBay-style auction table (n=99). I expect a few strong, interpretable relationships: opening/starting price and number of bids should jointly drive the final total price (more bids and a higher start price both pushing total price up); condition (new vs used) and whether the listing uses a stock photo should predict higher final prices and possibly more bids; seller_rate may track either price or bid activity. Categorical columns like ship_sp (shipping speed) could also link to total price. The row order itself may carry no signal. I would confirm these with pairwise and joint dependence tests (total_pr as outcome against start_pr, n_bids, cond, stock_photo, seller_rate), plus compression tests that separate column-level links from any row-order structure.",
+    "survey": "The screen shows no signal along row order (all __row__ tests weak), so any finding will be a column-to-column link, not a time/order trend. The strongest leads are a \"seller\" hub: seller_rate correlates with start_pr (D38, p\u22480.0007), with ship_sp (D50, p\u22480.0015), and with stock_photo (D53, p\u22480.0037), plus ship_sp with wheels (D52) and cond with stock_photo (D33, moderate). These may reflect a single underlying seller-type factor (large commercial sellers vs small private sellers) rather than several independent effects. Separately, the compression survey flags n_bids\u2194stock_photo (S27) that the pairwise screen missed. What neither battery sees is joint (interaction) structure: I hypothesize total_pr depends jointly on start_pr and n_bids (price driven by opening price together with bidding intensity), which no single-predictor test captures. Focused search should (1) test joint dependence of total_pr on start_pr+n_bids, (2) verify the seller_rate hub via joint tests and targeted single links, and (3) pin down the cond\u2194stock_photo and ship_sp\u2194wheels edges.",
+    "focused": "The focused search overturned my price-modeling hunch: total_pr shows no dependence on start_pr or n_bids (singly or jointly), so the final price is essentially unrelated to opening price and bidding here. Instead the real structure clusters around a seller-type hub: seller_rate is very strongly explained by shipping method and opening price jointly (linear, z\u22483.2), with stock_photo adding at the margin; and two item-characteristic links stand out, cond\u2194stock_photo (linear z\u22482.8) and ship_sp\u2194wheels. These look like genuine, confirmable edges rather than the row-order or price relationships I first expected.",
+    "nomination": "Three tests nominated for confirmation: (1) seller_rate depends jointly on ship_sp and start_pr (linear), (2) stock_photo depends on cond (linear), (3) wheels depends on ship_sp (rank).",
+    "report": "No structure could be confirmed. The exploratory batteries turned up several tempting leads \u2014 a seller-type pattern linking seller rating to shipping method and opening price, an association between item condition and use of a stock photo, and a link between shipping method and wheel count \u2014 but none survived re-testing on the held-out data. The final price showed no relationship to opening price or bid count, singly or jointly, and there was no row-order trend. The honest conclusion is that this dataset contains no robust, reproducible associations among its columns."
+  },
+  "summary": "No structure could be confirmed. The exploratory batteries turned up several tempting leads \u2014 a seller-type pattern linking seller rating to shipping method and opening price, an association between item condition and use of a stock photo, and a link between shipping method and wheel count \u2014 but none survived re-testing on the held-out data. The final price showed no relationship to opening price or bid count, singly or jointly, and there was no row-order trend. The honest conclusion is that this dataset contains no robust, reproducible associations among its columns."
+}

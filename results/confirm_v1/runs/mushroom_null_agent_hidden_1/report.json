@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "91a46b1eabe68850",
+    "explore_hash": "b8d39592b992f1c1",
+    "heldout_hash": "a08de2700adbae8c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797123099.355
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['c16']) | permute_column(col=c16)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c16"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c16"
+          }
+        }
+      },
+      "explore_p": 0.000370043748439103,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.5627370069254538,
+      "heldout_effect": 39.85475275569843,
+      "threshold": 0.005,
+      "n_null": 26,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D196",
+      "origin": "screen",
+      "test": "dcor(c11 ; c20)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c11"
+        ],
+        "y": "c20"
+      },
+      "explore_p": 0.0005146869766566441,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6899253797874132,
+      "heldout_effect": -0.023332270936664692,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest compression lead (c16) and strongest pairwise lead (c11-c20).",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Categorical table with likely strong pairwise associations (e.g. c02/c06, c03/c15), possible joint dependence among several columns, c14 missingness tied to other columns, and probably no row-order structure. Plan: survey, pairwise screen, then joint dcor tests and cluster-based compression tests; nominate few, complete tests.",
+    "survey": "Leads: S17 (c16 sorted vs permuted c16, a row-order/clustering effect in c16, p=0.0004) is the strongest; D196 (c11-c20) is a weak pairwise lead; the rest of the screen looks like chance given the number of tests. Dependence is weak overall. Focused search: (1) refine the c16 effect, e.g. whether c16 depends on other columns or on row position, using dcor with __row__ and permute_rows or sort_by on c16 with other nulls; (2) re-check c11-c20 (rare c11 levels, likely noisy); (3) joint dcor of one column on two or three others, e.g. c16 on c08 and c06, c06 on c02 and c04, c20 on c11 and c02; (4) cluster tests with permute_columns for hidden structure. Nominate only the few that stay strong.",
+    "focused": "The c16 link to the other columns (S17, supported by F4) is the best lead. It is not a row-order effect. The c11-c20 link (D196, with a joint check F3) is weaker. Everything else looks like chance. Nominate S17 and possibly D196.",
+    "nomination": "c16 is linked to other columns; c11-c20 weakly linked.",
+    "report": "Nothing was confirmed. Both nominated leads, the c16 link to the other columns and the c11-c20 association, came close on the held-out part but missed the corrected threshold. They may be weak real effects or chance. The data show no solid structure: no row-order effect, and only weak pairwise and joint dependence. Larger samples would be needed to settle these two leads."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, the c16 link to the other columns and the c11-c20 association, came close on the held-out part but missed the corrected threshold. They may be weak real effects or chance. The data show no solid structure: no row-order effect, and only weak pairwise and joint dependence. Larger samples would be needed to settle these two leads."
+}

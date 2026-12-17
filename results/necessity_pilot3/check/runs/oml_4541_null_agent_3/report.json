@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797396845.548
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 3.116190794825778e-08,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -6.442879081673475,
+      "heldout_effect": -0.010828988643611426,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 1.224545463987712e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.6182215906871523,
+      "heldout_effect": 0.015208287035258172,
+      "threshold": 0.0025,
+      "n_null": 11,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "age vs secondary diagnosis",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "row drift in gender",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads: diag_2-rosiglitazone, emergency-pioglitazone, age-diag_2, row-gender.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect readmitted to depend on prior inpatient/emergency/outpatient counts; time_in_hospital to track medications, lab procedures and diagnoses; change/diabetesMed to be determined by the drug columns (insulin mostly); age to relate to payer_code and diagnoses count; diag_1-3 and specialty to be related. Probably no row-order structure. Will use the survey and screen first, then joint dependence tests, and nominate few, complete tests.",
+    "survey": "The compression survey shows nothing solid; the best results have p around 0.06 and none survive correction. In the pairwise screen, diag_2 vs rosiglitazone, number_emergency vs pioglitazone and age vs diag_2 are the strongest. Age vs diag_2 is plausible clinically. The other two may be driven by sparse drug levels or may be chance. Row position vs gender and vs number_emergency suggest a drift along the row order, which is worth testing directly. The weight-based joint effects are probably artifacts of weight being 97% missing, because dcor on mostly-missing columns inflates. The same goes for the high-cardinality diag columns. Focused tests: (1) dcor of gender and number_emergency on __row__; (2) age vs diag_2 and number_emergency vs change/pioglitazone; (3) joint dcor of readmitted on number_inpatient, number_emergency and number_outpatient; (4) joint dcor of time_in_hospital on num_medications and num_lab_procedures; (5) permute_rows compression after sorting by row. I will nominate only the few that stay strong.",
+    "focused": "Leads: age vs diag_2 (plausible), row position vs gender (drift), number_emergency vs pioglitazone/change, and diag_2 vs rosiglitazone. The joint tests found nothing. I will nominate a few of the strongest.",
+    "nomination": "Four leads nominated.",
+    "report": "Nothing was confirmed. The four nominated leads were age with the secondary diagnosis, the secondary diagnosis with rosiglitazone, emergency visits with pioglitazone, and row position with gender. All looked strong in the exploration part, but none passed on the held-out part. They are best treated as chance or as artifacts of sparse categories. The joint tests found no extra structure: prior visits with readmission, workload with length of stay, and drugs with the change flag. The compression survey also showed no reliable structure. This data does not support any real pattern at the tested sensitivity."
+  },
+  "summary": "Nothing was confirmed. The four nominated leads were age with the secondary diagnosis, the secondary diagnosis with rosiglitazone, emergency visits with pioglitazone, and row position with gender. All looked strong in the exploration part, but none passed on the held-out part. They are best treated as chance or as artifacts of sparse categories. The joint tests found no extra structure: prior visits with readmission, workload with length of stay, and drugs with the change flag. The compression survey also showed no reliable structure. This data does not support any real pattern at the tested sensitivity."
+}

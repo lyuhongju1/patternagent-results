@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797401000.167
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "age vs row position",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "maritl-race",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: age vs row position and maritl vs race.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins, and marital status (married higher), with a mild year trend. Expect interactions such as age by education on wage. Rows are probably in no meaningful order, so I expect no row-order structure. Plan: run the survey, then dependence tests of wage on single columns and jointly on age, education and year-type combinations. Then nominate a few of the strongest and most complete tests.",
+    "survey": "Only two leads stand out. (1) Age drifts with row position (D2, p about 6e-5), so the rows are not in random order. This would also fit S20 and S18, which sort by age or year. (2) Marital status is linked to race (D25). Wage shows no clear dependence on education, age or health in the pairwise tests, which is surprising, so some of this may be a synthetic or shuffled version of the data. In the focused search I will test age against row position with dcor and rank, and check whether the drift is a trend or a block pattern. I will also test wage jointly on age with health_ins, education and maritl, and maritl jointly with race. Most of the other small effects look like chance.",
+    "focused": "Two leads: age varies non-monotonically with row position (F1), and marital status is linked to race (F3). Joint wage dependence is not supported.",
+    "nomination": "Nominated age-row drift and maritl-race link.",
+    "report": "Nothing was confirmed. Two leads from exploration were the drift of age along row order and a link between marital status and race. Both were nominated. On the held-out part each had a small p-value, but neither cleared the stricter threshold set by nominating two tests, so neither counts as a finding. They may be weak real effects that this sample is too small to confirm, or chance. Wage showed no clear dependence on the other columns, singly or jointly. I found no confirmed structure in this table."
+  },
+  "summary": "Nothing was confirmed. Two leads from exploration were the drift of age along row order and a link between marital status and race. Both were nominated. On the held-out part each had a small p-value, but neither cleared the stricter threshold set by nominating two tests, so neither counts as a finding. They may be weak real effects that this sample is too small to confirm, or chance. Wage showed no clear dependence on the other columns, singly or jointly. I found no confirmed structure in this table."
+}

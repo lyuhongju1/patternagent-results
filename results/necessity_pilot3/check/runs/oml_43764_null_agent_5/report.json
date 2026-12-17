@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797412363.065
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(gdp_per_capita ; handwashing_facilities)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gdp_per_capita"
+        ],
+        "y": "handwashing_facilities"
+      },
+      "explore_p": 9.769992531850717e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9740534596123319,
+      "heldout_effect": -0.032098679648681364,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Country-level pair lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(new_tests_smoothed ; new_cases_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests_smoothed"
+        ],
+        "y": "new_cases_per_million"
+      },
+      "explore_p": 0.000136660606106879,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3089725986093066,
+      "heldout_effect": -0.010538391652229709,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Dense pair lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Most credible leads among dense columns: gdp vs handwashing (supported by rank test) and tests vs cases per million. Row-position lead is unsupported by its sibling column, so I left it out.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "COVID country-day data: expect strong country-level covariate correlations (age, life expectancy, HDI, GDP), definitional links between count and per-million columns, date-driven vaccination and stringency patterns, and structured missingness. Will look for joint and non-trivial dependencies beyond the definitional ones.",
+    "survey": "Survey is null. Top screen hits mostly involve sparse columns and are likely artefacts. Plausible real leads are among dense columns: gdp vs handwashing, new_deaths_per_million vs population/total_tests, new_cases_per_million vs new_tests_smoothed. Test joint dependence on dense columns, date/row effects on vaccination, and country-level covariate links (life_expectancy, HDI, median_age, gdp).",
+    "focused": "Mostly null. Candidates: gdp vs handwashing (dcor and rank agree), new_cases_per_million vs new_tests_smoothed, and row position vs people_fully_vaccinated_per_hundred (not echoed in sibling column, so doubtful). Country-level covariates (life_expectancy vs age/gdp) show no dependence.",
+    "nomination": "Two weak pairwise dependencies nominated; rest likely chance.",
+    "report": "Nothing was confirmed on the held-out part. Both nominated pairwise dependencies (GDP with handwashing facilities, and new tests with new cases per million) came close to the bar but missed it, so they remain suggestive leads, not findings. The survey showed no detectable row-order, clustering or single-column structure. Expected country-level links, such as life expectancy with median age and GDP, were not detected. The strongest screen hits involved sparse columns and are probably artefacts. The data shows no reliable structure here, though weak real effects cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed on the held-out part. Both nominated pairwise dependencies (GDP with handwashing facilities, and new tests with new cases per million) came close to the bar but missed it, so they remain suggestive leads, not findings. The survey showed no detectable row-order, clustering or single-column structure. Expected country-level links, such as life expectancy with median age and GDP, were not detected. The strongest screen hits involved sparse columns and are probably artefacts. The data shows no reliable structure here, though weak real effects cannot be ruled out."
+}

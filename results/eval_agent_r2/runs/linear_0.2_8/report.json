@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2868a28e6e5e521c",
+    "explore_hash": "bdd4261391d9995d",
+    "heldout_hash": "b89cb32a55b960a9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951724.619
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mostly independent-looking columns: g1, g2 and g3 are Gaussian-like (g2 has heavier tails), logn is positive and right-skewed (log-normal-like), cat has 4 levels and int has 5 levels. I'd look for links between columns: cat or int shifting the mean or spread of the continuous columns, correlation among g1, g2 and g3, and a dependence of logn's scale on cat. I'd also check row-order structure, such as drift or blocks, by permuting rows. Sorting by cat or int and clustering are the natural transforms. I'll use column-level nulls so that I only test links beyond what each column's marginal already explains.",
+    "survey": "The survey shows nothing convincing. The best result (g1 sorted against its own shuffle, p about 0.03) would not survive the multiple-testing correction. The weak g1, g3 and g2 hints may come from chance or from a mild chain of dependence among the Gaussian columns. The data may well be close to independent columns. In the focused search I will run a few targeted tests that the survey did not cover. These are the pairwise links g1-g3 and g1-g2 with permute_columns and a sort on one column, cat against g1 with a sort on cat, and a check for nonlinear or variance structure. I will keep the number of tests small so the threshold stays low. If nothing stands out, I will report no finding.",
+    "focused": "There is a possible weak link between g1 and g3, and perhaps g2. The strongest result, g1 sorted against g3, had p of 0.00044. That is just above the corrected threshold, so I expect no confirmed finding. I'm stopping here to avoid raising the bar further.",
+    "report": "No pattern was confirmed. No test cleared the corrected significance threshold, so nothing went to held-out confirmation. The closest hint was a weak link between g1 and g3, and possibly g2. It narrowly missed the threshold and is not supported as a finding. The columns look largely independent of one another and of row order. This does not rule out small effects that this amount of data cannot detect."
+  },
+  "summary": "No pattern was confirmed. No test cleared the corrected significance threshold, so nothing went to held-out confirmation. The closest hint was a weak link between g1 and g3, and possibly g2. It narrowly missed the threshold and is not supported as a finding. The columns look largely independent of one another and of row order. This does not rule out small effects that this amount of data cannot detect."
+}

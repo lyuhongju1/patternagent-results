@@ -1,0 +1,142 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797414320.217
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 3.116190794825778e-08,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -6.442879081673475,
+      "heldout_effect": -0.010828988643611426,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "lead",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 1.224545463987712e-06,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.6182215906871523,
+      "heldout_effect": 0.015208287035258172,
+      "threshold": 0.002,
+      "n_null": 11,
+      "rationale": "lead",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "age vs diag_2",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "row order vs gender",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(__row__ ; number_emergency)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "number_emergency"
+      },
+      "explore_p": 0.0027532238631676285,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.8447025574979655,
+      "heldout_effect": -0.0065174694460229665,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "row drift",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; others were null.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect readmitted tied to prior inpatient/emergency visits and diagnoses count; positive links among stay-length, medications, lab procedures; change/diabetesMed deterministically tied to drug columns (insulin etc.); age linked to payer code and diagnoses count; diag codes associated; no row-order structure. Plan: survey, then joint dependence tests, then nominate few strong non-redundant tests.",
+    "survey": "Survey is weak: nothing significant at the compression level. Row-order shows faint signs (permute_rows, and dcor of row position with gender and number_emergency), so I'll test whether the data has a drift or ordering by row. Screen leads: age with diag_2 (clinically plausible), diag_2 with rosiglitazone and number_emergency with pioglitazone/change (could be artifacts of sparse, high-cardinality columns). The joint profile is dominated by weight (96% missing) and diag codes, which I read as overfitting from sparsity and high cardinality, not real structure. Focused search: (1) row position vs gender and number_emergency, with sort_by row-order compression; (2) age vs diag_2/diag_1; (3) readmitted jointly on number_inpatient, number_emergency, number_diagnoses, which pairwise tests may have missed; (4) change/insulin/diabetesMed jointly on the drug columns; (5) stay-length columns (time_in_hospital, num_medications, num_lab_procedures). Nominate only what looks robust.",
+    "focused": "Candidates: diag_2~rosiglitazone, number_emergency~pioglitazone, age~diag_2, row~gender, row~number_emergency. Expected utilization/readmission and stay-length structure is weak or absent.",
+    "nomination": "Nominated the five strongest dependence leads.",
+    "report": "No finding was confirmed. All five nominated leads fell just short of the held-out threshold: diagnosis with rosiglitazone, emergency visits with pioglitazone, age with the secondary diagnosis, and row position with gender and with emergency visits. They may be weak real effects or chance, and this data cannot tell which. The expected links (readmission with prior visits, stay-length measures with each other, medication change with drug columns) showed no support in the exploration part. The joint profiles dominated by weight and the diagnosis codes most likely reflect sparsity and high cardinality, not real structure."
+  },
+  "summary": "No finding was confirmed. All five nominated leads fell just short of the held-out threshold: diagnosis with rosiglitazone, emergency visits with pioglitazone, age with the secondary diagnosis, and row position with gender and with emergency visits. They may be weak real effects or chance, and this data cannot tell which. The expected links (readmission with prior visits, stay-length measures with each other, medication change with drug columns) showed no support in the exploration part. The joint profiles dominated by weight and the diagnosis codes most likely reflect sparsity and high cardinality, not real structure."
+}

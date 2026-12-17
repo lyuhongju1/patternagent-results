@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797419740.962
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "age vs diag_2",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "row drift gender",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "change"
+      },
+      "explore_p": 0.0007904782246585619,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -10.563870766537677,
+      "heldout_effect": -0.011440104647503037,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "emergency vs change",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The three strongest and most plausible leads; the rest were null or likely artifacts.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect readmission linked to prior inpatient/emergency visits; time_in_hospital linked to medications, lab procedures and procedures; change/diabetesMed linked to insulin and other drugs; diagnosis codes co-occurring; likely no row-order structure. Will check joint dependence in focused search.",
+    "survey": "Survey is null; screen leads credible only for age~diag_2, row-position drift in gender/number_emergency, number_emergency~change. Weight and diag/specialty joint effects are cardinality/missingness artifacts. Focus: joint utilization counts -> readmitted, workload counts -> time_in_hospital, drugs -> change, and row-order tests.",
+    "focused": "Leads: age~diag_2 (strong), row position~gender, number_emergency~change. Joint tests of utilization, workload and drugs were null.",
+    "nomination": "Nominated age~diag_2, row~gender, number_emergency~change.",
+    "report": "Nothing was confirmed. Three leads from the exploration part (age with the secondary diagnosis code, row position with gender, and emergency visits with a change in medication) did not clear the held-out threshold. Their held-out p-values were small but above the corrected bar, so they stay suggestive, not established. The joint tests of utilization counts on readmission, workload counts on length of stay, and drug columns on medication change were all null in exploration. The strong-looking joint effects involving weight and the diagnosis codes were most likely artifacts of heavy missingness and high cardinality. The data gives no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Three leads from the exploration part (age with the secondary diagnosis code, row position with gender, and emergency visits with a change in medication) did not clear the held-out threshold. Their held-out p-values were small but above the corrected bar, so they stay suggestive, not established. The joint tests of utilization counts on readmission, workload counts on length of stay, and drug columns on medication change were all null in exploration. The strong-looking joint effects involving weight and the diagnosis codes were most likely artifacts of heavy missingness and high cardinality. The data gives no confirmed structure."
+}

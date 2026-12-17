@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e2b03277df57bef5",
+    "explore_hash": "f12e1592c91acf87",
+    "heldout_hash": "09b61471e8701cb8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949701.302
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 look like roughly Gaussian continuous columns (g2 has a wider scale); logn is positive and skewed, probably log-normal or heavy-tailed. cat has 4 levels and int has 5 levels (0-4). I will look for dependence between columns, such as correlations among g1, g2, g3 and logn, or shifts in the continuous columns by cat or int. I will also check for row-order structure like drift or blocks, and for clusters. If rows are i.i.d., I expect little beyond the marginals. I will use few, targeted tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. Bits saved are small or negative, and the z-scores are mostly modest. The p-values don't line up with the z-scores, so I don't trust them. The only mild hints are logn sorted with int kept (z about 3.8), g3 sorted with cat kept (z about 5.2, but p is 0.19), and g1 with int. These are probably noise or weak, so I'll test them directly. Row order looks i.i.d. (permute_rows showed no gain). Focused tests, kept few: (1) logn vs int and logn vs cat, using permute_column on the categorical column; (2) g3 vs cat; (3) g1 vs int; (4) a correlation check between g1, g2 and g3 using permute_all. I expect that most of these will fail to confirm.",
+    "focused": "No evidence of structure. The targeted tests (int vs logn, cat vs g3, g1 vs g2/g3) saved few bits and none came near significance. The data looks like independent columns with i.i.d. rows.",
+    "report": "Nothing was confirmed. The survey and the targeted follow-up tests found no link between columns and no structure in row order that beat the shuffles. The few small hints did not hold up. The data is consistent with independent columns and independent rows. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the targeted follow-up tests found no link between columns and no structure in row order that beat the shuffles. The few small hints did not hold up. The data is consistent with independent columns and independent rows. This does not rule out weak effects that these tests were too coarse to detect."
+}

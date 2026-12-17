@@ -1,0 +1,133 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0913c53d01cea2b3",
+    "explore_hash": "587fd410e3abaac7",
+    "heldout_hash": "553627396c76cf03",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951649.503
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.2923838718494692e-07,
+      "explore_bits_saved": 30.79455486232473,
+      "heldout_p": 0.24615384615384617,
+      "heldout_z": 1.4474054560799277,
+      "heldout_bits_saved": 6.98386801032575,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(bins=4,by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 4,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 6.747888689485295e-08,
+      "explore_bits_saved": 31.57768118716922,
+      "heldout_p": 0.18130320285006196,
+      "heldout_z": 1.3367532223370784,
+      "heldout_bits_saved": 7.371503419683904,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g1-g3 link persists with coarse sorting (nonlinear/shape)."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.633050042614701e-05,
+      "explore_bits_saved": 21.264566637182725,
+      "heldout_p": 0.034098140414056184,
+      "heldout_z": 2.1189092104899143,
+      "heldout_bits_saved": 11.904094950622493,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Reverse direction of the g1-g3 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian; g2 heavy-tailed (min -27) possibly dependent on other columns (e.g. scale varying with cat or g1); logn is lognormal/skewed positive. int (0-4, maybe binomial/Poisson-like) and cat (4 levels, imbalanced) may be linked to the continuous columns (group-wise shifts or variances). Row order may be random, but I'll check for drift or serial structure. Plan: test column dependencies via permute_column/permute_columns after sorting by cat or int, clustering on continuous columns, and check row-order structure with permute_rows on identity.",
+    "survey": "The clear signal is a g1\u2013g3 link (S9: sorting by g1 makes g3 compress better). It could be linear, nonlinear (e.g. g3 depends on g1^2 or on g1 through a variance change), or both. Nothing else is notable: g2, logn, cat and row order look independent. S2 is likely a side effect of the same g1\u2013g3 link. Focused tests: (1) sort_by g1, keep g3, null permute_column g1, as a replication check with different bins. (2) sort_by g3, keep g1, null permute_column g3, for the reverse direction. (3) sort_by g1 with a small bins value and keep g3, to see whether the link is nonlinear. (4) select g1 and g3 with permute_columns, to confirm the pair is linked. I will keep the number of tests small to protect the significance threshold.",
+    "focused": "g1 and g3 are linked (seen in both directions, robust to binning). Other columns appear independent.",
+    "report": "No finding was confirmed. A possible link between g1 and g3 looked strong in the exploration part. On the held-out part it did not reach the required significance in any of the three tests. The held-out savings were small and pointed the same way, so a weak real link is possible. This data does not establish one. The other columns (g2, logn, int, cat) and the row order showed no reliable structure."
+  },
+  "summary": "No finding was confirmed. A possible link between g1 and g3 looked strong in the exploration part. On the held-out part it did not reach the required significance in any of the three tests. The held-out savings were small and pointed the same way, so a weak real link is possible. This data does not establish one. The other columns (g2, logn, int, cat) and the row order showed no reliable structure."
+}

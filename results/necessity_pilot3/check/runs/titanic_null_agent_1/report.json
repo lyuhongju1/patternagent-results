@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797384173.0
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.3201573028230121,
+      "heldout_effect": 0.007035155022230552,
+      "threshold": 0.01,
+      "n_null": 18,
+      "rationale": "replicate fare-embarked",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead: fare depends on embarked.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect strong survival dependence on sex and pclass, and an interaction between them. Expect a weaker age effect. Expect fare, pclass and deck to be linked, with deck mostly missing outside 1st class. Expect embarked to be linked to class. Expect sibsp and parch to be correlated. Expect no row-order structure. Plan: check joint dependence of survived on sex, pclass and age, then nominate a few non-redundant tests.",
+    "survey": "Only fare~embarked looks real so far. Survival shows no marginal dependence, which is odd, so I will test joint and interaction effects: survived on sex+pclass+age, survived on sex+pclass, fare on embarked+pclass, age on sex+pclass, and survived on sibsp+parch+age. Deck results are likely missingness artefacts.",
+    "focused": "Fare depends on port of embarkation. Nothing else is supported; survival shows no dependence on the other columns.",
+    "nomination": "Fare depends on port of embarkation.",
+    "report": "Nothing was confirmed. The one lead, a link between fare and port of embarkation, was strong in the exploration part. On the held-out part it came close to the threshold but did not pass it. It may be a real but modest effect, or it may be chance. The searches for joint effects on survival (sex, class, age, family size) and for row-order structure found nothing. The data neither supports nor rules out structure beyond that one lead."
+  },
+  "summary": "Nothing was confirmed. The one lead, a link between fare and port of embarkation, was strong in the exploration part. On the held-out part it came close to the threshold but did not pass it. It may be a real but modest effect, or it may be chance. The searches for joint effects on survival (sex, class, age, family size) and for row-order structure found nothing. The data neither supports nor rules out structure beyond that one lead."
+}

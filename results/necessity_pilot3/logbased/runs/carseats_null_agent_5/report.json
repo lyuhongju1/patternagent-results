@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797406619.461
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. This suggests Population and US status are linked. The test does not say how: it could be a threshold or a local pattern, and a plain correlation between the two did not show it."
+    }
+  ],
+  "nomination_reason": "Only result with strong evidence; p far below 0.01/141.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. This suggests Population and US status are linked. The test does not say how: it could be a threshold or a local pattern, and a plain correlation between the two did not show it."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect Sales to depend negatively on Price, positively on Advertising and ShelveLoc (Good > Medium > Bad), and slightly negatively on Age. Expect CompPrice and Price to be linked. Sales may depend jointly on Price and CompPrice. Other columns are likely noise, and row order is likely random. Plan: survey, then dependence tests of Sales on single and joint predictors, with few focused tests.",
+    "survey": "The survey and screen show little. Only S52 is strong: sorting by Population and keeping US saves bits, so Population may be tied to US, perhaps through a threshold or interaction. S28 (CompPrice with Age) is weak, and S10 (Education) is probably chance. The pairwise screen has nothing significant. Even Sales vs Price is weak, so the data may be scrambled relative to the usual Carseats relationships. The profile's top triples have small gains and are likely selection noise. Neither battery can see joint effects. Focused tests: (1) re-test S52 and dcor of Population against US and Urban jointly; (2) Sales on Price, CompPrice and Advertising jointly; (3) Sales on Price, ShelveLoc and Advertising jointly; (4) Price on CompPrice with Age; (5) a few other joint tests of three-column interactions. Keep the number of tests small for Bonferroni.",
+    "focused": "Only the Population sorted against US lead (S52, repeated as F4) stands out. The joint dependence tests found nothing. I will nominate S52.",
+    "nomination": "Population ordering carries information about US.",
+    "report": "Only one link held up: ordering by Population makes the US column more compressible. The expected relationships (Sales with Price, Advertising and shelf location) did not show up as significant in the survey, the pairwise screen or the joint tests. The Price, CompPrice and Advertising test on Sales found nothing, and the other pairwise and joint results look like chance. Row order showed no structure. The one finding is a weak, unexplained link, and the tests did not show its form."
+  },
+  "summary": "Only one link held up: ordering by Population makes the US column more compressible. The expected relationships (Sales with Price, Advertising and shelf location) did not show up as significant in the survey, the pairwise screen or the joint tests. The Price, CompPrice and Advertising test on Sales found nothing, and the other pairwise and joint results look like chance. Row order showed no structure. The one finding is a weak, unexplained link, and the tests did not show its form."
+}

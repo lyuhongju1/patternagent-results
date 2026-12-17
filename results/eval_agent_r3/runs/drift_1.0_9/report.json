@@ -1,0 +1,85 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d6816d5c4fa067e1",
+    "explore_hash": "59ff22e7b52673be",
+    "heldout_hash": "0baeb2419cf6091b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959841.12
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.38324909184872e-07,
+      "explore_bits_saved": 127.23014652184429,
+      "heldout_p": 1.0,
+      "heldout_z": -0.02960774262724901,
+      "heldout_bits_saved": -0.5100883115883335,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.196594993326387e-29,
+      "explore_bits_saved": 69.21134228322262,
+      "heldout_p": 1.0,
+      "heldout_z": -0.47195004666665913,
+      "heldout_bits_saved": -8.026621788218563,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly independent normals, with g2 possibly a nonlinear or heavy-tailed function of them. logn is probably lognormal and may depend on cat or int. Also check for row-order drift and for cat/int group effects on the continuous columns. Use a few targeted tests only.",
+    "survey": "The only strong signal is S1: row-order structure, which is dependence between neighbouring rows, such as drift, autocorrelation or blocks. The cross-column links are weak or absent. g2 vs g3 (S8) is marginal and is probably noise. Next I will find which column carries the row-order structure, using identity restricted to a single column via select, with permute_rows or permute_column as the null. The heavy-tailed g2 and the skewed logn are the first candidates. I will also check whether the order structure is shared across columns with permute_rows on a select of several columns. I will keep the number of tests small.",
+    "focused": "g3 alone has strong row-order structure (smooth drift or autocorrelation along row order). No other column shows it, and cross-column links are not supported.",
+    "report": "No pattern was confirmed. The exploration part showed strong row-order structure, which came from g3 alone. It did not reappear in the held-out part, so it is not supported as a real pattern. It may reflect something specific to the exploration rows. No other test passed the bar. The data is consistent with independent columns and no order structure, and the held-out result does not support any pattern."
+  },
+  "summary": "No pattern was confirmed. The exploration part showed strong row-order structure, which came from g3 alone. It did not reappear in the held-out part, so it is not supported as a real pattern. It may reflect something specific to the exploration rows. No other test passed the bar. The data is consistent with independent columns and no order structure, and the held-out result does not support any pattern."
+}

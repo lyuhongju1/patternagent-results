@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2803e25861077d33",
+    "explore_hash": "a5f9a91b1b50d793",
+    "heldout_hash": "3954bed8dd1175b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942749.79
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Six columns: three continuous (g1, g2, g3, look Gaussian-like, g2 has a wider scale), a heavy-tailed positive column (logn, probably lognormal), a small-integer column (int, 0-4) and a categorical column (cat, 4 levels, unbalanced). I expect little row-order structure, since the rows look like independent draws. Likely signals are links between columns: g1, g2 and g3 may be correlated, and cat or int may shift the mean or scale of the continuous columns or of logn. I would test column-pair dependence with permute_column and permute_columns nulls, and sorting or clustering by cat or int to expose group-dependent structure. I would also check row order with permute_rows, but I expect nothing there. I will keep the number of tests small to hold the multiple-testing bar down.",
+    "survey": "Nothing in the survey is significant. The best result is sorting by g3 against a shuffled g3 (S2), which has a large bit saving but p of about 0.06. It involves g3 sorted with all other columns kept, so it could reflect a nonlinear or scale link between g3 and some column. It fades when only one other column is kept (S8 to S12), so it is probably a weak or noise effect. The int to g1 link (S15) is also weak. The data looks mostly independent. In the focused search I will run a few targeted tests: g3 sorted with the rest kept, against permute_columns of g3 with the others, and int-sorted g1 with a different bins setting. I expect nulls, and will keep the number of tests low.",
+    "focused": "The g3 link to the other columns is weak and not significant (p about 0.09). I find no real pattern, and I stop here to avoid raising the bar.",
+    "report": "No pattern was confirmed. The survey and the one follow-up test found only weak hints, involving g3 and its link to the other columns, and none came near the corrected threshold. The data look like independent columns with no row-order structure and no reliable links between columns. This does not prove that no weak structure exists. I ran only a few tests, and a small effect could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the one follow-up test found only weak hints, involving g3 and its link to the other columns, and none came near the corrected threshold. The data look like independent columns with no row-order structure and no reliable links between columns. This does not prove that no weak structure exists. I ran only a few tests, and a small effect could be missed."
+}

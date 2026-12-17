@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797407687.401
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "age vs secondary diagnosis",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 3.116190794825778e-08,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -6.442879081673475,
+      "heldout_effect": -0.010828988643611426,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "recheck top screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 1.224545463987712e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.6182215906871523,
+      "heldout_effect": 0.015208287035258172,
+      "threshold": 0.0025,
+      "n_null": 11,
+      "rationale": "emergency vs pioglitazone",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "row-order effect on gender",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads with plausible or checkable structure; few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect readmission linked to prior inpatient/emergency visits; time_in_hospital linked to medications, labs and procedures; number_diagnoses linked to age and utilisation; insulin/change/diabetesMed strongly linked; diag codes comorbid. Likely no row-order structure. Will test joint dependences and nominate few.",
+    "survey": "Weight-involving and diag/specialty joint effects are likely artifacts of missingness and high cardinality. Weak leads to test: age~diag_2, diag_2~rosiglitazone, number_emergency~pioglitazone/change, row-order effect on gender/number_emergency. Also test expected structure missed by screen: readmitted on utilisation counts jointly, time_in_hospital on medications/labs/procedures jointly, number_diagnoses on age and stay, insulin~change.",
+    "focused": "Best leads: age~diag_2 (F4), diag_2~rosiglitazone (F8), number_emergency~pioglitazone (F7), row~gender (F5), number_emergency~change (F10). Expected clinical joint structure was not supported. Rare-category effects may be artifacts.",
+    "nomination": "Nominated age~diag_2, diag_2~rosiglitazone, number_emergency~pioglitazone, row~gender.",
+    "report": "Nothing was confirmed on the held-out part. None of the four nominated tests passed the corrected threshold. The four were age with the secondary diagnosis, the secondary diagnosis with rosiglitazone, emergency visits with pioglitazone, and row position with gender. Each had a strong exploration p-value, and each gave the same held-out p-value, just above the bar. That makes them suggestive leads, but not findings. The expected clinical structure was not supported in the exploration data: readmission against prior visits, length of stay against workload, and insulin against the change flag. The heavily missing weight column and the high-cardinality diagnosis columns produced large joint effects that are most likely artifacts. The data shows no reliable pattern. A larger sample would be needed to settle the near-misses."
+  },
+  "summary": "Nothing was confirmed on the held-out part. None of the four nominated tests passed the corrected threshold. The four were age with the secondary diagnosis, the secondary diagnosis with rosiglitazone, emergency visits with pioglitazone, and row position with gender. Each had a strong exploration p-value, and each gave the same held-out p-value, just above the bar. That makes them suggestive leads, but not findings. The expected clinical structure was not supported in the exploration data: readmission against prior visits, length of stay against workload, and insulin against the change flag. The heavily missing weight column and the high-cardinality diagnosis columns produced large joint effects that are most likely artifacts. The data shows no reliable pattern. A larger sample would be needed to settle the near-misses."
+}

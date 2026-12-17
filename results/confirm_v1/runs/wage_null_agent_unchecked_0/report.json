@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127327.034
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck row-age",
+      "description": "Age is related to row position: ages are not scattered evenly through the table but drift or cluster along the row order, so the table seems partly ordered by age."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck maritl-race",
+      "description": "Marital status and race are associated: the mix of marital categories differs between racial groups."
+    }
+  ],
+  "nomination_reason": "Strongest, replicated leads: age vs row position, and maritl vs race.",
+  "confirmed": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck row-age",
+      "description": "Age is related to row position: ages are not scattered evenly through the table but drift or cluster along the row order, so the table seems partly ordered by age."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck maritl-race",
+      "description": "Marital status and race are associated: the mix of marital categories differs between racial groups."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Wage depends on education, a concave age effect, marital status, jobclass, health, and insurance, with a mild year trend. Predictors are also related to each other (age with marital status, education with jobclass). Row order is likely uninformative. I will test joint dependence of wage on several columns.",
+    "survey": "The survey and screen show little of the expected wage structure. Pairwise wage links to education, age, health and insurance are weak and not significant. The strongest leads are age drifting with row position (D2), maritl with race (D25), and a weak year-sorted wage compression (S18). These could be chance or real. The row-order lead suggests the table is partly ordered by age. Neither battery can see joint dependence, so the focused search should test it. Tests: wage on (age, education), (age, education, jobclass), (age, maritl, health_ins), and (year, age, education). Also test age on (maritl, row) and check the row-age drift with a rank statistic. Re-check maritl and race with dcor, and sort by age or row to test local structure.",
+    "focused": "Two leads survive: maritl and race are associated (F8), and age drifts with row position (F9). Joint tests of wage on age, education, jobclass, year, maritl, health and insurance showed nothing. The wage structure expected from the ISLR Wage data is absent, so the table appears scrambled apart from these two leads.",
+    "nomination": "Age varies with row position, and marital status is associated with race. Nothing else is supported.",
+    "report": "Two weak but replicated patterns: age varies along the row order, and marital status is linked to race. The expected wage relationships (education, age, jobclass, health, insurance, year), alone or jointly, were not detected. Apart from these two links the table looks close to independent."
+  },
+  "summary": "Two weak but replicated patterns: age varies along the row order, and marital status is linked to race. The expected wage relationships (education, age, jobclass, health, insurance, year), alone or jointly, were not detected. Apart from these two links the table looks close to independent."
+}

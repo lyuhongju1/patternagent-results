@@ -1,0 +1,112 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797235616.153
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(odor ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "odor"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.19479566727124703,
+      "heldout_effect": 0.004153150959966809,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Direct dependence of class on odor alone.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(odor, spore_print_color ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "odor",
+          "spore_print_color"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.17999654396967352,
+      "heldout_effect": 0.002502043190264744,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Joint dependence of class on odor and spore_print_color together.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "S21 (spore_print_color sort_by compressibility, p=0.0027) is the single strongest survey signal of real structure. F1 (dcor odor\u2192class, p=0.046) and F5 (dcor odor+spore_print_color\u2192class, p=0.062) capture the supervised link to edibility, the known nearly-deterministic odor-based separation. These are the most complete and robust leads; keeping the set small (3) maximizes confirmation power.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This is the classic mushroom (Agaricus/Lepiota) dataset. I expect the strongest structure to be dependencies between the categorical target `class` (edible vs poisonous) and the other features \u2014 most famously odor (anise/almond ~ edible, foul/pungent ~ poisonous) and spore_print_color. I also expect weaker but real associations among feature pairs (e.g. cap_color with gill_color, habitat with population), and possibly near-constant columns (veil_color, ring_number, gill_attachment) carrying little signal. I would look for this by (1) running the survey compression tests against permute_all / permute_column for each column linked to class, (2) screening pairwise dependence among columns, and (3) targeted joint dependence tests (class vs two/three features together) to capture interaction structure that pairwise tests miss.",
+    "survey": "The real target structure is the supervised signal to `class` (edible vs poisonous), which the survey's single-column sort_by (weak for categoricals) and the pairwise screen (marginal only, plus near-constant-column artifacts) both failed to surface. I hypothesize: (H1) class is strongly/nearly deterministically predicted by odor alone; (H2) class is strongly predicted by spore_print_color alone; (H3) a small joint set (odor + spore_print_color, possibly + gill_size or population) predicts class more completely than any single column. The focused search should run direct dependence tests (dcor and rank-based) of class against these single columns and small sets, and check whether joint sets capture interaction structure the pairs miss.",
+    "focused": "The focused search found weak-moderate but consistent supervised signal. The strongest single-predictor result is dcor(odor ; class): statistic 0.064, z=2.09, p=0.046 (F1), with the joint dcor(odor, spore_print_color ; class) at p=0.062 (F5/F29). Rank-based joint tests were null, suggesting the dependence is on raw categorical coding rather than ordering. The joint sort_by(odor, spore_print_color) grouping of class gave z=3.75 but with an exploratory p=0.062 (F21). No single or joint set reached strong evidence, and many features (bruises, gill_size, habitat, ring_type) showed no class signal. The most promising real leads to nominate are: the direct odor\u2192class dcor (F1), and the joint odor+spore_print_color\u2192class dependence (F5), which together capture the known nearly-deterministic odor-based separation of edible vs poisonous mushrooms.",
+    "nomination": "Nominating three structurally meaningful leads: the spore_print_color compressibility (S21, the one strong survey result), the direct odor-to-class dependence (F1), and the joint odor+spore_print_color-to-class dependence (F5). Keeping the set small maximizes the per-test confirmation threshold.",
+    "report": "Nothing survived confirmation: none of the three nominated results replicated on held-out data, so the apparent survey and focused-search signals were exploration-stage chance or too weak to be stable. The data provides no reliable evidence of any robust structure \u2014 neither the spore-print-color compressibility nor the expected odor-based (or odor-plus-spore-print) separation of edible from poisonous mushrooms generalized to unseen rows. With no confirmed findings, no substantive conclusions about the relationships among mushroom features can be drawn from this run."
+  },
+  "summary": "Nothing survived confirmation: none of the three nominated results replicated on held-out data, so the apparent survey and focused-search signals were exploration-stage chance or too weak to be stable. The data provides no reliable evidence of any robust structure \u2014 neither the spore-print-color compressibility nor the expected odor-based (or odor-plus-spore-print) separation of edible from poisonous mushrooms generalized to unseen rows. With no confirmed findings, no substantive conclusions about the relationships among mushroom features can be drawn from this run."
+}

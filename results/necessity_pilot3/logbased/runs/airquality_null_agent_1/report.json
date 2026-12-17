@@ -1,0 +1,153 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797384203.236
+  },
+  "n_survey": 24,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind column becomes more compressible than after shuffling Ozone. This means Wind speed is tied to Ozone level, in line with windier days having lower ozone."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and Wind are statistically dependent. The link is not simple, since it shows up in distance correlation."
+    }
+  ],
+  "nomination_reason": "Strongest results; the others would not survive the correction.",
+  "confirmed": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind column becomes more compressible than after shuffling Ozone. This means Wind speed is tied to Ozone level, in line with windier days having lower ozone."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and Wind are statistically dependent. The link is not simple, since it shows up in distance correlation."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Ozone to rise with Temp and fall with Wind, with a weaker Solar_R effect and possible joint or interaction dependence. Expect Temp and Ozone to follow a seasonal pattern across row order and Month. Wind and Temp should be mildly negatively related. Plan: run joint dcor tests of Ozone on Temp, Wind and Solar_R, and row-order tests for Temp and Ozone.",
+    "survey": "Likely real: S9 (Ozone-sorted order makes Wind compress better) and D12 (Solar_R and Wind dependence). S12 is plausible but weaker. D9 (Ozone and Temp) is borderline, and I expect it to be real given the known physics. Most of the rest looks like chance, including the exploratory joint gains, which are small and come from many triples. The surprising result is that Ozone-Wind is weak under dcor, though sorting by Ozone does compress Wind. That suggests a nonlinear or missing-data-affected relation. The dcor tests may be distorted by missing values in Ozone and Solar_R. Focused tests: (1) Ozone on Temp, Wind and Solar_R jointly with dcor. (2) Ozone on Temp and Wind jointly. (3) Ozone on Wind alone, with the rank and linear statistics. (4) Solar_R on Wind. (5) Ozone on Temp with the rank statistic. Keep the number of tests small, to limit the Bonferroni penalty.",
+    "focused": "The focused tests were weak. Joint Ozone dependence on Temp, Wind and Solar_R was marginal, and the rank links were weak. The strongest leads remain S9 and D12.",
+    "nomination": "Nominated S9 and D12.",
+    "report": "Two links in the data look real: Wind is tied to Ozone level, and Solar radiation is tied to Wind. The expected Ozone-Temperature link and the joint dependence of Ozone on several columns were only suggestive and did not clearly survive the correction. No clear seasonal or row-order structure was found. Missing values may have weakened some tests."
+  },
+  "summary": "Two links in the data look real: Wind is tied to Ozone level, and Solar radiation is tied to Wind. The expected Ozone-Temperature link and the joint dependence of Ozone on several columns were only suggestive and did not clearly survive the correction. No clear seasonal or row-order structure was found. Missing values may have weakened some tests."
+}

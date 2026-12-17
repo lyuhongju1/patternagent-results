@@ -1,0 +1,105 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797412772.426
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(people_liable ; amount)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "people_liable"
+        ],
+        "y": "amount"
+      },
+      "explore_p": 0.0003677156849375263,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.06540645017590119,
+      "heldout_effect": 0.0009150389000284337,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "D157",
+      "origin": "screen",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount~people_liable, age~personal_status_sex, row-order structure.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect German Credit-like structure: strong amount-duration link, credit_risk tied to status, duration, credit_history, savings and amount; age-employment, job-amount-telephone, purpose-amount links; possible joint effects on risk (duration x amount x installment_rate). No row-order structure expected. Plan: use survey/screen to find leads, then joint dcor tests, then nominate a few robust ones.",
+    "survey": "Survey and screen are weak overall. Leads: row-order structure (S1 permute_rows, p~0.01; also row vs credit_risk/present_residence dcor) which is odd and may be a real drift or chance; amount-people_liable and personal_status_sex-age (dcor p~1e-4, survive multiplicity in the screen, likely real); duration-property; status-credit_risk and status+savings jointly on credit_risk (expected domain structure). Many joint-triple results look like the noise level of 50 top of many triples, so treat as chance unless retested. Focused search: confirm row-order structure with permute_rows variants and dcor on __row__; test amount~people_liable, personal_status_sex~age; joint credit_risk ~ status,savings,duration. Nominate only the few strongest.",
+    "focused": "Candidates: F2 amount~people_liable (strongest), S1/F5 row-order structure, F4 row~credit_risk, F3 age~personal_status_sex. Joint risk test weak.",
+    "nomination": "Nominated amount~people_liable, age~personal_status_sex, row-order structure.",
+    "report": "No finding was confirmed. Three leads were nominated: a link between loan amount and number of people liable, a link between age and personal status/sex, and structure along the row order. On the held-out data each one had a small p-value, but none cleared the threshold set by nominating three tests. They may be weak real effects, but this data can't distinguish them from chance. The other survey, screen and joint-dependence results were weak and were not tested on the held-out part. I can't report any reliable structure in this table."
+  },
+  "summary": "No finding was confirmed. Three leads were nominated: a link between loan amount and number of people liable, a link between age and personal status/sex, and structure along the row order. On the held-out data each one had a small p-value, but none cleared the threshold set by nominating three tests. They may be weak real effects, but this data can't distinguish them from chance. The other survey, screen and joint-dependence results were weak and were not tested on the held-out part. I can't report any reliable structure in this table."
+}

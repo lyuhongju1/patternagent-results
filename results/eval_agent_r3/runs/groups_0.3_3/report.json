@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b4b7144627d135ec",
+    "explore_hash": "38cc5e4ee393f045",
+    "heldout_hash": "5cc2e244ba3835d1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958479.7
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect 1400 rows with mixed columns: an integer (0-4), a category (p,q,r,s), three Gaussian-like floats (g1, g2, g3; g2 has a wider spread), and a right-skewed positive column (logn, probably lognormal). I don't know of any built-in row order, so I expect row-order structure to be weak. I would look for dependence between columns: g1, g2 and g3 may be correlated, and cat or int may shift the means or spreads of the floats or of logn. Sorting by cat or int and then compressing might expose this, and so might clustering on the floats. I would also check whether g2's heavy tails depend on a category (a variance effect). I'll use permute_all as the null for general column links and permute_column or permute_columns for specific links. I will keep the number of tests small because each test raises the bar for the rest.",
+    "survey": "The survey found nothing significant. The best result is S6 (sorting by cat, p about 0.02), and it does not survive the multiple-testing correction. Its signal vanishes when only logn is kept (S22), so the cat link may be to g1, g2, g3 or int. The next best are int with logn (S12) and the cluster on int, g1 and cat (S25). All of these are weak. Row order shows no structure (S1). The focused search should run a few targeted tests. First, whether cat shifts the spread or mean of g2, g3 or g1: sort_by cat with keep set to each of those columns, against permute_column on cat. Second, whether int is linked to logn. I expect the data may be mostly noise, so I will keep the number of tests small.",
+    "focused": "The best candidate is a link between cat and the pair g1 and g3. F28 is the strongest result, and g1 alone is weaker (F30). g3 alone, g2, and int show nothing. Whether F28 passes the corrected threshold is for confirmation to decide. Nothing else looks real.",
+    "report": "Nothing was confirmed. The survey and the focused search found no pattern that survived the multiple-testing correction and then held on the held-out data. The closest hint was a possible link between the category column and the pair of columns g1 and g3. It was weak and did not reach the corrected threshold, so I treat it as chance. The data show no row-order structure, and I found no reliable links among the other columns. The data are consistent with mostly independent columns, though weak effects below what these tests could detect cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused search found no pattern that survived the multiple-testing correction and then held on the held-out data. The closest hint was a possible link between the category column and the pair of columns g1 and g3. It was weak and did not reach the corrected threshold, so I treat it as chance. The data show no row-order structure, and I found no reliable links among the other columns. The data are consistent with mostly independent columns, though weak effects below what these tests could detect cannot be ruled out."
+}

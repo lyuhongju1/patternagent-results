@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc0f70baad0c1d0a",
+    "explore_hash": "086835b6e4a44af7",
+    "heldout_hash": "cf8df6d394ff8c08",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959688.97
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.833387926435821e-07,
+      "explore_bits_saved": 28.93557305909235,
+      "heldout_p": 0.3080380351207346,
+      "heldout_z": 1.0193474700842977,
+      "heldout_bits_saved": 15.41086563367071,
+      "heldout_threshold": 0.01,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, 1400 rows. g1 and g3 look standard-normal; g2 has a much wider range (about -16 to 24), so it may be a scaled or mixed variable, possibly a combination of g1 and g3 plus noise, or heavy-tailed. logn is positive and skewed (log-normal-like). cat has 4 uneven levels and int has 5 levels. I would look for: (1) links between columns, such as g2 depending on g1 and g3, tested with permute_columns or permute_column; (2) cat or int shifting the mean or spread of the numeric columns, tested by sorting or clustering on cat; (3) row-order structure such as drift or runs, tested with permute_rows. I have no evidence yet and will let the survey decide. I will keep the number of follow-up tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is row-order structure (S1, identity vs permute_rows). The rows are not exchangeable, so there is probably drift, autocorrelation or regime changes along the row order in at least one column. S7 (g3 sorted against g3 shuffled, with all other columns kept) and S8 (g2 with g1) hint at weaker links among g2, g1 and g3, but they are not clearly separate from the order effect. Cat, int and logn show nothing. Focused search plan: (1) use permute_rows on single columns via select (g1, g2, g3, logn) to find which column carries the order structure; (2) if g3 or g2 carry it, check whether the g2\u2013g3 or g2\u2013g1 link remains once the order is fixed, using permute_column with sort_by on a neighbouring column. Keep the test count small, since each test raises the bar.",
+    "focused": "g3 has row-order structure (autocorrelation or drift). g2 may have a weak order effect, but it is not significant. g1 and logn show none.",
+    "report": "No pattern was confirmed. The one candidate was row-order structure in g3. It looked strong in the exploration part but did not hold on the held-out part, so it is not a reliable finding. The other columns showed no clear links to each other or to the row order, and cat, int and logn showed nothing in any test. Any weak order effect in g3 would need new data to check."
+  },
+  "summary": "No pattern was confirmed. The one candidate was row-order structure in g3. It looked strong in the exploration part but did not hold on the held-out part, so it is not a reliable finding. The other columns showed no clear links to each other or to the row order, and cat, int and logn showed nothing in any test. Any weak order effect in g3 would need new data to check."
+}

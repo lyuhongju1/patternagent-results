@@ -1,0 +1,281 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242669.134
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D16",
+      "origin": "screen",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Row position strongly tracks PutOuts: the rows are ordered by fielding position, with outfielders (many putouts) toward one end and non-outfielders at the other."
+    },
+    {
+      "id": "D198",
+      "origin": "screen",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Errors differ substantially between the two divisions, reflecting a systematic difference in defensive composition (position mix) across divisions."
+    },
+    {
+      "id": "D137",
+      "origin": "screen",
+      "test": "dcor(CAtBat ; CWalks)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat"
+        ],
+        "y": "CWalks"
+      },
+      "explore_p": 0.0004078105575162063,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Career at-bats and career walks are positively correlated, part of the expected scaling of cumulative batting statistics."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(Errors, PutOuts ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Errors",
+          "PutOuts"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does Division depend jointly on putouts and errors (position/defense composition)?",
+      "description": "Division depends jointly on Errors and PutOuts together, confirming that the leagues differ in their defensive/positional make-up rather than through any single fielding stat alone."
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['League']) | permute_column(col=League)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "League"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "League"
+          }
+        }
+      },
+      "explore_p": 0.00921802213299649,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by League improves compression, indicating that League organizes row-level structure beyond what any single-column shuffle explains."
+    }
+  ],
+  "nomination_reason": "D16: row order tracks PutOuts (positional sort). D198 and F23: Division linked to defensive composition (errors, putouts). D137: career counting stats correlate. S15: row order structured by League.",
+  "confirmed": [
+    {
+      "id": "D16",
+      "origin": "screen",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Row position strongly tracks PutOuts: the rows are ordered by fielding position, with outfielders (many putouts) toward one end and non-outfielders at the other."
+    },
+    {
+      "id": "D198",
+      "origin": "screen",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Errors differ substantially between the two divisions, reflecting a systematic difference in defensive composition (position mix) across divisions."
+    },
+    {
+      "id": "D137",
+      "origin": "screen",
+      "test": "dcor(CAtBat ; CWalks)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat"
+        ],
+        "y": "CWalks"
+      },
+      "explore_p": 0.0004078105575162063,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Career at-bats and career walks are positively correlated, part of the expected scaling of cumulative batting statistics."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(Errors, PutOuts ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Errors",
+          "PutOuts"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does Division depend jointly on putouts and errors (position/defense composition)?",
+      "description": "Division depends jointly on Errors and PutOuts together, confirming that the leagues differ in their defensive/positional make-up rather than through any single fielding stat alone."
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['League']) | permute_column(col=League)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "League"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "League"
+          }
+        }
+      },
+      "explore_p": 0.00921802213299649,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by League improves compression, indicating that League organizes row-level structure beyond what any single-column shuffle explains."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Strong linear correlations among batting/career counting stats; Salary driven by hitting performance; League and NewLeague nearly redundant.",
+    "survey": "Row order is structured by team/league and reflection of fielding position; career counting stats correlate strongly; Salary depends jointly on several hitting stats; League\u2248NewLeague with Division tied to Errors.",
+    "focused": "Rows are ordered by fielding position (PutOuts tracks row order strongly, z~4.3). Division is linked to defensive composition (Division\u2194Errors z~4.3, and jointly with PutOuts). Career batting totals correlate (CAtBat\u2194CWalks). Batting-stats/salary correlations are weaker than expected and mostly not significant.",
+    "nomination": "The row order is positional (PutOuts\u2194row position); Division is tied to defensive composition (Errors, PutOuts); career counting stats are correlated; League structures the row order. These are the real, robust structures.",
+    "report": "The strongest, replicable structure is defensive and positional: rows are ordered by position (outfielders accumulate putouts), and the two divisions differ in their defensive composition, visible in errors and jointly in putouts-plus-errors. Career batting totals intercorrelate as expected. Notably, the expected strong links between hitting stats and salary, and between season and career versions of the same stat, did not survive as clear structure, nor did the near-redundancy of League and NewLeague."
+  },
+  "summary": "The strongest, replicable structure is defensive and positional: rows are ordered by position (outfielders accumulate putouts), and the two divisions differ in their defensive composition, visible in errors and jointly in putouts-plus-errors. Career batting totals intercorrelate as expected. Notably, the expected strong links between hitting stats and salary, and between season and career versions of the same stat, did not survive as clear structure, nor did the near-redundancy of League and NewLeague."
+}

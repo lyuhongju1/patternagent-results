@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fdae5c4f539c27de",
+    "explore_hash": "3696b596c8b3d5e9",
+    "heldout_hash": "9f866afce5fec018",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955844.082
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns (small-integer int, heavy-tailed logn, Gaussian-like g1/g2/g3, categorical cat) with about 10% missing in each. I expect mostly independent columns, so permute_all is the baseline. Possible planted structure: dependence between g1, g2 and g3 (g2 has a heavier tail, possibly a function of g1 or g3), links between cat or int and the numeric columns (group-dependent means or scales), and row-order structure such as drift or blocks. I'll look at cat/int-conditioned sorting and clustering, correlations among the Gaussians, and row-order effects using permute_rows. I will keep the number of tests small to keep the correction mild.",
+    "survey": "Nothing in the survey is near significance. The smallest p is 0.09 across 26 tests, so the data look consistent with independent columns and no row-order structure. The weak hints (int\u2192logn, logn\u2192g1, g1\u2192g2) are probably noise. In the focused search I'll run only a few targeted tests that the survey does not cover. These are the dependence of g2 on g1 and g3 with a different sort key, and the scale (not mean) dependence of the numeric columns on cat or int. I'll use permute_all or permute_columns as the null, and I'll stop early if these are null as well.",
+    "focused": "No evidence of structure. The two targeted tests were not significant, and the survey was null too. The data look like independent columns, so I'm stopping to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to confirmation. The data look like independent columns with no detectable row-order structure and no link between the categorical or integer columns and the numeric ones. The numeric columns also showed no dependence among themselves. This is not proof that no structure exists. The tests I ran were limited and could miss weak or nonlinear effects."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to confirmation. The data look like independent columns with no detectable row-order structure and no link between the categorical or integer columns and the numeric ones. The numeric columns also showed no dependence among themselves. This is not proof that no structure exists. The tests I ran were limited and could miss weak or nonlinear effects."
+}

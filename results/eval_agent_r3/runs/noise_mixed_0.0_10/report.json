@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "484379bb315d9be5",
+    "explore_hash": "57842cdd567cb5c5",
+    "heldout_hash": "3e49742bedd0ea5d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953539.552
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Row order likely unstructured. Expect cross-column dependence, possibly g2 tied to g1/g3 (linear or variance), group effects of cat/int on the numeric columns, and logn linked to int or cat. Test sparingly, using sort_by and cluster against permute_all or permute_columns.",
+    "survey": "Survey shows nothing significant: the smallest p is 0.07, far above the corrected threshold of 0.01/26. The weak hints are sort by logn and sort by g2, with each column paired against itself. That points to heavy tails or skew in the marginals, not cross-column links, and compression is likely picking up the distribution shape. I expect the data to be mostly noise with independent columns. In the focused search I will run only a few tests, each targeting a specific mechanism the survey did not cover: g2 against g1 or g3 together (sort_by g1 keeping g2, with permute_column on g2), cat against logn, and a sort of g2 by cat. I will stop if none is clearly significant.",
+    "focused": "No evidence of structure. g2 shows no dependence on g1, g3 or cat; all p-values are large. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates reached the held-out check. The survey and the follow-up tests found no reliable dependence between columns and no row-order structure. The follow-ups covered g2 against g1, g3 and cat. The columns look independent, but the data does not show that no structure exists. The tests were few and each could only detect fairly strong effects, so a weak or unusual pattern could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates reached the held-out check. The survey and the follow-up tests found no reliable dependence between columns and no row-order structure. The follow-ups covered g2 against g1, g3 and cat. The columns look independent, but the data does not show that no structure exists. The tests were few and each could only detect fairly strong effects, so a weak or unusual pattern could have been missed."
+}

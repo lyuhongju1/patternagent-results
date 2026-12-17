@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797304420.088
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.7088138197940659,
+      "heldout_effect": -0.04952477114838062,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Top screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.262552823768617,
+      "heldout_effect": -0.04321131052084093,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Row trend lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CAtBat ; CWalks)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat"
+        ],
+        "y": "CWalks"
+      },
+      "explore_p": 0.0004078105575162063,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.058062070444983585,
+      "heldout_effect": 0.0007986443741327676,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Career stats lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three strongest leads that survive multiplicity in screen.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Hitters data: expect strong collinearity among career totals and Years, and among season stats; Salary depends on experience and performance (nonlinear, possibly joint); League/NewLeague nearly redundant; little row-order structure. Plan: confirm blocks, test joint Salary dependence on 2-3 columns, nominate few complete tests.",
+    "survey": "The survey and screen look mostly like noise. The collinearity I expected (career totals with each other and with Years) did not show up as strong dcor, which is odd. The data may be shuffled or subsampled, so that structure is weaker than in the original Hitters data.\n\nLeads, in order of how much I trust them:\n1. Division with Errors (dcor p about 1e-5). It is the strongest screen result and survives the number of pairs screened.\n2. Row position with PutOuts (p about 1e-5). This suggests a row-order trend or block structure.\n3. CAtBat with CWalks, and a weaker link between Runs and CAtBat.\n4. The League sort compression (p about 0.01) is weak and probably chance.\n5. The joint triples (CHmRun with Assists and Errors, AtBat with Errors on Salary) came from many triples, so they are likely chance.\n\nFocused search plan:\n- Test Division against Errors directly.\n- Test row position against PutOuts with dcor, and with permute_rows compression.\n- Test CAtBat against CWalks.\n- Run joint dcor tests for Salary on (AtBat, Errors), on (CHmRun, CRBI) and on (Years, CHits).\n- Run a joint test for Errors on (Assists, CHmRun).\n- Nominate only the few leads that stay strong.",
+    "focused": "Leads: Division-Errors, row-PutOuts, CAtBat-CWalks. The joint tests were weak.",
+    "nomination": "Division-Errors, row-PutOuts and CAtBat-CWalks dependences.",
+    "report": "No finding was confirmed. I nominated three leads from the exploration part: Division with Errors, row position with PutOuts, and CAtBat with CWalks. None met the held-out threshold, which was tightened because three tests were nominated. The exploration results were strong, but they came from screening many pairs, so some of them were probably chance. The joint-dependence tests I ran in the focused search were weak, and the League and NewLeague compression leads were marginal. I can't claim any reliable structure from this data. Any real effects are probably small or need more rows to detect."
+  },
+  "summary": "No finding was confirmed. I nominated three leads from the exploration part: Division with Errors, row position with PutOuts, and CAtBat with CWalks. None met the held-out threshold, which was tightened because three tests were nominated. The exploration results were strong, but they came from screening many pairs, so some of them were probably chance. The joint-dependence tests I ran in the focused search were weak, and the League and NewLeague compression leads were marginal. I can't claim any reliable structure from this data. Any real effects are probably small or need more rows to detect."
+}

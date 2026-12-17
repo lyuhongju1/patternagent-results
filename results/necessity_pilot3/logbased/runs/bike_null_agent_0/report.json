@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797378721.429
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: days with similar temperatures tend to have similar humidity, beyond what chance would give. The link is modest, and distance correlation does not give its direction."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category is linked to temperature: different weather types go with different temperature ranges. The link is weak."
+    }
+  ],
+  "nomination_reason": "The two pairwise links that stand out in the screen: temp with hum, and weathersit with temp. The joint focused tests added nothing.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: days with similar temperatures tend to have similar humidity, beyond what chance would give. The link is modest, and distance correlation does not give its direction."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category is linked to temperature: different weather types go with different temperature ranges. The link is weak."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-rental data in time order. I expect strong row-order dependence, with season, month and temperature linked, temp and atemp nearly redundant, workingday determined by weekday and holiday, and cnt depending on temp, yr and weather (jointly and non-linearly). I will check these with multi-column dependence tests and row-order compression tests.",
+    "survey": "Most results look like chance, and the rows appear shuffled, since there is no row-order signal and even obvious links such as temp with atemp are absent. The likely real links are temp with hum and weathersit with temp. In the focused search I will run a small number of tests: the joint dependence of hum on temp and other columns, the joint dependence of temp on hum and weathersit, cnt on temp, yr and workingday, and workingday on weekday and holiday.",
+    "focused": "The only credible structure is the pairwise temp\u2013hum link, and possibly weathersit\u2013temp. The joint tests added nothing: hum on temp and weathersit was not significant, workingday did not depend on weekday and holiday, and cnt did not depend jointly on temp, yr and workingday.",
+    "nomination": "temp\u2013hum and weathersit\u2013temp are the only candidate real links.",
+    "report": "The data shows a modest link between temperature and humidity, and a weaker one between the weather category and temperature. It does not show the structure I expected: no row-order signal, no calendar relations, and no clear dependence of rental counts on the other columns. The joint tests I ran added nothing. The rows and columns look largely shuffled, so most other results are consistent with chance."
+  },
+  "summary": "The data shows a modest link between temperature and humidity, and a weaker one between the weather category and temperature. It does not show the structure I expected: no row-order signal, no calendar relations, and no clear dependence of rental counts on the other columns. The joint tests I ran added nothing. The rows and columns look largely shuffled, so most other results are consistent with chance."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3113bc26bf831aa0",
+    "explore_hash": "7865d26b48b73903",
+    "heldout_hash": "5b9d2515216a7749",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947077.32
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns with about 10% of the values missing in each column. The columns are three roughly Gaussian ones (g1, g2, g3), a skewed positive one (logn, probably log-normal), a small integer column (int, values 0 to 4), and a 4-level category (cat). I expect most columns to be independent noise. I'll look for dependence between columns, such as g1, g2 and g3 being correlated, g2 having a wider scale that depends on other columns, and cat or int shifting the means of the numeric columns. I'll also check for row-order structure like drift or runs, using permute_rows. If there is a cluster structure, the cluster transform should show it. I'll use permute_all as the baseline for column links, and permute_column to test single-column links. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: some tests with negative or tiny bits saved have small p, so I don't trust them. The one modest signal is logn sorted with g2 kept (S19, about 80 bits saved, z 3.8). It may mean g2's scale or level depends on logn, which would be a variance link that sorting picks up only weakly. Another weak hint is int with cat (S15). Focused search plan: test a few specific links using permute_column on the predictor. First, sort by logn and keep g2, with permute_column on g2 as a cross-check. Second, sort by int and keep cat. Third, g1 against g2 and g3 against g2, to look for correlation. Fourth, a permute_rows test for drift in row order. I'll keep the test count small. If nothing passes the corrected threshold, I'll report no real patterns.",
+    "focused": "No evidence of structure. The targeted follow-ups (g2 against logn, int against cat, g3 against g1) all gave non-significant results. The survey's small p-values appear to come from a shuffle baseline that doesn't suit those tests, not from real patterns. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. The survey and the targeted follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The data look like independent columns with scattered missing values. The few early small p-values came with inconsistent or negative savings, so they were not credible. This does not rule out weak structure that these tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the targeted follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The data look like independent columns with scattered missing values. The few early small p-values came with inconsistent or negative savings, so they were not credible. This does not rule out weak structure that these tests were too coarse to detect."
+}

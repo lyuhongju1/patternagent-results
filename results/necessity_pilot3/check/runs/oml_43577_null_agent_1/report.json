@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797387796.4
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(my_team_4 ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 2.182192586636872e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3297977813453743,
+      "heldout_effect": 0.002925264333359684,
+      "threshold": 0.0033333333333333335,
+      "n_null": 10,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Unnamed__0 ; time_left)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Unnamed__0"
+        ],
+        "y": "time_left"
+      },
+      "explore_p": 0.00017766317826342764,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7032276065347796,
+      "heldout_effect": -0.004527101101158018,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "era effect",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "map vs role",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads: teammate vs role, index vs time_left, map vs role.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Overwatch match log. Expect strong row-order/season structure (format changes, blocks of missingness), deterministic SR arithmetic (sr_delta, team_sr_delta), result tied to sr_delta/streaks, map->role/round/capscore links, and possible mood vs streak/result. Plan: permute_rows test for order, then joint dependence tests on result, capscore, and psychological_condition; nominate a few non-trivial ones.",
+    "survey": "Most screen/profile hits are likely artifacts of sparse or high-cardinality columns. Test: result~psychological_condition (mood tracks outcome), result jointly on mood/team_sr_delta/streak_number, team_role~map(+round), capscore~map+team_role, my_team_4~team_role, and time/sr_start era effects. Nominate only the few that stay strong.",
+    "focused": "Candidates: my_team_4~team_role (strongest), map~team_role, Unnamed__0~time_left, my_team_4~match_length, result~psychological_condition. Joint tests added nothing.",
+    "nomination": "Nominated my_team_4~team_role, index~time_left, map~team_role.",
+    "report": "No finding was confirmed on the held-out data. The three nominated leads (a teammate slot and team role, row index and time left, map and team role) were suggestive in exploration but fell short of the corrected threshold on held-out rows. Joint tests found nothing beyond the pairwise results. The apparent strong joint effects came from sparse, high-cardinality columns and are probably artifacts. The data shows no reliable structure beyond chance at this sample size."
+  },
+  "summary": "No finding was confirmed on the held-out data. The three nominated leads (a teammate slot and team role, row index and time left, map and team role) were suggestive in exploration but fell short of the corrected threshold on held-out rows. Joint tests found nothing beyond the pairwise results. The apparent strong joint effects came from sparse, high-cardinality columns and are probably artifacts. The data shows no reliable structure beyond chance at this sample size."
+}

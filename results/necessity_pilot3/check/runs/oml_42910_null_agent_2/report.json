@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797391325.376
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 103,
+      "rationale": "row drift",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "check within-leg lead",
+      "description": null
+    },
+    {
+      "id": "S34",
+      "origin": "survey",
+      "test": "sort_by(by=['i2_rcf_1_e']) | permute_column(col=i2_rcf_1_e)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "i2_rcf_1_e"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "i2_rcf_1_e"
+          }
+        }
+      },
+      "explore_p": 3.2899953267377596e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.7449437560009132,
+      "heldout_effect": -51.22213610794279,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: row drift of o_dep_2_e, i1_rcs_p vs i1_rcf_1_e, i2_rcf_1_e sortedness. Kept few to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Itinerary-like data: expect trivial missingness/legs structure and within-block price correlations, plus possible joint dependence of delivery columns on hops/prices and row-order structure in ids. Will test these with rank/dcor tests, prefer joint tests, nominate few.",
+    "survey": "Most screen hits are likely chance (thousands of tests, sparse columns inflate dcor and joint gains). Test: row-order structure for i2_rcf_1_e and o_rcs_p, o_dep_2_e vs row, i1_rcs_p vs i1_rcf_1_e, joint within-leg dependence (dlv_e on hops, dlv_p, rcs), and o_* vs i1_* joint dependence; legs vs i2/i3 hops as a control.",
+    "focused": "Weak leads: o_dep_2_e drifts with row position (rank and dcor), i1_rcs_p vs i1_rcf_1_e weak dependence, o_rcs_p and i2_rcf_1_e sortedness. Joint within-leg delivery tests null. Nominate F2, F1, S34, S76 at most.",
+    "nomination": "Nominated three weak leads; expect possibly none to confirm.",
+    "report": "Nothing was confirmed. All three nominated leads (row drift of o_dep_2_e, a link between i1_rcs_p and i1_rcf_1_e, and sortedness of i2_rcf_1_e) missed the held-out threshold. Their held-out p-values were small but fell just short of the corrected bar, so they could be weak real effects or chance, and this data cannot tell which. The joint within-leg tests of delivery price found nothing. The data does not support any confirmed structure. The many strong-looking screen and joint-profile hits are best read as multiple-testing artifacts, especially those involving sparse, mostly-missing columns."
+  },
+  "summary": "Nothing was confirmed. All three nominated leads (row drift of o_dep_2_e, a link between i1_rcs_p and i1_rcf_1_e, and sortedness of i2_rcf_1_e) missed the held-out threshold. Their held-out p-values were small but fell just short of the corrected bar, so they could be weak real effects or chance, and this data cannot tell which. The joint within-leg tests of delivery price found nothing. The data does not support any confirmed structure. The many strong-looking screen and joint-profile hits are best read as multiple-testing artifacts, especially those involving sparse, mostly-missing columns."
+}

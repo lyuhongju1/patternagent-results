@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "645f1b40f880d019",
+    "explore_hash": "9060e658fb8ae570",
+    "heldout_hash": "c2586838df64385f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949230.799
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns: three continuous (g1, g2, g3), one heavy-tailed positive (logn), one small integer (int, 0-4), one categorical (cat, 4 levels). g2 has a wide range, so it may be heavy-tailed or driven by another column. I expect little row-order structure, so permute_rows tests will probably be null. The likely signals are links between columns: cat or int shifting the mean or spread of g2 or logn, and g1, g2 and g3 correlated, perhaps nonlinearly. I will look for these with sort_by and cluster transforms, using permute_columns or permute_column nulls. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little reliable structure. The p-values are inconsistent with the bits saved and z: several have tiny p with negative or near-zero bits, which looks like an artifact of the compression comparison. The only results with positive bits and moderate z are:\n- S19: int sorted, g3 kept (z 3.8).\n- S15: logn sorted, g1 kept (z 2.5).\n- S12: g2 sorted, g3 kept (z 2.9).\n- S20: cat sorted, g1 kept (z 5.2, but p 0.19).\n- S11: g2 sorted, g1 kept (z -3.2, the opposite direction).\nRow order is null (S1). My hypothesis is that any real signal is weak and sits in links between columns, possibly g1 and g3 with cat or int, and possibly in how g2 relates to g3. Few focused tests are warranted. I would run:\n- sort_by cat keep g1 and g3 against permute_columns, which targets the S20 hint.\n- sort_by int keep g3 against permute_column int.\n- sort_by g2 keep g3 against permute_column g2.\nI would not expect more than a null result unless these hold.",
+    "focused": "No reliable structure found. Joint tests of cat and int against g1 and g3 were null. Survey hints were likely noise, so I expect no confirmed findings.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The few promising hints in the survey were inconsistent and did not hold up in follow-up. The data is consistent with independent columns and no useful row order. This does not rule out weak structure the limited tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The few promising hints in the survey were inconsistent and did not hold up in follow-up. The data is consistent with independent columns and no useful row order. This does not rule out weak structure the limited tests could not detect."
+}

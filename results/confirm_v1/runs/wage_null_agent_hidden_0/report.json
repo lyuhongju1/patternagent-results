@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b932fc8dd63a583b",
+    "explore_hash": "65eb8918fde72722",
+    "heldout_hash": "381b746fa1e92cac",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127264.196
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D5",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c05)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c05"
+      },
+      "explore_p": 9.619115670442927e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.5730957980570345,
+      "heldout_effect": 0.005580257746262904,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D28",
+      "origin": "screen",
+      "test": "dcor(c03 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.00010137210817316863,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.3303876209862273,
+      "heldout_effect": -0.011397764850610462,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two strong leads",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The data looks like the Wage dataset (jobclass, year, race, health insurance, age, health, marital status, education, wage). I expect c09 (wage) to depend on education (c08), age (c05, probably non-linearly) and marital status (c07), and on health (c06) and insurance (c04). Education and job class (c01) should also be linked. Year (c02) probably has a weak trend with wage. I expect no structure along row order. Plan: run the survey, then use dependence tests of c09 on single columns and on joint sets such as c05 with c08. I will nominate only a few strong, complete tests.",
+    "survey": "Leads: (1) c05 (age) depends on row position (D5, strong). This suggests the rows are ordered, with a drift or segments in age. (2) c03 (race) and c07 (marital status) are associated (D28). (3) c09 (wage) vs row position is weak (D9). The survey is mostly null; the year and education sorts are weak. The expected age, education and wage links are absent pairwise. They may be joint or non-linear: c09 on c05 and c08, c09 on c05 and c07, c09 on c02 and c08. I will test those with dcor, plus a row-position check on c05 with a compression test, then nominate the strongest and most complete.",
+    "focused": "Two leads hold up: age drifts with row position (D5/F4), and race is associated with marital status (D28/F5). The joint tests of wage on other columns found nothing. I will nominate D5 and D28.",
+    "nomination": "Age depends on row position; race is associated with marital status.",
+    "report": "Nothing was confirmed. Two leads, age drifting with row position and an association between race and marital status, were nominated. Both were suggestive on held-out data but missed the corrected threshold, so they cannot be called findings. The other tests found nothing: the survey, the pairwise screen and the joint tests of wage on combinations of age, education, marital status and year. The data does not show reliable structure beyond what chance could produce."
+  },
+  "summary": "Nothing was confirmed. Two leads, age drifting with row position and an association between race and marital status, were nominated. Both were suggestive on held-out data but missed the corrected threshold, so they cannot be called findings. The other tests found nothing: the survey, the pairwise screen and the joint tests of wage on combinations of age, education, marital status and year. The data does not show reliable structure beyond what chance could produce."
+}

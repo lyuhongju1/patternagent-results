@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797389492.233
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are statistically dependent. The link is a general (not necessarily straight-line) dependence picked up by distance correlation. It is modest in size, but far stronger than shuffled data would give."
+    }
+  ],
+  "nomination_reason": "Only result with p far below 0.01/164 (p\u22481e-6); weathersit-temp (p\u22480.002) would not survive.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are statistically dependent. The link is a general (not necessarily straight-line) dependence picked up by distance correlation. It is modest in size, but far stronger than shuffled data would give."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Daily bike-share data in time order: expect strong row-order structure, temp/atemp and season/month redundancy, and cnt depending on temp, yr, weathersit, hum jointly. Plan: survey, then joint dcor tests and row-order tests.",
+    "survey": "Only temp-hum dependence (and maybe weathersit-temp) looks real; the rest of the survey is consistent with chance and the data seems weakly structured or shuffled. Focused tests: joint dcor of hum on temp+season/weathersit, weathersit on temp+hum, cnt on temp+yr+hum, workingday on weekday+holiday, atemp on temp+hum. Keep the test count small.",
+    "focused": "Only the pairwise temp-hum dependence stands out; joint tests added nothing.",
+    "nomination": "temp and hum are dependent; nothing else is clearly real.",
+    "report": "Summary: the only structure that held up is the dependence between temperature and humidity. Other pairwise, joint and compression tests were consistent with chance. The expected links, such as demand rising with temperature or season matching month, were weak or absent in this table, which suggests the columns are only loosely coupled or the rows are not in true time order. Joint tests of three columns found nothing beyond the pairwise result."
+  },
+  "summary": "Summary: the only structure that held up is the dependence between temperature and humidity. Other pairwise, joint and compression tests were consistent with chance. The expected links, such as demand rising with temperature or season matching month, were weak or absent in this table, which suggests the columns are only loosely coupled or the rows are not in true time order. Joint tests of three columns found nothing beyond the pairwise result."
+}

@@ -1,0 +1,63 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "de7ebf8bd6eb5065",
+    "explore_hash": "8b6ee95f14272488",
+    "heldout_hash": "5e867903b6d6273a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948584.08
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00033195235400692625,
+      "explore_bits_saved": 106.47172993307686,
+      "heldout_p": 1.0,
+      "heldout_z": -0.16798234448451718,
+      "heldout_bits_saved": -3.806197899610197,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian-like numeric columns, possibly correlated with each other (g2 has wider spread, maybe a function of g1/g3). logn is heavy-tailed (lognormal), so rank-based or sorted structure matters. cat (4 levels) and int (5 levels) may shift the numeric columns' means or variances. Row order is probably arbitrary, so I expect little row-order structure. I will look for: column-column dependence (permute_all null), cat/int-conditional structure via sort_by or cluster, and cluster structure among the numeric columns, using permute_columns/permute_column to test specific links beyond marginals.",
+    "survey": "The survey shows little convincing structure. The tiny p-values pair with negative or near-zero bits saved and small z, so they look like artifacts of the null's compressed-size variance rather than real patterns. The only positive-looking signals are g1 sorted with int kept (z about 3.8), cat sorted with logn kept (z about 2.5), and g2 sorted with logn kept (z about 5.2, but p 0.19). They are weak and inconsistent. Row order shows nothing (permute_rows saved negative bits). I will run a small number of targeted tests to limit the multiple-testing penalty: (1) whether logn depends on cat (sort_by cat, keep logn, permute_column cat, and a variant with permute_columns); (2) whether g2 relates to logn or to g1/g3 (sort_by g2, keep logn; or cluster on numeric columns with permute_all null); (3) whether g1 relates to int. Expect most to be null.",
+    "focused": "No credible structure found. Targeted tests on g2-logn, cat-logn and overall column dependence were all non-significant. Data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The one candidate, sorting by the category column, did not hold on the held-out part. The targeted follow-up tests, which covered links between the numeric columns and logn, category against logn, and overall dependence between columns, showed no reliable structure either. The data looks like independent columns with no row-order pattern. This does not rule out weak effects that this sample size could not detect."
+  },
+  "summary": "Nothing was confirmed. The one candidate, sorting by the category column, did not hold on the held-out part. The targeted follow-up tests, which covered links between the numeric columns and logn, category against logn, and overall dependence between columns, showed no reliable structure either. The data looks like independent columns with no row-order pattern. This does not rule out weak effects that this sample size could not detect."
+}

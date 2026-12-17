@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9b0f1e7eb27bab8f",
+    "explore_hash": "e6a82b301b07449d",
+    "heldout_hash": "9d453fecb511a4c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953577.271
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 0.000159273158530387,
+      "explore_bits_saved": 12.795001081377904,
+      "heldout_p": 1.0,
+      "heldout_z": -0.15228550692877718,
+      "heldout_bits_saved": -0.5471864223784451,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g2'],keep=['int']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 5.815734456851946e-05,
+      "explore_bits_saved": 13.283036408037788,
+      "heldout_p": 1.0,
+      "heldout_z": 0.04393686545639582,
+      "heldout_bits_saved": 0.18601324689097964,
+      "heldout_threshold": 0.005,
+      "rationale": "Repeat g2-int link with permuting int instead, to confirm robustness."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g2, g3 are continuous and may be correlated, since g2 has a wider range than g1 and g3. logn is positive and heavy-tailed (lognormal-like), so a rank-based or cluster transform suits it. int (5 levels) and cat (4 levels, imbalanced) are discrete and may shift the means or variances of the continuous columns. I will look for (1) links between cat or int and the continuous columns, using sort_by or cluster with permute_columns or permute_column nulls; (2) cross-column dependence among g1, g2, g3, logn, using permute_all; (3) row-order structure such as drift or blocks, using permute_rows. I expect the row order to be mostly random unless the survey says otherwise. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The main signal is a link between g2 and int (S9: sorting by g2 makes int compress better). A weaker link between int and g3 is possible (S19). Nothing else stands out, and there is no row-order structure. Focused search plan: test g2 against int with a few variants, such as sort_by g2 keeping int with a permute_columns null, and sort_by int keeping g2 (testing whether int shifts the g2 mean or variance). I will also test int against g3 once more, and possibly cat against g2. I will keep the number of tests small.",
+    "focused": "The g2\u2013int link replicates (sorting by g2 makes int compress better, with either column permuted). It is probably a non-monotone or tail effect, since the reverse direction is weak.",
+    "report": "No pattern was confirmed. The apparent link between g2 and int appeared in the exploration part but did not hold on the held-out part, so it is most likely chance. The survey found no reliable row-order structure and no reliable links among the other columns. The data is consistent with mostly independent columns, though weak effects below what this sample size can detect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The apparent link between g2 and int appeared in the exploration part but did not hold on the held-out part, so it is most likely chance. The survey found no reliable row-order structure and no reliable links among the other columns. The data is consistent with mostly independent columns, though weak effects below what this sample size can detect cannot be ruled out."
+}

@@ -1,0 +1,124 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239373.038
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(balance, housing ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance",
+          "housing"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.00013284236433607228,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.02492908245666691,
+      "heldout_effect": 0.0006862067674115041,
+      "threshold": 0.0025,
+      "n_null": 6,
+      "rationale": "Does default depend jointly on balance and housing?",
+      "description": null
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(campaign, marital ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign",
+          "marital"
+        ],
+        "y": "y"
+      },
+      "explore_p": 5.295806728141715e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.471294442122304,
+      "heldout_effect": -0.0075906408295341,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Is campaign+marital enough, or is age needed too?",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(age, campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.00010048694936850944,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.17301306763826063,
+      "heldout_effect": 0.002126415375956328,
+      "threshold": 0.0025,
+      "n_null": 9,
+      "rationale": "Does adding age to campaign+duration sharpen the joint dependence of y?",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0025,
+      "n_null": 8,
+      "rationale": "Confirm the row-order dependence of loan directly.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Four coherent, non-redundant structures: F28 (default depends jointly on balance+housing, superseding the housing-only D77); F25 (y depends jointly on campaign+marital, the strongest y structure \u2014 age adds nothing); F9 (y depends jointly on age+campaign+duration, a distinct predictor set); F6 (row order carries structure in loan).",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "The outcome y is driven chiefly by duration and by previous-contact history (poutcome/previous/pdays); weaker but real links exist to balance, age, housing/loan, job/education, month and campaign.",
+    "survey": "Real structure: default is linked to housing (and likely loan jointly); the row order carries genuine structure in loan. The outcome y likely depends on predictors only jointly (previous-contact history, or duration\u00d7campaign interaction), which the pairwise screen cannot see; those interactions are the priority for focused tests.",
+    "focused": "Confirmed candidates: (1) default depends on housing (and jointly on balance+housing); (2) the outcome y depends jointly on campaign and marital status, and separately on age+campaign+duration; (3) the file's row order carries genuine structure in loan. These are the tests worth sending to confirmation.",
+    "nomination": "Four tests nominated for confirmation: the default~balance+housing dependency, the y~campaign+marital joint dependence, the y~age+campaign+duration joint dependence, and the row-order structure in loan.",
+    "report": "No finding survived confirmation on the held-out data. The exploration part showed internally coherent signals \u2014 a default~housing(and balance) association, a joint dependence of the outcome on campaign and marital status (and on age+campaign+duration), and row-order structure in loan \u2014 but none replicated on the unseen data at the corrected threshold. The data therefore offers no evidence we can assert of predictor-to-outcome dependence or of file ordering that generalizes beyond the exploration sample."
+  },
+  "summary": "No finding survived confirmation on the held-out data. The exploration part showed internally coherent signals \u2014 a default~housing(and balance) association, a joint dependence of the outcome on campaign and marital status (and on age+campaign+duration), and row-order structure in loan \u2014 but none replicated on the unseen data at the corrected threshold. The data therefore offers no evidence we can assert of predictor-to-outcome dependence or of file ordering that generalizes beyond the exploration sample."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e3f32a2ce6dd1259",
+    "explore_hash": "65d9fa31143b44de",
+    "heldout_hash": "a83c1394d7fcdc28",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953636.787
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous Gaussian-like g1, g2, g3; a 4-level categorical cat; a 5-level integer int; a skewed log-normal-like logn). I expect row order to be mostly unstructured, so permute_rows is likely null. Possible links: g2 has a wider spread than g1 and g3, so it may depend on g1/g3 or on cat (group-specific means or variances). int may relate to cat. logn may scale with cat or int. I will look for cross-column dependence by sorting on cat or int and checking whether the other columns compress better, and by clustering on the continuous columns. I will check each with column-wise permutation nulls that preserve marginals. I will also check for any drift in row order.",
+    "survey": "Nothing in the survey is significant after correction. The weak leads all involve int: sorting by int helps g3 (p about 0.02) and the whole table (about 0.09). Row order shows a weak signal (about 0.09), which could be drift or a block structure. The focused search should run a few targeted tests only: (1) int against g3, using sort_by int with g3 kept and permute_column on int, perhaps with the mean or variance structure in mind; (2) int against the other continuous columns, g1 and g2, which the survey did not cover; (3) row-order structure, checking whether a trend is tied to int or g3, using permute_rows on a select of int and g3. Otherwise I expect the data to be mostly noise, with at most a weak int to g3 link. I will keep the number of tests small to keep the correction mild.",
+    "focused": "No significant structure found. Follow-ups on int against g1, g2 and row order with g3 were all null. The weak int to g3 lead from the survey is probably noise.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The only weak lead, a possible link between the integer column and g3, did not hold up under follow-up. The data looks like independent columns with no detectable structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The only weak lead, a possible link between the integer column and g3, did not hold up under follow-up. The data looks like independent columns with no detectable structure. This does not rule out small effects that these tests were too weak to detect."
+}

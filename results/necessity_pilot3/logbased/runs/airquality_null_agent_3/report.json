@@ -1,0 +1,153 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797395505.575
+  },
+  "n_survey": 24,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind column becomes more compressible than it is under shuffling. So Ozone and Wind are linked: days with similar ozone tend to have similar wind."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and wind speed are statistically dependent. The dependence is modest, and the test does not say whether it is monotone."
+    }
+  ],
+  "nomination_reason": "The two strongest leads: S9 (Ozone and Wind) and D12 (Solar_R and Wind). The others were not significant.",
+  "confirmed": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind column becomes more compressible than it is under shuffling. So Ozone and Wind are linked: days with similar ozone tend to have similar wind."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and wind speed are statistically dependent. The dependence is modest, and the test does not say whether it is monotone."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend positively on Temp and negatively on Wind, with a weaker link to Solar_R. Expect seasonal structure (Temp and Ozone vary by Month) and row-order autocorrelation. Day should be unrelated to the other columns. Plan: joint dcor tests of Ozone on Temp, Wind and Solar_R, plus row-order tests.",
+    "survey": "Survey and screen results. Two results look real: Solar_R with Wind in the dcor screen (D12, p about 2e-4), and S9 (sorting by Ozone, keeping Wind). S9 suggests Ozone and Wind are linked even though the pairwise dcor for them is weak. S12 (Ozone sorted, keeping Day) is probably chance or a side effect of S9. Ozone with Temp (D9) is borderline. The expected seasonal and row-order structure did not show up (S1 and the Temp/Month tests were null), so the data may have been altered. The 50-row profile is exploratory only and not evidence. Plan for the focused search, with a small budget: (1) joint dcor of Ozone on Wind and Temp, and on Wind, Temp and Solar_R; (2) joint dcor of Solar_R on Wind and Ozone or Month, and Month on Ozone and Solar_R, to catch interactions; (3) a compression test of Ozone sorted with Wind and Temp kept, to confirm and extend S9; (4) a rank or linear check of Solar_R against Wind to see whether the link is monotone. Neither battery can see three-way interactions or the nonmonotone joint effects, so these are the targets.",
+    "focused": "Joint tests found nothing beyond the leads from the survey and screen. The candidates are the Solar_R and Wind link (D12) and S9. The joint tests F1 to F3 are not significant after correction.",
+    "nomination": "Nominated S9 (Ozone with Wind) and D12 (Solar_R with Wind).",
+    "report": "The data show modest links of Wind with Ozone and with Solar_R. The expected structure did not appear: no clear Temp\u2013Ozone dependence, no row-order or seasonal effects, and no joint three-column effects after correction. Many weaker leads are consistent with chance."
+  },
+  "summary": "The data show modest links of Wind with Ozone and with Solar_R. The expected structure did not appear: no clear Temp\u2013Ozone dependence, no row-order or seasonal effects, and no joint three-column effects after correction. Many weaker leads are consistent with chance."
+}

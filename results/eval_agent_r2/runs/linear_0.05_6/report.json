@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b6b7d62dbab49c9f",
+    "explore_hash": "b98acac6f2140d3d",
+    "heldout_hash": "2d3318a2dd235c17",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951533.19
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like standard normal columns. g2 has a wider range and may be a mixture or depend on g1/g3 (e.g. a product or nonlinear link). logn is heavy-tailed positive (log-normal). int (5 levels) and cat (4 levels) are categorical and may shift the numeric columns' means or variances. Row order is probably arbitrary, but I will check for drift. I will look for dependence between columns using permute_column and permute_columns nulls. I'll also try sorting by cat or int to see group-dependent structure, and clustering on the numeric columns. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Survey is weak. The best hit is S11: sorting by g2 and keeping cat compresses better than a shuffle of g2, so g2 may be linked to cat (for example, the g2 mean or variance differs by category). The bar is about 0.01/26 (about 4e-4), and S11 at p=0.0013 does not clear it. S25 is a cluster on g2, g3 and cat, and it is also not significant. Nothing else stands out, and row order looks arbitrary. For the focused search I will test the g2-cat link directly: sort_by cat with g2 kept, using permute_column on cat or g2, and a select of [g2, cat] with sort_by g2. I'll also check whether g2 is heavy-tailed or scale-varying per category. I'll run few tests to keep the correction small.",
+    "focused": "The g2-cat link shows up only when rows are sorted by g2 (p about 0.0007). It fails the corrected bar, and sorting by cat does not reproduce it. I expect no confirmed finding and will stop to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The only hint was a possible link between g2 and the category column, seen when rows were sorted by g2. It did not clear the corrected significance bar and did not appear when sorting by category, so it is most likely chance. No evidence was found of row-order structure or of dependence among the other columns. The data is consistent with independent columns, within what these tests could detect."
+  },
+  "summary": "Nothing was confirmed. The only hint was a possible link between g2 and the category column, seen when rows were sorted by g2. It did not clear the corrected significance bar and did not appear when sorting by category, so it is most likely chance. No evidence was found of row-order structure or of dependence among the other columns. The data is consistent with independent columns, within what these tests could detect."
+}

@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cca4af5d22888153",
+    "explore_hash": "cfeb32304d624384",
+    "heldout_hash": "8d96e69a18e040e4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953370.561
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.6067945070079675e-80,
+      "explore_bits_saved": 129.65623395991406,
+      "heldout_p": 4.197553154908915e-17,
+      "heldout_z": 8.40724453932782,
+      "heldout_bits_saved": 46.664469205218666,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 have row-order structure?",
+      "description": "The g3 column has structure along the row order. Neighbouring rows have similar g3 values, as in a slow drift or autocorrelation, rather than independent draws. Shuffling the rows destroys this, and it held up on the held-out part of the data. No other column showed this."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.7951334378896138e-06,
+      "explore_bits_saved": 192.51731873129756,
+      "heldout_p": 0.7384615384615385,
+      "heldout_z": 0.49661389257283767,
+      "heldout_bits_saved": 9.149669671878655,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with possible links between the Gaussian-like columns (g1, g2, g3), e.g. g2 depending on g1 or on the category. The lognormal column \"logn\" is heavy-tailed, so rank-based clustering may help. I'd also look for dependence of numeric columns on \"cat\" and \"int\", and for row-order structure (drift or runs). Tests: permute_columns and permute_column nulls on sort_by/cluster transforms. I'll keep the number of tests small to keep the correction mild.",
+    "survey": "The only strong signal is row-order structure (identity vs permute_rows), meaning rows are not exchangeable: probably drift, autocorrelation or runs in one or more columns along the row order. Cross-column links appear absent. Focused search: use permute_rows on select of single columns (g1, g2, g3, logn, int, cat) to find which column carries the order structure, and perhaps a few tests of adjacent-row dependence. Keep the number of tests small.",
+    "focused": "g3 carries the row-order structure (strongly autocorrelated or smoothly drifting along row order); no other column does, and cross-column links were absent.",
+    "report": "Only g3 shows a confirmed pattern: it depends on row order. The whole-table row-order signal did not hold on held-out data. It was probably this same g3 effect, diluted across the other columns. No links between columns were found, and the other columns looked order-free and unrelated to each other. This does not rule out weak links that the tests were too small to detect."
+  },
+  "summary": "Only g3 shows a confirmed pattern: it depends on row order. The whole-table row-order signal did not hold on held-out data. It was probably this same g3 effect, diluted across the other columns. No links between columns were found, and the other columns looked order-free and unrelated to each other. This does not rule out weak links that the tests were too small to detect."
+}

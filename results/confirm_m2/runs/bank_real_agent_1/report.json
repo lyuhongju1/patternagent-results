@@ -1,0 +1,247 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b78196dc036138b3",
+    "explore_hash": "b49e742d0ea58758",
+    "heldout_hash": "d7c068f789ce0a1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239023.252
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 18,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.0685799665165272e-273,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 15.770579591684827,
+      "heldout_effect": 0.2919227504686976,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Clean confirmable estimate of the duration-to-y dependence.",
+      "description": "Call duration has a strong, dependable association with the subscription outcome: longer calls are substantially more likely to end in a subscription. This is the single strongest dependence on the outcome in the data."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(duration, poutcome, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "duration",
+          "poutcome",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.53792453403064e-164,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.925339289320362,
+      "heldout_effect": 0.38632938967086905,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Canonical correlation of the full outcome model.",
+      "description": "The prior-campaign history (whether a previous contact led to success/failure, and how many prior contacts there were) carries real, additional signal about the subscription outcome beyond what call duration alone provides \u2014 the combined model is stronger than duration by itself."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "select(cols=['pdays', 'previous', 'poutcome']) | permute_column(col=pdays)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "pdays",
+                  "previous",
+                  "poutcome"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pdays"
+          }
+        }
+      },
+      "explore_p": 2.593137713732983e-173,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 15.573578852163505,
+      "heldout_effect": 92.82913528428571,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Compression test that pdays determines previous and poutcome, breaking only pdays' links while keeping their mutual link.",
+      "description": "The three prior-campaign columns are almost deterministically tied together: knowing how many days since the last contact largely fixes the number of previous contacts and the recorded outcome of that contact (never-contacted clients show no prior contacts and an unknown prior outcome). This is a structural feature of how the data were generated."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(pdays, poutcome, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays",
+          "poutcome",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.563321030359739e-37,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 6.218537834142988,
+      "heldout_effect": 0.11941547565148503,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Whether y depends on the prior-campaign history jointly, beyond pairwise marginals.",
+      "description": "The subscription outcome depends on the prior-campaign columns jointly: recency of last contact, number of prior contacts, and prior outcome together carry information about whether a client subscribes, over and above any single one of them."
+    }
+  ],
+  "nomination_reason": "Four distinct, non-redundant structures to confirm: (F4) call duration predicts subscription y; (F8) prior-campaign history adds signal to duration in the full outcome model; (F11) the prior-campaign triplet is nearly deterministically linked; (F5) y depends on the campaign triplet jointly. Each had extreme exploration p-values and reflects substantive (not merely row-order) structure.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.0685799665165272e-273,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 15.770579591684827,
+      "heldout_effect": 0.2919227504686976,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Clean confirmable estimate of the duration-to-y dependence.",
+      "description": "Call duration has a strong, dependable association with the subscription outcome: longer calls are substantially more likely to end in a subscription. This is the single strongest dependence on the outcome in the data."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(duration, poutcome, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "duration",
+          "poutcome",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.53792453403064e-164,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.925339289320362,
+      "heldout_effect": 0.38632938967086905,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Canonical correlation of the full outcome model.",
+      "description": "The prior-campaign history (whether a previous contact led to success/failure, and how many prior contacts there were) carries real, additional signal about the subscription outcome beyond what call duration alone provides \u2014 the combined model is stronger than duration by itself."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "select(cols=['pdays', 'previous', 'poutcome']) | permute_column(col=pdays)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "pdays",
+                  "previous",
+                  "poutcome"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pdays"
+          }
+        }
+      },
+      "explore_p": 2.593137713732983e-173,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 15.573578852163505,
+      "heldout_effect": 92.82913528428571,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Compression test that pdays determines previous and poutcome, breaking only pdays' links while keeping their mutual link.",
+      "description": "The three prior-campaign columns are almost deterministically tied together: knowing how many days since the last contact largely fixes the number of previous contacts and the recorded outcome of that contact (never-contacted clients show no prior contacts and an unknown prior outcome). This is a structural feature of how the data were generated."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(pdays, poutcome, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays",
+          "poutcome",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.563321030359739e-37,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 6.218537834142988,
+      "heldout_effect": 0.11941547565148503,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Whether y depends on the prior-campaign history jointly, beyond pairwise marginals.",
+      "description": "The subscription outcome depends on the prior-campaign columns jointly: recency of last contact, number of prior contacts, and prior outcome together carry information about whether a client subscribes, over and above any single one of them."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Data is the bank-marketing telemarketing set. The outcome y depends most strongly on call duration, with further real dependence on the prior-campaign triplet (pdays, previous, poutcome) and on contact/month; pdays/previous/poutcome are nearly deterministically linked among themselves.",
+    "survey": "Real structure: (1) the prior-campaign triplet pdays/previous/poutcome is near-deterministically linked, with pdays=-1 forcing previous=0 and poutcome=unknown; (2) duration is the strongest substantive predictor of y; (3) prior outcome (previous, poutcome) carries additional signal for y; (4) rows are ordered by campaign date, producing large __row__/identity/month/contact effects that are organization rather than content. Focused search should test joint dependence of y on (duration+poutcome), and on the campaign triplet jointly, to capture structure pairwise tests miss, plus clean confirmable estimates of the duration->y effect.",
+    "focused": "Call duration is the dominant predictor of subscription (y), with prior-campaign history (poutcome/previous/pdays) adding genuine signal beyond duration, and those three prior-campaign columns nearly deterministically linked. Demographics and balance are minor secondary effects.",
+    "nomination": "Confirm the four flagship findings: duration\u2192y dependence; prior-campaign history adding to duration in the outcome model; structural determinism among pdays/previous/poutcome; and joint dependence of y on the campaign triplet.",
+    "report": "The data show a clear predictive structure for the subscription outcome: call duration is by far the strongest signal, and the client's prior-campaign history (recency, number, and outcome of earlier contacts) adds genuine additional signal beyond duration. That prior-campaign history is itself nearly deterministic \u2014 never-contacted clients have no prior contacts and an unknown prior outcome. Demographic and balance information provide only minor secondary effects. The strongest row-order and month/contact effects reflect the table's organization by campaign calendar date rather than substantive relationships."
+  },
+  "summary": "The data show a clear predictive structure for the subscription outcome: call duration is by far the strongest signal, and the client's prior-campaign history (recency, number, and outcome of earlier contacts) adds genuine additional signal beyond duration. That prior-campaign history is itself nearly deterministic \u2014 never-contacted clients have no prior contacts and an unknown prior outcome. Demographic and balance information provide only minor secondary effects. The strongest row-order and month/contact effects reflect the table's organization by campaign calendar date rather than substantive relationships."
+}

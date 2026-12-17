@@ -1,0 +1,63 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7b60c811d2df6131",
+    "explore_hash": "9ef43436bd36af0e",
+    "heldout_hash": "68400b617e13504d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948675.127
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.557436659132639e-06,
+      "explore_bits_saved": 102.46779882772171,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.9156266454423938,
+      "heldout_bits_saved": 55.79874926114644,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian; g2 heavier-tailed (range -8 to 17), possibly a function of g1/g3 (nonlinear or heteroscedastic); logn is lognormal/skewed; int and cat are discrete and may be linked to the continuous columns (e.g. group-dependent means). Row order is probably unstructured, so I would look first at cross-column links (permute_all null, then column-specific nulls), such as sorting by cat/int and checking whether g2 or logn compress better, and only then at row-order structure with permute_rows.",
+    "survey": "The survey shows little convincing structure. The p-values are odd: some tiny p-values go with negative or near-zero bits saved, so I don't trust them. The one result that looks consistent is int linked to logn (S19: 56.9 bits saved, z 3.8). S4, which sorts by int, also saved bits. Weaker hints are g3 with cat (S15) and g2 with cat (S20, z 5.2 but p 0.19). Row order looks unstructured, since permute_rows saved nothing. In the focused search I will run a small number of targeted tests: logn sorted by int, with permute_column on int and with permute_columns on logn. I will also try g2 and logn by cat, and g2 by int with a finer sort. I will keep the number of tests low to protect the multiple-testing threshold.",
+    "focused": "No convincing structure found. The int\u2013logn link did not hold up when I shuffled logn (p 0.536), and g2 shows no dependence on cat. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The one candidate, a link between g3 and the other columns after sorting by g3, did not hold on the held-out data. My follow-up tests found no dependence of logn on int or of g2 on cat. Row order showed no structure. The data is consistent with independent columns and no structure beyond each column's own distribution. I tested only a small set of the possible links, so weak effects could still be present."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between g3 and the other columns after sorting by g3, did not hold on the held-out data. My follow-up tests found no dependence of logn on int or of g2 on cat. Row order showed no structure. The data is consistent with independent columns and no structure beyond each column's own distribution. I tested only a small set of the possible links, so weak effects could still be present."
+}

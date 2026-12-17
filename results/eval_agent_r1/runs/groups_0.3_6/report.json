@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "171fe08107d21c92",
+    "explore_hash": "93966efa1d41b7d6",
+    "heldout_hash": "e832f0b3e73d0e27",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944692.932
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table with mixed column types: a 4-level categorical (cat), a heavy-tailed positive column (logn, likely log-normal), a small-integer column (int, 0-4), and three roughly Gaussian columns (g1, g3, g2; g2 has a wider spread). Likely structure: dependence between columns, e.g. g2 related to g1 and g3 (linear or via a product or sum), and possibly cat shifting the mean or scale of the numeric columns or of logn. Row order may be exchangeable, but I'll check for drift or blocks with permute_rows. Plan: use column-link tests (permute_columns, permute_column) after sorting or clustering by cat or int, and avoid redundant tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant. The best result is a weak cat-vs-rest signal, and it is not close to the corrected threshold. Pairwise sorted links, row-order structure and clusters all look like noise. The data may be close to independent, with possible hidden structure that sorting on one column does not capture. That could be a scale (variance) dependence of g2 or g1 on cat or int, or a nonlinear/multi-column interaction. Plan: run a small number of targeted tests. (1) Sort by cat and then int, keeping g2, with permute_columns. (2) Cluster on g1, g3 and g2, keeping cat and int, tested against permute_columns. (3) Check cat against the numeric block with permute_column. Keep the test count low to keep the bar manageable, and accept a null result if nothing stands out.",
+    "focused": "No evidence of structure. The joint cat/int test and the Gaussian-block clustering test were both null. The data looks like independent columns with no row-order structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The fixed survey and my two follow-up tests found no link between columns and no structure in row order that beat the shuffles after correction for multiple testing. The strongest survey hint, a weak link involving the category column, was not significant and did not recur in the follow-ups. The data is consistent with independent columns in exchangeable row order. This does not rule out weak or unusual structure that these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The fixed survey and my two follow-up tests found no link between columns and no structure in row order that beat the shuffles after correction for multiple testing. The strongest survey hint, a weak link involving the category column, was not significant and did not recur in the follow-ups. The data is consistent with independent columns in exchangeable row order. This does not rule out weak or unusual structure that these tests could not detect."
+}

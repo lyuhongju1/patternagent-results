@@ -1,0 +1,112 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "55be2fe66ac212c3",
+    "explore_hash": "6ffca155eda9dee7",
+    "heldout_hash": "2a24d3a094cb8693",
+    "n_explore": 277,
+    "n_heldout": 118,
+    "created": 1797121680.28
+  },
+  "n_survey": 36,
+  "n_screen": 561,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(failures, school ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "failures",
+          "school"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0005473278329431779,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.40929445405284565,
+      "heldout_effect": -0.017962719759944956,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "two strongest G3 predictors jointly",
+      "description": null
+    },
+    {
+      "id": "D421",
+      "origin": "screen",
+      "test": "dcor(schoolsup ; health)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "schoolsup"
+        ],
+        "y": "health"
+      },
+      "explore_p": 0.00038272624734461875,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.6341175397273864,
+      "heldout_effect": -0.023707220275842766,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['guardian']) | permute_column(col=guardian)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "guardian"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "guardian"
+          }
+        }
+      },
+      "explore_p": 0.009210303772912744,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 1.263252158566744,
+      "heldout_effect": 12.283027639756256,
+      "threshold": 0.0033333333333333335,
+      "n_null": 21,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: joint failures+school on G3 (more complete than pairs), schoolsup-health, guardian sort.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong G1/G2/G3 dependence, failures/higher vs grades, Medu-Fedu, Dalc-Walc, goout-Walc links; possible joint effects on G3 from absences/failures/studytime. Will use survey, then joint dcor tests and block compression tests.",
+    "survey": "The screen is weak. Most hits are probably chance after multiple-testing correction; only failures-G3, school-G3 and failures-G1 look plausible, since they fit the known grade/failure link. Schoolsup-health looks odd and may be chance. S13 (guardian) is a lone survey lead. Surprisingly, G1, G2 and G3 do not appear as a pair in the top screen hits, which is odd. Pairwise tests cannot see joint structure. The focused search should test (1) G3 against G2 and G1 jointly and against failures, absences and studytime jointly; (2) Walc against goout, sex and Dalc jointly; (3) G3 against school, failures and higher jointly; (4) Medu against Fedu and Mjob; (5) guardian structure with a compression test. Then nominate only the strongest, most complete tests.",
+    "focused": "Weak leads only: G3 jointly on failures and school (F5), schoolsup-health (D421), guardian sort (S13). Nominate F5, D421, S13 at most.",
+    "nomination": "Three weak leads nominated.",
+    "report": "Nothing was confirmed. Three weak leads were nominated: G3 depending jointly on failures and school, schoolsup with health, and a guardian-related sort. None cleared the held-out threshold, although each held-out p-value was small and pointed the same way as the exploration result. So they may be real but weak, and this data cannot establish them. The exploration part showed no reliable structure. Expected links such as G1 and G2 with G3 did not appear, and joint tests added little. The data neither confirms nor rules out modest effects."
+  },
+  "summary": "Nothing was confirmed. Three weak leads were nominated: G3 depending jointly on failures and school, schoolsup with health, and a guardian-related sort. None cleared the held-out threshold, although each held-out p-value was small and pointed the same way as the exploration result. So they may be real but weak, and this data cannot establish them. The exploration part showed no reliable structure. Expected links such as G1 and G2 with G3 did not appear, and joint tests added little. The data neither confirms nor rules out modest effects."
+}

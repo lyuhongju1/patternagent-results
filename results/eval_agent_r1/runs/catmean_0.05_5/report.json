@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "024eaaaa802e87e0",
+    "explore_hash": "3c3a9a2a281c8536",
+    "heldout_hash": "7e1738afd69a0d9e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944235.453
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous Gaussian-like g1, g2, g3; a skewed positive logn; a 5-level integer; a 4-level categorical). g2 has a wider range (min about -16.7), so it may be a heavy-tailed or a derived column, possibly a function of g1/g3. Nothing is known about row order, so I'll check for order structure with permute_rows. I'll look for: (1) links between columns, such as correlation or nonlinear dependence among g1, g2, g3 and logn, tested with permute_all; (2) dependence of continuous columns on int/cat, i.e. group-dependent means or variances, via sort_by or cluster; (3) row-order structure such as drift or blocks, tested with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant. The best result has p about 0.06 and would not survive the multiple-testing correction. The data looks close to independent columns with no row-order structure. The only faint hints are g1 with logn and int with cat, both weak. In the focused search I will run only a few targeted tests: g1 vs logn (e.g. variance or scale dependence), and g2 vs g3 and g1 vs g2 with permute_all, since g2's wide range might reflect a hidden tail dependence. If those are null too, I will conclude there is no real pattern.",
+    "focused": "No significant structure found. The g1-logn link remains weak (p about 0.06) and g2 shows no link to g1 or g3. The data is most likely independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates reached the held-out check. The data looks like largely independent columns with no detectable row-order structure. A faint hint of a link between g1 and logn appeared but was weak and is not supported. This does not prove there is no structure, only that none was detectable with these tests and this amount of data."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates reached the held-out check. The data looks like largely independent columns with no detectable row-order structure. A faint hint of a link between g1 and logn appeared but was weak and is not supported. This does not prove there is no structure, only that none was detectable with these tests and this amount of data."
+}

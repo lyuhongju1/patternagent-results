@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2a793adccd3af10b",
+    "explore_hash": "f82f430881182271",
+    "heldout_hash": "18f7d0a080e833cc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951635.044
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S8",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00015508171413151957,
+      "explore_bits_saved": 23.27747985654605,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.402517783027974,
+      "heldout_bits_saved": 8.082926467437574,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00016319971931916185,
+      "explore_bits_saved": 24.14668313119182,
+      "heldout_p": 0.3076923076923077,
+      "heldout_z": 1.2107693971050957,
+      "heldout_bits_saved": 6.462601922404701,
+      "heldout_threshold": 0.005,
+      "rationale": "Confirm g3-g1 link by permuting g1 instead of g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type (three Gaussian-like floats g1, g2, g3; categorical cat with 4 levels; integer int 0-4; heavy-tailed positive logn). I can't see the row order, so I'll check for dependence along it and for links between columns. I expect possible correlation among the g columns, g2 looking heavy-tailed or scale-mixed, and logn or g2 possibly depending on cat or int. I'll use permute_all to test for any cross-column or row-order structure, then permute_column or permute_columns to isolate specific links, such as cat or int with the floats. I'll also try sorting by cat or int, or clustering, to see whether group structure helps compression. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The strongest signal is a g3-g1 link (S8: sorting by g3 makes g1 compress better). It passes the survey's multiple-testing bar if the total stays near 26 tests. S3, which sorts by g1 and keeps all columns, is weaker and may reflect the same link or a g1 link with another column. Nothing else is notable. The link is probably a smooth, possibly nonlinear, g1-g3 dependence rather than a row-order effect, since permute_rows (S1) is null. Focused tests: (1) repeat sort_by g3 keep g1 against permute_column g1 and against permute_columns of g1 and g3 together, to confirm and check direction. (2) sort_by g1 keep g3, the reverse direction. (3) Check whether the link is conditional on cat or int, for example by sorting by cat or int and then g3 and keeping g1. (4) Check whether g2 or logn also carry a hidden link with g1 or g3, for example via heavy-tailed or scale effects. I'll keep the number of tests small.",
+    "focused": "Sorting by g3 makes g1 compress better. This held with either column permuted as the null (S8 and F28). The reverse direction, sorting by g1 and keeping g3, shows nothing. So the link is probably an asymmetric or nonlinear dependence of g1 on g3, such as a g3-dependent shift or variance in g1, not a plain linear correlation. I'm stopping here to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. The one candidate was a link in which sorting by g3 helped compress g1. It passed the exploration threshold but did not hold on the held-out data. It was probably a chance result. The data shows no reliable structure in row order, in links between columns, or in group structure. This does not rule out weak effects that these few tests couldn't detect."
+  },
+  "summary": "Nothing was confirmed. The one candidate was a link in which sorting by g3 helped compress g1. It passed the exploration threshold but did not hold on the held-out data. It was probably a chance result. The data shows no reliable structure in row order, in links between columns, or in group structure. This does not rule out weak effects that these few tests couldn't detect."
+}

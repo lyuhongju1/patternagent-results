@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423340.857
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "rank(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.997398968255357,
+      "heldout_effect": -0.029084976096314257,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "rank version robust to outlier",
+      "description": null
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.003339108644234312,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.22945036442589697,
+      "heldout_effect": 3.6837664524719003,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Rank height-rings is the most consistent lead; S15 is the top compression hit. Two nominations keep the bar reasonable.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong monotone nonlinear dependence among size and weight columns; rings increase with size (weaker, noisy); infants smaller than M/F, with M and F similar; likely a height outlier; no row-order structure. Will check joint dependence of rings on several size columns and sex-size links.",
+    "survey": "Columns look nearly independent (size/weight links absent, unlike real abalone), so most results are chance. Weak leads to sharpen: sex -> shucked_weight (S15), shucked_weight -> rings (S43), height <-> rings (D35), and joint effects such as height on shucked_weight+rings. Test joint 2-3 column dependences and sex-conditioned effects; nominate only the strongest few.",
+    "focused": "Best lead: height relates to rings (rank dependence strongest). Sex->shucked_weight compression hit (S15) not supported by dcor; shucked->rings not supported by rank. Everything else looks like noise.",
+    "nomination": "Height relates weakly to rings; sex may relate to shucked weight (doubtful).",
+    "report": "No finding was confirmed. Both nominated leads, a weak link between height and rings and a possible link between sex and shucked weight, fell short of the held-out threshold. Their held-out p-values were small but not small enough, so they are suggestive at most. Within the exploration data, the size and weight columns showed almost no dependence on one another, which is unlike what real abalone measurements would show. I found no row-order structure and no joint effects that stood out from noise. The data show no established structure, and these two leads would need more data to settle."
+  },
+  "summary": "No finding was confirmed. Both nominated leads, a weak link between height and rings and a possible link between sex and shucked weight, fell short of the held-out threshold. Their held-out p-values were small but not small enough, so they are suggestive at most. Within the exploration data, the size and weight columns showed almost no dependence on one another, which is unlike what real abalone measurements would show. I found no row-order structure and no joint effects that stood out from noise. The data show no established structure, and these two leads would need more data to settle."
+}

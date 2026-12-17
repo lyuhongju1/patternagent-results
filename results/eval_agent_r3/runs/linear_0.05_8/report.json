@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "839451a204b83435",
+    "explore_hash": "f815078965a97e7e",
+    "heldout_hash": "d5127842e3686895",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956905.329
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three Gaussian-like (g1, g2, g3), a heavy-tailed positive column (logn, probably log-normal), a 4-level category and a 5-level integer. I expect possible dependence between columns, such as correlated g's, g2 having a larger scale than the others, or category/integer shifting the means or variances of the numeric columns. Row order may carry structure too, such as drift or blocks, so I'd check that with row permutation. I'll look for cross-column links by sorting or clustering on cat/int and testing with permute_columns/permute_column nulls. I'd test row-order structure with permute_rows. I expect no strong effects in the independent-looking columns.",
+    "survey": "The survey found nothing significant. The best result, S7 (sort by g1 with g1 permuted), has p of about 0.03, which does not clear the multiple-testing bar. S26 and S1 are weak. The data may be close to independent noise. If I search further, I will keep tests few and targeted: (1) the g1 sorted-structure signal, e.g. sort by g1 keeping g2 and g3, or a pairwise check of g1 against g3 with permute_column; (2) row-order structure, with permute_rows on identity and on a sort_by int. I expect null results and will not chase marginal effects.",
+    "focused": "Follow-ups on g1 against g3 and against logn found nothing. The data looks like independent noise, and the survey's S7 hit was most likely chance. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. None of the survey or follow-up tests cleared the multiple-testing threshold, so no candidates went to confirmation. The strongest survey hint involved the first Gaussian column, and targeted follow-ups did not support it. The data looks consistent with independent columns and no row-order structure, though weak effects below what these tests could detect cannot be excluded."
+  },
+  "summary": "No pattern was confirmed. None of the survey or follow-up tests cleared the multiple-testing threshold, so no candidates went to confirmation. The strongest survey hint involved the first Gaussian column, and targeted follow-ups did not support it. The data looks consistent with independent columns and no row-order structure, though weak effects below what these tests could detect cannot be excluded."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797397691.208
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(CountDeclClassMethod ; CountStmtExe)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountDeclClassMethod"
+        ],
+        "y": "CountStmtExe"
+      },
+      "explore_p": 6.965889620514546e-12,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.17830277937065628,
+      "heldout_effect": -0.004604011300609501,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "pairwise lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete leads: the joint test for CountStmt subsumes the pair MaxCyclomaticModified-CountStmt, and CountDeclClassMethod with CountStmtExe is strong.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect redundant metric families, shared missingness block, repository/file clustering of metrics, possible row-order grouping, and severity possibly depending jointly on size/complexity/cohesion. Plan: row-order and sort-by-repository compression tests, joint dependence tests for severity, then nominate few complete tests.",
+    "survey": "The survey is mostly null. The compression results are weak: the best, a sort by CountStmtDecl, reaches only p of about 0.002 among 62 tests, and I read it as probably chance. The row-order test is null, so row order is not informative.\n\nThe strongest evidence is in the pairwise screen: the size and complexity metrics are mutually dependent. Examples are CountLine with CountLineComment, CountStmt with MaxCyclomaticModified, CountLineBlank with SumCyclomaticStrict, and CountDeclClassMethod with CountStmtExe. These are expected from how the metrics are defined. Their dcor values are modest, probably because each metric is missing in a different set of roughly 550 rows, which dilutes the dependence.\n\nRepository, package and code_name link weakly to size and complexity metrics (repository with CountLineCode, for example). I treat the high-cardinality code_name links as probable artifacts.\n\nThe joint profile suggests several triples to test with multi-column dcor:\n- CountLine on CountClassDerived and CountLineComment.\n- CountStmt on CountSemicolon and MaxCyclomaticModified.\n- CountDeclClassMethod on CountLineCode and TCC.\n- CountLineComment on CountDeclMethodPublic and TCC.\n- CountDeclMethodPrivate on commit_hash and CountDeclClassMethod.\n\nThe profile's high joint dcor on TCC may be inflated by its heavy missingness. Neither battery can see joint effects or missingness structure, so I will check that missingness is shared or complementary across metrics. I will also test whether repository (or commit) shifts the metrics jointly.\n\nFor nomination I will prefer a few joint tests with large, clear dcor excess over pairwise ones.",
+    "focused": "Best leads: joint CountStmt on CountSemicolon and MaxCyclomaticModified (the pair CountSemicolon-CountStmt alone is null, so the joint adds a lot; the pair MaxCyclomaticModified-CountStmt is also strong), and CountDeclClassMethod with CountStmtExe. CountLine with CountLineComment is weaker, and the TCC triple did not replicate.",
+    "nomination": "Nominated F2 and F7.",
+    "report": "Nothing was confirmed. Both nominated tests, the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between class-method declarations and executable statements, showed suggestive signals in the held-out part. Neither passed the corrected threshold, so I treat them as unconfirmed leads and not as findings. The survey itself was mostly null, with no reliable row-order or repository-sorting structure. The strong dependence among size and complexity metrics seen in exploration is plausible given how the metrics are defined, but it is not established by this run. The heavy, uneven missingness across metric columns limits what these tests can detect."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests, the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between class-method declarations and executable statements, showed suggestive signals in the held-out part. Neither passed the corrected threshold, so I treat them as unconfirmed leads and not as findings. The survey itself was mostly null, with no reliable row-order or repository-sorting structure. The strong dependence among size and complexity metrics seen in exploration is plausible given how the metrics are defined, but it is not established by this run. The heavy, uneven missingness across metric columns limits what these tests can detect."
+}

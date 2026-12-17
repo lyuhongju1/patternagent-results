@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a3a889e28793710c",
+    "explore_hash": "82774a75ce535967",
+    "heldout_hash": "0c761f28ac27561d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959873.11
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.9543962049746389e-07,
+      "explore_bits_saved": 83.40659105351006,
+      "heldout_p": 0.0031356961761344194,
+      "heldout_z": 2.9541125550200635,
+      "heldout_bits_saved": 49.22221050765074,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table as a whole compresses better in its given row order than with rows shuffled. The per-column tests show this comes from g3. The other columns showed no row-order structure."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 4.2369547964972926e-52,
+      "explore_bits_saved": 112.71169089699742,
+      "heldout_p": 5.209404969245827e-10,
+      "heldout_z": 6.212663138400975,
+      "heldout_bits_saved": 36.54302070432732,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column has structure along the row order. Neighbouring values are related, as with a slow drift or serial dependence, so the column compresses better in its original order than after shuffling the rows. This held on the held-out part."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns (g1, g3 Gaussian; g2 heavy-tailed; logn skewed). Possible structure: cat or int linked to numeric columns' mean or variance, g2 scale depending on another column, and some g1-g3 correlation. Row order is likely random. Plan: few targeted tests of cat and int against the numeric columns, plus one row-order check.",
+    "survey": "The only strong survey signal is S1 (identity vs permute_rows): the row order carries structure, e.g. drift, autocorrelation or regime changes along the rows. Cross-column links via sorting showed nothing significant. Focused search should locate which column(s) carry the order structure, using select on single columns with permute_rows (g1, g2, g3, logn, cat, int), and perhaps whether it is trend vs local autocorrelation. Keep the number of tests small.",
+    "focused": "g3 alone has strong row-order structure (autocorrelation or drift along the rows). The other columns show none.",
+    "report": "The confirmed pattern is row-order dependence in g3 (drift or serial correlation). The whole-table row-order result comes from the same effect. No confirmed links between columns, and none for cat or int. The tests did not separate a trend from local autocorrelation, and they cannot rule out weak effects."
+  },
+  "summary": "The confirmed pattern is row-order dependence in g3 (drift or serial correlation). The whole-table row-order result comes from the same effect. No confirmed links between columns, and none for cat or int. The tests did not separate a trend from local autocorrelation, and they cannot rule out weak effects."
+}

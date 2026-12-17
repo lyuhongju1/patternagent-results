@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797397183.477
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Row-position drift.",
+      "description": "The second outbound departure's e value depends on where the row sits in the table. It drifts or changes along the row order instead of being scattered at random. The effect is small, and I haven't found a cause."
+    }
+  ],
+  "nomination_reason": "Only result likely to survive the correction over about 5000 tests; others are weaker or rest on sparse columns.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Row-position drift.",
+      "description": "The second outbound departure's e value depends on where the row sits in the table. It drifts or changes along the row order instead of being scattered at random. The effect is small, and I haven't found a cause."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect missingness of the i2_ and i3_ blocks to follow legs. Expect strong p/e and dlv/hops links within legs, and links between inbound legs and the outbound leg (place codes, delivery times). Expect the id columns to be noise. Plan: run the survey and screen, then joint dcor tests on the dlv columns and compression tests for block structure.",
+    "survey": "Most survey and screen hits look like chance given about 5000 tests, and many involve mostly-missing columns where dcor is unreliable. Candidates for focused tests: o_dep_2_e drift with row position; o_rcs_p and o_rcs_e links to inbound rcs columns; joint dependence of i2_rcs_p on i2_dep_2_p and i3_dlv_e; joint dependence of o_rcs_p on i2_dep_2_p and i3_rcs_p; o_dlv/o_hops links to inbound dlv/hops. Missingness following legs is probably real but trivial.",
+    "focused": "The only strong lead is o_dep_2_e drifting with row position. The joint dependence of i2_rcs_p on i2_dep_2_p and i3_dlv_e is weaker and rests on sparse columns. The other leads are not supported.",
+    "nomination": "o_dep_2_e varies systematically with row position.",
+    "report": "The data shows one small but clear dependence: a column of the outbound second departure changes along the row order. It does not show any other pairwise or joint structure that I trust. The remaining hits were weak and many came from mostly-missing columns, so they look like chance after correcting for the large number of tests. The joint-dependence searches were limited. They found nothing reliable."
+  },
+  "summary": "The data shows one small but clear dependence: a column of the outbound second departure changes along the row order. It does not show any other pairwise or joint structure that I trust. The remaining hits were weak and many came from mostly-missing columns, so they look like chance after correcting for the large number of tests. The joint-dependence searches were limited. They found nothing reliable."
+}

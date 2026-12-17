@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243615.233
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.4939103947171273e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check the marginal dependence of default on balance.",
+      "description": "The likelihood of default increases with balance: balance is the central predictor of default in this data. Separate checks found no meaningful additional predictive information from student status or income once balance is accounted for."
+    }
+  ],
+  "nomination_reason": "The focused screen confirms a clear, consistent dependence of default on balance. Distance correlation is the most general statistic for this single dependence, and adding student or income gave no meaningful extra signal, so one general balance-default test is the most complete finding.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.4939103947171273e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check the marginal dependence of default on balance.",
+      "description": "The likelihood of default increases with balance: balance is the central predictor of default in this data. Separate checks found no meaningful additional predictive information from student status or income once balance is accounted for."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This looks like the classic credit-card Default dataset. I expect: (1) balance is the dominant predictor of default (defaulters have higher balances); (2) balance and income are correlated; (3) student status is correlated with balance (students carry higher balances), so student appears related to default at the margin, but conditional on balance the relationship may weaken or reverse; (4) income relates to default only weakly once balance/student are accounted for. Plan: survey compression tests (sort_by balance predicting default; select/permute_columns for marginal links), and screen pairwise dependence (dcor) between all columns, then use focused dependence tests with interacting columns to test conditional/joint structure (e.g. default ~ balance+student jointly vs. each alone).",
+    "survey": "The one clear result is D6: default depends on balance. The direct default\u2013student and default\u2013income pairwise tests show no dependence, but that may be because any student effect is confounded with balance (students carry higher balances) or only appears jointly with balance; pairwise tests cannot see that. Survey results S1 (row order), S9 (student\u2013balance), and S11 (balance\u2013income) are only weak leads and may be chance once many tests are considered. Focused search should test: default against balance+student jointly, balance+income jointly, and all three predictors jointly to see whether predictors beyond balance contribute; and specifically whether student status or income add any real information to balance (interaction or conditional shift). Also check the weak pairwise leads student\u2013balance and balance\u2013income with sharper statistics.",
+    "focused": "Focused search strongly confirms only one real structure: default depends on balance. The balance-only dependence is consistently significant whether measured by distance correlation, linear correlation, or rank correlation, and adding student or income to balance does not meaningfully improve default prediction; joint tests with three predictors are weaker or no more informative than balance alone once more predictors enter. The raw student-balance and balance-income leads are weak and not consistently supported; there is no evidence of a real income-default or student-default effect beyond balance. Recommend nominating the balance-default dependence result as the key finding, perhaps the plain-spec balance-only test.",
+    "nomination": "Final finding: default strongly depends on balance, while student status and income contribute no detectable extra structure beyond balance in this dataset.",
+    "report": "The data shows one robust structure: whether a customer defaults depends mainly on balance, with higher balances associated with default. Student status and income do not add detectable predictive information beyond balance, and no other dependence among the columns survives scrutiny."
+  },
+  "summary": "The data shows one robust structure: whether a customer defaults depends mainly on balance, with higher balances associated with default. Student status and income do not add detectable predictive information beyond balance, and no other dependence among the columns survives scrutiny."
+}

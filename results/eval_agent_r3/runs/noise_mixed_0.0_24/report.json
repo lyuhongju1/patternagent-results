@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6a14bf590a9bdd",
+    "explore_hash": "8a6012fb2dc0329c",
+    "heldout_hash": "12d7dcb039f2b904",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955379.859
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen the data beyond the description, so these are expectations, not findings. The columns g1, g2 and g3 look like continuous, roughly symmetric variables. g2 has a wide range and may have heavy tails or a scale that depends on another column. logn is positive and skewed, so it may be log-normal or a count-like scale variable. int has 5 levels and cat has 4 levels.\n\nI expect the main structure to be dependence between columns, not row order. Candidates are:\n- g2's variance depending on logn or cat. This is heteroscedasticity.\n- Correlation or nonlinear links among g1, g2 and g3.\n- Means that differ by cat or int.\n- Possible clusters.\n\nI expect little structure along row order unless the rows are sorted or have drift. I will check that with permute_rows.\n\nPlan for the focused search:\n- Sort by logn, cat or int, and test against permute_columns and permute_column nulls, to see whether the links are real.\n- Run cluster on the continuous columns.\n- Keep the number of tests small, because each one raises the bar for all the others.",
+    "survey": "The survey found nothing significant after correction. The best result, S4, sorts by g3 with g3 permuted. It saved bits with p of about 0.008, but that is not below a corrected threshold of 0.01 divided by 26. S4 keeps all other columns and sorts only by g3. That suggests the signal is g3's own marginal distribution, for example heavy tails or skew, not a link to another column. Sorting by g3 and keeping g1, cat or int gave nothing, so g3 shows no clear link to those columns. Row order (S1) and the cluster tests show nothing.\n\nPlan for the focused search: run very few tests.\n1. Check g3 alone, for example select g3 with sort_by g3 against permute_column g3, to see whether it is a marginal-shape effect.\n2. Check g2 against logn for a scale link (a variance relationship), for example sort_by logn keeping g2, against permute_column on logn.\n3. Possibly check g3 and g2 together.\n\nI expect the data to be mostly noise, so I will not run many tests.",
+    "focused": "Nothing was confirmed. The one extra test, g2 sorted by logn, showed no link. The survey's best result, S4 on g3, did not clear the corrected threshold. I conclude the data is probably noise or has only weak marginal structure in g3.",
+    "report": "No pattern was confirmed. Nothing passed the corrected threshold in exploration, so nothing went to the held-out check. The nearest candidate was a weak signal tied to the g3 column in the survey, and it did not survive correction for the number of tests. The focused search added one test of whether g2 depends on logn, and it found nothing. Row order, clustering, and links between the continuous and categorical columns showed nothing detectable. The data looks like noise, or any structure in it is too weak to detect at this sample size. The focused search was small: one of the two tests I tried ran, and the other failed with an error and was not repeated. So weak structure that I did not test for cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. Nothing passed the corrected threshold in exploration, so nothing went to the held-out check. The nearest candidate was a weak signal tied to the g3 column in the survey, and it did not survive correction for the number of tests. The focused search added one test of whether g2 depends on logn, and it found nothing. Row order, clustering, and links between the continuous and categorical columns showed nothing detectable. The data looks like noise, or any structure in it is too weak to detect at this sample size. The focused search was small: one of the two tests I tried ran, and the other failed with an error and was not repeated. So weak structure that I did not test for cannot be ruled out."
+}

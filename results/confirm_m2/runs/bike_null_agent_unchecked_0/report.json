@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797237123.292
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(atemp, temp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "atemp",
+          "temp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.003982399762596759,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether atemp adds linear signal beyond temp (joint linear).",
+      "description": "Bike rental counts depend on temperature, and the two temperature columns (actual and felt temperature) are informative independently of each other \u2014 together they explain more of the variation in rentals than either one alone. The link is primarily linear/monotone: warmer conditions mean more rentals."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "linear(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 8.233857137657581e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the temp-hum weather dependence found in the screen.",
+      "description": "Temperature and humidity are strongly dependent on each other, a genuine weather relationship (warmer air carries more moisture). This is a structure among the predictors themselves."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 7.528651077920778e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the weekday-temp dependence found in the screen.",
+      "description": "The day of the week is systematically associated with temperature, a seasonal drift: because the rows span two years' calendars, weekday labels shift relative to the seasonal temperature cycle."
+    }
+  ],
+  "nomination_reason": "F14 captures the temperature effect on cnt (both temp and atemp jointly, and independently informative, since temp-atemp are nearly uncorrelated). F26 and F27 are the two confirmed weather/calendar dependencies among the predictors: temperature with humidity, and weekday with temperature. These three describe the real structure; calendar variables and weather-quality have no direct effect on cnt once temperature is accounted for.",
+  "confirmed": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(atemp, temp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "atemp",
+          "temp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.003982399762596759,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether atemp adds linear signal beyond temp (joint linear).",
+      "description": "Bike rental counts depend on temperature, and the two temperature columns (actual and felt temperature) are informative independently of each other \u2014 together they explain more of the variation in rentals than either one alone. The link is primarily linear/monotone: warmer conditions mean more rentals."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "linear(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 8.233857137657581e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the temp-hum weather dependence found in the screen.",
+      "description": "Temperature and humidity are strongly dependent on each other, a genuine weather relationship (warmer air carries more moisture). This is a structure among the predictors themselves."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 7.528651077920778e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the weekday-temp dependence found in the screen.",
+      "description": "The day of the week is systematically associated with temperature, a seasonal drift: because the rows span two years' calendars, weekday labels shift relative to the seasonal temperature cycle."
+    }
+  ],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "cnt (bike rentals) depends primarily on temperature (temp/atemp, near-collinear) and year, with secondary negative effects from weather quality and humidity, plus a seasonal calendar cycle; interactions among workingday/weekday/hour and among weather variables may add small further signal.",
+    "survey": "The core unknowns are: does cnt depend jointly on temperature and humidity (weather discomfort), does it have a year effect, and is there a temp\u00d7workingday interaction; while temp\u2013hum and weekday\u2013temp are genuine weather dependencies. Focused tests should probe joint/interaction dependence of cnt on weather and calendar combinations.",
+    "focused": "cnt is driven by temperature via two independently informative columns temp and atemp (jointly more predictive than either alone); temp itself depends on humidity and on weekday (seasonal drift). Calendar and weather-quality variables have no direct effect on cnt once temperature is accounted for.",
+    "nomination": "Final findings are the temperature\u2192cnt dependence (temp and atemp jointly), plus the two supporting weather/calendar dependencies: temperature\u2194humidity and weekday\u2194temperature.",
+    "report": "The data show that bike rental counts are driven by temperature, carried by two independently informative columns (actual and felt temperature) that jointly predict ridership better than either alone. Among the predictors, temperature is itself tied to humidity, and weekday drifts against the seasonal temperature cycle. The data do not show a year, month, season, holiday, workingday, weekday, weather-quality, humidity, or windspeed effect on ridership once temperature is accounted for."
+  },
+  "summary": "The data show that bike rental counts are driven by temperature, carried by two independently informative columns (actual and felt temperature) that jointly predict ridership better than either alone. Among the predictors, temperature is itself tied to humidity, and weekday drifts against the seasonal temperature cycle. The data do not show a year, month, season, holiday, workingday, weekday, weather-quality, humidity, or windspeed effect on ridership once temperature is accounted for."
+}

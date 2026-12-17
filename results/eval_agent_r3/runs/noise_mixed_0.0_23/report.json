@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0721bc4f79f8d40f",
+    "explore_hash": "fd656c31668d73ee",
+    "heldout_hash": "72153a69ed4b925b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953637.101
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a positive, right-skewed (log-normal-like) column, so it may be related to scale or variance in the others. g1 and g3 look like standard normals and g2 has a much wider spread, so g2 may be a mixture or have heteroscedastic noise. cat (4 levels) and int (5 levels) may shift the means or variances of the numeric columns, and cat and int may be associated with each other. I do not expect row-order structure unless the rows are sorted. I would look for: column dependence on cat and int (permute_column tests), links between the numeric columns (including nonlinear or variance links, e.g. |g2| against logn), clusters in the numeric columns, and row-order trends (permute_rows). I will keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The survey shows no result that is clearly significant after correction. The strongest hint is a link between g1 and cat (S17, p about 0.01), which is weak. A second hint is row-order structure (S1, identity vs permute_rows), which could be drift or blocks in the row order. The focused search should use a small number of tests: (1) g1 against cat with a permute_column null, perhaps sorting by cat and keeping g1, to check for a mean or variance shift; (2) row-order structure, using permute_rows on a few selected columns to find which column carries it; (3) possibly a g2 and logn variance link. Most columns otherwise look independent, so the data may be mostly noise.",
+    "focused": "No supported pattern. The g1\u2013cat hint did not hold in a direct test, and row-order structure is absent in g2 and logn. The data looks like independent noise.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction. A weak hint of a link between g1 and cat did not hold up when tested directly. Tests for row-order structure in individual columns also found nothing. The data is consistent with independent columns and no order effects. The tests I ran could not detect weak effects, and I cannot rule them out."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction. A weak hint of a link between g1 and cat did not hold up when tested directly. Tests for row-order structure in individual columns also found nothing. The data is consistent with independent columns and no order effects. The tests I ran could not detect weak effects, and I cannot rule them out."
+}

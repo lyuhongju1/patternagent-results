@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2eabe32114d4a89a",
+    "explore_hash": "f231d2de166ec8f1",
+    "heldout_hash": "c5e96da3a1d02b98",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797128793.979
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.400962552635774e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8206757544665123,
+      "heldout_effect": -0.01712932490181121,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['c01'],keep=['c02']) | permute_column(col=c01)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c01"
+                ],
+                "keep": [
+                  "c02"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c01"
+          }
+        }
+      },
+      "explore_p": 0.0003404840301427382,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.6386889512316449,
+      "heldout_effect": -4.894283714298581,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "D10 is the strongest pairwise lead (c02-c03). S7 is the only significant compression result. The joint F4 adds little beyond c02, so I left it out.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Five columns, 304 rows: c01 is an ordinal/categorical column (4 levels), c02 a count-like integer (20 to 144), c03 binary, c04 a small integer (17 to 29), and c05 continuous. I have no strong prior. I expect at most a few pairwise or joint dependences, for example c05 depending on c02 and c04, or c02 varying with c01. I do not expect row-order structure. Plan: run the survey, then use the focused search for joint dependence tests of each column on the others (dcor with two or three x columns) and for pairwise checks of weak leads. Then nominate only the few strongest and most complete tests.",
+    "survey": "Two leads. (1) c02 and c03 are dependent (D10, strong). (2) S7 suggests c02 is structured by c01 once sorted by c01, yet the pairwise dcor(c01;c02) is null, so it may be chance or a non-monotone or interaction effect. c03-c05 is weak. Pairwise tests cannot see joint dependence, so the focused search should test: c02 jointly on c01, c03, c04, c05 (two- and three-column combinations, for example c02 on c01+c03, c05 on c02+c03, c05 on c01+c04, c04 on c01+c03+c02); the S7 compression test sharpened; and c02 versus c03 with the rank statistic. Then nominate the c02-c03 test or a more complete joint test if one beats it, and S7 only if it is supported.",
+    "focused": "The one solid lead is a dependence between c02 and c03. The joint test F4 (c03 on c01, c02, c05) is significant too, but the signal appears to come from c02, so the pairwise test is likely cleaner. S7 is a possible c01-c02 effect. Nothing else was found.",
+    "nomination": "c02 depends on c03; possibly c02 is structured by c01.",
+    "report": "Nothing was confirmed. Two leads were nominated: a link between c02 and c03, and a link between c01 and c02 seen in the compression test. Both held-out p-values were small but just missed the stricter threshold set by nominating two tests. They are suggestive and would need more data. The other tests, covering joint dependence of each column on two or three others and any row-order structure, showed nothing reliable. The data therefore gives no established structure."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: a link between c02 and c03, and a link between c01 and c02 seen in the compression test. Both held-out p-values were small but just missed the stricter threshold set by nominating two tests. They are suggestive and would need more data. The other tests, covering joint dependence of each column on two or three others and any row-order structure, showed nothing reliable. The data therefore gives no established structure."
+}

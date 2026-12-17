@@ -1,0 +1,269 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797238375.977
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 24,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone concentration depends on Temperature: warmer days tend to have higher ozone, a general (any-shape) association. This is the strongest detected relationship in the table."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Monotone (rank) strength of Ozone on Temp.",
+      "description": "The Ozone-Temperature relationship is monotone: ranking days by Temperature ranks their Ozone consistently, so the dependence is a genuine directional drift rather than a non-monotone pattern."
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.3562321771088339e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is the Month-vs-Temp association real against full row reshuffle?",
+      "description": "Temperature follows the month of observation: sorting rows by Month puts Temperature into seasonal order, a structure that survives comparing against completely reshuffled rows, indicating a real seasonal warming trend across the recording period."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Consistent with the seasonal trend, Temperature tracks Month: the Month values sorted by Temperature are ordered well beyond what is expected if Temperature carried no Month information."
+    }
+  ],
+  "nomination_reason": "D9 (dcor Ozone-Temp) and F8 (rank Ozone-Temp) are the one solid dependency, confirming both general and monotone structure. F22 (Temp sorted by Month vs full row shuffle, p~1e-5) and S20 (same, vs permute Temp) confirm the seasonal Temp-by-Month relationship.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone concentration depends on Temperature: warmer days tend to have higher ozone, a general (any-shape) association. This is the strongest detected relationship in the table."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Monotone (rank) strength of Ozone on Temp.",
+      "description": "The Ozone-Temperature relationship is monotone: ranking days by Temperature ranks their Ozone consistently, so the dependence is a genuine directional drift rather than a non-monotone pattern."
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.3562321771088339e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is the Month-vs-Temp association real against full row reshuffle?",
+      "description": "Temperature follows the month of observation: sorting rows by Month puts Temperature into seasonal order, a structure that survives comparing against completely reshuffled rows, indicating a real seasonal warming trend across the recording period."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Consistent with the seasonal trend, Temperature tracks Month: the Month values sorted by Temperature are ordered well beyond what is expected if Temperature carried no Month information."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "A standard air-quality table: Ozone is driven by Temp/Solar_R positively and Wind negatively; Temp and Wind are negatively linked; Month carries a seasonal trend for Temp/Ozone; Day is largely uninformative.",
+    "survey": "Real structure: Ozone strongly depends on Temp (the one solid effect), and Temp rises through Month (seasonal). Outcomes likely are weak at best. Focused search should test whether Ozone's dependence strengthens jointly on (Temp, Wind, Solar_R) beyond Temp alone.",
+    "focused": "The data show two solid, related structures: (1) Ozone depends strongly on Temp (rank correlation p~1e-3, dcor p~2.5e-5), and (2) Temp tracks Month seasonally (sort Temp by Month against full row shuffle p~1e-5). Adding Wind/Solar_R/Month to Temp does not materially improve Ozone's dependence beyond Temp alone; Wind and Solar_R show no real effect.",
+    "nomination": "Final findings: Ozone depends on Temp (general and monotone), and Temp follows a seasonal Month trend. No evidence that Wind, Solar_R, or Day matter beyond Temp.",
+    "report": "The data show a clear seasonal weather pattern in New York air quality: Ozone concentrations rise with Temperature, and Temperature itself follows a seasonal trend through the months. Ozone, Wind, Solar radiation, and Day are otherwise unrelated once Temperature is accounted for \u2014 there is no evidence that wind or sunlight drive ozone beyond what temperature already captures."
+  },
+  "summary": "The data show a clear seasonal weather pattern in New York air quality: Ozone concentrations rise with Temperature, and Temperature itself follows a seasonal trend through the months. Ozone, Wind, Solar radiation, and Day are otherwise unrelated once Temperature is accounted for \u2014 there is no evidence that wind or sunlight drive ozone beyond what temperature already captures."
+}

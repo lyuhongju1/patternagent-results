@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124619.842
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: Ozone-Temp dependence and Temp-Month structure.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (positive) and Wind (negative), and weakly on Solar_R, jointly and nonlinearly. Expect Temp and Wind to be negatively linked, and Temp and Ozone to show a seasonal pattern along Month and row order. Plan: dcor and rank tests for Ozone on the joint set Temp, Wind and Solar_R, row-position tests for seasonality, then nominate a few complete tests.",
+    "survey": "Real leads: Ozone-Temp dependence (D9) and Temp-Month structure (S20). Both are strong and expected. The pairwise screen found Ozone-Wind weak, which is surprising given prior knowledge. Wind may matter only jointly with Temp, since Wind and Temp are linked. Focused tests: (1) dcor of Ozone on Temp+Wind jointly, (2) dcor of Ozone on Temp+Wind+Solar_R, (3) rank and linear Ozone~Temp as sharper versions of D9, (4) Temp on Month, (5) Ozone on Temp+Month. Ozone has missing values, so results rest on fewer rows. Row-order and Solar_R results look like chance. I will nominate only the most complete joint test plus perhaps the Temp-Month compression test.",
+    "focused": "Ozone depends on Temp, the strongest and most robust lead. Adding Wind, Solar_R or Month does not improve on Temp alone. The Temp-Month compression lead (S20) is a secondary candidate. Nominate D9, and perhaps S20.",
+    "nomination": "Ozone rises with Temp; Temp varies with Month.",
+    "report": "Nothing met the confirmation threshold. The Ozone-Temp dependence and the Temp-Month structure both had small held-out p-values, close to but above the cutoff. They are suggestive and match what is known about this kind of data, but they are not confirmed here. No other pairwise, joint or row-order pattern stood out in exploration, so the data does not show anything else reliably. The small sample, with many missing Ozone values, limits power."
+  },
+  "summary": "Nothing met the confirmation threshold. The Ozone-Temp dependence and the Temp-Month structure both had small held-out p-values, close to but above the cutoff. They are suggestive and match what is known about this kind of data, but they are not confirmed here. No other pairwise, joint or row-order pattern stood out in exploration, so the data does not show anything else reliably. The small sample, with many missing Ozone values, limits power."
+}

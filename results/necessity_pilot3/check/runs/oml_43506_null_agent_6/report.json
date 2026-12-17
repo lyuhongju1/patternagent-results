@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d213c7f6cb397a55",
+    "explore_hash": "1c6e943133f79cfe",
+    "heldout_hash": "a58bde483f7c48c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797415450.568
+  },
+  "n_survey": 52,
+  "n_screen": 1128,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Chinese_Yuan ; Indian_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Chinese_Yuan"
+        ],
+        "y": "Indian_Rupee"
+      },
+      "explore_p": 1.5731483447706463e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.3351484373951781,
+      "heldout_effect": 0.00777251259687943,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "Recheck top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['Mexican_Peso']) | permute_column(col=Mexican_Peso)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Mexican_Peso"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Mexican_Peso"
+          }
+        }
+      },
+      "explore_p": 0.0006004902253849396,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.8600162360691165,
+      "heldout_effect": 51.345179223426385,
+      "threshold": 0.005,
+      "n_null": 8,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise dependence and the strongest compression lead; others look like chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like daily exchange rates against the US dollar, probably in time order. I expect strong row-order structure: each column should be a smooth, autocorrelated series, and the permute_rows null should detect this. I also expect strong dependence between columns. Euro, Danish Krone, and Swiss Franc probably move together. The pegged currencies (Saudi Riyal, UAE Dirham) should be nearly constant. The commodity currencies (AUD, NZD, CAD, Norwegian Krone) should be linked. Missing values are in blocks, because some series start late. In the focused search I'll test joint dependence of one currency on two or three others, for example Euro on Danish Krone and Swiss Franc, or Brunei on Singapore. I will also test whether the dependence is stable over row position. Autocorrelation and trends could inflate the apparent significance of cross-column links, so I'll nominate only a few of the strongest and most complete tests.",
+    "survey": "Most of the survey and screen looks like chance or artifact. Pairwise dependence is very weak (distance correlation about 0.1 at best). Real exchange-rate levels would be strongly linked, so the rows may have been scrambled or the columns decoupled. Row-order structure is weak (permute_rows p=0.12), so the table is probably not in time order. In the survey only Mexican_Peso sorting (S28, p=0.0006) stands out. With 52 tests it is borderline and needs a check. The pairwise leads are Chinese_Yuan with Indian_Rupee (z 5.5), then Indian_Rupee with UK Pound, Australian_Dollar with Sri_Lanka_Rupee, and Canadian_Dollar with Japanese_Yen. The triple profile is dominated by the heavily missing columns (Nuevo_Sol, Tunisian_Dinar, Algerian_Dinar, Peso_Uruguayo, each missing 950 to 1000 of 1400 rows). Its large joint dcor values are very likely small-sample and selection artifacts from the few overlapping rows. They are not evidence. In the focused search I will run these tests. (1) Dependence of Indian_Rupee on Chinese_Yuan and UK Pound jointly. (2) Dependence of Sri_Lanka_Rupee on Australian_Dollar plus one other column. (3) Mexican_Peso against row position, to check for a drift, and the S28 compression test repeated. (4) Joint tests among well-observed columns only, avoiding the sparse ones. Examples are Euro, Danish Krone, and Swiss Franc, and Chinese Yuan with Indian Rupee and Malaysian Ringgit. I will nominate only the few strongest tests, and only those that survive these checks.",
+    "focused": "Chinese_Yuan and Indian_Rupee are dependent (F1). The three-column version with the UK Pound adds nothing beyond that pair. The Mexican_Peso sort test (S28/F6) is a weak lead. The European block and the row-drift tests are null.",
+    "nomination": "Chinese_Yuan and Indian_Rupee are dependent. Mexican_Peso has weak structure.",
+    "report": "Nothing was confirmed. I nominated two leads: the dependence between Chinese Yuan and Indian Rupee, and the structure in Mexican Peso. Both showed weak signs in the held-out part, but neither passed the corrected threshold. I can't call either one real structure. They may be weak real effects or chance. The other leads were most likely chance. These were the other pairwise links, the joint effects of two columns on a third, and the row-order tests. The strong-looking triples were driven by columns that are mostly missing, which leaves few overlapping rows. The data show no firmly established structure among these exchange-rate columns. The tests I ran could not rule out small effects."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: the dependence between Chinese Yuan and Indian Rupee, and the structure in Mexican Peso. Both showed weak signs in the held-out part, but neither passed the corrected threshold. I can't call either one real structure. They may be weak real effects or chance. The other leads were most likely chance. These were the other pairwise links, the joint effects of two columns on a third, and the row-order tests. The strong-looking triples were driven by columns that are mostly missing, which leaves few overlapping rows. The data show no firmly established structure among these exchange-rate columns. The tests I ran could not rule out small effects."
+}

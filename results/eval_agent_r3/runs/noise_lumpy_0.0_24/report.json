@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "57e8bdcdbf1b71a8",
+    "explore_hash": "032a3513ed6e7ef2",
+    "heldout_hash": "30383f54e0c0e51e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956560.472
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: a skewed categorical 'cat' (a and b dominate), three continuous columns (g2 has a much wider scale than g1/g3), a heavy-tailed count-like 'logn', and a small-integer 'int'. I would look for links between cat and the numeric columns (group-dependent location or scale, e.g. g2 variance by category), correlations among g1/g2/g3, and dependence between logn and int. Row order may be arbitrary, so I'd test row-order structure (drift or clustering) with lower priority. Use column-wise shuffles to isolate cat-linked effects, and keep the number of tests small because of the multiple-testing correction.",
+    "survey": "Survey shows nothing near the corrected threshold. The only weak hints involve g2 (wide scale): sorting by g2 helps compress logn and the full table slightly, and a k=4 cluster on cat/g1/logn gives a mild gain on g2/g3/int. Possibly g2 is linked to logn, or has scale differences by group. Focused search should use few tests: g2 vs logn and cat with permute_column(g2) or permute_columns, perhaps sorting by cat and keeping g2 to check variance per category. Otherwise the data is likely mostly noise, and I should accept a null result rather than add many tests.",
+    "focused": "g2 appears linked to logn and/or cat; F27 is significant. Stopping to limit the multiple-testing penalty.",
+    "report": "Nothing was confirmed. One focused test hinted that g2 is related to logn and cat, but it did not pass the corrected threshold for confirmation, so it is not a finding. The survey tests showed no reliable structure in row order, in category-linked effects, or in links between columns. The data is consistent with mostly independent columns. Any g2 link would need new data to settle."
+  },
+  "summary": "Nothing was confirmed. One focused test hinted that g2 is related to logn and cat, but it did not pass the corrected threshold for confirmation, so it is not a finding. The survey tests showed no reliable structure in row order, in category-linked effects, or in links between columns. The data is consistent with mostly independent columns. Any g2 link would need new data to settle."
+}

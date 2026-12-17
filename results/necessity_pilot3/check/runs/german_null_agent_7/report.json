@@ -1,0 +1,105 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797418244.034
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(people_liable ; amount)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "people_liable"
+        ],
+        "y": "amount"
+      },
+      "explore_p": 9.969638473084388e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -32.448344514448955,
+      "heldout_effect": -0.03149606220076307,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "rank version of lead",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "repeat row-order structure S1",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(age ; personal_status_sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "personal_status_sex"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.13502735549415829,
+      "heldout_effect": 0.005338534145977389,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "repeat D157",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount~people_liable (rank), row-order structure, age~personal_status_sex. F5/D108 are redundant with F8.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "German-credit-like data. Expect amount~duration (and purpose), credit_risk depending on status/duration/credit_history/savings/amount (possibly jointly), age~employment/housing/job. No row-order structure expected. Plan: survey and screen, then focused joint dependence tests, then nominate a few strong non-redundant tests.",
+    "survey": "Most of the survey and screen looks like chance. Only a few leads stand out. (1) The permute_rows test on the identity table (S1) saves bits, which would mean row-order structure. That is odd for this kind of data, so it may be a quirk or a real drift. I'll check it, along with the row-position dcor for credit_risk and present_residence. (2) amount~people_liable (D108) and personal_status_sex~age (D157) are the strongest pairwise hits. They are plausible, because age and sex/marital status are linked and people_liable may relate to amount. (3) duration~property is weaker. The expected links (amount~duration, credit_risk~status) are surprisingly weak or missing, so the dataset may have been altered. Focused tests: dcor of credit_risk on status+savings jointly; dcor of credit_risk on status, duration and credit_history; amount on duration+purpose; and repeats of D108 and D157. For row order, I'll run sort_by and permute_rows variants. The joint-pair profile entries look like noise from the many triples searched, so I won't trust them without a direct test.",
+    "focused": "Best leads: amount~people_liable (dcor F5, rank F8 stronger), age~personal_status_sex (weaker), and row-order structure in the identity table (S1/F10). Expected links (amount~duration, credit_risk~status) are absent. Nominate F8 or F5, F6/D157, and S1.",
+    "nomination": "amount depends on people_liable; age relates to personal_status_sex; possible row-order structure.",
+    "report": "Nothing was confirmed. The three nominated leads were a link between loan amount and people_liable, a link between age and personal status/sex, and possible row-order structure. Each fell just short of the confirmation threshold on held-out data. The held-out results hint at weak effects, but this data does not establish any of them. The links I expected from credit data were not clearly present in the exploration part. These were amount with duration, and credit risk with status or the other joint predictors. Overall, no reliable structure was found."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were a link between loan amount and people_liable, a link between age and personal status/sex, and possible row-order structure. Each fell just short of the confirmation threshold on held-out data. The held-out results hint at weak effects, but this data does not establish any of them. The links I expected from credit data were not clearly present in the exploration part. These were amount with duration, and credit risk with status or the other joint predictors. Overall, no reliable structure was found."
+}

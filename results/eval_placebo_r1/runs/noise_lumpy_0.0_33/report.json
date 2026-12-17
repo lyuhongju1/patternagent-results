@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e82798c5efe18497",
+    "explore_hash": "37cb7cbae4d57f73",
+    "heldout_hash": "010f5d3e38dc9189",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947845.291
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: the table has six columns of mixed type: three continuous columns (g1, g2, g3), a skewed categorical column (cat, dominated by 'a' and 'b'), a count column (int), and a heavy-tailed count column (logn). I don't know yet whether the columns are related. I'd look for (1) dependence between columns, for example whether g1, g2 and g3 are correlated, or whether cat shifts the continuous columns or the counts, tested with permute_columns or permute_column nulls; (2) row-order structure such as drift or runs, tested with permute_rows; (3) heavy tails or outliers in g2 (min about -33) and logn (max 240) that might drive any apparent dependence. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no clear structure. Reported p-values and z-scores disagree, so I put little weight on the p-values. Bits saved is also noisy, and sign flips between similar tests suggest the compressor is noisy. The largest z-scores point at g1 and g2 as possible targets: logn sorted with g1 kept (S20), int sorted with g2 kept (S19), g3 sorted with g2 kept (S12), and cat sorted with g1 kept (S15). Row order shows nothing (S1 is negative). Focused search plan: run a few targeted tests of whether g2, which has a heavy left tail, depends on int or g3, and whether g1 depends on cat or logn. Use permute_column nulls and the matching sort_by transforms, perhaps with a larger number of bins. Also check whether the cat 'a'/'b' split carries a group shift in g1. Keep the number of tests small. If nothing clears the corrected threshold, report no confirmed pattern.",
+    "focused": "Two targeted follow-ups found nothing: g2 against int, and g1 against logn with coarser bins. Neither was significant. I found no evidence of structure, so I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests did not find a link between columns or in row order that beat the shuffles at the corrected threshold. Nothing reached confirmation, so no held-out check was needed. The data may have no structure of the kinds tested. Weaker effects, or ones this transform set cannot see, cannot be ruled out with this many tests."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests did not find a link between columns or in row order that beat the shuffles at the corrected threshold. Nothing reached confirmation, so no held-out check was needed. The data may have no structure of the kinds tested. Weaker effects, or ones this transform set cannot see, cannot be ruled out with this many tests."
+}

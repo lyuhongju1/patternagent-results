@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5274461a83132eea",
+    "explore_hash": "d92d070c8c3afc69",
+    "heldout_hash": "fac5797657512356",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958107.469
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.3318222857227293e-12,
+      "explore_bits_saved": 103.08909577940722,
+      "heldout_p": 0.5538461538461539,
+      "heldout_z": 0.6377521784667372,
+      "heldout_bits_saved": 8.181462901975465,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 6.362113794150218e-11,
+      "explore_bits_saved": 37.85675299191462,
+      "heldout_p": 1.0,
+      "heldout_z": -0.037769663678644774,
+      "heldout_bits_saved": -0.17197249061882758,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely cross-column dependence (g2 vs g1/g3, numeric columns varying by cat/int), possible cluster structure, and possible row-order drift. I'll use a few targeted tests with column-preserving shuffles.",
+    "survey": "The strongest signal is cat linked to the other columns, especially g3 (S20) and the full table (S5), with a weaker link to int (S21). Cluster results (S24, S25) hint that g1, cat and int jointly relate to g2, logn and g3, but these may just be cat again. There is no row-order structure (S1 null) and no g2 or g1 links in the single-column tests. In the focused search I will check which columns cat is tied to: g3 vs cat, logn vs cat, g2 vs cat, g1 vs cat and int vs cat. I will also check whether the g3 and logn link holds within cat, and whether the spread of g2 or logn differs by cat. I will keep the number of tests small.",
+    "focused": "cat is linked to g3 (survey S20) and to int (S21 was weaker). It shows no detectable link to g2, logn or g1 (F27 to F29 all non-significant). Nothing else was found.",
+    "report": "No pattern was confirmed. The two candidates were a link between the category column and the other columns, and a link between the category column and g3. Both looked strong in exploration, but neither held on the held-out data, so they are probably chance. The follow-up tests found no dependence of g2, logn or g1 on the category column. Shuffling row order showed no structure along the rows. With this data I can't claim any real structure."
+  },
+  "summary": "No pattern was confirmed. The two candidates were a link between the category column and the other columns, and a link between the category column and g3. Both looked strong in exploration, but neither held on the held-out data, so they are probably chance. The follow-up tests found no dependence of g2, logn or g1 on the category column. Shuffling row order showed no structure along the rows. With this data I can't claim any real structure."
+}

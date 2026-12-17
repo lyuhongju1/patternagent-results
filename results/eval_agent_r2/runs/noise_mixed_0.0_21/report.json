@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a6b497e168a3e5ef",
+    "explore_hash": "9c2df654cc5e2db8",
+    "heldout_hash": "a349137aeccf92a9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950759.15
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with three continuous columns (g1, g2, g3), one categorical (cat, 4 levels), one small integer (int, 0-4), and one skewed positive column (logn, likely log-normal). I expect the main structure to be links between columns, such as g1, g2 and g3 being correlated, or g2 having a larger spread that depends on cat or int. logn may depend on cat. The row order may be random, but I will check for drift or blocks. Plan: run column-link tests with permute_all, then permute_columns or permute_column to test specific links. I will sort or cluster by cat and int to look for group-dependent structure, and use permute_rows to test the row order. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only notable signal is a link between g3 and g2. Sorting by g3 makes g2 compress better than the shuffle (p about 0.002). That is not yet significant after correction for the 26 survey tests. It may be a nonlinear link, such as g2's variance or mean depending on g3. It could also be a link in which g3 and g2 are both tied to cat or int. Everything else looks null. The row order shows no structure, and the links among cat, int, logn and g1 look weak. Focused tests: (1) sort_by g3 with g2 kept, against permute_column g3, with different bin settings, to confirm the link. (2) The same with g2 sorted and g3 kept, to check symmetry. (3) A check on whether the link is within cat groups, by sorting by cat then g3 and keeping g2. I will keep the number of tests small.",
+    "focused": "The g3-g2 link is weak. Its evidence is at the level of the survey result and does not reach the corrected threshold. A repeat with a different shuffle gave weaker evidence. The link did not show up within cat groups, though that test sorted by cat first and may have lost power. No other structure was found. The data may be mostly noise.",
+    "report": "Nothing was confirmed. The only hint was a weak link between g3 and g2, where g2 compressed slightly better when rows were ordered by g3. It did not pass the corrected threshold, so no candidate went to confirmation. The survey and the follow-up tests found no reliable row-order structure and no reliable links among the other columns. The data looks mostly like noise at this sample size. This does not rule out weak effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between g3 and g2, where g2 compressed slightly better when rows were ordered by g3. It did not pass the corrected threshold, so no candidate went to confirmation. The survey and the follow-up tests found no reliable row-order structure and no reliable links among the other columns. The data looks mostly like noise at this sample size. This does not rule out weak effects that these tests were too weak to detect."
+}

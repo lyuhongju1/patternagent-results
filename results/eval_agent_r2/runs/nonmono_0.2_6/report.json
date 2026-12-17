@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1e393b347c5ebcf1",
+    "explore_hash": "1376a8ff96867980",
+    "heldout_hash": "618cb14c229f4cc6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951897.353
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns, three Gaussian-like (g1, g2, g3), one skewed lognormal (logn), one categorical (cat, 4 levels) and one small integer (int, 5 levels). g2 has a heavy left tail, so it may be a mixture or outlier-prone. Row order is probably unstructured, so I expect no gain from permute_rows. I'll look for dependence between columns: correlations among g1, g2, g3; cat or int shifting the means or variances of the numeric columns; and logn tied to other columns. I'll use column-level nulls (permute_all, permute_column) to test these links, and sort_by or cluster on cat/int to expose group structure. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The only notable survey result is S9: g3 and g1 may be linked (sorting by g3 makes g1 compress better), with p of 0.0044. That is above the corrected threshold for 26 tests, so it is weak. The rest looks like noise. The cat and g1 results are marginal, and row order shows nothing. In the focused search I will test the g3-g1 link directly, probably a monotone or nonlinear relation, since a linear correlation might not show up under coarse binning. Options are sort_by g3 with keep g1 against permute_column g1, and the same with g1 as the sort key. I will also check whether g1 or g3 depends on cat. I will run only a few tests to keep the correction small.",
+    "focused": "The g3-g1 link is weak and not confirmed. The p-value of about 0.004 is above the corrected threshold, and the reverse direction showed nothing. Most likely there is no real structure beyond noise.",
+    "report": "Nothing was confirmed. The only hint was a weak link between g3 and g1. It did not pass the corrected threshold and it did not show up when tested from the other direction. The data looks like independent columns with no row-order structure and no reliable dependence on the categorical or integer columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between g3 and g1. It did not pass the corrected threshold and it did not show up when tested from the other direction. The data looks like independent columns with no row-order structure and no reliable dependence on the categorical or integer columns. This does not rule out small effects that these tests were too weak to detect."
+}

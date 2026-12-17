@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797240279.695
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.8644212542274499,
+      "heldout_effect": -0.017100232293375553,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Whether value depends jointly on longitude and total_rooms.",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00026437483813276713,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -8.468125751386122,
+      "heldout_effect": -0.025480012375210026,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Confirm single-column rooms-to-value dependence seen in screen.",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(longitude ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0005217667160116378,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.7937295161555634,
+      "heldout_effect": -0.011326071238798856,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Confirm single-column longitude-to-value dependence seen in screen.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.3655346601867482,
+      "heldout_effect": -0.011258585853172565,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "Is the rooms-to-value relationship monotone?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F12 is the most complete single test of the value dependence (longitude and total_rooms jointly). F10 and F11 are its single-variable components confirming each contributor individually. F29 confirms the relationship is monotone/positive. All had strong exploration p-values (F12 smallest) and represent one coherent finding; nominating four keeps the confirmation bar at 0.0025.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "California housing block groups: strong spatial structure in location/ocean_proximity along row order; median_house_value depends strongly and near-monotonically on median_income; value and the count columns are mutually related, with ratios of counts (rooms/household, bedrooms/room) jointly informative for value and top-coded at the high end.",
+    "survey": "Focused search should test: (1) whether median_house_value depends on longitude/location jointly (coastal gradient) and on total_rooms \u2014 and confirm it does NOT depend on median_income, a deliberate departure from the canonical dataset; (2) joint dependence of value on combinations of count columns (rooms+households, bedrooms+rooms), catching ratio/density effects pairwise tests miss; (3) joint dependence of ocean_proximity on location and counts; (4) degree of geographic clustering via sort/cluster on longitude+latitude together.",
+    "focused": "Median house value depends jointly and positively on geographic longitude (east-west coastal gradient) and total_rooms (block-group size), together strongest (F12) and stronger than either alone; median_income is decoupled from value (a deliberate alteration from the canonical housing data); latitude and density ratios add nothing.",
+    "nomination": "Median house value depends on longitude and total_rooms, jointly and individually, and this dependence is monotone/positive; these four tests capture the one real structure found and go to confirmation.",
+    "report": "No structure was confirmed: the median-house-value dependence on longitude and total_rooms (jointly and individually, and its monotone form) that looked strong in the exploration data did not replicate on the held-out data, and the expected canonical income-to-value relationship was absent throughout. The data therefore show no reliable, replicable dependence between the columns \u2014 the apparent leads in the survey, screen, and focused search were exploratory noise, not real structure."
+  },
+  "summary": "No structure was confirmed: the median-house-value dependence on longitude and total_rooms (jointly and individually, and its monotone form) that looked strong in the exploration data did not replicate on the held-out data, and the expected canonical income-to-value relationship was absent throughout. The data therefore show no reliable, replicable dependence between the columns \u2014 the apparent leads in the survey, screen, and focused search were exploratory noise, not real structure."
+}

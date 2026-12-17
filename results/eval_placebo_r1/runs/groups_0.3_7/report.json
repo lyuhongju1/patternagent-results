@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c8183efce3596910",
+    "explore_hash": "63c6e150541c125e",
+    "heldout_hash": "fb4bde36e1e4cfd3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949686.668
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly standard normal, logn lognormal (skewed), cat a 4-level categorical, int a small count (0-4), g2 wider-scale (possibly a mix or dependent on other columns). Likely structure: dependence between columns (e.g. g2 related to g1/g3 or cat, int linked to cat) rather than row-order structure, as rows seem unordered. I'll look for column links using permute_columns/permute_column nulls, sorting by cat or clustering to expose group-wise differences, and check row-order structure with permute_rows only sparingly to keep the number of tests low.",
+    "survey": "The survey shows little convincing structure. The p-values are odd: some are tiny with negative or near-zero bits saved, so they don't indicate real savings. The only large effect with a high z is g3 sorted and kept with g2 (z about 5, about 92 bits saved), but its p is 0.19, so it is unconvincing. Weaker hints: g2 may link to cat (z about 2.5), and int may link to logn (z about 3.8, small savings). Row order shows nothing. My best guess is that the columns are mostly independent noise, with a possible weak g2 dependence on g3 or cat, and a possible int and logn link. In the focused search I will run a few targeted tests: sort_by g3 keeping g2 with permute_columns, sort_by cat keeping g2, and sort_by logn keeping int. I will keep the number of tests small to preserve the correction threshold.",
+    "focused": "No convincing structure found. Follow-up tests on g2 vs g3 and g2 vs cat were not significant. Data appears to be largely independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The survey and my two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. Some survey p-values looked small, but they came with negative or negligible savings, so they were not real compression gains. The one suggestive hint, a possible link between g2 and g3, did not hold up in the focused test. The data is consistent with independent columns in random row order. Weak effects could still exist that this sample size and the small number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and my two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. Some survey p-values looked small, but they came with negative or negligible savings, so they were not real compression gains. The one suggestive hint, a possible link between g2 and g3, did not hold up in the focused test. The data is consistent with independent columns in random row order. Weak effects could still exist that this sample size and the small number of tests could not detect."
+}

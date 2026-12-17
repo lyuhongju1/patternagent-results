@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b793e06e8959fe8b",
+    "explore_hash": "1a4556c018878f63",
+    "heldout_hash": "d435146a6dd28f86",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797129114.457
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c03, c06, c13 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03",
+          "c06",
+          "c13"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.0005358385789409722,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 3.1129247431005553,
+      "heldout_effect": 0.04352202252099195,
+      "threshold": 0.005,
+      "n_null": 438,
+      "rationale": "joint",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 0.004596156328725521,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.2985453488677956,
+      "heldout_effect": 0.020147214815324763,
+      "threshold": 0.005,
+      "n_null": 19,
+      "rationale": "recheck row drift",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint c11 on c03,c06,c13 is the most complete strong lead; row drift of c01 is the next strongest.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Table looks like survey/census-style data (income-like c01, age c05, race c08, education-like c02/c14, height-like c13, binary c06/c12). I expect mostly pairwise dependence among demographic columns: c02 and c14 (likely both education measures), c04 and c09 (similar count columns), c01 with age/education. Possible joint dependence (e.g. c01 on age and education). Missingness in c02, c11 may be structured. Plan: run the fixed survey, check pairwise screen leads, then use joint dependence tests (dcor on 2-3 columns) for c01, nominate only a few of the strongest, most complete tests.",
+    "survey": "Little is clearly real. The strongest lead is c01 drifting with row position (D1), which could be a row-order or batch effect. The other leads (c05-c14, c06-c11, c13 sort) are weak and probably chance after multiple-testing. Focused search should test: row position vs c01 with a rank/linear statistic, and permute_rows compression sorted on c01. Also test joint dependence of c01 on (c05, c02, c14), c14 on (c05, c10, c04), c11 on (c06, c13, c03), and c02/c04/c09 joint interactions, since pairwise tests miss interactions. Nominate few, if any.",
+    "focused": "Best lead: c11 depends jointly on c03, c06, c13 (F5), with each pair also contributing. Secondary: c01 drift with row position (F1), weak. c14 on c04,c05,c10 weak. Nominate F5 and perhaps F1.",
+    "nomination": "Nominated F5 and F1.",
+    "report": "Nothing was confirmed. Two leads were tested on held-out data: c11 depending jointly on c03, c06 and c13, and c01 drifting with row position. Both showed weak signs on the held-out rows but missed the corrected threshold, so they cannot be called real. The survey and pairwise screen found nothing else beyond chance level. The data shows no reliable structure here. These two leads may be weak effects, and a larger sample would be needed to tell."
+  },
+  "summary": "Nothing was confirmed. Two leads were tested on held-out data: c11 depending jointly on c03, c06 and c13, and c01 drifting with row position. Both showed weak signs on the held-out rows but missed the corrected threshold, so they cannot be called real. The survey and pairwise screen found nothing else beyond chance level. The data shows no reliable structure here. These two leads may be weak effects, and a larger sample would be needed to tell."
+}

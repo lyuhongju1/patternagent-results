@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797128479.593
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 18,
+  "nominated": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck pairwise lead",
+      "description": "Counties' homeownership rates and unemployment rates are weakly but detectably linked. The link is not a simple monotone trend."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; multi_unit)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "multi_unit"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck row-position lead",
+      "description": "The share of multi-unit housing varies weakly with the row position in the table, which suggests a mild ordering effect."
+    }
+  ],
+  "nomination_reason": "F9 is the strongest and most replicated lead. F8 is a weaker lead on multi_unit against row position.",
+  "confirmed": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck pairwise lead",
+      "description": "Counties' homeownership rates and unemployment rates are weakly but detectably linked. The link is not a simple monotone trend."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(__row__ ; multi_unit)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "multi_unit"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck row-position lead",
+      "description": "The share of multi-unit housing varies weakly with the row position in the table, which suggests a mild ordering effect."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "US county data: expect strong income/poverty/unemployment links, collinear population columns, metro-related housing and population change, smoking_ban tied to state, and possible row-order grouping by state. Will test joint dependences with multi-column dependence tests and confirm leads.",
+    "survey": "Even obvious links (poverty vs income, pop2000 vs pop2010) are absent, so the columns look independently shuffled and most results are chance. Weak leads: homeownership with unemployment_rate (the only pairwise result that survives correction), pop2017 sorted (S5), metro with smoking_ban, and multi_unit against row position. Neither battery can see joint dependence of one column on two or three others, such as an interaction or XOR-like structure. The focused search should run joint dcor tests of each candidate y on triples of columns. Candidates are y = unemployment_rate, homeownership, multi_unit and pop_change, with x built from the lead columns and the income, poverty and population columns. It should also re-check the homeownership/unemployment lead and the row-position dependence of multi_unit.",
+    "focused": "The only convincing lead is the dependence between homeownership and unemployment_rate, which is non-monotone, since the rank test is weaker than distance correlation. The multi_unit dependence on row position and the smoking_ban dependence on metro and income are weaker leads. Everything else looks like chance.",
+    "nomination": "Homeownership and unemployment_rate are dependent, and multi_unit may drift with row position.",
+    "report": "The table shows only weak structure: a modest link between homeownership and unemployment, and a mild row-order effect in multi-unit housing. The obvious county relationships, such as income against poverty and the population columns against each other, did not appear. Most other results look like chance. No joint dependence on two or three columns was found beyond these leads."
+  },
+  "summary": "The table shows only weak structure: a modest link between homeownership and unemployment, and a mild row-order effect in multi-unit housing. The obvious county relationships, such as income against poverty and the population columns against each other, did not appear. Most other results look like chance. No joint dependence on two or three columns was found beyond these leads."
+}

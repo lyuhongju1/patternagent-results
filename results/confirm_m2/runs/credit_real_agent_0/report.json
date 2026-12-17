@@ -1,0 +1,125 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bab9b3cac3f684d9",
+    "explore_hash": "c3358dc9c21c9c3c",
+    "heldout_hash": "ebe172080ff89ba2",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797240954.673
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 28,
+  "nominated": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9099627978266804e-103,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 13.665872696267868,
+      "heldout_effect": 0.8300004380410925,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Multiple R of Balance on Limit, Income, Student: does Student add beyond Limit+Income?",
+      "description": "Balance is strongly and linearly explained by Limit, Income, and Student jointly, and the dependence is much stronger than any of these predictors alone; Student contributes directly rather than through Income or Limit, and the relationship is roughly monotone (it holds up on ranks too)."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(Limit ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Limit"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 3.0365139530676695e-158,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 17.241894835449678,
+      "heldout_effect": 0.9253905398769611,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Final confirmation of the near-deterministic linear Limit-Rating relationship for nomination.",
+      "description": "Limit and Rating are nearly identical linear copies of the same credit-limit quantity, so they are redundant with each other rather than two independent signals."
+    }
+  ],
+  "nomination_reason": "F14 is the complete, most interpretable description of Balance (linear dependence on Limit, Income, Student, multiple correlation near 0.97), and F27 is the near-deterministic linear redundancy between Limit and Rating (correlation 0.9965). Both are extremely strong on exploration and central to the story; nominating only two keeps the confirmation threshold low.",
+  "confirmed": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9099627978266804e-103,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 13.665872696267868,
+      "heldout_effect": 0.8300004380410925,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Multiple R of Balance on Limit, Income, Student: does Student add beyond Limit+Income?",
+      "description": "Balance is strongly and linearly explained by Limit, Income, and Student jointly, and the dependence is much stronger than any of these predictors alone; Student contributes directly rather than through Income or Limit, and the relationship is roughly monotone (it holds up on ranks too)."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(Limit ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Limit"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 3.0365139530676695e-158,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 17.241894835449678,
+      "heldout_effect": 0.9253905398769611,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Final confirmation of the near-deterministic linear Limit-Rating relationship for nomination.",
+      "description": "Limit and Rating are nearly identical linear copies of the same credit-limit quantity, so they are redundant with each other rather than two independent signals."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "The table resembles credit-card data where Balance depends jointly on credit-limit variables (Limit, Rating), Income, and demographic flags (especially Student), with Limit and Rating strongly related to each other; row order is probably incidental.",
+    "survey": "Balance depends jointly on Limit/Rating, Income, and Student (likely with an Income\u00d7Student interaction); Limit and Rating are redundant copies of one credit-limit quantity, and the weak demography/row-order signals are chance.",
+    "focused": "Balance is well-explained by a linear model in Limit, Income and Student (multiple correlation near 0.97, with Student contributing directly and not through Income/Limit); Limit and Rating are near-deterministic linear copies of one credit-limit quantity.",
+    "nomination": "Two findings nominated for confirmation: (1) Balance is linearly dependent on Limit, Income and Student jointly; (2) Limit and Rating are nearly identical linear copies of the same quantity.",
+    "report": "The data are a credit-card table in which Balance is driven almost entirely by a linear combination of credit limit, income, and student status, with the student effect operating directly rather than through income or limit; the credit-limit and rating columns are near-duplicates of a single limit quantity, and the remaining demographic and row-order associations appear to be chance."
+  },
+  "summary": "The data are a credit-card table in which Balance is driven almost entirely by a linear combination of credit limit, income, and student status, with the student effect operating directly rather than through income or limit; the credit-limit and rating columns are near-duplicates of a single limit quantity, and the remaining demographic and row-order associations appear to be chance."
+}

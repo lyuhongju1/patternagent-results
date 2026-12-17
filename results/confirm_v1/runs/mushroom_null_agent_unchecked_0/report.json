@@ -1,0 +1,147 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797123244.162
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Gill attachment and ring number are weakly linked: mushrooms with the rarer gill attachment type tend to have a different ring-number pattern than the rest. The effect is small."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck spore_print_color lead",
+      "description": "Spore print color is not spread evenly across the rows. Sorting rows by it lets the table compress better than a shuffled version does, which suggests that color clusters with the other columns."
+    }
+  ],
+  "nomination_reason": "Only two leads stand out; nominating few keeps the bar low.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Gill attachment and ring number are weakly linked: mushrooms with the rarer gill attachment type tend to have a different ring-number pattern than the rest. The effect is small."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck spore_print_color lead",
+      "description": "Spore print color is not spread evenly across the rows. Sorting rows by it lets the table compress better than a shuffled version does, which suggests that color clusters with the other columns."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Mushroom data: expect class strongly tied to odor, spore_print_color, gill_size, ring_type; redundant pairs (stalk colors/surfaces, ring number/type, veil/attachment); stalk_root missingness structured; no row order effect. Will test joint dependences in focused search.",
+    "survey": "Mostly noise; weak leads: gill_attachment~ring_number, spore_print_color, bruises~gill_color. Hidden joint dependences (class on 2-3 columns, XOR-like) are the main thing to test with multi-column dcor, plus follow-ups on leads.",
+    "focused": "Best leads: gill_attachment~ring_number (F3), spore_print_color sort compression (F8). Joint class tests show nothing. Rest is noise.",
+    "nomination": "Two weak leads nominated.",
+    "report": "The data shows little reliable structure. Two weak leads were reported: a small link between gill attachment and ring number, and some clustering tied to spore print color. Class showed no clear dependence on odor or any other column, singly or jointly. Row order showed no pattern. Most other results look like chance, so these two findings should be treated cautiously."
+  },
+  "summary": "The data shows little reliable structure. Two weak leads were reported: a small link between gill attachment and ring number, and some clustering tied to spore print color. Class showed no clear dependence on odor or any other column, singly or jointly. Row order showed no pattern. Most other results look like chance, so these two findings should be treated cautiously."
+}

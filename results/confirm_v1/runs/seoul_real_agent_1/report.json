@@ -1,0 +1,183 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5f81f6a8f0ed8c4",
+    "explore_hash": "6aaa17e9cc32c621",
+    "heldout_hash": "7f9b8ca8ac9cc0ea",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125783.132
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 45.763004921339316,
+      "heldout_effect": 0.5560949414122015,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "rentals with rain",
+      "description": "Bike rentals depend jointly on hour of day, temperature and rainfall. Together these three columns predict rental counts much better than chance. The test did not show how much each column contributes on its own."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 63.900599399930535,
+      "heldout_effect": 3928.181391774382,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, which fits a time-ordered record with slow seasonal and weather drift."
+    },
+    {
+      "id": "D40",
+      "origin": "screen",
+      "test": "dcor(Temperature_C ; Dew_point_temperature_C)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temperature_C"
+        ],
+        "y": "Dew_point_temperature_C"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 55.269038664011035,
+      "heldout_effect": 0.8148969800429411,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Dew point temperature closely tracks air temperature. This is an expected physical link, not a surprise."
+    }
+  ],
+  "nomination_reason": "Joint rentals dependence, row-order structure, temp-dew link; strong and distinct.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 45.763004921339316,
+      "heldout_effect": 0.5560949414122015,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "rentals with rain",
+      "description": "Bike rentals depend jointly on hour of day, temperature and rainfall. Together these three columns predict rental counts much better than chance. The test did not show how much each column contributes on its own."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 63.900599399930535,
+      "heldout_effect": 3928.181391774382,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, which fits a time-ordered record with slow seasonal and weather drift."
+    },
+    {
+      "id": "D40",
+      "origin": "screen",
+      "test": "dcor(Temperature_C ; Dew_point_temperature_C)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temperature_C"
+        ],
+        "y": "Dew_point_temperature_C"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 55.269038664011035,
+      "heldout_effect": 0.8148969800429411,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Dew point temperature closely tracks air temperature. This is an expected physical link, not a surprise."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Seoul bike data: expect strong nonlinear Hour cycle in rentals, temperature/season dependence, dew point determined by temperature+humidity (joint), humidity-visibility, solar~hour, rentals zero when non-functioning, rain/snow reduce rentals, possible row-order structure.",
+    "survey": "Rows are time-ordered (row-order structure in temperature, season, dew point, rentals), so much pairwise dependence is shared seasonal drift. Real: Temp-Dew, Temp-Season, Humidity-Dew/Solar/Visibility, Hour-Solar, Hour-Rentals. Focused search: joint dcor of Rented_Bike_Count on Hour+Temperature+Seasons (and Hour+Temp+Rainfall); Dew point on Temp+Humidity; Solar on Hour+Seasons; Humidity on Hour+Temp; Rentals vs row; Rentals~Functioning_Day. Interactions Hour x Temperature for rentals are invisible pairwise.",
+    "focused": "Strong candidates: joint rentals~Hour+Temp+Rainfall; dew point~Temp+Humidity (though Temp-Dew pair is stronger); row-order structure (identity|permute_rows). Nominate few.",
+    "nomination": "Rentals depend jointly on hour, temperature, rain; table is time-ordered; dew point tracks temperature.",
+    "report": "Three findings were confirmed. Rentals depend jointly on hour, temperature and rain. The rows are time-ordered. Dew point follows temperature. The data does not show causes. It also does not show which of the weather and season links are independent of the shared time drift, and I did not test those in confirmation."
+  },
+  "summary": "Three findings were confirmed. Rentals depend jointly on hour, temperature and rain. The rows are time-ordered. Dew point follows temperature. The data does not show causes. It also does not show which of the weather and season links are independent of the shared time drift, and I did not test those in confirmation."
+}

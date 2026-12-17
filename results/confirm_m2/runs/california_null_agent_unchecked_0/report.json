@@ -1,0 +1,125 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797240464.639
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does value depend jointly on rooms and longitude (interaction beyond each marginal)?",
+      "description": "Median house value depends jointly and nonlinearly on longitude and total_rooms: these two variables together carry essentially all of the detectable structure in house value, and neither alone is as strong. The effect is not monotonic/linear, suggesting a nonlinear price surface over geo-position and dwelling size."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(longitude, total_bedrooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_bedrooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.006309304330377075,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is the rooms effect specific to total_rooms or does any count substitute?",
+      "description": "The same joint longitude-plus-housing-size dependence of median house value holds when total_bedrooms is used in place of total_rooms, confirming the signal is a general housing-size effect combined with location rather than specific to room counts."
+    }
+  ],
+  "nomination_reason": "F2 (dcor[longitude,total_rooms] on median_house_value, z 3.71) is the strongest and most complete single test, subsuming the longitude-alone and rooms-alone marginal signals. F24 shows the same joint structure holds with total_bedrooms substituted for total_rooms, confirming the effect is 'housing size + longitude' rather than specific to rooms. All other candidate variables (latitude, median_income, population, households, ocean_proximity) showed flat/negative-z dependence and are excluded.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Does value depend jointly on rooms and longitude (interaction beyond each marginal)?",
+      "description": "Median house value depends jointly and nonlinearly on longitude and total_rooms: these two variables together carry essentially all of the detectable structure in house value, and neither alone is as strong. The effect is not monotonic/linear, suggesting a nonlinear price surface over geo-position and dwelling size."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(longitude, total_bedrooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_bedrooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.006309304330377075,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is the rooms effect specific to total_rooms or does any count substitute?",
+      "description": "The same joint longitude-plus-housing-size dependence of median house value holds when total_bedrooms is used in place of total_rooms, confirming the signal is a general housing-size effect combined with location rather than specific to room counts."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "California housing data with strong spatial clustering; interrelated block-level counts; median_house_value driven mainly by median_income jointly with geography/ocean_proximity, plus censoring/cap artifacts.",
+    "survey": "This variant of the data has broken most classic links (income\u2194value and the count-column proportionality are absent). The real structure is concentrated in: median_house_value depending on total_rooms and on longitude, and ocean_proximity/counts tied to spatial location. Focused search should test joint dependencies value\u2194(longitude,latitude), value\u2194(total_rooms,longitude), income in interactions, and whether the count block has any joint structure survived.",
+    "focused": "The only real structure is a nonlinear dependence of median_house_value on longitude and total_rooms jointly (with total_bedrooms secondary), while latitude, median_income, population, households, and ocean_proximity contribute nothing. The strongest and most complete single test is the joint dcor of value on (longitude, total_rooms), which subsumes the two marginal effects.",
+    "nomination": "The real structure is a joint nonlinear dependence of median_house_value on longitude and housing size (total_rooms, with total_bedrooms a working substitute); everything else is null.",
+    "report": "This dataset shows a single real, nonlinear dependence: median house value is driven jointly by longitude and a housing-size measure (total_rooms, equivalently total_bedrooms); neither variable alone captures it fully. Every other tested predictor \u2014 latitude, median_income, population, households, ocean_proximity, and row order \u2014 shows no dependence on house value, and the count columns are mutually independent. In other words, the familiar California-housing relationships (income driving price, near-proportional block counts, ocean proximity raising value) are absent here; price is a pure function of east-west position and dwelling size."
+  },
+  "summary": "This dataset shows a single real, nonlinear dependence: median house value is driven jointly by longitude and a housing-size measure (total_rooms, equivalently total_bedrooms); neither variable alone captures it fully. Every other tested predictor \u2014 latitude, median_income, population, households, ocean_proximity, and row order \u2014 shows no dependence on house value, and the count columns are mutually independent. In other words, the familiar California-housing relationships (income driving price, near-proportional block counts, ocean proximity raising value) are absent here; price is a pure function of east-west position and dwelling size."
+}

@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797379853.892
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Check row-position drift in inctot",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; incbus)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "incbus"
+      },
+      "explore_p": 0.00012664806366330126,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.1931139434804554,
+      "heldout_effect": -0.0018160689499485336,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Row dependence of incbus",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only non-mechanical leads: row-position dependence of inctot and incbus.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Mostly mechanical census coding links (family pointers, missingness tied to age/employment, income components with N/A codes). Look for non-trivial joint dependence (income on age/education/occupation, poverty on income and family size) and row-order household clustering.",
+    "survey": "Survey compression tests show nothing significant, so there is no strong row-order or cluster structure. In the screen, labforce vs ind1950 is mostly mechanical, because both are missing for the same people. The joint-triple profile is dominated by high-cardinality, heavily missing columns (yrlastwk, chborn, hrswork2, occ1950, ind1950) and is probably a dcor artifact of missingness and sparse categories, not real structure. The leads worth testing are: (1) inctot and incbus against row position, a possible drift or block effect that the permute_rows survey test did not pick up; (2) nfams vs educrec; (3) joint dependence of inctot or ftotinc on age, educrec and relateg, and of poverty on ftotinc and famsize, as sanity checks on real economic structure; (4) value and rent against ownershg or ftotinc. I will check these in the focused search and nominate only those that hold up.",
+    "focused": "The only leads are weak: inctot and incbus against row position. Both depend on a few extreme values, and the rank-based test and the compression test were not convincing. The joint tests for income, family size and poverty found nothing. Most likely there is no real structure beyond mechanical coding links.",
+    "nomination": "Possible weak row-order drift in inctot/incbus; likely chance.",
+    "report": "Nothing was confirmed. I nominated two possible links between row position and income (total and business). Both came close on the held-out part but missed the corrected threshold, so I treat them as unconfirmed leads, not findings. The survey and the joint-dependence tests found no other reliable structure. The strong associations in the screen mostly reflect how the census variables are coded and which values are missing, not discoveries. This does not show that no weak row-order effect exists. The sample is modest and the test is conservative."
+  },
+  "summary": "Nothing was confirmed. I nominated two possible links between row position and income (total and business). Both came close on the held-out part but missed the corrected threshold, so I treat them as unconfirmed leads, not findings. The survey and the joint-dependence tests found no other reliable structure. The strong associations in the screen mostly reflect how the census variables are coded and which values are missing, not discoveries. This does not show that no weak row-order effect exists. The sample is modest and the test is conservative."
+}

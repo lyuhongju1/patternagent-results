@@ -1,0 +1,112 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d213c7f6cb397a55",
+    "explore_hash": "1c6e943133f79cfe",
+    "heldout_hash": "a58bde483f7c48c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797403316.125
+  },
+  "n_survey": 52,
+  "n_screen": 1128,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Chinese_Yuan ; Indian_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Chinese_Yuan"
+        ],
+        "y": "Indian_Rupee"
+      },
+      "explore_p": 1.5731483447706463e-08,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.3351484373951781,
+      "heldout_effect": 0.00777251259687943,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Recheck the top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Malaysian_Ringgit, Sri_Lanka_Rupee ; Australian_Dollar)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Malaysian_Ringgit",
+          "Sri_Lanka_Rupee"
+        ],
+        "y": "Australian_Dollar"
+      },
+      "explore_p": 5.01103572342215e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.6681693583121149,
+      "heldout_effect": -0.008793045945523062,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Joint dependence of AUD",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "sort_by(by=['Mexican_Peso']) | permute_column(col=Mexican_Peso)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Mexican_Peso"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Mexican_Peso"
+          }
+        }
+      },
+      "explore_p": 0.0006004902253849396,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.8600162360691165,
+      "heldout_effect": 51.345179223426385,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "Recheck Mexican_Peso sort structure",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise lead, joint AUD lead, and Mexican_Peso sort structure.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Daily FX rates vs a base currency, in time order: strong row-order autocorrelation, strong cross-column dependence (euro-zone/European, Asian clusters, pegs), block-structured missingness. Will test joint dependence of cross rates on 2-3 columns and row-order structure, nominating few complete tests.",
+    "survey": "Real leads: Chinese_Yuan~Indian_Rupee (and Rupee~UK Pound), Mexican_Peso sort-structure. Joint-profile triples are dominated by heavily missing columns (Nuevo_Sol, Tunisian, Algerian, Uruguayo) and are likely small-sample dcor bias. Focused search: joint dcor on well-populated columns (e.g. Indian_Rupee on Yuan+Pound+others, Australian_Dollar on Sri_Lanka+Ringgit), recheck Mexican_Peso, and test missingness/row-order structure.",
+    "focused": "Chinese_Yuan~Indian_Rupee is the strongest lead (joint with Pound adds nothing beyond the pair). Mexican_Peso sort structure and AUD~Sri_Lanka+Ringgit are secondary leads.",
+    "nomination": "Yuan-Rupee dependence; AUD on Sri Lanka Rupee+Ringgit; Mexican Peso sort structure.",
+    "report": "No finding was confirmed on the held-out data. The three nominated leads were a dependence between the Chinese Yuan and the Indian Rupee, a joint dependence of the Australian Dollar on the Sri Lanka Rupee and Malaysian Ringgit, and sort structure in the Mexican Peso. Each had a small p-value on the held-out part, but none cleared the corrected threshold. They may be weak real effects, or they may be chance, and this data cannot tell which. The apparent joint structure involving the sparsely observed columns (Nuevo Sol, Tunisian Dinar, Algerian Dinar, Peso Uruguayo) was most likely a small-sample artifact, and I did not nominate it. Nothing reliable can be reported beyond that."
+  },
+  "summary": "No finding was confirmed on the held-out data. The three nominated leads were a dependence between the Chinese Yuan and the Indian Rupee, a joint dependence of the Australian Dollar on the Sri Lanka Rupee and Malaysian Ringgit, and sort structure in the Mexican Peso. Each had a small p-value on the held-out part, but none cleared the corrected threshold. They may be weak real effects, or they may be chance, and this data cannot tell which. The apparent joint structure involving the sparsely observed columns (Nuevo Sol, Tunisian Dinar, Algerian Dinar, Peso Uruguayo) was most likely a small-sample artifact, and I did not nominate it. Nothing reliable can be reported beyond that."
+}

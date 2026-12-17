@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ce7ce3a7358ad790",
+    "explore_hash": "416b3e2fde559f8d",
+    "heldout_hash": "62842d08176202b8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951069.965
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect roughly 10% missing values per column, scattered at random. 'int' is a small-integer count (0-4), 'logn' is heavy-tailed and positive (log-normal-like), and 'cat' has 4 unbalanced levels. g1, g2 and g3 look Gaussian, but g2 has a wider spread, so it may be a mix or a combination of the others. I'd look for dependence between the Gaussian columns (correlation, possibly g2 being a function of g1 and g3). I'd also look for cat or int shifting the means or variances of the numeric columns, and for clusters. The row order may carry structure such as drift or runs, but I think that's less likely. I'll test column links with permute_column and permute_columns nulls. I'll test row-order structure with permute_rows. I'll keep the number of tests small because each one raises the bar.",
+    "survey": "Nothing in the survey is significant. The best result has p around 0.09, which doesn't survive correction for 26 tests. The data may be close to independent noise. The weak leads are: cat linked to g2 (S21, a possible variance or mean shift of g2 by category), logn linked to cat (S14), and int sorting (S2). In the focused search I'll run a few targeted tests. One is sort_by cat keeping g2 against permute_column(g2). Another is sort_by int keeping all columns. A third is sort_by cat keeping logn. I'll also check g2 against g1 and g3, in case g2 is a combination of them. I'll keep the number of tests low. If none of these pass, I'll conclude the data is mostly null.",
+    "focused": "The only weak signal is g2 varying with cat (p about 0.04 uncorrected). That is far above the corrected threshold. g2 shows no link to g1 or g3. The data looks like mostly independent noise, so I expect nothing to be confirmed.",
+    "report": "No pattern was confirmed. Across the survey and the focused tests, nothing passed the corrected significance threshold, so no candidates went to confirmation. The strongest hint was a possible link between the category column and g2. It was weak and could easily be chance. I found no evidence that g2 depends on g1 or g3. I also found no evidence of structure in the row order or of clusters. The data looks consistent with mostly independent columns. This doesn't prove there is no weak structure, only that none was detectable with the tests run."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the focused tests, nothing passed the corrected significance threshold, so no candidates went to confirmation. The strongest hint was a possible link between the category column and g2. It was weak and could easily be chance. I found no evidence that g2 depends on g1 or g3. I also found no evidence of structure in the row order or of clusters. The data looks consistent with mostly independent columns. This doesn't prove there is no weak structure, only that none was detectable with the tests run."
+}

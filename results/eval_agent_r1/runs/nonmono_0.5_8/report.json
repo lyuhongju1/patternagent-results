@@ -1,0 +1,168 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c01e2a7af4ce67cd",
+    "explore_hash": "028eb1ac3f545b6b",
+    "heldout_hash": "15e52947f81a9ad4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943246.343
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.2793230236602675e-09,
+      "explore_bits_saved": 151.60594281872545,
+      "heldout_p": 0.0006853581804119714,
+      "heldout_z": 3.395370376742545,
+      "heldout_bits_saved": 55.827251771946976,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Ordering rows by g3 makes the whole table compress better than it does when g3 is shuffled. So g3 is linked to at least one other column. The held-out data showed the same effect."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=4,by=['g3'],keep=['g1']) | permute_columns(cols=['g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 4,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 3.484065305702392e-51,
+      "explore_bits_saved": 97.42284907528756,
+      "heldout_p": 0.001103779450200279,
+      "heldout_z": 3.262644347143014,
+      "heldout_bits_saved": 16.382755776187423,
+      "heldout_threshold": 0.0025,
+      "rationale": "Confirm the g3-g1 link by permuting g1 against g3.",
+      "description": "When rows are ordered by g3, the g1 column becomes more compressible than when g1 is shuffled against g3. So g1 and g3 are related. The held-out data showed the same effect, though a smaller one."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.2076846954628524e-49,
+      "explore_bits_saved": 96.5049166086892,
+      "heldout_p": 0.004279678191297257,
+      "heldout_z": 2.8567759454169224,
+      "heldout_bits_saved": 17.050739469393648,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.18532221270218e-19,
+      "explore_bits_saved": 60.28130473580313,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.7155383702440563,
+      "heldout_bits_saved": 8.09413642637719,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check the reverse direction of the g3-g1 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a categorical column (cat), three continuous Gaussian-like columns (g1, g2, g3; g2 has a wider scale), a small-count integer (int), and a skewed lognormal-like column (logn). Likely structure: links between columns, such as cat shifting the means or scales of the continuous columns, or g columns correlated with each other or with int/logn. Row order may be random, so I'm not expecting order effects. I'll look at cat-conditioned structure (sorting or clustering by cat), correlations among g1, g2, g3 and logn, and use permute_all and permute_column nulls to test column links. I'll also run a permute_rows check for row-order structure.",
+    "survey": "The strongest signal is a link between g3 and g1: sorting by g3 and keeping g1 compresses far better than the shuffle. This is probably a smooth, possibly nonlinear dependence, since the other g3 links (to g2, logn, int) show nothing. Sorting by g3 with all columns kept also saved bits, which is consistent with the g1 link. A weaker g1 self-link may reflect the same relationship. A cluster result on cat, g2 and int predicting g3, g1 and logn is marginal and may just be the g3-g1 relation. Follow-ups: sort by g1 and keep g3 to check the reverse direction; test g3 and g1 alone with permute_columns; sort by g3 with a finer bins setting; and check whether the g3-g1 link depends on cat or on g2 by clustering. I expect cat, int, logn and row order to be noise.",
+    "focused": "g3 and g1 are strongly linked, in both directions. Other columns appear unrelated.",
+    "report": "g3 and g1 are linked, and this held up on held-out data. The link is probably smooth. The data show no reliable structure in cat, int, logn or g2, and no row-order effect. The reverse-direction check (sorting by g1) did not hold up on held-out data. The size of the g3\u2013g1 effect is less certain than its existence."
+  },
+  "summary": "g3 and g1 are linked, and this held up on held-out data. The link is probably smooth. The data show no reliable structure in cat, int, logn or g2, and no row-order effect. The reverse-direction check (sorting by g1) did not hold up on held-out data. The size of the g3\u2013g1 effect is less certain than its existence."
+}

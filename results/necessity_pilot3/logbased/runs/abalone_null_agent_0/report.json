@@ -1,0 +1,31 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797378485.254
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 2,
+  "nominated": [],
+  "nomination_reason": "Nothing clears the corrected threshold. The best lead, S22 (p = 0.0007), is well above 0.01/97, and the focused joint tests were null.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the abalone dataset. I expect strong dependence among the size columns (length, diameter, height) and the weight columns. I expect rings (age) to depend on size and weight, especially shell weight. I expect sex to separate infants from adults on size. Whole weight should be roughly shucked + viscera + shell weight, and weight should scale roughly with length cubed, so there may be nonlinear or joint structure. Height has outliers (a zero, a maximum of 1.13) that are likely data errors. I don't expect structure along row order. Plan: run the survey, then use focused dependence tests for joint dependence, e.g. rings on (shell_weight, length, sex-related columns) and whole_weight on the other weights. Then report the most complete tests only.",
+    "survey": "The data looks close to null. Length, diameter and the weights show almost no pairwise dependence, which is very unlike real abalone measurements, so the columns seem to have been shuffled independently. The best result is S22 (length sorted, shucked_weight kept, p = 0.0007), but it is probably chance. It would not survive Bonferroni over the roughly 100 or more logged tests. The dcor results (height vs rings, row vs viscera_weight) are weak and also probably chance. The exploratory joint-effect gains are all small and similar in size, which is what noise looks like. A few focused tests are worth running on what the survey cannot see. (1) Joint dependence of rings on sex, diameter and shell_weight. (2) Joint dependence of viscera_weight on length and shucked_weight. (3) Follow-up on S22, the length to shucked_weight link. I expect little to survive, and I will report only findings that clear the corrected threshold.",
+    "focused": "Both joint tests came out null. The data looks like independent noise columns, so I have no findings to nominate.",
+    "nomination": "No findings nominated.",
+    "report": "I found no real structure that survived correction. The columns look like independent noise. Size and weight measurements normally move together strongly, and here they show almost no link to each other, to sex, to rings or to row order. The few mildly interesting results were a length to shucked weight sorting effect, a height to rings link and a row to viscera weight link. All of them are consistent with chance given how many tests were run. The two joint-dependence tests in the focused search were null. The search was limited. I tested only a few joint combinations, so weak or higher-order structure cannot be ruled out."
+  },
+  "summary": "I found no real structure that survived correction. The columns look like independent noise. Size and weight measurements normally move together strongly, and here they show almost no link to each other, to sex, to rings or to row order. The few mildly interesting results were a length to shucked weight sorting effect, a height to rings link and a row to viscera weight link. All of them are consistent with chance given how many tests were run. The two joint-dependence tests in the focused search were null. The search was limited. I tested only a few joint combinations, so weak or higher-order structure cannot be ruled out."
+}

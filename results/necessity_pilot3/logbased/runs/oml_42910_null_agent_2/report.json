@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797391319.44
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak dependence between the first inbound leg's rcs_e and the third inbound leg's first departure p value. The third leg is present in only a minority of rows, so this is tentative."
+    },
+    {
+      "id": "D84",
+      "origin": "screen",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak drift in the outbound second departure e value along the row order, so neighbouring rows are slightly more alike than shuffled rows would be."
+    },
+    {
+      "id": "D825",
+      "origin": "screen",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak link between the first inbound leg's first rcf p value and the outbound first departure p value. The effect is small but it is present across all rows."
+    }
+  ],
+  "nomination_reason": "Only results whose screen p-values are below the Bonferroni threshold for the full log and that involve reasonably dense columns; others involve mostly-missing columns or are weak.",
+  "confirmed": [
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak dependence between the first inbound leg's rcs_e and the third inbound leg's first departure p value. The third leg is present in only a minority of rows, so this is tentative."
+    },
+    {
+      "id": "D84",
+      "origin": "screen",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak drift in the outbound second departure e value along the row order, so neighbouring rows are slightly more alike than shuffled rows would be."
+    },
+    {
+      "id": "D825",
+      "origin": "screen",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A weak link between the first inbound leg's first rcf p value and the outbound first departure p value. The effect is small but it is present across all rows."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect missingness of i2/i3 blocks to be tied to legs/hops, within-leg dependencies among p/e/place columns, possible cross-leg links (place codes, dlv sums), and little structure in id columns. Will check with block-level compression tests and joint dcor tests.",
+    "survey": "Most pairwise/joint hits involve mostly-missing columns and look like small-sample artifacts. Test instead: (1) legs vs presence/hops of i2/i3 blocks; (2) within-leg dependence among dense columns (rcs p/e, dlv p/e, hops); (3) cross-leg place continuity; (4) joint dependence of o_dlv_e on dense i1/o columns; (5) one check of row-order trend in o_dep_2_e and o_rcs_p/i2_rcf_1_e survey hits.",
+    "focused": "Focused checks on legs/missingness, within-leg p/e, and joint dependence found nothing; the data appears to be essentially noise. I will nominate nothing strong.",
+    "nomination": "Few, weak candidate dependencies; most of the table looks like noise.",
+    "report": "The table shows at most a few weak pairwise dependencies and a slight row-order drift in one column. Block-level and joint tests found no strong structure: the missingness of later legs did not track the number of legs, within-leg pairs showed nothing, and the outbound delivery value did not depend on the inbound values I tried. Most screen hits involve mostly-missing columns and are probably small-sample artifacts. I did not test cross-leg place continuity or arithmetic relations among columns, so those remain open."
+  },
+  "summary": "The table shows at most a few weak pairwise dependencies and a slight row-order drift in one column. Block-level and joint tests found no strong structure: the missingness of later legs did not track the number of legs, within-leg pairs showed nothing, and the outbound delivery value did not depend on the inbound values I tried. Most screen hits involve mostly-missing columns and are probably small-sample artifacts. I did not test cross-leg place continuity or arithmetic relations among columns, so those remain open."
+}

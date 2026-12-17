@@ -1,0 +1,275 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bab9b3cac3f684d9",
+    "explore_hash": "c3358dc9c21c9c3c",
+    "heldout_hash": "ebe172080ff89ba2",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797241063.458
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "sort_by(by=['Rating'],keep=['Limit']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Limit"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 18.523904058854615,
+      "heldout_effect": 110.46715111459525,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Confirm Limit is a function of Rating (collinearity).",
+      "description": "A credit limit and a cardholder rating carry the same information: sorting rows by the rating makes the credit limit essentially fully ordered, confirming the two are near-duplicates of one another rather than independent measures."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(Income, Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Income",
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 6.4661364352255606e-108,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.361157012451722,
+      "heldout_effect": 0.8134874742481006,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Monotone joint dependence of Balance on Income and Limit.",
+      "description": "A cardholder's balance depends jointly and monotonically on both income and credit limit together: the pair explains balance far better than either quantity on its own, meaning balance is driven by credit availability and income in combination."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9177754575008895e-10,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 3.4976307298572276,
+      "heldout_effect": 0.1426633871348828,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Does Student relate to Balance?",
+      "description": "Being a student is associated with a difference in balance: students' balances depart from the general pattern more than chance would produce, though the effect is the weakest of the confirmed findings."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(by=['Limit'],keep=['Balance']) | permute_column(col=Limit)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Limit"
+                ],
+                "keep": [
+                  "Balance"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Limit"
+          }
+        }
+      },
+      "explore_p": 5.049878410641106e-102,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 9.80848753889555,
+      "heldout_effect": 61.644790358314424,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Confirm Balance depends on Limit via compression (clean single-column).",
+      "description": "The balance varies systematically with the credit limit: when rows are ordered by limit, the balance becomes much more ordered than under a permutation of the limit, confirming a direct link from limit to balance."
+    }
+  ],
+  "nomination_reason": "F13 captures the Limit\u2013Rating collinearity (compression test); F11 captures the complete monotone joint dependence of Balance on Income+Limit (the most complete version, subsuming single-column links); F12 confirms the Limit\u2192Balance link via compression; F6 settles whether Student relates to Balance. Four tests keeps the per-test threshold tight while covering all three structural claims.",
+  "confirmed": [
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "sort_by(by=['Rating'],keep=['Limit']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Limit"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 18.523904058854615,
+      "heldout_effect": 110.46715111459525,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Confirm Limit is a function of Rating (collinearity).",
+      "description": "A credit limit and a cardholder rating carry the same information: sorting rows by the rating makes the credit limit essentially fully ordered, confirming the two are near-duplicates of one another rather than independent measures."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(Income, Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Income",
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 6.4661364352255606e-108,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.361157012451722,
+      "heldout_effect": 0.8134874742481006,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Monotone joint dependence of Balance on Income and Limit.",
+      "description": "A cardholder's balance depends jointly and monotonically on both income and credit limit together: the pair explains balance far better than either quantity on its own, meaning balance is driven by credit availability and income in combination."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9177754575008895e-10,
+      "confirmed": true,
+      "heldout_p": 0.0024968789013732834,
+      "heldout_z": 3.4976307298572276,
+      "heldout_effect": 0.1426633871348828,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Does Student relate to Balance?",
+      "description": "Being a student is associated with a difference in balance: students' balances depart from the general pattern more than chance would produce, though the effect is the weakest of the confirmed findings."
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "sort_by(by=['Limit'],keep=['Balance']) | permute_column(col=Limit)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Limit"
+                ],
+                "keep": [
+                  "Balance"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Limit"
+          }
+        }
+      },
+      "explore_p": 5.049878410641106e-102,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 9.80848753889555,
+      "heldout_effect": 61.644790358314424,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Confirm Balance depends on Limit via compression (clean single-column).",
+      "description": "The balance varies systematically with the credit limit: when rows are ordered by limit, the balance becomes much more ordered than under a permutation of the limit, confirming a direct link from limit to balance."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "Balance depends jointly on Income and Limit, and Limit is nearly collinear with Rating.",
+    "survey": "Balance depends jointly on Income and Limit (strong), Limit and Rating are collinear (so they are redundant), and Student weakly relates to Balance; focused search should test joint dependence and redundancy.",
+    "focused": "Limit and Rating are collinear (essentially one variable); Balance depends monotonically on Limit with Income adding further signal; Student's link to Balance is weak/uncertain.",
+    "nomination": "Confirm the Limit\u2013Rating collinearity, the monotone joint dependence of Balance on Income+Limit, the Limit\u2192Balance link, and the Student\u2013Balance relationship on held-out data.",
+    "report": "This credit-card data shows that credit limit and rating are essentially the same underlying measure, and that a cardholder's balance is driven jointly by income and credit limit together. Student status carries a small additional association with balance. The remaining columns (age, education, home ownership, marriage, region, number of cards) show no reliable structure linking them to balance."
+  },
+  "summary": "This credit-card data shows that credit limit and rating are essentially the same underlying measure, and that a cardholder's balance is driven jointly by income and credit limit together. Student status carries a small additional association with balance. The remaining columns (age, education, home ownership, marriage, region, number of cards) show no reliable structure linking them to balance."
+}

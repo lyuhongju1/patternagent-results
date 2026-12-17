@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2803e25861077d33",
+    "explore_hash": "a5f9a91b1b50d793",
+    "heldout_hash": "3954bed8dd1175b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956871.653
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns: g1, g2, g3 look Gaussian-like (g2 has a wider scale), logn is heavy-tailed lognormal, int is a 5-level discrete, cat has 4 unbalanced levels. I'd look for dependence between columns (e.g. g1/g2/g3 correlations, cat or int shifting the mean or variance of the numeric columns, logn tied to the others) using column-level nulls. I'd also check row-order structure such as drift or blocks, using the permute_rows null. I expect few real effects, so I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best result, S2 (sorting by g3 against a g3 shuffle, with all other columns kept), has p of about 0.06, which does not clear the corrected bar. Its gain disappears when only one other column is kept, so any g3 link may be to a specific column that I haven't isolated, or it may be noise. The data looks mostly independent. I will run only a few targeted follow-ups. First, g3 against each remaining column separately, for example g3 with int, and g3 with g2 or logn using a different bin setting. Second, int against g1, which had a weak signal in S15. I'm not expecting much, and will stop if these also fail.",
+    "focused": "No result is significant after correction. The strongest is g3 against the other columns, with p of about 0.02. That is above the corrected threshold of about 0.01 divided by 28. The int to g1 link is weaker. I conclude the columns are essentially independent, and I am stopping to keep the bar low.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found only weak hints, involving g3 and its links to the other columns and a possible link between int and g1. None of them passed the corrected significance bar, so none went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove there is no structure. Small effects could exist that this sample was too small to detect, and I only tried a limited set of tests."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found only weak hints, involving g3 and its links to the other columns and a possible link between int and g1. None of them passed the corrected significance bar, so none went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove there is no structure. Small effects could exist that this sample was too small to detect, and I only tried a limited set of tests."
+}

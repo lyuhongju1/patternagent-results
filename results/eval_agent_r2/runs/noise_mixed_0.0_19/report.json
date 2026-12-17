@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0dd5b9379a0a1805",
+    "explore_hash": "37c6940049650f21",
+    "heldout_hash": "3267ee742fc115d3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950742.416
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: a 4-level categorical (cat), a 5-level integer (int), a heavy-tailed positive column (logn, likely lognormal), and three Gaussian-like columns (g1, g3, g2). g2 has a much wider range, so it may be a scaled or linear combination of g1 and g3 (or driven by cat). I expect cross-column links: g2 vs g1/g3 dependence, and cat or int shifting the means or scales of the numeric columns. Row order is probably arbitrary, so I expect no row-order structure; I would test that with permute_rows. I'd look at: sorting by cat or int and checking whether the numeric columns compress better, clustering on the g columns, and permute_column tests on g2 to isolate its links. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The weak leads are: g1 linked to g3 (S20, p about 0.006), cat linked to something when sorted by cat (S2, p about 0.007), and int linked to g1 and g2 (S14, S16). Row order shows nothing (S1). Hypotheses for focused search: (1) g3 depends on g1, possibly nonlinearly, such as a variance link, since sorting by g1 helps g3; test sort_by g1 keeping g3 with permute_columns of g1 and g3 together, and a variant with bins. (2) cat shifts the numeric columns, jointly: sort_by cat keeping g1, g2, g3 with permute_column cat. (3) int relates to g1 and g2 together. I will run only a few of these tests to keep the correction small.",
+    "focused": "Best lead: int relates to g1 and g2 jointly (p about 0.0016), but this does not clear the corrected threshold. cat shows no joint link to the gaussian columns. I'm stopping to avoid raising the bar further.",
+    "report": "No pattern was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction, so nothing went to held-out confirmation. The data look like mostly independent columns in arbitrary row order. A possible weak link between the integer column and the two gaussian columns g1 and g2 appeared in exploration but fell short of the corrected threshold. It should be treated as unsupported unless a later, independent test shows it again. The data show no evidence of row-order structure or of the categorical column shifting the numeric columns."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction, so nothing went to held-out confirmation. The data look like mostly independent columns in arbitrary row order. A possible weak link between the integer column and the two gaussian columns g1 and g2 appeared in exploration but fell short of the corrected threshold. It should be treated as unsupported unless a later, independent test shows it again. The data show no evidence of row-order structure or of the categorical column shifting the numeric columns."
+}

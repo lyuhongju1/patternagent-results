@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3c8aff5955e188be",
+    "explore_hash": "42e0f0b76f6fa0b7",
+    "heldout_hash": "cd141d04435b37b6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959179.627
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (three continuous g1, g2, g3 that look Gaussian-ish, with g2 having a wider spread; an integer column int with 5 levels; a categorical cat with 4 levels; and a skewed log-normal column logn). I'd look for (1) dependence between columns, such as correlations among g1/g2/g3, or g2 variance or mean varying with cat or int; (2) dependence of logn on cat or int; (3) row-order structure (drift, runs, or sortedness), which would show up as a gain under permute_rows. Since the columns may be mostly independent, I expect many tests to find nothing. I'll use few, targeted tests: sort or cluster-based transforms against permute_all or permute_column nulls, and an identity test against permute_rows for order effects.",
+    "survey": "The survey is mostly null. The only notable result is S24: clustering on g3, g2 and logn, with g1, int and cat kept, saves bits against shuffling those three columns together. This suggests g3, g2 and logn share some joint structure, such as a correlation, a shared scale or heteroscedasticity, or a latent two-group mixture. S21 (g2 sorted, with logn kept) is weakly consistent with a g2\u2013logn link, possibly in the variance or magnitude of g2 rather than its sign. Nothing suggests row-order structure. For the focused search I'll run a few targeted tests: sort_by g2 or logn and keep g3, using permute_column; and cluster on g2, g3 and logn with k=2 or 3, using permute_columns. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "Nothing new beyond the survey. The only candidate is the g3/g2/logn cluster structure (p about 0.008), which does not clear the multiple-testing threshold. The logn-to-g2 link is not supported. I expect the data to be essentially null.",
+    "report": "No pattern was confirmed. The exploration tests found no structure that survived the multiple-testing threshold, so nothing went to confirmation. One weak hint was a possible joint structure among g3, g2 and logn. It was not strong enough to count, and I found no support for row-order structure or for links between the other columns. The data is consistent with mostly independent columns."
+  },
+  "summary": "No pattern was confirmed. The exploration tests found no structure that survived the multiple-testing threshold, so nothing went to confirmation. One weak hint was a possible joint structure among g3, g2 and logn. It was not strong enough to count, and I found no support for row-order structure or for links between the other columns. The data is consistent with mostly independent columns."
+}

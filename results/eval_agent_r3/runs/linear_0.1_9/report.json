@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d0e798be30802ef0",
+    "explore_hash": "8ead0b504bfc7d2f",
+    "heldout_hash": "9775703ab8a95e0c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957019.608
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['cat']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018984137498955617,
+      "explore_bits_saved": 10.904851071462417,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.7931941963775542,
+      "heldout_bits_saved": 5.99687305935322,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 1400 rows, 6 columns with mixed types: three continuous Gaussian-like columns (g1, g2, g3; g2 has a wider spread), one heavy-tailed positive column (logn, probably lognormal), one small-integer column (int, 5 levels) and one categorical (cat, 4 levels). I don't know whether the row order carries structure, so I'll check for drift or autocorrelation with permute_rows. I'll look for dependence between columns: correlations among g1, g2 and g3, and links between cat or int and the continuous columns, such as group-dependent means or variances. I'd test these with permute_columns or permute_column nulls. I'll also look for cluster or mixture structure and for nonlinear links involving logn. I'll run a limited number of targeted tests to keep the multiple-testing bar low.",
+    "survey": "The only strong survey signal is S19: sorting by g1 makes cat compress better than a shuffled g1 does. That suggests the distribution of cat depends on g1, for example a category with a shifted g1 mean. It is the only result near the correction threshold. Everything else looks null. Row order shows no structure, and the clusters show nothing. In the focused search I will test the g1-cat link directly with a few targeted tests. First, sort_by g1 and keep cat, with permute_column on cat. Second, select g1 and cat, with permute_column on cat. Third, check whether g1 links to int, and whether g2 or g3 link to cat, with cat-conditioned sorts. I'll keep the number of tests small to keep the threshold low.",
+    "focused": "cat appears to depend on g1: sorted by g1, cat compresses better than shuffled, and this held whether I permuted g1 or cat. Sorting by cat to look at g1 showed nothing, so the link is probably a weak shift in category proportions along g1 and not a mean shift. I found nothing else.",
+    "report": "No pattern was confirmed. One candidate, a link between g1 and the category column, looked promising in the exploration data. It did not hold up on the held-out data, so it may be chance. The other tests showed no row-order structure, no cluster structure and no other links between columns. The data looks consistent with independent columns, though weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. One candidate, a link between g1 and the category column, looked promising in the exploration data. It did not hold up on the held-out data, so it may be chance. The other tests showed no row-order structure, no cluster structure and no other links between columns. The data looks consistent with independent columns, though weak effects could be missed."
+}

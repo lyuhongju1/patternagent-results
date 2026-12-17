@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "67c8a0662197222b",
+    "explore_hash": "6dfe79f58df67eb0",
+    "heldout_hash": "4b091eab30d5c7d9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942214.419
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows, 6 columns: a categorical (cat: p, q, r, s), an ordinal int (0-4), and four continuous columns (g1, g2, g3, logn), with about 10% missing in each column. I expect g1, g2 and g3 to be roughly Gaussian. g2 has heavy tails and may be a scale mixture or a function of g1 and g3, such as a product or sum. logn looks log-normal and skewed. I'll look for dependence between columns, for example whether cat or int shifts the mean or variance of the continuous columns, and for correlations or nonlinear links among g1, g2, g3 and logn. I'll also check for structure along row order, such as drift or blocks, though I expect rows to be exchangeable. Missingness may be informative, so I'll check whether it depends on other columns. I'll start with the survey and then run a few targeted tests, using permute_column and permute_columns to isolate individual links. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey found nothing significant. The best result, cat versus g1, has p of about 0.09, which is far above the corrected threshold. The data looks mostly like independent columns with no row-order structure. The remaining ideas are weak: g1 may depend on cat, g2 may have a heavy-tailed or scale link to another column, and there may be nonlinear structure the survey's sort-based tests miss. If I run any focused tests, I'll keep them very few. I'd try cat sorted against g1 with permute_column, and a multi-key sort_by on cat then int. I accept that the likely conclusion is no real pattern.",
+    "focused": "The one focused test I ran only repeated the survey's cat\u2013g1 result, with the same weak outcome. It is not significant at the corrected threshold. I found no evidence of real structure, and I'm stopping here to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The survey and the single focused test found no link that passed the corrected threshold. The strongest hint, a weak link between the category column and g1, was not significant, and it did not reach confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. The tests were limited, and a small effect could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the single focused test found no link that passed the corrected threshold. The strongest hint, a weak link between the category column and g1, was not significant, and it did not reach confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. The tests were limited, and a small effect could be missed."
+}

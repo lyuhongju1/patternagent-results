@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1030bddbd0719e41",
+    "explore_hash": "fa161811340248e2",
+    "heldout_hash": "d5014ca32b075f85",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946549.887
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect mostly independent columns, with possible dependence between the Gaussian-like columns (g1, g2, g3), since g2 has a much wider range and may be a scaled or mixed combination of them. The categorical column (cat) and the integer column (int, 0-4) may be linked to the continuous columns through shifts in mean or spread. logn is heavy-tailed and positive, so it may be tied to the other columns through its scale. I also expect little or no row-order structure, but I will check whether the rows are sorted or clustered. I will look for: pairwise links between columns (using permute_all as the null), cat-conditional or int-conditional structure (sort_by cat or int, then permute_column), and cluster structure. I will keep the number of tests small to keep the significance threshold loose.",
+    "survey": "The survey shows no convincing structure. The p-values and z-scores disagree: negative bits saved come with tiny p, so the p-values look unreliable or the null is badly calibrated. The only results with positive bits and a reasonably large z are int vs logn (S19, z 3.8, 62 bits), g1 vs g2 (S20, z 5.2 but p 0.19), cat vs g2 (S15, z 2.5) and g3 vs logn (S12, z 2.9). Hypothesis for the focused search: a weak dependence of logn's scale on int, and possibly of g2 on g1 or cat. I will run a few targeted tests: sort_by int, keep logn, with permute_column(int); sort_by g1, keep g2, with permute_column(g1); and sort_by cat, keep g2. I will keep the test count small. If these do not clear the threshold, I will report no confirmed pattern.",
+    "focused": "Targeted re-tests found nothing significant. Neither the int-logn link nor the g1-g2 link held up. I conclude there is no detectable structure beyond chance.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found nothing that passed the corrected significance threshold, so no candidates went to the held-out confirmation. A few weak hints appeared, such as logn varying with int and g2 varying with g1. They did not hold up when re-tested, and they are consistent with chance. This does not show the columns are independent. Any dependence is too weak for this sample and this small set of tests to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found nothing that passed the corrected significance threshold, so no candidates went to the held-out confirmation. A few weak hints appeared, such as logn varying with int and g2 varying with g1. They did not hold up when re-tested, and they are consistent with chance. This does not show the columns are independent. Any dependence is too weak for this sample and this small set of tests to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0d354c73674e6b6f",
+    "explore_hash": "f942109d20183013",
+    "heldout_hash": "917d115c687d36e8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943049.83
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't run any tests, so this is a prediction from the column summaries only.\n\nThe table has six columns: g1, g2 and g3 are roughly Gaussian, though g2 has a much wider spread. logn is positive and heavy-tailed, so it looks log-normal. cat has 4 levels and int has 5 levels.\n\nI expect the following:\n- Dependence between columns is more likely than row-order structure. g2 may be a function of g1 and g3, for example a product or a scaled sum, given its wide range.\n- logn may differ in scale between cat levels.\n- int may be linked to cat or to one of the numeric columns.\n- Row order is probably random, since the rows are likely i.i.d. I would still check for drift or blocks.\n\nPlanned tests:\n- Use permute_columns and permute_column nulls to check links between columns.\n- Sort by cat and by int, then look at the numeric columns.\n- Cluster on the numeric columns.\n- Run a permute_rows check for row-order structure.\n\nI will keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Nothing in the survey is significant. The best result, S3 (sorting by logn against a shuffled logn), has p of about 0.02. That is far above the corrected threshold, and it was not matched by the logn tests that keep one other column (S13 to S16). It is probably noise, or a distribution-shape effect, since logn is heavy-tailed. The data looks close to independent columns with random row order. The focused search should therefore be small and targeted:\n\n1. Check whether g2 depends on products or combinations of the other columns. For example, sort by g1 and keep g3 and g2 together, using permute_columns.\n2. Check whether the spread of g2 or logn differs by cat or int. For example, sort by cat and keep g2 and logn, with a permute_column null on cat.\n3. Retest S3 once, in a different form.\n\nIf none of these is significant, I will report no confirmed structure.",
+    "focused": "Two targeted tests found nothing. Neither cat nor g1 shows a link to the other columns. The data looks like independent columns in random row order, so I expect no confirmed structure. I am stopping to keep the multiple-testing threshold from getting stricter.",
+    "report": "No pattern was confirmed. No result passed the corrected threshold, so nothing went to confirmation. The weak lead from the survey, an effect of sorting by logn, was not supported by the follow-up tests. The data looks like independent columns in random row order. The tests found no links between the columns and no structure along the row order. This only covers the kinds of structure the tests could detect. Weak effects or more complex relationships between columns could remain undetected."
+  },
+  "summary": "No pattern was confirmed. No result passed the corrected threshold, so nothing went to confirmation. The weak lead from the survey, an effect of sorting by logn, was not supported by the follow-up tests. The data looks like independent columns in random row order. The tests found no links between the columns and no structure along the row order. This only covers the kinds of structure the tests could detect. Weak effects or more complex relationships between columns could remain undetected."
+}

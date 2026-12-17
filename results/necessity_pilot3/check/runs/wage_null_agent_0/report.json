@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797379068.277
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads, the only ones with small p-values.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins and maritl (married earn more, partly via age), with a weaker year trend. Row order is probably arbitrary, so I expect no row-order structure. Plan: run the survey, then dependence tests of wage on single columns (education, age). Next, joint tests of wage on age with education, and on education with jobclass or health_ins. Nominate the few strongest, most complete tests, preferring joint ones over their pairs.",
+    "survey": "The data seems to be a shuffled-row, weakened version of the Wage data. Wage vs education, age and the other columns is surprisingly weak. Leads: age drifts with row position (D2, strong), maritl vs race (D25, strong), year sorted vs wage (S18, modest). Everything else looks like chance. Focused search: confirm age vs row and maritl vs race, then test joint dependence of wage on age with health_ins, education, and maritl. Also check wage vs year and the row-order trend of age with a rank or linear statistic. Nominate only a few.",
+    "focused": "Leads: dcor(__row__; age) D2, dcor(maritl; race) F3/D25. Joint wage tests are weak.",
+    "nomination": "Age varies with row position, and marital status is linked to race.",
+    "report": "Nothing was confirmed. Two leads were nominated: age varying with row position, and marital status linked to race. Both looked promising on the exploration part. On the held-out part each fell just short of the stricter threshold set by nominating two tests, so I can't call either one established. The other survey, screen and joint results were weak and look like chance. I found no reliable structure in this table. Wage showed no clear dependence on education, age or the other columns."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: age varying with row position, and marital status linked to race. Both looked promising on the exploration part. On the held-out part each fell just short of the stricter threshold set by nominating two tests, so I can't call either one established. The other survey, screen and joint results were weak and look like chance. I found no reliable structure in this table. Wage showed no clear dependence on education, age or the other columns."
+}

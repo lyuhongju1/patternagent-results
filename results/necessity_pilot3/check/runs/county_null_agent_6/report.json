@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413291.764
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['pop2017']) | permute_column(col=pop2017)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "pop2017"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pop2017"
+          }
+        }
+      },
+      "explore_p": 0.004739600228194256,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.0042910292179723,
+      "heldout_effect": 27.726200274879375,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads; D79 (homeownership-unemployment dcor) and S5 (pop2017 sort compression). Row-order lead is weaker and was left out to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong income/poverty/population links, metro with multi_unit and homeownership, state predicting smoking_ban, and possible row-order grouping by state. Will test joint dependences in the focused search and nominate a few complete tests.",
+    "survey": "Mostly noise; columns look decoupled (poverty/income, populations barely related). Leads to test: pop2017 sorted structure (S5), homeownership-unemployment (D79), smoking_ban as partner in joint effects on unemployment_rate (with metro, median_edu), multi_unit vs row order. State-based joint gains are likely dcor inflation from 50 levels. Check 3-column joint dependences and keep nominations few.",
+    "focused": "Data mostly noise. Best leads: homeownership-unemployment_rate dependence (dcor), pop2017 sort compression (S5), multi_unit vs row order (weaker). Nominate these three at most.",
+    "nomination": "Weak dependence of unemployment on homeownership; possible pop2017 ordering structure.",
+    "report": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and a structure in pop2017 that shows up when rows are sorted by it. Both gave small p-values on the held-out part. Neither passed the corrected threshold, so I can't call either one real. They may be weak real effects, but this data can't separate them from chance. The columns looked largely independent of each other. That is surprising for county data, because poverty and income, or the three population columns, would normally be strongly linked. I found no confirmed row-order structure, no confirmed joint dependence among three columns, and no confirmed grouping by state. I can't rule out weak effects, because the tests had limited power at these sample sizes."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and a structure in pop2017 that shows up when rows are sorted by it. Both gave small p-values on the held-out part. Neither passed the corrected threshold, so I can't call either one real. They may be weak real effects, but this data can't separate them from chance. The columns looked largely independent of each other. That is surprising for county data, because poverty and income, or the three population columns, would normally be strongly linked. I found no confirmed row-order structure, no confirmed joint dependence among three columns, and no confirmed grouping by state. I can't rule out weak effects, because the tests had limited power at these sample sizes."
+}

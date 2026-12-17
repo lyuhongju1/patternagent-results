@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7722a99ba61b76ba",
+    "explore_hash": "a8c7620ab67a058c",
+    "heldout_hash": "6ca7b61e5da809d1",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797124218.961
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['petal_length']) | permute_column(col=petal_length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "petal_length"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "petal_length"
+          }
+        }
+      },
+      "explore_p": 0.06910679718266739,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.6067891820842095,
+      "heldout_effect": 8.730180823132741,
+      "threshold": 0.01,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead (p~0.07); nominate one to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Iris data. I expect strong dependence between the petal and sepal measurements, especially petal_length with petal_width and sepal_length. I expect species to separate clearly on the petal measurements, with setosa distinct. I also expect a weaker sepal_width link that depends on species. To check this I would run a survey and then dependence tests: petal_length against petal_width, species-clustered compression, and a joint test of sepal_length, petal_length and petal_width against sepal_width. I would nominate only a few strong, complete tests.",
+    "survey": "Nothing in the survey or screen is convincing. The best compression result has p of about 0.07, and the rest look like chance. The pairwise dcor values are all small. They are unexpectedly small for petal_length with petal_width and for the petal columns with species, which would normally be strongly linked. This suggests the columns may have been decoupled or shuffled, or that any structure is non-pairwise. For the focused search I will test joint dependence: sepal_width on (sepal_length, petal_length, petal_width); petal_width on (sepal_length, sepal_width, petal_length); and species-related interactions. I will also run linear and rank checks on petal_length with petal_width, and a cluster-based compression test. I will nominate only whatever stands out clearly.",
+    "focused": "No real structure found. The joint and linear tests are all null, and the weak compression leads (p about 0.07 to 0.19) look like chance.",
+    "nomination": "Nominated only the weak petal_length sorting lead; likely chance.",
+    "report": "No finding was confirmed. The only nominated lead, the petal_length sorting test, was weak in exploration. In the held-out data it came close to the threshold but did not meet it, so it is not established. The survey, the pairwise screen and the joint dependence tests found no reliable structure. These data do not show the strong petal and species relationships I expected, and I cannot say why. No claim of real structure is supported."
+  },
+  "summary": "No finding was confirmed. The only nominated lead, the petal_length sorting test, was weak in exploration. In the held-out data it came close to the threshold but did not meet it, so it is not established. The survey, the pairwise screen and the joint dependence tests found no reliable structure. These data do not show the strong petal and species relationships I expected, and I cannot say why. No claim of real structure is supported."
+}

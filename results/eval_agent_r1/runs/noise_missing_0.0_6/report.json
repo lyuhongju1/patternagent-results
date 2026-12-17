@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "48e35779f0433dce",
+    "explore_hash": "9778648089e4dd4b",
+    "heldout_hash": "11351d0246e7e43e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942189.073
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mixed columns with about 10% missing values in each. int is an ordinal column with 5 levels, cat is categorical with 4 levels, logn is heavy-tailed and positive (probably log-normal), and g1, g2 and g3 look roughly Gaussian (g2 has heavier tails). Row order is probably arbitrary, so I don't expect structure along it. I'll look for links between columns: dependence of the Gaussian columns on each other, and of the numeric columns on cat or int. I'll also look for cluster or mixture structure and for a relation between logn and the others. I'll test these with column-wise nulls such as permute_all, so a hit means a real cross-column link and not just marginal shape.",
+    "survey": "The survey found nothing significant. The best result, g1 against cat, has p of about 0.017, which doesn't survive correction for 26 tests. Row order shows no structure. The weak hints are g1 linked to cat and logn, cat linked to g3, and a possible cluster structure in g2, logn and g3 (k=4). The focused search should run a small number of targeted tests: sort by g1 or cat and keep the other columns, and cluster on g2, logn and g3 with other k values, or with g1 added. The null is likely a global one, so I'll keep the test count low. If these also come back null, I'll conclude the data is mostly independent noise.",
+    "focused": "Both follow-up tests were null. The g1 and cat link didn't replicate from the cat side, and joint clustering of the numeric columns gave nothing. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure. The weak hints seen in the survey, such as g1 against cat, did not hold up in follow-up. Joint clustering of the numeric columns also found nothing. This doesn't rule out weak effects that my small number of tests couldn't detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure. The weak hints seen in the survey, such as g1 against cat, did not hold up in follow-up. Joint clustering of the numeric columns also found nothing. This doesn't rule out weak effects that my small number of tests couldn't detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5443c89b1d91bc84",
+    "explore_hash": "bd835872f9e01e48",
+    "heldout_hash": "0e1d77a3a030efe8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950376.493
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (g1, g2, g3 Gaussian-like; logn positive, right-skewed, lognormal-like; cat with 4 levels; int with 5 levels 0-4). g2 has a much wider range, so it may be a scaled or mixed variable. I expect possible dependence between g1/g2/g3 (correlations or a shared latent factor), possibly cat or int shifting the means or scale of the continuous columns, and logn linked to cat. The rows may have no order structure, so I'd test row-order structure with permute_rows only as a check. Plan: use sort_by or cluster on cat/int and test with permute_columns or permute_all nulls to find between-column links. I'll keep the number of tests small because each test raises the bar.",
+    "survey": "The survey shows little. The p-values are odd: some tiny p-values go with negative or tiny bits saved and small z, so they are not trustworthy. The only results with real positive z are S19 (cat vs g2, z 3.8), S20 (int vs g1, z 5.2, but p 0.19), S15 (logn vs g1, z 2.5) and S12 (g3 vs g2, z 2.9). Nothing is clearly established, and the row order looks random. Focused search should be small and targeted: (1) whether cat shifts g2's mean or scale, using sort_by cat with keep g2 and permute_column cat; (2) whether int relates to g1; (3) whether g1, g2 and g3 are correlated or have scale dependence, e.g. g2's spread depending on g3 or logn. I'll run only a few such tests to keep the multiple-testing bar low.",
+    "focused": "No evidence of structure. Follow-up tests on cat\u2192g2, g3\u2192g2 and int\u2192g1 did not replicate; the survey's low p-values looked like artifacts. Data appear to be independent columns with random row order.",
+    "report": "No pattern was confirmed. The survey and my three follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold, and nothing reached the held-out check. The data look like independent columns in random row order. This does not prove there is no structure. I ran only a few tests, and weak or nonlinear effects could still be there."
+  },
+  "summary": "No pattern was confirmed. The survey and my three follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold, and nothing reached the held-out check. The data look like independent columns in random row order. This does not prove there is no structure. I ran only a few tests, and weak or nonlinear effects could still be there."
+}

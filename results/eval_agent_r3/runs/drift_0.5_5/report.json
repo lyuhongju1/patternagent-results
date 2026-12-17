@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f146e209f1d9ddab",
+    "explore_hash": "f526048f80eebb0b",
+    "heldout_hash": "50c3b2c4dc4f6f0e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959686.814
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types (int 0-4, heavy-tailed positive logn, three roughly Gaussian columns g1-g3, categorical cat with 4 levels). g2 has a wide range, so it may be heavier-tailed or depend on other columns (e.g. variance tied to cat or int). I will look for: (1) dependence between columns (g's with each other, cat or int shifting the means or spreads of the g's and logn), tested with permute_all or permute_column; (2) row-order structure (drift or runs), tested with permute_rows; (3) clusters or sorted-by-category structure. I expect the cross-column links to be more likely than row-order effects, since the rows probably have no meaningful order. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey clears the multiple-testing bar (26 tests, so the threshold is about 0.0004). The weak leads are: (a) row-order structure (S1, p about 0.02), perhaps drift or runs in some column; (b) g2 varying with int (S11, p about 0.09), possibly a spread or mean shift by int level; (c) g2 related to g3. The data may be mostly noise. For the focused search I will run a few targeted tests: identity | permute_rows on single columns (select g2, select logn) to localize the row-order signal, and sort_by int keeping g2 against permute_column(int) with a different bin setup. I will keep the test count low and accept a null result if nothing stands out.",
+    "focused": "No pattern found. Row-order tests on g2, logn, and cat with int showed nothing, so the weak survey lead on row order is probably chance. The data looks like noise or independent columns.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search cleared the multiple-testing threshold, and no candidates went to confirmation. The weak leads were row-order structure and a link between int and g2. Targeted follow-ups on row order in g2, logn, and cat with int showed nothing. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search cleared the multiple-testing threshold, and no candidates went to confirmation. The weak leads were row-order structure and a link between int and g2. Targeted follow-ups on row order in g2, logn, and cat with int showed nothing. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

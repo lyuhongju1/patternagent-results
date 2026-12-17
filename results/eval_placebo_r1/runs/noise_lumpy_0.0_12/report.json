@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bc99c82c7eb38076",
+    "explore_hash": "69d4135090513a1a",
+    "heldout_hash": "aca77d3f1ed55f6e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947565.657
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a skewed categorical \"cat\" (a and b dominate, long tail) that may shift the mean or spread of g1, g2, g3 (g2 has a much wider range, which suggests heteroscedasticity or a mixture by category). The g columns may be correlated with each other, or with logn (a count-like, heavy-tailed column). \"int\" has mean 5.5 and 50 unique values, which looks like a repeating index (row position mod 50), so it may link to row order, which is a periodic or blocked pattern. I will look for: cat-dependent g distributions (sort_by cat, or permute_column on cat), cross-column links among g1-g3 and logn, and row-order structure (permute_rows) tied to int. I'll keep the number of tests small to keep the correction mild.",
+    "survey": "The survey shows little reliable structure. The small p-values sit next to negative or tiny bits saved and small z, so they are artifacts of the p-value computation and not real savings. The most plausible hints are: g2 sorted, keeping int (S19, z 3.8, 21 bits saved); g1 sorted, keeping logn (S15, z 2.5); cat sorted, keeping int (S12). The cat column has a skewed distribution, so a cat link to g2 spread (heteroscedasticity) is possible. Focused search should be small: (1) sort_by g2 keep int or logn under permute_column g2; (2) cat vs g2 and g1 with permute_column cat, using sort_by cat with a few bins; (3) whether int tracks row order, using permute_rows. Expect most to be null. Keep the number of tests low to protect the threshold.",
+    "focused": "No reliable structure found. The follow-ups on cat vs g2 and g2 vs int did not hold up (neither was significant). The data looks consistent with independent columns.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold and reached confirmation. The data is consistent with mostly independent columns and no row-order structure. A few small hints, such as cat with g2 and g2 with int, did not hold up under follow-up. The tests could not rule out weak effects. The sample is modest, and I ran only a few follow-ups."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold and reached confirmation. The data is consistent with mostly independent columns and no row-order structure. A few small hints, such as cat with g2 and g2 with int, did not hold up under follow-up. The tests could not rule out weak effects. The sample is modest, and I ran only a few follow-ups."
+}

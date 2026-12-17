@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5fc7f3152fdc0b64",
+    "explore_hash": "13be27db6702e017",
+    "heldout_hash": "57aab3dcac55c0c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797420918.785
+  },
+  "n_survey": 114,
+  "n_screen": 5995,
+  "n_focused": 16,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(penaltyFaced ; savedShotsFromOutsideTheBox)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "penaltyFaced"
+        ],
+        "y": "savedShotsFromOutsideTheBox"
+      },
+      "explore_p": 9.201616420601778e-14,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.8347753699763835,
+      "heldout_effect": 0.04380286415669238,
+      "threshold": 0.005,
+      "n_null": 11,
+      "rationale": "recheck top screen hit",
+      "description": null
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(crossesNotClaimed ; savesParried)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "crossesNotClaimed"
+        ],
+        "y": "savesParried"
+      },
+      "explore_p": 2.3767403906457258e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.0,
+      "heldout_effect": 0.0,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "recheck gk pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong leads; both survive rank/dcor recheck and involve plausibly related goalkeeper columns. Everything else looks like chance.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Player-season football stats: expect exact arithmetic identities (passes, goals splits, percentages), block missingness (about 400 rows empty on stats, season-dependent columns), role clusters (goalkeepers, defenders, forwards), and minutes/appearances scaling with touches and passes. Test via cluster transform vs permute_all, and joint dependence tests of rating on goals/assists/minutes.",
+    "survey": "Survey/screen mostly chance (sparse zero-inflated columns inflate dcor; joint triples dominated by heavily-missing columns). Test in focused search: identities (totalPasses~accurate+inaccurate passes; goalsAssistsSum~goals+assists; totalDuelsWon~ground+aerial), rating~minutes/goals/assists jointly, goalkeeper stat links (saves, goalsConceded, cleanSheet), and season/team-dependent missingness.",
+    "focused": "Columns appear essentially independent (even identities like totalPasses and season vs season_year show no dependence), so the table looks shuffled column-wise. Only leads: penaltyFaced~savedShotsFromOutsideTheBox and crossesNotClaimed~savesParried, probably sparse-column artefacts. Nominate those two at most.",
+    "nomination": "Two goalkeeper-related pairwise dependences may be real; the rest is likely chance.",
+    "report": "Nothing was confirmed. The two nominated goalkeeper-related pairs came close on held-out data but missed the corrected threshold, so they remain unproven leads. The expected structure, such as arithmetic identities between columns, role clusters and season-linked patterns, did not appear in the exploration data. The columns behaved as largely independent of each other. Even season and season_year, and the passes totals, showed no dependence. The strong exploration signals were most likely artefacts of sparse, zero-heavy columns with many missing values. No reliable structure is claimed."
+  },
+  "summary": "Nothing was confirmed. The two nominated goalkeeper-related pairs came close on held-out data but missed the corrected threshold, so they remain unproven leads. The expected structure, such as arithmetic identities between columns, role clusters and season-linked patterns, did not appear in the exploration data. The columns behaved as largely independent of each other. Even season and season_year, and the passes totals, showed no dependence. The strong exploration signals were most likely artefacts of sparse, zero-heavy columns with many missing values. No reliable structure is claimed."
+}

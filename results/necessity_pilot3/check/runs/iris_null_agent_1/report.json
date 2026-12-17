@@ -1,0 +1,31 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7722a99ba61b76ba",
+    "explore_hash": "a8c7620ab67a058c",
+    "heldout_hash": "6ca7b61e5da809d1",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797384158.487
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 3,
+  "nominated": [],
+  "nomination_reason": "No test showed signal beyond chance in exploration; nominating chance results would only waste the bar.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Iris data. I expect strong dependence of the petal and sepal measurements on species, and strong correlation among petal_length, petal_width and sepal_length. Species should form three clusters, with setosa clearly separated. Sepal_width should correlate more weakly and negatively with the other columns overall. I'll check this with a cluster transform against column-permutation nulls and with dependence tests of the measurements on species. I'll also test whether the sepal_width relationship differs within species, since a pooled pairwise test can mislead. I'll nominate only a few complete tests.",
+    "survey": "Nothing in the survey or screen is significant. The best compression lead, petal_length sorting (p about 0.07), is weak. The pairwise dcor values are small and not above shuffles, which is surprising for iris-like data. The species and measurement links I expected are absent, so the columns may have been decoupled or the row order scrambled. The joint-effect profile shows small gains of about 0.04, such as sepal_width on sepal_length and petal_length. That is likely chance given the number of triples looked at. Focused search plan: (1) run dcor of petal_length on species, petal_width and sepal_length jointly, and dcor of sepal_width on sepal_length and petal_length, to check these weak joint leads; (2) run a cluster transform on the numeric columns with permute_columns against species to test for a cluster structure; (3) run linear and rank tests of petal_length against petal_width to see whether any monotone relation exists. I'll nominate only what shows strong exploration signal, and possibly nothing.",
+    "focused": "No supported structure found. The focused tests showed nothing above chance, so I plan to nominate nothing or only the weakest lead.",
+    "nomination": "No nominations; no real structure identified.",
+    "report": "Nothing was confirmed. No survey, screen or focused test in the exploration part was clearly above chance, so I nominated nothing. The data looked like the classic iris measurements, but the tests found no dependence between species and the measurements, no links among the measurement columns, and no row-order structure. This is surprising for iris-like data, so the columns may have been decoupled in this table. The absence of detected structure is not proof that none exists. The exploration part is small, and I ran only a limited set of tests."
+  },
+  "summary": "Nothing was confirmed. No survey, screen or focused test in the exploration part was clearly above chance, so I nominated nothing. The data looked like the classic iris measurements, but the tests found no dependence between species and the measurements, no links among the measurement columns, and no row-order structure. This is surprising for iris-like data, so the columns may have been decoupled in this table. The absence of detected structure is not proof that none exists. The exploration part is small, and I ran only a limited set of tests."
+}

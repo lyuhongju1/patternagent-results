@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0721bc4f79f8d40f",
+    "explore_hash": "fd656c31668d73ee",
+    "heldout_hash": "72153a69ed4b925b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946706.641
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types. logn is positive and skewed (log-normal-like, heavy tail up to about 23). g1 and g3 look like roughly standard normal, and g2 is wider and symmetric. cat has 4 levels and int has 5 levels. I expect mostly independent noise, so I will be cautious about multiple testing. I will look for four things. (1) Dependence between columns, for example whether g2's scale depends on logn, cat or int (heteroscedasticity), or whether g1 and g3 are correlated. (2) Differences in the numeric columns across cat or int groups. (3) Cluster structure across the numeric columns. (4) Row-order structure such as drift or autocorrelation, tested with permute_rows. I will use few, targeted tests and keep the test count low.",
+    "survey": "The survey shows little. The p-values are odd: some tests have tiny p with negative or near-zero bits saved and tiny z, so p appears to be two-sided or otherwise unreliable. I treat bits_saved and z as the real signal. Most tests show nothing. Weak candidates: g1 sorted, keeping g3 (z 3.8, bits 61); g2 sorted, keeping int (z 2.5); logn sorted, keeping g3 (z 2.9). All are modest, and with 26 tests they may be chance. Row order shows no structure. For the focused search I would test a few things the survey missed. (1) A g1-g3 link, using permute_column on g3 or permute_columns after sorting by g1. (2) Scale (variance) dependence of g2 or g3 on logn, cat or int. (3) Whether cat or int jointly relate to g1 and g3. I will run only a handful of tests to keep the multiple-testing bar low.",
+    "focused": "Two targeted tests (g3 vs g1, g3 vs logn) showed nothing significant. The data look like independent noise across columns, so I stop to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no row-order structure. A few weak hints appeared, such as g3 against g1, but none were strong enough to pass the multiple-testing threshold, so they are most likely chance. I ran only a small number of focused tests, so weak or subtle structure could still be missed. The data are consistent with mostly independent columns."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no row-order structure. A few weak hints appeared, such as g3 against g1, but none were strong enough to pass the multiple-testing threshold, so they are most likely chance. I ran only a small number of focused tests, so weak or subtle structure could still be missed. The data are consistent with mostly independent columns."
+}

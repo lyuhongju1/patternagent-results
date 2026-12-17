@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "38bf3bed26d11782",
+    "explore_hash": "1bb393854111aca7",
+    "heldout_hash": "546f122ccde69c98",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943001.402
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 6.108274696603382e-05,
+      "explore_bits_saved": 91.78363123475356,
+      "heldout_p": 1.7946446722772083e-05,
+      "heldout_z": 4.289018448951261,
+      "heldout_bits_saved": 74.21689778413202,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "Ordering rows by g1 makes the table compress better than when g1 is shuffled against the other columns. So g1 is related to at least one other column. Together with the other finding, this most likely reflects its link with g3. This held on the held-out data."
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.6386128072837623e-11,
+      "explore_bits_saved": 48.11120406149985,
+      "heldout_p": 1.3741495443308625e-13,
+      "heldout_z": 7.398805493793907,
+      "heldout_bits_saved": 36.27640780473121,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "g1 and g3 are linked. When rows are ordered by g3, the g1 values become more compressible than after g3 is shuffled. So g1 tends to change smoothly with g3. This held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table: categorical cat (4 levels), three Gaussian-like columns g1, g2, g3 (g2 has wider spread, possibly a sum/combination of others or heteroscedastic by cat), small-integer column int (0-4), and skewed positive logn (log-normal). Look for: dependence of numeric columns on cat (location/scale shifts), correlations among g1/g2/g3 (g2 maybe a function of g1 and g3), link between int and logn, and row-order structure (drift or blocks) via permute_rows. Use column-preserving nulls (permute_columns / permute_column) to test links beyond marginals; keep the number of tests small to preserve the significance threshold.",
+    "survey": "The g3-g1 link is the main signal (sorting by g3 makes g1 compress better; also g1 sort), so g1 and g3 are probably correlated, perhaps nonlinearly. g2 may depend on g1 and g3 through a product or sum, or through scale (heteroscedasticity), which the survey would miss. Test: sort by g3 or g1 keeping g2 with permute_columns, bins on g3 and g1 together, and cluster on g1 and g3 keeping g2. Also check whether cat modulates the g1-g3 link. Weak hints for int and logn; low priority. Row order shows no structure.",
+    "focused": "Only the g3-g1 link (from the survey) stands out. g2 and cat show no added dependence in the follow-ups.",
+    "report": "The confirmed structure is a link between g1 and g3. The data showed no reliable row-order structure. It showed no reliable dependence of the other columns (cat, g2, int, logn) on each other or on g1 and g3. Follow-up tests of g2 depending on g1 and g3, and of cat changing the g1-g3 link, found nothing. The wider tests were limited in number, so weak effects may remain undetected."
+  },
+  "summary": "The confirmed structure is a link between g1 and g3. The data showed no reliable row-order structure. It showed no reliable dependence of the other columns (cat, g2, int, logn) on each other or on g1 and g3. Follow-up tests of g2 depending on g1 and g3, and of cat changing the g1-g3 link, found nothing. The wider tests were limited in number, so weak effects may remain undetected."
+}

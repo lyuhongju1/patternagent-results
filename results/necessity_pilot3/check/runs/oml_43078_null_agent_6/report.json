@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797415205.59
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint dependence",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, non-redundant leads; F3 is the joint test, which covers the CountStmt~MaxCyclomaticModified pair.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Code-metrics table dominated by Thrift-generated classes: expect shared missingness blocks, strong redundancy among size/complexity metrics, repository/commit clustering and row-order structure, and possibly severity depending jointly on a few metrics (WMC, ATFD, TCC). Will test row order, repository-driven structure and joint dependences, then nominate few tests.",
+    "survey": "Survey compression results are weak (best p about 0.002 for CountStmtDecl sort, not robust after multiplicity). Pairwise dcor leads that look real: CountLine~CountLineComment, CountStmt~MaxCyclomaticModified, CountLineBlank~SumCyclomaticStrict, repository~CountLineCode. These probably reflect size/complexity redundancy and generated-code clustering, since the metric columns are missing in shared blocks. Many weaker dcor hits are likely chance or artefacts of heavy ties and missing values. Joint effects in the profile need care: gains in the CountStmt, CountSemicolon and MaxCyclomaticModified family are likely just size redundancy. The TCC-based joint dependences (CountDeclClassMethod on CountLineCode and TCC; CountLineComment on CountDeclMethodPublic and TCC) are more interesting. Focused search plan: run joint dcor tests on those triples, and on CountStmt with CountSemicolon and MaxCyclomaticModified. Add a few compression checks on the CountStmtDecl sort and the repository sort. Nominate only the few that are strongest and non-redundant.",
+    "focused": "Strongest and most complete: CountStmt jointly on CountSemicolon and MaxCyclomaticModified (F3), and CountLine ~ CountLineComment (F5). Other joint leads (TCC-based, AvgLineBlank) were weak or failed.",
+    "nomination": "Size and complexity metrics are tied: statement count depends jointly on semicolons and max cyclomatic complexity, and line count depends on comment lines.",
+    "report": "Nothing was confirmed. Both nominated tests were strong on the exploration part, but their held-out p-values fell just short of the confirmation threshold, so they are suggestive but not established. One links statement count to semicolon count and maximum cyclomatic complexity. The other links line count to comment-line count. These dependences are plausible given how closely code-size measures track each other, but this run does not establish them. The other leads, including the TCC-based joint effects, the compression survey and the weaker pairwise hits, were weak, failed on follow-up, or were not nominated."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests were strong on the exploration part, but their held-out p-values fell just short of the confirmation threshold, so they are suggestive but not established. One links statement count to semicolon count and maximum cyclomatic complexity. The other links line count to comment-line count. These dependences are plausible given how closely code-size measures track each other, but this run does not establish them. The other leads, including the TCC-based joint effects, the compression survey and the weaker pairwise hits, were weak, failed on follow-up, or were not nominated."
+}

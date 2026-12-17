@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "49b725f790ba8cda",
+    "explore_hash": "e05d2481f26d6a56",
+    "heldout_hash": "fcce2c5585dc7958",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950380.936
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with mixed types: categorical cat (4 levels, imbalanced), heavy-tailed positive logn (likely lognormal/skewed), integer int (0-4, 5 levels), and three continuous columns g1, g2, g3 (g2 has wide, heavy-tailed range). I will look for: (1) dependence between columns, e.g. g1/g2/g3 correlated with each other, or their scale/mean varying by cat or int; (2) logn relating to cat or the Gaussians; (3) row-order structure (drift, blocks, or autocorrelation) tested with permute_rows. Plan: use permute_all versus identity to detect any cross-column linkage, then sort_by/cluster on cat or int with permute_columns/permute_column to localize it. I will keep the number of tests small to preserve the significance threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are inconsistent with the bits saved and z: several tiny p-values have negative or near-zero bits saved (S21, S13), so they look like artifacts of the null's variance and not real compression gains. The positive results are modest: S19 (g3 sorted, g2 kept; z 3.8), S15 (logn sorted, g1 kept; z 2.5) and S20 (int sorted, g1 kept; z 5.2, but p 0.19). Row order (S1) shows nothing. Overall the data looks like independent columns. The one thing worth checking is a weak link between g1/g2/g3 and each of int, cat and logn, for example a scale or mean shift of g1 by int. In the focused search I will run only a few targeted tests: sort_by int with keep g1 under permute_columns or permute_all, sort_by g3 with keep g2, and sort_by cat with keep g2. I expect most of these to be null and will keep the test count low to protect the threshold.",
+    "focused": "No significant structure found. The targeted follow-ups (g1 by int, g2 by g3) were not significant, so the columns look independent and the survey hits look like noise.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold in exploration, so no candidates went to confirmation. The data looks like independent columns with no detectable link between them and no row-order structure. The few small apparent signals in the survey were inconsistent and look like chance. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold in exploration, so no candidates went to confirmation. The data looks like independent columns with no detectable link between them and no row-order structure. The few small apparent signals in the survey were inconsistent and look like chance. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

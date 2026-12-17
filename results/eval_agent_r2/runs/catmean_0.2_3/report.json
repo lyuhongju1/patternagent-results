@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "645f1b40f880d019",
+    "explore_hash": "9060e658fb8ae570",
+    "heldout_hash": "c2586838df64385f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952247.263
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns of mixed type: three continuous columns (g1, g2, g3), one skewed positive column (logn), one small integer column (int) and one 4-level categorical column (cat). I expect mostly independent noise, with possible planted structure of these kinds: (1) dependence between columns, such as g2 depending on g1 or g3 or on cat/int, or logn varying by cat; (2) row-order structure, such as drift or blocks, if the rows are ordered; (3) cluster structure in the continuous columns. g2 has a wide range, from about -18 to 9, which suggests heavy tails or a group-dependent scale. I will first check column links with permute_columns or permute_column nulls. Then I will check row-order structure with permute_rows, and sort_by or cluster transforms. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only notable survey result is S4: sorting by int and permuting int saves bits (p about 0.0014). It is not clearly below the bar of 0.01 divided by the number of tests, and the 'keep' variants with a single other column (S17-S19) do not support it. So the signal, if real, is probably a link between int and some other column, or a combination of columns, not captured by a single pair. Everything else looks like noise, and the row order shows no structure. For the focused search I plan a few targeted tests:\n1. sort_by int, keeping all columns, against permute_column on int, to repeat S4.\n2. sort_by int, keeping g2 only, because g2 is heavy-tailed and its scale may depend on int.\n3. The same kind of test with cat and with logn.\n4. Possibly a test of g2 against g1 and g3 jointly.\nI will keep the number of tests small so the correction stays mild.",
+    "focused": "Only the int-sorted whole-table test (S4, repeated as F28) stands out, and it does not clear the corrected bar. Sorting by int and keeping any single column or small subset (g2, logn, cat with logn) gave nothing. The apparent signal is likely weak or comes from int's marginal or ordering structure, or it is noise. I expect no confirmed finding.",
+    "report": "Nothing was confirmed. One test, which sorted rows by the integer column and compared against a shuffle of that column, looked mildly interesting in the survey. It did not clear the corrected threshold, and follow-ups that kept single columns or small subsets showed nothing. Row order showed no structure, and neither did the cluster tests or the other links between columns that were tested. The data is consistent with mostly independent columns. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "Nothing was confirmed. One test, which sorted rows by the integer column and compared against a shuffle of that column, looked mildly interesting in the survey. It did not clear the corrected threshold, and follow-ups that kept single columns or small subsets showed nothing. Row order showed no structure, and neither did the cluster tests or the other links between columns that were tested. The data is consistent with mostly independent columns. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

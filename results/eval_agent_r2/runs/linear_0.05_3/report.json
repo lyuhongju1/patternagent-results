@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea6bbaf8ea3f4ab3",
+    "explore_hash": "4681a45dc612ddfa",
+    "heldout_hash": "1917acbcb7212d73",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951503.546
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like roughly standard normal columns, likely independent noise unless linked to others. logn is positive and skewed (log-normal-like), and g2 has a wide range with heavy tails, so it may depend on logn or on cat. cat (4 levels) and int (5 levels) may relate to the continuous columns, for example through group-wise shifts in mean or scale. Row order may carry structure such as drift or blocks, so I'll check it with permute_rows. Plan: look for cross-column dependence with permute_all as the null, then check g2 and logn against cat and int using sort_by and cluster. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best result is the cluster on logn, cat and int that keeps g1, g3 and g2, and it is only suggestive. The data may be mostly noise. If I test further, I will use a few targeted tests. One is whether g2's scale or mean depends on cat, using sort_by cat with keep g2 and a permute_column null on cat. Another is whether g2 depends on g1 or g3, for example through a product or variance link. I will not run many tests, so the correction stays mild.",
+    "focused": "No evidence of structure. The one focused test, on g1's link to g2 and g3, was null. I conclude the data is likely independent noise.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached confirmation. The data looks like independent columns with no row-order structure and no links between columns that I could detect. This does not rule out weak effects. I ran few focused tests, so subtle structure could be missed."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached confirmation. The data looks like independent columns with no row-order structure and no links between columns that I could detect. This does not rule out weak effects. I ran few focused tests, so subtle structure could be missed."
+}

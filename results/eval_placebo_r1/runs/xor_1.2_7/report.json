@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f8a71a0d2ab5acff",
+    "explore_hash": "804cb9b43e679b2e",
+    "heldout_hash": "1687de881514c5a3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950176.224
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with mixed columns: a categorical (cat, 4 levels, unequal), an integer 0-4 (int), three Gaussian-like columns (g1, g2, g3; g2 has a wider spread), and a heavy-tailed positive column (logn, likely log-normal). I expect most columns to be independent, but I would look for (1) dependence between cat and the numeric columns (group mean or variance shifts), (2) correlation among g1, g2, g3, and with int and logn, (3) row-order structure (drift or blocks), tested with permute_rows. I would use sort_by or cluster on cat or int, with permute_columns or permute_column nulls, to test the links. I will keep the number of tests small, because each test raises the significance bar.",
+    "survey": "The survey shows no strong, clear structure. Several p-values look inconsistent with their bits saved and z, for example negative savings with tiny p, so I treat those as unreliable. The most plausible leads are links to g2 and logn. int sorted with g2 kept (z 3.8, 54 bits) and cat sorted with g2 kept (z 2.9) suggest g2's level or spread depends on int and cat. g1 and g3 sorted with logn kept (z 2.5 and 5.2) suggest logn is linked to the Gaussian columns, possibly through a shared latent factor or a multiplicative or variance link. Row order shows no structure (permute_rows saved negative bits). Focused tests: (1) sort_by int, keep g2, null permute_column int, and the same with cat; (2) sort_by g3 and g1 with keep logn, nulls permute_column; (3) maybe cluster on g1, g3, g2 keeping logn. I will run few tests to keep the correction small, and expect that some of these may be noise.",
+    "focused": "The repeat tests did not reproduce the survey leads, either int with g2 or g3 with logn. The data looks mostly like independent columns with no real structure that I can support. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction for the number of tests. The weak leads, such as int or cat with g2 and g1 or g3 with logn, did not repeat when I tested them again. The data is consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived correction for the number of tests. The weak leads, such as int or cat with g2 and g1 or g3 with logn, did not repeat when I tested them again. The data is consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

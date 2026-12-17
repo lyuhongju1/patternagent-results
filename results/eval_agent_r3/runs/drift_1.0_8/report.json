@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "29e225b315702192",
+    "explore_hash": "63b6f71d496e604c",
+    "heldout_hash": "e07d70f219296bbb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959835.732
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 4.25469692472083e-24,
+      "explore_bits_saved": 61.315174933187336,
+      "heldout_p": 0.012962207688523283,
+      "heldout_z": 2.484805932506201,
+      "heldout_bits_saved": 15.153401852293882,
+      "heldout_threshold": 0.01,
+      "rationale": "Check if g3 carries row-order structure."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Row order likely arbitrary. Expect cross-column dependence: g1/g2/g3 correlations, and cat/int shifting the scale or location of g2 and logn. Some columns may be noise. Test with sort_by cat/int, cluster on g1-g3, and column-specific permutations, using few tests.",
+    "survey": "The strongest signal is row-order structure (identity | permute_rows, p=0.0013), i.e. some column drifts or is autocorrelated along row order. The sort_by(g1) result with permute_column(g1) is probably the same effect seen through a g1 sort, which would put the order structure in g1. Column-to-column links look weak or absent. Focused tests: identity | permute_rows on single columns (select g1, g2, g3, logn, int, cat separately) to find which column carries the order dependence. Few tests, to keep the multiple-testing bar low.",
+    "focused": "g3 has strong serial structure along row order (autocorrelation or drift). The other columns show none.",
+    "report": "No finding was confirmed. The one candidate was order structure in g3 along the row order. It was very strong in the exploration part. On the held-out part it pointed the same way but was weaker, and it did not meet the confirmation threshold. So it stays suggestive and is not established. The other columns (g1, g2, logn, int, cat) showed no sign of row-order structure, and the survey found no convincing links between columns. More data would be needed to settle whether g3 really drifts or is serially dependent."
+  },
+  "summary": "No finding was confirmed. The one candidate was order structure in g3 along the row order. It was very strong in the exploration part. On the held-out part it pointed the same way but was weaker, and it did not meet the confirmation threshold. So it stays suggestive and is not established. The other columns (g1, g2, logn, int, cat) showed no sign of row-order structure, and the survey found no convincing links between columns. More data would be needed to settle whether g3 really drifts or is serially dependent."
+}

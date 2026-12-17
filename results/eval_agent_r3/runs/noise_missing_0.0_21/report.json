@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3d660b0013bf0077",
+    "explore_hash": "dbeebaf8cdb8346d",
+    "heldout_hash": "cc347c5e498bfe2f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955938.763
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table with ~10% missing per column. g1, g2, g3 are roughly Gaussian (g2 wider, possibly with heavy tails) and may be correlated with each other or depend on the categorical 'cat' or the integer 'int' (0-4). 'logn' is log-normal/heavy-tailed, so it is better looked at on a log scale. I expect no row-order structure unless the data is time-ordered. I will look for column dependencies (g-columns with each other, with cat/int groups, with logn), using permute_columns/permute_column nulls, and for row-order structure using permute_rows. I will also check whether missingness is related to other columns. I'll keep the number of tests small because each one raises the bar.",
+    "survey": "The survey found nothing significant. The best result (cat vs g2) had p of about 0.12, which is not close to the corrected threshold. The data looks like independent columns with no row-order structure. The only weak lead is that g2 may differ by cat group (for example in variance), and logn may relate to cat. I'll run at most a few focused tests: cat with g2 using a permute_column null, and possibly g2 and g3 together, since pairwise links among the g columns haven't been tested directly. If those show nothing, I'll conclude the data is noise.",
+    "focused": "No structure found. The g2-g3 link is absent, and the cat-g2 lead is unchanged and not significant. The data looks like independent noise columns.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no link between columns and no row-order structure that beat shuffled copies once the multiple-testing correction was applied. The strongest lead was a weak hint that g2 differs by category. It was not significant, and it did not reach confirmation. The data is consistent with independent columns. This does not rule out small effects that this sample is too small to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no link between columns and no row-order structure that beat shuffled copies once the multiple-testing correction was applied. The strongest lead was a weak hint that g2 differs by category. It was not significant, and it did not reach confirmation. The data is consistent with independent columns. This does not rule out small effects that this sample is too small to detect."
+}

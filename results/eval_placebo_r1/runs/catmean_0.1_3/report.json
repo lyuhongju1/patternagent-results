@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8fc8f78975bf5c37",
+    "explore_hash": "a65897fc4f058f2d",
+    "heldout_hash": "a85cf4af2c42cb71",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949117.736
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns (g1, g2, g3 Gaussian-like, logn lognormal, cat categorical, int small integer). Possible structure: dependence between numeric columns (g2 has a wider spread, maybe a mixture or linked to g1/g3), category-dependent shifts in numeric columns (cat vs g/logn), int relation to cat, and row-order effects (drift or blocks). I will look for cross-column links using column-permutation nulls and for row-order structure using permute_rows, while keeping the number of tests small to preserve the significance bar.",
+    "survey": "The survey shows no convincing structure. Small p-values come with negative or tiny bits saved and low z, so they are not real. The p-values look miscalibrated or noisy, so I trust bits saved and z more. The best hints are weak: cat sorted with g1 kept (z about 2.5), logn sorted with int kept (z about 3.8), and g2 sorted with g1 kept (z about 5.2 but p 0.19, inconsistent). Focused search will test a few targeted pairs with permute_column: g2 versus g1 (a possible link or variance dependence), logn versus int, and cat versus g1. Each test adds to the multiple-testing correction, so I will keep the number small. Default expectation is that the columns are largely independent noise.",
+    "focused": "No evidence of structure. Rechecks of the g2-g1 and logn-int links did not hold up. Columns appear to be independent noise.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing bar. Apparent hits in the survey had negligible or negative savings, and the two that looked strongest did not repeat in the focused search. The data is consistent with independent columns. This does not rule out weak structure that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing bar. Apparent hits in the survey had negligible or negative savings, and the two that looked strongest did not repeat in the focused search. The data is consistent with independent columns. This does not rule out weak structure that these tests were too few or too coarse to detect."
+}

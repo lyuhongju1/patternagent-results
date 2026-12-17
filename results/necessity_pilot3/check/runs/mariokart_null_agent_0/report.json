@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797379226.738
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "sharpen top lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "sharpen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: seller_rate with start_pr and with ship_sp.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond, ship_pr (and stock_photo), n_bids on start_pr and duration, and ship_sp to relate to ship_pr. Plan: use the survey and screen to find the strong pairs, test joint dependence in the focused search, then nominate a few complete tests.",
+    "survey": "The data looks weak overall. Leads from the screen: seller_rate with start_pr, ship_sp, and stock_photo (likely real, since seller_rate is skewed and ship_sp with wheels also stands out). From the survey, only S27 (n_bids sorted, stock_photo kept) stands out, and it is probably a chance result on a binary column. The expected total_pr ~ wheels/cond relationship did not show up. For the focused search I will run dcor tests of seller_rate on (start_pr, ship_sp, stock_photo) jointly, ship_sp on wheels with its related columns, rank tests, and total_pr on (cond, wheels, ship_pr). I will nominate only the few that stay strong.",
+    "focused": "Best leads: seller_rate depends on start_pr (F2), ship_sp (F3) and stock_photo, though the three-column joint test (F1) is not stronger than its parts. The expected price structure was not found.",
+    "nomination": "seller_rate relates to start_pr and ship_sp.",
+    "report": "Nothing was confirmed. The two nominated leads, seller_rate with start_pr and seller_rate with ship_sp, both had held-out p-values just above the corrected threshold. That is suggestive but not evidence, and the data does not establish any real structure. The expected price relationships (total price with condition, wheels and shipping) did not appear in the exploration part. This may be because the sample is small."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, seller_rate with start_pr and seller_rate with ship_sp, both had held-out p-values just above the corrected threshold. That is suggestive but not evidence, and the data does not establish any real structure. The expected price relationships (total price with condition, wheels and shipping) did not appear in the exploration part. This may be because the sample is small."
+}

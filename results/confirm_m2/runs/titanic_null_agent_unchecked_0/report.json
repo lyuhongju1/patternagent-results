@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797238061.822
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Re-confirm the marginal fare-embarked link (the strongest screen signal).",
+      "description": "Passenger fare is strongly associated with port of embarkation. Fare differs systematically by embarkation port, a dependence that holds up against permutation of the embarkation labels and is the single strongest relationship anywhere in the data."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm age-deck dependence directly.",
+      "description": "Passenger age is associated with deck, though deck is missing for most rows. Where deck is known, age varies with it, telling us the deck assignment is not independent of passenger age."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the sex-age link directly.",
+      "description": "Passenger age is associated with sex, meaning the age distribution differs between male and female passengers."
+    }
+  ],
+  "nomination_reason": "These are the only robust, non-chance structures found: fare\u2194embarked (dominant), age\u2194deck, and sex\u2194age. Survival showed no dependence on any predictor singly or jointly.",
+  "confirmed": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Re-confirm the marginal fare-embarked link (the strongest screen signal).",
+      "description": "Passenger fare is strongly associated with port of embarkation. Fare differs systematically by embarkation port, a dependence that holds up against permutation of the embarkation labels and is the single strongest relationship anywhere in the data."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm age-deck dependence directly.",
+      "description": "Passenger age is associated with deck, though deck is missing for most rows. Where deck is known, age varies with it, telling us the deck assignment is not independent of passenger age."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Confirm the sex-age link directly.",
+      "description": "Passenger age is associated with sex, meaning the age distribution differs between male and female passengers."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Survival depends strongly on sex and passenger class, with fare/deck largely reflecting class and age showing a weaker effect; the predictors themselves are strongly intercorrelated.",
+    "survey": "Strong pairwise structure exists only among predictors (fare\u2194embarked, sex\u2194age, age\u2194deck); any survival effect exists only as joint/interaction structure that pairwise tests miss, which the focused search will probe with multi-column dependence tests.",
+    "focused": "The only real structure is among predictors: a strong fare\u2194embarked association, a moderate age\u2194deck association, and a moderate sex\u2194age association; survival shows no dependence on anything, singly or jointly.",
+    "nomination": "Confirmed findings are the three real associations: fare with embarked, age with deck, and sex with age.",
+    "report": "The data shows three real associations, all among the predictors: fare is strongly tied to port of embarkation, age is tied to deck, and age is tied to sex. Notably, survival shows no dependence on any predictor\u2014singly or jointly\u2014and none of the expected survival effects (class, sex, age) is present in this data."
+  },
+  "summary": "The data shows three real associations, all among the predictors: fare is strongly tied to port of embarkation, age is tied to deck, and age is tied to sex. Notably, survival shows no dependence on any predictor\u2014singly or jointly\u2014and none of the expected survival effects (class, sex, age) is present in this data."
+}

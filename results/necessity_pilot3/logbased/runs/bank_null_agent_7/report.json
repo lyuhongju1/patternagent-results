@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418436.099
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they hold a housing loan. The link is small, but it was the only pairwise result that stood out from shuffled data."
+    }
+  ],
+  "nomination_reason": "Only result with a small p-value that could survive correction.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they hold a housing loan. The link is small, but it was the only pairwise result that stood out from shuffled data."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like the bank marketing data. I expect these structures. (1) Strong links between pdays, previous and poutcome. (2) Month and day, and contact type, depending on one another. (3) The outcome y depending on duration, poutcome and month. (4) Housing, loan, age, job, marital status and education being related. (5) Balance depending on age and job. I expect little structure along the row order unless the rows are sorted. I will start with the survey and the pairwise screen. In the focused search I will test a few joint dependences, such as y on duration together with poutcome, and contact on month together with day. I will keep the number of tests small because of the Bonferroni correction.",
+    "survey": "Almost nothing stands out. The survey has no significant result. In the screen only default with housing is notable (p 0.0002), and it may or may not survive correction. The data looks close to shuffled, so most of the joint-effect profile is probably chance. Job and month appear as an input in many top rows, which is typical of high-cardinality columns inflating dcor. I will run few focused tests: default with housing, plus a handful of joint dependence tests, namely y on duration with poutcome and month, and contact on job with month. I will nominate only results that are strong.",
+    "focused": "Nothing beyond default with housing looks real. The joint tests were null or weak. I will nominate the default\u2013housing screen result (D77) only.",
+    "nomination": "Only default with housing is a candidate.",
+    "report": "The data shows little reliable structure. The only candidate was a weak link between default and housing loan status. The compression survey found nothing, and neither did the other pairwise screens or the few joint tests I ran. Joint effects involving job and month looked like chance. The tests cannot rule out small effects or structure outside the forms I tested."
+  },
+  "summary": "The data shows little reliable structure. The only candidate was a weak link between default and housing loan status. The compression survey found nothing, and neither did the other pairwise screens or the few joint tests I ran. Joint effects involving job and month looked like chance. The tests cannot rule out small effects or structure outside the forms I tested."
+}

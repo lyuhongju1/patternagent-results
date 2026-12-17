@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406683.012
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Sharpen best pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "sort_by(by=['pop2017']) | permute_column(col=pop2017)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "pop2017"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pop2017"
+          }
+        }
+      },
+      "explore_p": 0.004739600228194256,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.0042910292179723,
+      "heldout_effect": 27.726200274879375,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "Recheck pop2017 lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two leads with small exploration p-values.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Expect strong income/poverty/unemployment links, near-collinear population columns, metro/multi_unit/homeownership links, state-grouped rows with state-dependent smoking_ban, and possible joint dependence (e.g. pop_change on population columns). Plan: dcor joint tests and row-order/column-permutation compression tests; nominate few, non-trivial ones.",
+    "survey": "The data looks mostly like noise. The surprising result is that the expected links (income vs poverty, population columns with each other) are absent, so the columns may have been shuffled or decoupled. Weak leads for the focused search: (1) homeownership vs unemployment_rate (the best pairwise result, p=0.0003); (2) pop2017 sorted, with a compression gain that may reflect a heavy tail or outliers; (3) smoking_ban joint with metro or other columns, since it shows up repeatedly in the joint profile; (4) row-order structure in multi_unit, poverty and pop columns. The joint profile is likely dominated by chance, because it covers many triples and 'state' has high cardinality. I will test a few joint dcor tests and the top leads, then nominate only the ones that stay strong.",
+    "focused": "Weak leads only: homeownership vs unemployment_rate (dcor, but rank is weaker) and the pop2017 sort compression. Joint tests found nothing. I'll nominate those two.",
+    "nomination": "Possible weak homeownership\u2013unemployment dependence and pop2017 sorted structure; likely mostly noise.",
+    "report": "Nothing was confirmed. The two nominated leads (homeownership vs unemployment rate, and ordering structure in the latest population column) had small held-out p-values but did not clear the threshold, so they are unconfirmed and possibly chance. The survey, screen and joint tests found no other reliable structure. The expected links among income, poverty, population and metro status did not show up in this sample. That is not proof they are absent, because the tests may lack power at this sample size."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads (homeownership vs unemployment rate, and ordering structure in the latest population column) had small held-out p-values but did not clear the threshold, so they are unconfirmed and possibly chance. The survey, screen and joint tests found no other reliable structure. The expected links among income, poverty, population and metro status did not show up in this sample. That is not proof they are absent, because the tests may lack power at this sample size."
+}

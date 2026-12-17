@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "00f12ce32e99f95b",
+    "explore_hash": "e60432b4c0f98d4d",
+    "heldout_hash": "1235722617f22c8c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958018.822
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns, three roughly Gaussian (g1, g2, g3), one right-skewed positive (logn, probably lognormal), one 4-level categorical (cat) and one small integer (int, 0-4). I expect mostly independent noise, so I'll be wary of false positives. Possible real structure: dependence between the Gaussians (correlation, or g2's wider spread suggesting a scale tied to another column), dependence of the numeric columns on cat or int (group-wise shifts or variance), and possibly row-order structure if the rows are sorted or drift. I'll look for these with column-linking nulls (permute_columns / permute_column) and for row-order effects with permute_rows, keeping the number of tests small.",
+    "survey": "Mostly null. The only nominal signal is S6, where sorting by cat and then permuting cat saved bits (p about 0.009), which is above the corrected threshold of 0.01/26. S8 (g3 sorted, with g1 kept) is weaker. Hypothesis to test: cat is linked to a numeric column, probably through group-wise mean or variance differences. The most likely candidate is g2, which has the widest spread, or logn. Follow-up: sort_by cat keeping one numeric column at a time (g2, logn, g1, g3), with permute_column on cat. Also check the g3\u2192g1 link with permute_columns. I'll keep the number of tests small, since each one raises the bar.",
+    "focused": "Weak evidence that cat is linked to logn (nominal p about 0.002), which does not clear the corrected threshold. The link to g2 is weaker, and the combined test showed nothing. Likely mostly noise, with at most a small cat\u2013logn effect.",
+    "report": "No pattern was confirmed. The data looks like mostly independent columns with no detectable row-order structure. The only hints were a possible link between the category column and the skewed positive column, and a weaker link with one Gaussian column. Neither cleared the multiple-testing bar, so no candidates went to confirmation. These hints should be treated as noise unless they replicate in new data."
+  },
+  "summary": "No pattern was confirmed. The data looks like mostly independent columns with no detectable row-order structure. The only hints were a possible link between the category column and the skewed positive column, and a weaker link with one Gaussian column. Neither cleared the multiple-testing bar, so no candidates went to confirmation. These hints should be treated as noise unless they replicate in new data."
+}

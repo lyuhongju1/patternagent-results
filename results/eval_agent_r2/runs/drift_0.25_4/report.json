@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c30a607aab2ca006",
+    "explore_hash": "2ddc32a9f81cb69f",
+    "heldout_hash": "a7bb3201f2087cc1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953166.795
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: an integer (0-4), a 4-level category, three roughly Gaussian columns (g1, g2, g3) and a skewed positive column (logn, likely log-normal). I expect the columns to be mostly independent, but I will look for dependence between the Gaussians (g1, g2, g3 correlations, perhaps g2 having a wider spread), for group effects of cat or int on the numeric columns, and for a link between logn and the other columns. I will also check row-order structure, such as drift or runs, by testing against whole-row permutation. Plan: first check whether sorting by cat or int makes the numeric columns compress better against permute_column shuffles. Then check the Gaussian pairs against permute_all.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.06, and none comes near the multiple-testing bar. The data looks mostly like independent columns with no row-order structure. The weak hints are int and g3, the g3 to g2 link, and the cluster on int, cat and logn separating the Gaussians. In the focused search I will run a few targeted tests: g2 sorted by g3 against permute_column of g3, int against g3, and cat against logn. I will also check whether the spread of g2 depends on g3. I will keep the number of tests small to keep the correction low. If these fail, the conclusion is that the data is essentially noise.",
+    "focused": "No result is significant after correction. The g3 to g2 link is the best hint, but it is weak and probably noise. The cat and int links to g3 show nothing.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to confirmation. The data looks like largely independent columns with no detectable row-order structure. A weak hint of a link between g3 and g2 appeared, but it did not survive correction for the number of tests. I found no evidence of dependence between the category or integer columns and the numeric columns. Small effects that this amount of data cannot detect are not ruled out."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to confirmation. The data looks like largely independent columns with no detectable row-order structure. A weak hint of a link between g3 and g2 appeared, but it did not survive correction for the number of tests. I found no evidence of dependence between the category or integer columns and the numeric columns. Small effects that this amount of data cannot detect are not ruled out."
+}

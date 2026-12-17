@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797124410.343
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.3201573028230121,
+      "heldout_effect": 0.007035155022230552,
+      "threshold": 0.01,
+      "n_null": 18,
+      "rationale": "fare~embarked pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, reproducible signal: fare depends on embarkation port.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival to depend on sex, pclass and age (with a sex x pclass interaction). Expect fare to track pclass, deck to be present mainly for first class, sibsp and parch to be correlated and to relate to age, and no row-order structure. Plan: survey and screen first, then joint dependence tests of survived on 2-3 columns, then nominate a few complete tests.",
+    "survey": "Only fare~embarked is a solid pairwise signal. Expected pairwise links (survived~sex, survived~pclass, fare~pclass) are absent, so any remaining structure is probably joint or interaction-based. Focused tests: survived on (sex,pclass,age); survived on (pclass,fare,embarked); fare on (embarked,pclass,sex); age on (pclass,sibsp,parch); sex on (age,pclass); plus sharpening fare~embarked.",
+    "focused": "Only fare~embarked (dcor) is a credible finding; joint tests for survival, age and sex found nothing. Nominate F6 alone.",
+    "nomination": "Fare differs by embarkation port; nothing else is credible.",
+    "report": "Nothing was confirmed. The one lead, a link between fare and embarkation port, was strong on the exploration part. On the held-out part it was suggestive but missed the corrected threshold, so it counts as unconfirmed. The other pairwise, joint and compression tests showed nothing distinguishable from chance. The table showed no clear dependence of survival on sex, class or age, and no row-order structure. The data does not establish any pattern. It also does not rule out a modest fare and port link, which a larger sample could settle."
+  },
+  "summary": "Nothing was confirmed. The one lead, a link between fare and embarkation port, was strong on the exploration part. On the held-out part it was suggestive but missed the corrected threshold, so it counts as unconfirmed. The other pairwise, joint and compression tests showed nothing distinguishable from chance. The table showed no clear dependence of survival on sex, class or age, and no row-order structure. The data does not establish any pattern. It also does not rule out a modest fare and port link, which a larger sample could settle."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9c5f91fc351517a",
+    "explore_hash": "de74434a05abbdfd",
+    "heldout_hash": "9da1927979de7aa2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947677.03
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be continuous, possibly correlated (g2 has wider spread, perhaps a mixture or a linear/nonlinear dependence on g1 or g3). 'cat' is skewed (a and b dominate), and may relate to the numeric columns via group-specific means or variances. 'logn' and 'int' are count-like, heavy-tailed, and may be tied to cat or to each other. Row order is probably arbitrary, so I expect no order structure; I'd test it with permute_rows. I will look for cat-vs-numeric links (sort_by cat, permute_column or permute_columns nulls), cluster structure in g1-g3, and dependence between the count columns and the rest. I will keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows no convincing structure. The small p-values sit alongside negative or tiny bits saved and small z, so they are artifacts of the null's compression variance, not real effects. The most plausible weak signal is g1 versus g3 (S19: sorting by g1 helps g3, z 3.8). Other weak candidates are cat versus int (S15) and g2 versus g3 (S12). Row order shows nothing (S1 negative). In the focused search I will run a few targeted tests: g1 vs g3 with a sort and a permute_column null on g3; g2 vs g3; and cat vs int. I will keep the test count low to protect the threshold, and expect that most or all of these will be null.",
+    "focused": "Targeted tests of g1 vs g3 and g1 vs g2 found nothing. The survey hints were most likely noise. I believe the data is essentially independent columns with no detectable structure, and I stopped early to avoid raising the threshold.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out check. The survey's small p-values came with negative or negligible savings, which points to noise in the shuffle comparison. Two follow-up tests, g3 against g1 and g2 against g1, also showed nothing. This does not prove the columns are independent. It means that, with the tests run, I found no detectable links between columns, group effects of the categorical column, or row-order structure."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates reached the held-out check. The survey's small p-values came with negative or negligible savings, which points to noise in the shuffle comparison. Two follow-up tests, g3 against g1 and g2 against g1, also showed nothing. This does not prove the columns are independent. It means that, with the tests run, I found no detectable links between columns, group effects of the categorical column, or row-order structure."
+}

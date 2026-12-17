@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1f9c253d9bebb12d",
+    "explore_hash": "84a7ee69a44427d2",
+    "heldout_hash": "840ec90db4bf8b9f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948314.074
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.9033945142037739e-07,
+      "explore_bits_saved": 125.88651492541976,
+      "heldout_p": 0.012223073079247257,
+      "heldout_z": 2.505637881463117,
+      "heldout_bits_saved": 45.808393127912495,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 8.428005548903225e-09,
+      "explore_bits_saved": 33.736847808341736,
+      "heldout_p": 0.0363354546861254,
+      "heldout_z": 2.093153494200915,
+      "heldout_bits_saved": 10.216409605738136,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: categorical cat (4 levels), three roughly Gaussian columns g1-g3 (g2 has wider spread, possibly correlated with others or driven by cat), a small-integer column, and a skewed lognormal column. I'd look for: (1) dependence of the numeric columns on cat (group mean/variance shifts), e.g. g2 scale by cat; (2) correlations among g1-g3 and with logn/int; (3) row-order structure (drift or blocks), tested with permute_rows. Row-order structure is less likely if rows are iid. Use column-level nulls (permute_column, permute_columns) to isolate which links matter, and keep the number of tests small to preserve the significance threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved are negative or z is small, so the compression-based p-values look unreliable. The only results with meaningful positive z are S19 (g2 sorted, logn kept, z 3.8) and S20 (g3 sorted, int kept, z 5.2, but p 0.19), and both are weak or inconsistent. S4 (g2 vs its own sort) saves bits, which probably reflects g2's heavy tails rather than a link to other columns. My best guess is that the columns are mostly independent, with possible weak links between g2 and logn, and between g3 and int. The focused search should run a few targeted tests: g2 against logn, with permute_column on g2 after sorting by g2 and keeping logn, and g3 against int. I would also check whether g2's scale depends on cat. I'll keep the number of tests small to protect the significance threshold.",
+    "focused": "No real structure found. The g3 to int link didn't hold up, and g2 doesn't depend on cat. The columns look independent and the row order looks random.",
+    "report": "No pattern was confirmed. Two candidates passed the exploration threshold, but neither held on the held-out data. The two targeted follow-up tests also found nothing. The data is consistent with independent columns and random row order. This does not prove that no weak structure exists, only that none was detected here."
+  },
+  "summary": "No pattern was confirmed. Two candidates passed the exploration threshold, but neither held on the held-out data. The two targeted follow-up tests also found nothing. The data is consistent with independent columns and random row order. This does not prove that no weak structure exists, only that none was detected here."
+}

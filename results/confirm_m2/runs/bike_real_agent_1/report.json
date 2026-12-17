@@ -1,0 +1,273 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1a88f0c38ae22f27",
+    "explore_hash": "862545e90dd9e39d",
+    "heldout_hash": "6f6b63c69c49373b",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797236805.372
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 4.1389045576151435e-156,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.203624275296836,
+      "heldout_effect": 0.7239508829773285,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Linear version: does month add linearly beyond temp and trend?",
+      "description": "Bike rental counts are jointly predicted by the year (a growth trend), the temperature, and the month, and the association is strongest when modelled (near-)linearly, indicating a roughly monotone, roughly additive linear relationship among these three predictors and the count."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "rank(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 1.8525008949720852e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.120782772647473,
+      "heldout_effect": 0.7389191828751253,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank version: does month add nonlinear seasonality beyond temp and trend?",
+      "description": "Even when the relationship is allowed to be any monotone one (rank-based), the same three variables \u2014 year, temperature, and month \u2014 jointly capture the dependence of the rental count strongly, confirming the seasonality-and-trend structure is robust to the exact functional form."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 7.138856067575324e-110,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.26583899265446,
+      "heldout_effect": 0.7549623779956366,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Nonlinear full model rank dependence: trend + comfort.",
+      "description": "Replacing month with humidity, the year trend combined with temperature and humidity jointly explains rental counts about as well, indicating a comfort effect: milder, drier conditions (jointly) correspond to higher ridership beyond the trend alone."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.28816451658163,
+      "heldout_effect": 0.533770648713336,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Trend plus full comfort (temp and hum) joint effect on cnt.",
+      "description": "The same year-plus-temperature-plus-humidity dependence also holds under a nonlinear distance-correlation test, showing the comfort-and-trend signal is a genuine nonlinear dependence, not an artifact of assuming a linear or monotone form."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(season, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "season",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 26.17203866830612,
+      "heldout_effect": 0.5615471079280093,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Trend plus seasonality plus temperature jointly.",
+      "description": "Using the season label rather than the month confirms the same seasonal structure: year, season, and temperature jointly predict the rental count."
+    }
+  ],
+  "nomination_reason": "Nominate the most complete joint descriptions of cnt: the near-linear trend+temperature+month model (F27), its rank counterpart (F23), the trend+comfort (temp+hum) model (F9), the corresponding dcor version (F5), and the season+temperature+year model (F10). These capture the dominant dependence of cnt on weather and calendar variables.",
+  "confirmed": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "linear(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 4.1389045576151435e-156,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.203624275296836,
+      "heldout_effect": 0.7239508829773285,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Linear version: does month add linearly beyond temp and trend?",
+      "description": "Bike rental counts are jointly predicted by the year (a growth trend), the temperature, and the month, and the association is strongest when modelled (near-)linearly, indicating a roughly monotone, roughly additive linear relationship among these three predictors and the count."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "rank(mnth, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mnth",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 1.8525008949720852e-168,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 16.120782772647473,
+      "heldout_effect": 0.7389191828751253,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank version: does month add nonlinear seasonality beyond temp and trend?",
+      "description": "Even when the relationship is allowed to be any monotone one (rank-based), the same three variables \u2014 year, temperature, and month \u2014 jointly capture the dependence of the rental count strongly, confirming the seasonality-and-trend structure is robust to the exact functional form."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 7.138856067575324e-110,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.26583899265446,
+      "heldout_effect": 0.7549623779956366,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Nonlinear full model rank dependence: trend + comfort.",
+      "description": "Replacing month with humidity, the year trend combined with temperature and humidity jointly explains rental counts about as well, indicating a comfort effect: milder, drier conditions (jointly) correspond to higher ridership beyond the trend alone."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(hum, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 27.28816451658163,
+      "heldout_effect": 0.533770648713336,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Trend plus full comfort (temp and hum) joint effect on cnt.",
+      "description": "The same year-plus-temperature-plus-humidity dependence also holds under a nonlinear distance-correlation test, showing the comfort-and-trend signal is a genuine nonlinear dependence, not an artifact of assuming a linear or monotone form."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(season, temp, yr ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "season",
+          "temp",
+          "yr"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 26.17203866830612,
+      "heldout_effect": 0.5615471079280093,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Trend plus seasonality plus temperature jointly.",
+      "description": "Using the season label rather than the month confirms the same seasonal structure: year, season, and temperature jointly predict the rental count."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "cnt depends on weather (temp, atemp, weathersit, hum, windspeed) and calendar context (season, month, weekday/workingday, holiday), with temp and atemp nearly collinear and holiday nested in workingday.",
+    "survey": "cnt is driven mainly by temperature (atemp/temp), year (growth), and seasonality (season/month), with temp and atemp collinear; focused search should target joint/interaction effects (temp+hum comfort, yr+season, workingday\u00d7weather) and nonlinear dependence that pairwise batteries miss.",
+    "focused": "cnt is jointly predicted by year (growth trend), temperature, and month/season, largely monotonically/near-linearly, with humidity adding a comfort effect; atemp is redundant with temp and workingday/weekday/windspeed add little.",
+    "nomination": "Five focused tests confirming the joint dependence of cnt on year and temperature with month/season seasonality and humidity as a comfort term will hold up on the held-out data.",
+    "report": "Bike rental counts are jointly driven by a small set of weather and calendar features: the year (a growth trend), temperature, and month or season, in a mostly monotone, near-linear relationship, with humidity adding a comfort effect that also shows up as genuine nonlinear dependence. Temperature and apparent temperature are essentially interchangeable, and workingday, weekday, and windspeed contribute little beyond the trend, seasonality, and temperature core. Neither battery could fully capture the causal mechanism \u2014 these are associations consistent with the structure of shared bike demand, not proof of what determines it."
+  },
+  "summary": "Bike rental counts are jointly driven by a small set of weather and calendar features: the year (a growth trend), temperature, and month or season, in a mostly monotone, near-linear relationship, with humidity adding a comfort effect that also shows up as genuine nonlinear dependence. Temperature and apparent temperature are essentially interchangeable, and workingday, weekday, and windspeed contribute little beyond the trend, seasonality, and temperature core. Neither battery could fully capture the causal mechanism \u2014 these are associations consistent with the structure of shared bike demand, not proof of what determines it."
+}

@@ -1,0 +1,275 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cc723f2e9ab9a925",
+    "explore_hash": "57fb2ba32408cc8c",
+    "heldout_hash": "38840954048e1108",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797123906.949
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.493323515476224,
+      "heldout_effect": 0.3673947298952018,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "workingday from holiday and weekday jointly",
+      "description": "Whether a day is flagged c06 depends jointly on c01 and c02. This fits a working-day flag set by weekday and holiday status. Holidays are rare, so c01 alone shows little."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c05, c09, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05",
+          "c09",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 26.031648733534123,
+      "heldout_effect": 0.5380205186256681,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "count from temp, year, wind",
+      "description": "The count-like column c07 depends jointly on c05 (temperature-like), c09 (wind-like) and c12 (a year-like step). Higher temperature and the later period go with higher counts. This test does not separate the individual contributions."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c03, c09 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03",
+          "c09"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 2.1491061587851254e-101,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.807862344848495,
+      "heldout_effect": 0.4482426814684499,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "weather type from humidity and wind",
+      "description": "The weather category c04 depends jointly on c03 (humidity-like) and c09 (wind-like). Neither column explains it alone as completely as the pair does."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 34.86396406256888,
+      "heldout_effect": 1469.8792742453943,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Row order carries structure. Neighbouring rows resemble each other, consistent with a time-ordered series with a seasonal cycle and a step between two years. Shuffling the rows destroys this."
+    },
+    {
+      "id": "D71",
+      "origin": "screen",
+      "test": "dcor(c08 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.373714757550008,
+      "heldout_effect": 0.7045027641685199,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Column c08 (month-like) and c11 (season-like) are strongly linked, as expected when the season is largely determined by the month. This is mostly a built-in relationship, not a new discovery."
+    }
+  ],
+  "nomination_reason": "Strong, complete tests: joint workingday, joint count, joint weather type, row-order structure, month-season link.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.493323515476224,
+      "heldout_effect": 0.3673947298952018,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "workingday from holiday and weekday jointly",
+      "description": "Whether a day is flagged c06 depends jointly on c01 and c02. This fits a working-day flag set by weekday and holiday status. Holidays are rare, so c01 alone shows little."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c05, c09, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05",
+          "c09",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 26.031648733534123,
+      "heldout_effect": 0.5380205186256681,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "count from temp, year, wind",
+      "description": "The count-like column c07 depends jointly on c05 (temperature-like), c09 (wind-like) and c12 (a year-like step). Higher temperature and the later period go with higher counts. This test does not separate the individual contributions."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c03, c09 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03",
+          "c09"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 2.1491061587851254e-101,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 17.807862344848495,
+      "heldout_effect": 0.4482426814684499,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "weather type from humidity and wind",
+      "description": "The weather category c04 depends jointly on c03 (humidity-like) and c09 (wind-like). Neither column explains it alone as completely as the pair does."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 34.86396406256888,
+      "heldout_effect": 1469.8792742453943,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Row order carries structure. Neighbouring rows resemble each other, consistent with a time-ordered series with a seasonal cycle and a step between two years. Shuffling the rows destroys this."
+    },
+    {
+      "id": "D71",
+      "origin": "screen",
+      "test": "dcor(c08 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 24.373714757550008,
+      "heldout_effect": 0.7045027641685199,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Column c08 (month-like) and c11 (season-like) are strongly linked, as expected when the season is largely determined by the month. This is mostly a built-in relationship, not a new discovery."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely bike-sharing daily data in time order. Expect c03~c05 duplicates, c08->c11 season, c06 determined by c01 and c02 jointly, c07 depends on temperature, season, year, weather and humidity, and row-order drift. Plan: joint dependence tests and row-order tests, nominating few.",
+    "survey": "Rows are in time order (c12 = year step, c08/c11 = month/season, c05/c10 = temp pair, c03 humidity-like, c09 wind, c07 count, c06 workingday from c01 holiday and c02 weekday). Test joint: c06~(c01,c02); c07~(c05,c12,c03); c07~(c05,c12,c09); c04~(c03,c09); c07 vs row; and the c07 temp-by-year interaction. Weak sort_by p-values (0.01-0.1) are likely chance.",
+    "focused": "Joint tests are significant: c06 from (c01,c02); c07 from temp+year+(humidity/wind/weather); c04 from (c03,c09). Nominate F1, F4, one c07 joint (F3), plus the row-order test S1 and c08~c11 as candidates.",
+    "nomination": "Nominated five strong tests.",
+    "report": "The table looks like a daily time series of bike-rental type. Confirmed: the working-day flag follows weekday and holiday; the count depends jointly on temperature, wind and year; the weather category depends on humidity and wind; rows are time-ordered; month determines season. Not shown: the individual effects within the joint tests, the causal direction, and whether the weaker pairwise links are real."
+  },
+  "summary": "The table looks like a daily time series of bike-rental type. Confirmed: the working-day flag follows weekday and holiday; the count depends jointly on temperature, wind and year; the weather category depends on humidity and wind; rows are time-ordered; month determines season. Not shown: the individual effects within the joint tests, the causal direction, and whether the weaker pairwise links are real."
+}

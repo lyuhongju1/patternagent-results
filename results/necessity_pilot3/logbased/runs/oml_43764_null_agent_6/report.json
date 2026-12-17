@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797417809.84
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(people_fully_vaccinated ; new_people_vaccinated_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "people_fully_vaccinated"
+        ],
+        "y": "new_people_vaccinated_smoothed"
+      },
+      "explore_p": 2.5835837620433624e-23,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm strongest pairwise lead",
+      "description": "The number of people fully vaccinated is clearly linked to the smoothed count of newly vaccinated people. Rows with larger values in one tend to have larger values in the other, in a way that goes beyond chance."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_cases_smoothed ; icu_patients)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases_smoothed"
+        ],
+        "y": "icu_patients"
+      },
+      "explore_p": 8.556946716063602e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm second pairwise lead",
+      "description": "Smoothed new case counts are linked to the number of ICU patients. Higher case counts go with more ICU patients, a relationship that goes beyond chance."
+    }
+  ],
+  "nomination_reason": "Only two results are strong enough to survive the correction over all logged tests.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(people_fully_vaccinated ; new_people_vaccinated_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "people_fully_vaccinated"
+        ],
+        "y": "new_people_vaccinated_smoothed"
+      },
+      "explore_p": 2.5835837620433624e-23,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm strongest pairwise lead",
+      "description": "The number of people fully vaccinated is clearly linked to the smoothed count of newly vaccinated people. Rows with larger values in one tend to have larger values in the other, in a way that goes beyond chance."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_cases_smoothed ; icu_patients)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases_smoothed"
+        ],
+        "y": "icu_patients"
+      },
+      "explore_p": 8.556946716063602e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "confirm second pairwise lead",
+      "description": "Smoothed new case counts are linked to the number of ICU patients. Higher case counts go with more ICU patients, a relationship that goes beyond chance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect OWID COVID data: country-constant demographic columns tied to country/continent, derived ratio and smoothed columns tied to raw ones, time-driven missingness and cumulative trends, and possible joint dependences. Plan: survey, pairwise screen, then a few joint dependence tests on 2-3 columns, reporting the most complete descriptions.",
+    "survey": "Row order looks shuffled; survey compression tests are null. Pairwise hits mostly artifacts of sparse columns, except plausible vaccination-count link (D1822) and cases-ICU (D459). Exploratory triples are selection-inflated. Focused search: joint dependence among well-populated columns (population from count + per-million version; life_expectancy/median_age/HDI/gdp joint), confirm D1822 and D459, keep test count small.",
+    "focused": "Columns appear mostly independent (even demographics and derived ratios show no link), so only two pairwise leads stand: people_fully_vaccinated with new_people_vaccinated_smoothed, and new_cases_smoothed with icu_patients.",
+    "nomination": "Two pairwise dependences are real.",
+    "report": "Two real dependences survived correction: one between people fully vaccinated and smoothed new vaccinations, and one between smoothed new cases and ICU patients. The data shows no reliable structure along row order. It also shows no reliable joint dependence among the demographic columns or between population and the case counts I tested. Most other pairwise and triple hits appear to come from sparse columns and selection, so they were not reported."
+  },
+  "summary": "Two real dependences survived correction: one between people fully vaccinated and smoothed new vaccinations, and one between smoothed new cases and ICU patients. The data shows no reliable structure along row order. It also shows no reliable joint dependence among the demographic columns or between population and the case counts I tested. Most other pairwise and triple hits appear to come from sparse columns and selection, so they were not reported."
+}

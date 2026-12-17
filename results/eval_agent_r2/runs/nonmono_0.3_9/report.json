@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f85b1166d84436ec",
+    "explore_hash": "5393f73b3beb05c5",
+    "heldout_hash": "9a59e44f73ae7006",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951982.258
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.665704129552649e-07,
+      "explore_bits_saved": 31.594536971325397,
+      "heldout_p": 3.9931830250136135e-09,
+      "heldout_z": 5.884475491670648,
+      "heldout_bits_saved": 23.559088798371704,
+      "heldout_threshold": 0.01,
+      "rationale": "",
+      "description": "The columns g3 and g1 are linked. When rows are ordered by g3, the g1 values form a smoother, more predictable sequence than they do when g3 is shuffled. This held on the exploration part and again on the held-out part. The test shows that a dependence exists. It does not say whether the relation is a simple correlation or a nonlinear shape."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (logn is positive and right-skewed, likely lognormal; g1, g2 and g3 are Gaussian-like with g2 having a wider spread; cat has 4 levels; int takes values 0-4). I expect dependence between columns rather than row-order structure, since the rows are probably i.i.d. Candidates: g2 may be related to g1 or g3 (for example as a sum or product), cat may shift the means of the continuous columns, and int may be a count related to cat or logn. I will use permute_all and permute_column nulls to test column links. I will also try sorting by cat or int, and clustering. I will check row-order structure with permute_rows, but I don't expect to find any. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The strongest lead is a g3\u2013g1 link (sorting by g3 makes g1 compress better), which is probably a correlation or a nonlinear relation. Weaker leads: cat is related to g2 (perhaps cat shifts g2's scale or mean), and logn is related to g3. Focused search plan: (1) sort_by g3 keep g1 with permute_columns, to confirm the link and see whether it is monotone or non-monotone (try a different bin count, or sort by g1 and keep g3). (2) Test cat against g2 with permute_column(cat), perhaps also combining with g1/g3. (3) Test logn against g3 once more with a variant. Few tests, to keep the multiple-testing threshold low. I expect no row-order structure and no link involving int.",
+    "focused": "g1 and g3 are linked, and cat is linked to g2. Both showed up in the survey and again in the follow-ups. The logn\u2013g3 link is weaker and was not followed up.",
+    "report": "The data shows one confirmed pattern: a dependence between g3 and g1, which held on the held-out part. A suggested link between cat and g2 was seen in exploration but was not confirmed, so it is not established. Other columns, including logn and int, and row-order structure showed no reliable pattern. The tests cannot say what form the g1\u2013g3 relation takes."
+  },
+  "summary": "The data shows one confirmed pattern: a dependence between g3 and g1, which held on the held-out part. A suggested link between cat and g2 was seen in exploration but was not confirmed, so it is not established. Other columns, including logn and int, and row-order structure showed no reliable pattern. The tests cannot say what form the g1\u2013g3 relation takes."
+}

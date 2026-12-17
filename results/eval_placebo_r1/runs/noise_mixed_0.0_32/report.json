@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6c4945710e75f79a",
+    "explore_hash": "87c69a06e4c16630",
+    "heldout_hash": "003d23577ea3cc95",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946840.327
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like standard normals and g2 is wider (heavy-tailed or scaled), logn is right-skewed (log-normal), cat has 4 unbalanced levels, and int has 5 levels. Row order is probably random, so I expect no row-order structure. I would look for dependence between columns: g2 may relate to g1 or g3 (correlation or a scale mixture), and cat may shift the means or variances of the numeric columns, or relate to int. I would test these with permute_column or permute_columns nulls, and sort_by or cluster on cat/int. I would also check for row-order drift with permute_rows. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little reliable structure. The p-values look odd. Some tiny p-values go with negative or near-zero bits saved and small z, so they probably come from the null's compressed-size distribution and not from real effects. The z-scores are mostly modest. The largest are S20 (logn sorted, kept g1: z 5.2, but p 0.19), S19 (g3 sorted, kept int: z 3.8) and S12 (g2 sorted, kept int: z 2.9). These are weak and probably noise. The row-order test (S1) is null, so I expect no row-order structure. The one lead is a possible link between int and the continuous columns (g3, g2, g1), plus a possible link between logn and g1. I'd run a few targeted tests: sort_by int with keep g3 and g2, with permute_column on int, and sort_by logn with keep g1 with permute_columns. I expect most of these to be null, so I'll run only a few to keep the correction small.",
+    "focused": "Targeted follow-ups found nothing. int vs g3/g2 and logn vs g1 are both null. The data look like independent columns with no row-order structure, so I report no findings.",
+    "report": "Nothing was confirmed. In the exploration data I found no reliable links between columns and no row-order structure. The tests I ran were the survey battery plus two targeted follow-ups, and none passed the corrected threshold. The columns look independent of each other and unordered. This does not rule out weak effects, or effects my tests didn't cover."
+  },
+  "summary": "Nothing was confirmed. In the exploration data I found no reliable links between columns and no row-order structure. The tests I ran were the survey battery plus two targeted follow-ups, and none passed the corrected threshold. The columns look independent of each other and unordered. This does not rule out weak effects, or effects my tests didn't cover."
+}

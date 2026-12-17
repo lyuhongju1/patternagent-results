@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797385860.409
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check drift of o_dep_2_e along row order.",
+      "description": "The second-departure e value in the outbound record changes systematically with row position. The values drift or cluster along the table order instead of being scattered at random. The effect is modest."
+    },
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The first leg's rcs_e value is linked to the third leg's first departure p value. The link is not a straight line, and it is weak. These columns are heavy-tailed and the third-leg column is mostly missing, so it should be read with caution."
+    },
+    {
+      "id": "D825",
+      "origin": "screen",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The first leg's first rcf p value is weakly linked to the outbound record's first departure p value. Both columns are fully observed. The link is small but stands out against shuffles."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise dependences, which pass the Bonferroni bar. Two involve fully observed columns (row position with o_dep_2_e, and i1_rcf_1_p with o_dep_1_p). I left out the sparse-column hits as likely artefacts.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check drift of o_dep_2_e along row order.",
+      "description": "The second-departure e value in the outbound record changes systematically with row position. The values drift or cluster along the table order instead of being scattered at random. The effect is modest."
+    },
+    {
+      "id": "D435",
+      "origin": "screen",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The first leg's rcs_e value is linked to the third leg's first departure p value. The link is not a straight line, and it is weak. These columns are heavy-tailed and the third-leg column is mostly missing, so it should be read with caution."
+    },
+    {
+      "id": "D825",
+      "origin": "screen",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The first leg's first rcf p value is weakly linked to the outbound record's first departure p value. Both columns are fully observed. The link is small but stands out against shuffles."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect missingness blocks determined by legs; within-block links (p/e, rcs/dep/rcf/dlv, hops-dlv); cross-leg links between o_* and i*_* columns; possible row-order structure in nr; possible joint dependence of o_dlv/o_hops on leg columns. Plan: survey, pairwise screen, then a few joint dcor/rank tests and a row-order test, with a limited test budget.",
+    "survey": "Survey is mostly null; pairwise dcor top hits (D435, D84, D825, D2920, D4058) may partly reflect heavy tails/sparse columns. Test: o_dep_2_e vs row position; o_dep_1_p vs i1_rcf_1_p (+i1_dep_1_p); o_rcs_p jointly on i1/i2/i3 rcs_p; o_* vs i1_* joint (hops, dlv, rcs) with 2-3 columns; legs vs missingness. Treat sparse i2/i3 joint-profile gains as likely artefacts.",
+    "focused": "Only candidate: o_dep_2_e varies with row position (F1/D84). o_dep_1_p vs i1_rcf_1_p weaker (D825). Joint rcs hypothesis rejected.",
+    "nomination": "Nominated F1, D435 and D825.",
+    "report": "The data shows a few weak dependences that stand out against shuffles. One is a drift of an outbound departure value along row order. The others are small links between a first-leg value and outbound or third-leg values. Compression tests and the joint-dependence test on leg rcs_p values found nothing convincing. The strong-looking joint effects among sparse second-leg and third-leg columns are probably artefacts of missing values and heavy tails. I did not establish any causal or detailed mechanism."
+  },
+  "summary": "The data shows a few weak dependences that stand out against shuffles. One is a drift of an outbound departure value along row order. The others are small links between a first-leg value and outbound or third-leg values. Compression tests and the joint-dependence test on leg rcs_p values found nothing convincing. The strong-looking joint effects among sparse second-leg and third-leg columns are probably artefacts of missing values and heavy tails. I did not establish any causal or detailed mechanism."
+}

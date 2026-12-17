@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b4bc2844accd05fe",
+    "explore_hash": "6b73ea283b3f18c2",
+    "heldout_hash": "1cf86b86e7d5e08f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127858.153
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 37.09525631311959,
+      "heldout_effect": 0.7043065069598083,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c02 and c04 are strongly related. The two c04 labels occupy largely different ranges of c02, so c02 predicts which label a row has."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 18.344090879682813,
+      "heldout_effect": 0.34526265011720425,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c01 and c03 are related. The values of c03 differ between the common and the rare c01 label. This is a moderate link, much weaker than the c02 to c04 link."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise links; joint tests did not beat them.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 37.09525631311959,
+      "heldout_effect": 0.7043065069598083,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c02 and c04 are strongly related. The two c04 labels occupy largely different ranges of c02, so c02 predicts which label a row has."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 18.344090879682813,
+      "heldout_effect": 0.34526265011720425,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c01 and c03 are related. The values of c03 differ between the common and the rare c01 label. This is a moderate link, much weaker than the c02 to c04 link."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Four columns: c01 is a rare binary label (L2 is about 3% of rows), c02 is a continuous positive value (looks like income), c03 is a nonnegative continuous value with some zeros (about 0 to 2400), and c04 is a binary label (about 30% L2). I expect possible dependence of c03 on c02 and on c04. I also expect that c01's rare L2 group may shift c02 or c03. I'll check this with pairwise and joint dependence tests, and with compression tests that use column-wise shuffles. I'll also check row-order structure. I'll nominate only a few of the strongest results.",
+    "survey": "Strong leads: c02 and c04 are tightly linked (a very large distance correlation), so c04's L2 group likely sits in a particular range of c02. c01 and c03 are also linked, probably because the rare L2 group of c01 has a different c03 distribution (for example more zeros or a shifted level). c03 is weakly linked to c02 and c04, and that may only be a side effect of the c01 link. The row-order link for c03 is weak and probably chance. The c01 to c02 and c01 to c04 pairs look null. The focused search should test the following. (1) c03 against c01 and c04 jointly, and against c01, c02 and c04 jointly. (2) c04 against c02 and c01 jointly. (3) Whether c03's link to c02 survives once c01 is accounted for, using sort_by on c02 with c01 kept and a permute_column shuffle of c03. (4) An interaction in which c03 depends on c01 only within certain c04 or c02 ranges. Then I will nominate the c02 to c04 link, the c01 to c03 link, and any joint test that clearly beats the pairwise ones.",
+    "focused": "Two robust links: c02 with c04 (the strongest), and c01 with c03. Adding more columns did not improve on these pairs. Joint tests of c03 on several columns and of c04 on several columns gave lower statistics than the pairs. I will nominate the c02-c04 test and the c01-c03 test.",
+    "nomination": "c02-c04 and c01-c03 dependence will replicate.",
+    "report": "Two relationships held up on held-out data: c02 with c04 (strong) and c01 with c03 (moderate). Joint tests of three columns did not show extra structure beyond these pairs. Row order showed no reliable pattern. c01 showed no link to c02 or c04. The weak links of c03 to c02 and c04 were not nominated or confirmed, so they remain unestablished."
+  },
+  "summary": "Two relationships held up on held-out data: c02 with c04 (strong) and c01 with c03 (moderate). Joint tests of three columns did not show extra structure beyond these pairs. Row order showed no reliable pattern. c01 showed no link to c02 or c04. The weak links of c03 to c02 and c04 were not nominated or confirmed, so they remain unestablished."
+}

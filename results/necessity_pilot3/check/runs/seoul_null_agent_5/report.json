@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406429.237
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong result: bike count depends on row position. The dcor test covers any form of that dependence, so the linear and rank versions add nothing. A single nomination gives the lowest threshold.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Seoul bike-rental structure: strong Hour and Temperature/Season dependence of bike count, count=0 when Functioning_Day=No, Temperature-Dew point-Humidity near-deterministic link, Solar radiation tied to Hour, possible row-order autocorrelation. Plan: survey with permute_rows/permute_all, follow strongest pairs, then joint dependence tests (count on Hour+Temperature+Solar, dew point on Temp+Humidity), and nominate few, most complete tests.",
+    "survey": "Only credible lead: Rented_Bike_Count varies with row position (D1). Everything else looks like chance (S5 humidity weak, pairwise dcors null, triple gains uniform ~0.02). Focused search: characterise row-count dependence (rank/linear/dcor, with Hour or Seasons jointly), confirm expected relations (Hour/Temp/Season vs count, Temp-Dew-Humidity) are truly absent, and nominate few tests, mainly row vs count.",
+    "focused": "Rented_Bike_Count has a weak, roughly linear/monotonic drift along row order (dcor, rank, linear all significant in exploration). Weather/hour joint dependence of count absent. Nominate dcor(__row__; Rented_Bike_Count), perhaps the linear one.",
+    "nomination": "Bike count drifts with row order.",
+    "report": "Nothing was confirmed. The one lead was a drift of bike count along row order. It was strong in the exploration part, but on the held-out part it fell just short of the confirmation threshold, so it is suggestive and not established. The expected links did not show up in this sample. These include hour, weather and season with bike count, and temperature with dew point. Everything else in the survey, the pairwise screen and the joint tests looked like chance."
+  },
+  "summary": "Nothing was confirmed. The one lead was a drift of bike count along row order. It was strong in the exploration part, but on the held-out part it fell just short of the confirmation threshold, so it is suggestive and not established. The expected links did not show up in this sample. These include hour, weather and season with bike count, and temperature with dew point. Everything else in the survey, the pairwise screen and the joint tests looked like chance."
+}

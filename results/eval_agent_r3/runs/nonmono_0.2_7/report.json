@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b2cea445c369acfc",
+    "explore_hash": "831f87111a6704bd",
+    "heldout_hash": "2f56d35bff8f215d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957502.713
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like roughly standard normal columns; g2 has a much wider range (possibly a scaled or mixed variable, maybe dependent on g1/g3 via product or variance link). logn is right-skewed (log-normal), int is a small count 0-4, cat has 4 unevenly distributed levels. I expect mostly independent columns, with possible links: cat or int shifting the mean or spread of g1/g2/g3/logn, and g2 variance or value depending on g1 and g3. Row order is probably random (no sequence structure), but I'll check with permute_rows after sorting. Plan: test column-to-column links with permute_all after sorting by cat/int, and cluster-based tests; check heteroscedasticity in g2 by sorting on g1 or g3. Keep the number of tests small to preserve the significance threshold.",
+    "survey": "Weak evidence only. The best result (S23) shows that clustering rows by g1, g3, g2 into two groups makes int, logn and cat compress better than when those columns are shuffled against the group. That suggests the Gaussian columns jointly, possibly through g2's variance or outliers, relate to logn, int or cat. S9 hints at a g1-g3 link, with g3 ordered by g1. Neither survives a multiplicity correction yet. Focused search: (1) follow up S23 by clustering on g2 alone or on g1 and g2, and keep single columns such as logn or cat, using permute_columns. (2) Test g1 against g3 directly with sort_by g1 and keep g3, using permute_column or permute_columns. (3) Check whether g2's spread or extremes depend on logn or int. Row order shows no structure (S1 is null). Run few tests, to keep the threshold manageable.",
+    "focused": "No result is close to the corrected threshold. Clustering on g2 alone or on g1 and g3 alone gives only weak, similar savings, so the earlier hint is probably noise or a diffuse effect. I found no solid structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data look like largely independent columns with no row-order structure. Some weak hints appeared: groups formed from the Gaussian columns were loosely linked to the int, logn and cat columns. These were not strong enough to count, and I make no claim of a real pattern. Tests with small effects could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The data look like largely independent columns with no row-order structure. Some weak hints appeared: groups formed from the Gaussian columns were loosely linked to the int, logn and cat columns. These were not strong enough to count, and I make no claim of a real pattern. Tests with small effects could have been missed."
+}

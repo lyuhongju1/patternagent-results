@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "db7cc570221ca9bc",
+    "explore_hash": "ee577cee5a045889",
+    "heldout_hash": "0e3f13bee5eafa53",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942692.705
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed columns: three continuous Gaussian-like columns (g1, g2, g3), with g2 heavy-tailed (possibly a mixture or dependent on another column), a skewed count column (int, mean much lower than max) and a heavy-tailed count (logn), plus a categorical column (cat) dominated by level 'a'. I'll look for dependence between columns (e.g. g2's scale or location varying with cat or int, correlations among g1/g2/g3, cat related to count columns) and for row-order structure (drift or clustering along rows). I'll use permute_all and permute_column nulls to test for links, and permute_rows to test row order. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant; the best result (g2 sorted by logn) has p of about 0.06, which is not enough after correction. The data look largely independent across columns and across row order. If I follow up, it will be with one or two targeted tests: g2 against logn, for example a scale or tail dependence, using sort_by logn with keep g2 against permute_column logn. I could also check whether the g columns are correlated with each other using permute_all. I expect mostly null results and will keep the test count small.",
+    "focused": "No evidence of structure. The global test of column links (permute_all) is not significant, and the survey found nothing either. I'm stopping here to avoid raising the multiple-testing bar. The data are consistent with independent columns.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data look consistent with independent columns and no row-order structure. This does not rule out weak effects. The closest hint was g2 against logn, but it was not significant. The search was also small, so subtle or nonlinear structure could have been missed."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data look consistent with independent columns and no row-order structure. This does not rule out weak effects. The closest hint was g2 against logn, but it was not significant. The search was also small, so subtle or nonlinear structure could have been missed."
+}

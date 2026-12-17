@@ -1,0 +1,197 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "55be2fe66ac212c3",
+    "explore_hash": "6ffca155eda9dee7",
+    "heldout_hash": "2a24d3a094cb8693",
+    "n_explore": 277,
+    "n_heldout": 118,
+    "created": 1797121879.299
+  },
+  "n_survey": 36,
+  "n_screen": 561,
+  "n_focused": 17,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(failures, school ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "failures",
+          "school"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0005473278329431779,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "drop absences",
+      "description": "Final grade G3 depends jointly on past failures and on which school the student attends. The dependence is not a simple linear trend."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(famrel, freetime, schoolsup ; health)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "famrel",
+          "freetime",
+          "schoolsup"
+        ],
+        "y": "health"
+      },
+      "explore_p": 0.0005156723981843441,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint health",
+      "description": "Self-reported health depends jointly on school educational support, family relationship quality and free time. Most of the signal comes from school support."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "sort_by(by=['guardian']) | permute_column(col=guardian)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "guardian"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "guardian"
+          }
+        }
+      },
+      "explore_p": 0.009210303772912744,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck guardian lead",
+      "description": "Sorting rows by guardian makes the table compress better than shuffles, so guardian is linked to the other columns. This is a moderate lead and the specific link was not identified."
+    }
+  ],
+  "nomination_reason": "Most complete joint tests for G3~failures+school and health~schoolsup+famrel+freetime; guardian sort moderate lead.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(failures, school ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "failures",
+          "school"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0005473278329431779,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "drop absences",
+      "description": "Final grade G3 depends jointly on past failures and on which school the student attends. The dependence is not a simple linear trend."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(famrel, freetime, schoolsup ; health)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "famrel",
+          "freetime",
+          "schoolsup"
+        ],
+        "y": "health"
+      },
+      "explore_p": 0.0005156723981843441,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint health",
+      "description": "Self-reported health depends jointly on school educational support, family relationship quality and free time. Most of the signal comes from school support."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "sort_by(by=['guardian']) | permute_column(col=guardian)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "guardian"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "guardian"
+          }
+        }
+      },
+      "explore_p": 0.009210303772912744,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck guardian lead",
+      "description": "Sorting rows by guardian makes the table compress better than shuffles, so guardian is linked to the other columns. This is a moderate lead and the specific link was not identified."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Expect strong dependence among G1/G2/G3, Dalc/Walc, Medu/Fedu; moderate links of grades with failures, absences, studytime; goout with alcohol; no row-order structure. Will test joint dependence for a few targets and treat weak isolated hits skeptically.",
+    "survey": "The survey and screen show only weak signals. Leads: failures-G3/G1, school-G3, schoolsup-health, guardian sorting (S13). Most of the rest looks like chance given 561 pairs. Surprisingly, G1/G2/G3 pairs and Dalc/Walc are absent from the top, so I will check them directly. Neither battery sees joint dependence, so I will test G3 on (G1,G2,failures), Walc on (Dalc,goout,sex), and health on (schoolsup, famrel, ...). I will also test whether row order carries structure (sex vs row, S1).",
+    "focused": "Leads: G3 depends on failures and school (joint F8; failures and school each also alone); health depends on schoolsup, with joint F11 including famrel and freetime; guardian sorting (F14) is moderate. The grade pairs, alcohol pair and parent-education pair show nothing. The rest looks like chance.",
+    "nomination": "Nominated joint G3 and health tests plus guardian.",
+    "report": "The data shows modest dependence of final grade on past failures and school, of health on school support with family relations and free time, and a weak guardian link. The grade columns with each other, the alcohol columns with each other, and the parental education columns with each other showed no dependence here. Most other pairwise hits look like chance. Dependence tests cannot show causation, and the effects are small."
+  },
+  "summary": "The data shows modest dependence of final grade on past failures and school, of health on school support with family relations and free time, and a weak guardian link. The grade columns with each other, the alcohol columns with each other, and the parental education columns with each other showed no dependence here. Most other pairwise hits look like chance. Dependence tests cannot show causation, and the effects are small."
+}

@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797236358.225
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(__row__ ; credit_risk)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "credit_risk"
+      },
+      "explore_p": 0.00040625785189055797,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.295927033230034,
+      "heldout_effect": -0.008652119812149243,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Rank dependence of credit_risk on row position, to check row-order structure.",
+      "description": null
+    },
+    {
+      "id": "D108",
+      "origin": "screen",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D157",
+      "origin": "screen",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three robust, interpretable findings with the strongest evidence: (1) F9 \u2014 the row order monotonically encodes credit_risk (rank z=3.35, p\u22484e-4; linear version independently significant); (2) D108 \u2014 amount and people_liable are strongly dependent (dcor z=4.07, p\u22482.3e-5, reproduced by rank and linear statistics); (3) D157 \u2014 personal_status_sex and age are dependent (dcor z=3.72, demographic plausibility). All joint/interaction predictors of the target, and all other feature associations, were near-null. Nominating only three keeps the confirmation threshold high enough to reject chance while capturing the real structure found.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This is the German Credit dataset: a loan table with binary target credit_risk. I expect strong, replicable dependence of credit_risk on applicant features (status/checking account, credit_history, purpose, savings, employment_duration, amount, duration) and economically sensible feature\u2013feature associations (amount~duration~purpose, savings~status), with near-constant columns (foreign_worker, people_liable) carrying little or no signal. I will first run broad compression tests, then a pairwise dependence screen, then focused joint-dependence tests before nominating the strongest findings.",
+    "survey": "The strongest leads are (1) a joint dependence of credit_risk on small combinations of features (status, credit_history, savings, amount, duration) that pairwise distance correlation misses, and (2) a row-order structure in the data tied to credit_risk. The amount~people_liable and personal_status_sex~age associations look genuinely strong and plausible. I will test joint dependence of the target on 2\u20133 feature combinations, probe the row-order linkage, and verify the two strong pairwise associations.",
+    "focused": "Focused search converged on two robust findings. (1) Row order strongly encodes credit_risk: the monotone (rank) dependence is z=3.35 (p\u22484e-4), with the linear version also significant (p\u22480.0016); no individual feature (status, amount, duration, age) shows comparable row-ordering, so the ordering appears to be on the target itself. (2) amount and people_liable are strongly associated, reproducing across dcor (screen z=4.07), rank (z=3.15) and linear (z=2.17) statistics. Joint/interaction dependence of credit_risk on the classic predictors (status, credit_history, savings, amount, duration, purpose, employment_duration) is essentially absent \u2014 most marginal and joint tests are near the null (p>0.3), with only housing+status marginally notable (p\u22480.06). So the predictive structure I expected from the German-credit domain is not detectably present in this split; the real structure is the row-ordering of the target and the amount~people_liable link.",
+    "nomination": "The three nominations capture the real structure found. F9 (row order encodes credit_risk monotonically) is the strongest and most consequential; D108 (amount ~ people_liable) and D157 (personal_status_sex ~ age) are strong, interpretable dependencies. Joint and marginal predictors of the target from the German-credit domain did not survive exploration.",
+    "report": "Nothing was confirmed. The exploration split suggested a strong monotone association between row position and the credit-risk outcome, plus apparently strong dependencies between loan amount and number of people liable, and between personal status/sex and age, but none of these reproduced on the held-out data. The dependence of the target on the classic credit-prediction features (checking account status, credit history, savings, purpose, amount, duration, employment) was not detectable either marginally or jointly. The data therefore shows no reliable, replicable structure beyond what would be expected by chance and uninteresting near-constant columns."
+  },
+  "summary": "Nothing was confirmed. The exploration split suggested a strong monotone association between row position and the credit-risk outcome, plus apparently strong dependencies between loan amount and number of people liable, and between personal status/sex and age, but none of these reproduced on the held-out data. The dependence of the target on the classic credit-prediction features (checking account status, credit history, savings, purpose, amount, duration, employment) was not detectable either marginally or jointly. The data therefore shows no reliable, replicable structure beyond what would be expected by chance and uninteresting near-constant columns."
+}

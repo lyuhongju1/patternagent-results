@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400895.383
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean proximity category is slightly more predictable from neighbouring rows than in shuffled data, which hints that the coastal category varies with latitude. The effect is small."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; likely marginal against the correction, nominated alone to avoid raising the bar.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean proximity category is slightly more predictable from neighbouring rows than in shuffled data, which hints that the coastal category varies with latitude. The effect is small."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "California housing: strong geography (lon/lat/ocean_proximity), correlated size columns (rooms, bedrooms, population, households), income and location jointly driving house value; row order likely random.",
+    "survey": "Data look mostly decoupled/null (columns appear independently shuffled). Only candidate: latitude-sorted ocean_proximity (S28), likely marginal after correction. Focused tests (few): ocean_proximity ~ lon+lat; house_value ~ lon+lat+income; total_bedrooms ~ rooms+households; replicate S28 by dependence.",
+    "focused": "No real structure found; columns appear independent. S28 is the only marginal lead and is unlikely to survive correction.",
+    "nomination": "At most one weak lead (ocean_proximity vs latitude order); otherwise null.",
+    "report": "The data show almost no reliable structure. The columns behave as if they were shuffled independently of each other. The links you would expect in housing data (location with coast proximity, income with house value, rooms with bedrooms) were not detected. The one confirmed finding is a small tendency for the ocean proximity category to vary with latitude. Joint tests of several columns on house value and on ocean proximity found nothing. Subtle structure, or structure confined to a subset of rows, could still exist that these tests could not see."
+  },
+  "summary": "The data show almost no reliable structure. The columns behave as if they were shuffled independently of each other. The links you would expect in housing data (location with coast proximity, income with house value, rooms with bedrooms) were not detected. The one confirmed finding is a small tendency for the ocean proximity category to vary with latitude. Joint tests of several columns on house value and on ocean proximity found nothing. Subtle structure, or structure confined to a subset of rows, could still exist that these tests could not see."
+}

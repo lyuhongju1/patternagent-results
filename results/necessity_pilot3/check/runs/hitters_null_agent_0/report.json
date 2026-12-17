@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797379101.385
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.7088138197940659,
+      "heldout_effect": -0.04952477114838062,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Sharpen top lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.262552823768617,
+      "heldout_effect": -0.04321131052084093,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Row trend in PutOuts",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(CAtBat ; CWalks)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat"
+        ],
+        "y": "CWalks"
+      },
+      "explore_p": 0.0004078105575162063,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.058062070444983585,
+      "heldout_effect": 0.0007986443741327676,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Sharpen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads that are also the most plausible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong collinearity among career totals and Years, and among season stats. Expect Salary to depend nonlinearly on career and performance columns (CRBI, CHits, Years, Hits, Walks). Expect NewLeague to match League. Fielding columns may cluster by unseen position. Expect no row-order structure. Plan: use joint dcor tests for Salary and the fielding columns, and nominate a few complete tests.",
+    "survey": "The columns are much less correlated than real baseball data would be, so most pairs look like noise. Candidate real leads, strongest first: (1) Errors depends on Division (dcor, p about 7e-6). (2) PutOuts depends on row position, which suggests a drift or block structure along the row order. (3) CAtBat and CWalks are linked, and Runs and CAtBat may be linked too. (4) League has some compression structure (S15), possibly shared with NewLeague, but it is weak. Most of the joint-triple profile involves Salary and is probably chance, because it comes from 50 selected rows out of many triples. Focused tests: Division vs Errors (dcor); row vs PutOuts (dcor, rank); CAtBat vs CWalks and Runs; joint tests of Errors on Division plus a second column; PutOuts on row plus League or Division; and a compression test of row-order structure restricted to PutOuts. I will keep only the leads that look robust and nominate few.",
+    "focused": "Leads to nominate: Division vs Errors (dcor), row vs PutOuts (dcor), and CAtBat vs CWalks (dcor). The joint test with League added nothing.",
+    "nomination": "Errors differ by Division; PutOuts drifts with row position; CAtBat is linked to CWalks.",
+    "report": "Nothing was confirmed. I nominated three leads: Errors by Division, PutOuts drifting with row position, and the link between CAtBat and CWalks. None passed the held-out threshold, so I can't call any of them real structure. The exploration p-values looked strong, but I picked those leads after searching many pairs, so chance is a likely explanation. The held-out p-values were small, but they didn't clear the corrected threshold. These leads could be real but weak, and this sample is too small to settle it. The data shows no reliable pattern beyond what chance would produce."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: Errors by Division, PutOuts drifting with row position, and the link between CAtBat and CWalks. None passed the held-out threshold, so I can't call any of them real structure. The exploration p-values looked strong, but I picked those leads after searching many pairs, so chance is a likely explanation. The held-out p-values were small, but they didn't clear the corrected threshold. These leads could be real but weak, and this sample is too small to settle it. The data shows no reliable pattern beyond what chance would produce."
+}

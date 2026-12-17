@@ -1,0 +1,287 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0a1dceceaf10dbb0",
+    "explore_hash": "e5aaf98e0c0b8a97",
+    "heldout_hash": "d80a96181da7a9dd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243072.936
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 28,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "sort_by(bins=10,by=['balance'],keep=['default']) | permute_column(col=default)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "bins": 10,
+                "by": [
+                  "balance"
+                ],
+                "keep": [
+                  "default"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "default"
+          }
+        }
+      },
+      "explore_p": 1.1487984286393146e-227,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 19.995147784277066,
+      "heldout_effect": 23.788429549546294,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Test whether default depends monotonically on balance (sort by binned balance, keep default).",
+      "description": "Grouping rows by ten bins of balance makes the default indicator far more compressible than chance, showing that default status changes systematically across the balance distribution."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.885507206414195e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.071224616687731,
+      "heldout_effect": 0.2863949195954297,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Monotone rank dependence of default on balance.",
+      "description": "The rank of balance is strongly associated with default, meaning the relationship is monotone: higher balance generally goes with higher likelihood of default, without requiring linearity."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 19.38801554289568,
+      "heldout_effect": 0.34609497522178484,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Balance and default show strong distance correlation, so balance carries real, general (not merely linear) information about whether a customer defaults."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 37.93664089778893,
+      "heldout_effect": 0.7065388444915524,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Student status and income are strongly associated with each other, a real relationship among the covariates rather than a chance artifact."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(student ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.0,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": 3.1538757006934555,
+      "heldout_effect": 0.07243264437532385,
+      "threshold": 0.0016666666666666668,
+      "n_null": 258,
+      "rationale": "Is there any univariate dependence of default on student?",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(income ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "income"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.537380962695039,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -0.3323305821984443,
+      "heldout_effect": -0.012796994703298398,
+      "threshold": 0.0016666666666666668,
+      "n_null": 3,
+      "rationale": "Is there any univariate dependence of default on income?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These are the cleanest, least redundant expressions of the two confirmed structures: (1) default depends strongly and near-monotonically on balance (F1 compression, F2 rank, D6 dcor), and (2) the student-income covariate web is real (D9) while student and income individually carry no default signal (F8, F7).",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "sort_by(bins=10,by=['balance'],keep=['default']) | permute_column(col=default)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "bins": 10,
+                "by": [
+                  "balance"
+                ],
+                "keep": [
+                  "default"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "default"
+          }
+        }
+      },
+      "explore_p": 1.1487984286393146e-227,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 19.995147784277066,
+      "heldout_effect": 23.788429549546294,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Test whether default depends monotonically on balance (sort by binned balance, keep default).",
+      "description": "Grouping rows by ten bins of balance makes the default indicator far more compressible than chance, showing that default status changes systematically across the balance distribution."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.885507206414195e-54,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.071224616687731,
+      "heldout_effect": 0.2863949195954297,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Monotone rank dependence of default on balance.",
+      "description": "The rank of balance is strongly associated with default, meaning the relationship is monotone: higher balance generally goes with higher likelihood of default, without requiring linearity."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 19.38801554289568,
+      "heldout_effect": 0.34609497522178484,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Balance and default show strong distance correlation, so balance carries real, general (not merely linear) information about whether a customer defaults."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 37.93664089778893,
+      "heldout_effect": 0.7065388444915524,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Student status and income are strongly associated with each other, a real relationship among the covariates rather than a chance artifact."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "The binary `default` depends strongly and monotonically on `balance`; `student` shows a weaker, partly confounded association; `income` and row order matter little.",
+    "survey": "`default` depends on `balance` alone (monotonically increasing); `student` and `income` are strongly mutually associated and with `balance`, but carry little or no additional signal for `default` beyond balance; row order is irrelevant.",
+    "focused": "`default` depends on `balance` alone via a strong, near-linear monotone relationship; `student` and `income` carry a strong mutual (and balance-linked) association among themselves but add no predictive signal for `default`; row order is irrelevant.",
+    "nomination": "Confirmed on held-out data: default depends on balance (strong, near-monotone); student and income are tightly associated with each other but not with default; row order is irrelevant.",
+    "report": "The data shows that a customer's outstanding balance strongly predicts default, through a near-monotone relationship, and that student status and income are tightly linked to each other. It does not show any confirmed link between default and either student status or income, either alone or beyond balance; row order carries no meaningful structure. The strong student-income balance association is real but appears unrelated to default risk."
+  },
+  "summary": "The data shows that a customer's outstanding balance strongly predicts default, through a near-monotone relationship, and that student status and income are tightly linked to each other. It does not show any confirmed link between default and either student status or income, either alone or beyond balance; row order carries no meaningful structure. The strong student-income balance association is real but appears unrelated to default risk."
+}

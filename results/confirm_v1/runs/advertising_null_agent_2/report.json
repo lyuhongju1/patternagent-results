@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126711.531
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5699412577121639,
+      "heldout_effect": -0.051409595933494756,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "monotone drift of sales over rows",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead: sales drift over row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Advertising-style data: sales driven strongly by TV, and by radio, probably with a TV x radio synergy. Newspaper is likely irrelevant, apart from a possible weak link to radio. I'll test sales against TV and radio jointly, then compare with adding newspaper. No row-order structure is expected.",
+    "survey": "Nothing in the survey or screen is convincing. The best compression result (S7) has p of about 0.06 and the best dcor result (sales vs row position) has p of about 0.17, both consistent with chance. Surprisingly, TV vs sales and radio vs sales show no pairwise dependence, so the usual Advertising structure may be absent or hidden. Pairwise tests cannot see joint or interaction effects. For the focused search I will run: dcor of sales on TV+radio jointly, on TV+radio+newspaper, and on the other column pairs. I will also run linear and rank tests of sales on TV x radio, and check sales vs row position (a possible drift) with a compression test using permute_rows or sort_by row order. I'll nominate only what looks strong.",
+    "focused": "No dependence of sales on TV, radio or newspaper, alone or jointly. The only weak lead is sales drifting with row position (rank p about 0.03, dcor p about 0.17). That is probably chance given the number of tests, but it is the only candidate to nominate.",
+    "nomination": "Nominated only the row-position drift of sales; likely chance.",
+    "report": "Nothing was confirmed. The one nominated lead, a drift of sales with row position, missed the corrected threshold on held-out data. Its held-out p-value was small but not small enough, so it is suggestive at most. In the exploration data I found no dependence of sales on TV, radio or newspaper, whether singly, in pairs or all together, and no links among the three advertising columns. This does not show the advertising columns have no effect. With this few rows, only strong effects would have been detectable."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a drift of sales with row position, missed the corrected threshold on held-out data. Its held-out p-value was small but not small enough, so it is suggestive at most. In the exploration data I found no dependence of sales on TV, radio or newspaper, whether singly, in pairs or all together, and no links among the three advertising columns. This does not show the advertising columns have no effect. With this few rows, only strong effects would have been detectable."
+}

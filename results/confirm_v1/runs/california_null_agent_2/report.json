@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126489.123
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.1335655551765755,
+      "heldout_effect": -0.01870834723985902,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "two weak leads jointly",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete lead: joint dependence of value on longitude and total_rooms. Single nomination gives the lowest bar.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong geographic structure (lon/lat vs ocean_proximity and house value), income-value dependence, tight dependence among rooms/bedrooms/population/households, value capping, and little row-order structure. Will test joint dependence of value on location and income, and nominate few, complete tests.",
+    "survey": "Pairwise structure is largely absent (even expected links like income-value and lon/lat-ocean_proximity are null), so only weak leads: longitude-value and total_rooms-value. Focus on joint dcor tests: value ~ (longitude, latitude), value ~ (longitude, total_rooms, latitude/income), value ~ (income, age, latitude), ocean_proximity ~ (longitude, latitude), bedrooms ~ (rooms, population, households).",
+    "focused": "Only weak lead: median_house_value depends jointly on longitude and total_rooms (F2 strongest, weak individually too). Most else null. Nominate F2 (maybe F7).",
+    "nomination": "Value depends jointly on longitude and total_rooms.",
+    "report": "Nothing was confirmed. The one nominated lead, a joint dependence of house value on longitude and total rooms, did not pass the held-out threshold. Its held-out p-value was small but just above the cutoff, so it is suggestive at most and not established. The exploration part showed none of the pairwise structure one would expect in housing data. That includes income with value, location with ocean proximity, and the room, bedroom, population and household counts with each other. No structure along row order and no other joint dependences stood out. Everything else looked like chance."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a joint dependence of house value on longitude and total rooms, did not pass the held-out threshold. Its held-out p-value was small but just above the cutoff, so it is suggestive at most and not established. The exploration part showed none of the pairwise structure one would expect in housing data. That includes income with value, location with ocean proximity, and the room, bedroom, population and household counts with each other. No structure along row order and no other joint dependences stood out. Everything else looked like chance."
+}

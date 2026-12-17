@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "417fbc5c7df2935b",
+    "explore_hash": "a5b2dd9597d6176c",
+    "heldout_hash": "0ba4a49390b1e1b5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945991.244
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 7.511265616414669e-10,
+      "explore_bits_saved": 170.79083236711085,
+      "heldout_p": 8.023651571096554e-06,
+      "heldout_z": 4.464551853316484,
+      "heldout_bits_saved": 88.05983166477927,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than with rows shuffled, so neighbouring rows resemble each other. The follow-up tests trace this to the g3 column."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 3.0058507430158093e-88,
+      "explore_bits_saved": 113.69116267318896,
+      "heldout_p": 1.646567923350795e-14,
+      "heldout_z": 7.675591717273504,
+      "heldout_bits_saved": 49.1872759604903,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own has sequential structure. Its values change smoothly along the row order, as in a drift or autocorrelation, rather than jumping independently from row to row. This held on the held-out part of the data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a positive, right-skewed (log-normal-like) variable. cat has 4 unbalanced levels and int is a 5-level integer. g1, g2 and g3 look roughly Gaussian, though g2 has a much wider range, so it may be a scaled mix or a combination of the others. I would look for (1) dependence between columns, such as g2 being a function of g1 or g3, or logn or the g columns varying by cat or int; (2) row-order structure, such as drift or runs, if the rows are time-ordered; (3) clusters in the g columns. I will use column-level nulls (permute_columns, permute_column) to test links to cat and int. I will use permute_rows to test row order. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only strong result is row-order structure: identity vs permute_rows saves bits. Cross-column links are weak or absent (all other p > 0.1). So the rows are probably ordered in time or in some sequence, with autocorrelation, drift or regimes in one or more columns. The focused search should find which column carries it. Test single columns with select followed by identity under permute_rows, for example g2 (widest range, possibly a random walk or variance change), logn, g1, g3, and int/cat for runs. Then check whether the order structure is shared across columns, using select of several columns together. Keep the number of tests small.",
+    "focused": "g3 carries strong row-order structure, such as autocorrelation or drift. The other columns show none on their own. cat and int show a weak, non-significant hint of runs.",
+    "report": "The data has one confirmed pattern: g3 is ordered along the rows, with neighbouring values similar. The other columns (logn, g1, g2) showed no order structure on their own. No links between columns were found, and cat and int showed only a weak, unconfirmed hint of runs. The tests do not say what kind of sequential process drives g3, such as a trend or autocorrelation."
+  },
+  "summary": "The data has one confirmed pattern: g3 is ordered along the rows, with neighbouring values similar. The other columns (logn, g1, g2) showed no order structure on their own. No links between columns were found, and cat and int showed only a weak, unconfirmed hint of runs. The tests do not say what kind of sequential process drives g3, such as a trend or autocorrelation."
+}

@@ -1,0 +1,129 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5274461a83132eea",
+    "explore_hash": "d92d070c8c3afc69",
+    "heldout_hash": "fac5797657512356",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949268.109
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.3318222857227293e-12,
+      "explore_bits_saved": 103.08909577940722,
+      "heldout_p": 0.5538461538461539,
+      "heldout_z": 0.6377521784667372,
+      "heldout_bits_saved": 8.181462901975465,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 6.362113794150218e-11,
+      "explore_bits_saved": 37.85675299191462,
+      "heldout_p": 1.0,
+      "heldout_z": -0.037769663678644774,
+      "heldout_bits_saved": -0.17197249061882758,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.616009693680704e-09,
+      "explore_bits_saved": 34.09164791839976,
+      "heldout_p": 0.9230769230769231,
+      "heldout_z": 0.11105943809618493,
+      "heldout_bits_saved": 0.6596353676595754,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g3 differs by cat group."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3), one skewed positive (logn, probably lognormal-like), one 4-level category (cat), and one small integer (int, 0-4). g2 has a wide range and may have heavy tails or depend on other columns. I expect possible links between columns, such as g2 scaling with g1 or g3, logn varying by cat, and int related to cat. Row order may carry structure, such as drift or clusters, if the rows are not shuffled. I'll check cross-column dependence with column-level shuffles, and row-order structure with whole-row permutation. I'll also try sorting by cat or clustering to expose group structure. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: some are tiny while bits saved are negative or z is near zero, so they are probably unreliable. The most credible signals are small: logn sorted with int kept (z 3.8), g1 sorted with g3 kept (z 2.5), and cat with g3 kept (z 5.2 but p 0.19). Row order shows nothing (permute_rows saved negative bits). My hypothesis is that the columns are mostly independent noise, with possible weak links of g3 to cat and g1, and of int to logn. In the focused search I will run a few targeted tests: select g3 and cat with permute_column on cat, sort_by cat keeping g3, and sort_by g1 keeping g3. I'll keep the test count low and treat any result that doesn't clear the corrected threshold as null.",
+    "focused": "Follow-up tests found no link of g3 to cat or of int to logn. The data looks mostly like independent noise. Nothing here supports a confirmed finding.",
+    "report": "Nothing was confirmed. The candidates involving the category column and g3 did not hold on the held-out data. The exploration data showed no reliable links between columns and no structure in row order. Within what was tested, the data is consistent with independent noise. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "Nothing was confirmed. The candidates involving the category column and g3 did not hold on the held-out data. The exploration data showed no reliable links between columns and no structure in row order. Within what was tested, the data is consistent with independent noise. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7685ca86648e5cc8",
+    "explore_hash": "afd63f422398ab42",
+    "heldout_hash": "7aad442a5fc35e11",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953059.182
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table of 1400 rows: categorical cat (4 levels, unbalanced), three Gaussian-like columns g1, g2, g3, a heavy-tailed positive column logn (likely log-normal), and a small-integer column int (0-4). I expect possible dependence between columns, e.g. g2 or g3 varying with cat or with g1 (g2 has a wide range, so may be a scaled or mixed variable). Row order may be arbitrary (iid), so I expect little row-order structure. I would look for: cat-dependent means or variances in the numeric columns, correlations among g1/g2/g3, relation of logn and int to cat, and clustering structure. Use permute_all/permute_columns nulls to test links between columns, and permute_rows to check for row-order structure, keeping the number of tests small.",
+    "survey": "Only weak signal: int depends on cat (S11, p about 0.0015, which would not clear the multiple-testing bar after the survey). Everything else looks like noise. Focused search: a few targeted tests of the cat-int link, e.g. select cat and int with permute_column on int or cat. Also test whether g2 variance or g3 depends on cat, sorting by cat with different keeps. Keep the test count low to preserve power.",
+    "focused": "The int column depends on cat; this is the only candidate, so I stopped after one test.",
+    "report": "No pattern was confirmed. The only lead was a possible link between the category column and the small-integer column. It was suggestive in exploration but did not pass the multiple-testing threshold, so it went no further. The data look like independent columns with no row-order structure and no clear links between columns. The tests were few and aimed at broad structure, so a weak effect could still be present and missed."
+  },
+  "summary": "No pattern was confirmed. The only lead was a possible link between the category column and the small-integer column. It was suggestive in exploration but did not pass the multiple-testing threshold, so it went no further. The data look like independent columns with no row-order structure and no clear links between columns. The tests were few and aimed at broad structure, so a weak effect could still be present and missed."
+}

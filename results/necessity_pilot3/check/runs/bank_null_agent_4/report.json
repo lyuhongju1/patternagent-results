@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400826.495
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "replicate strongest pair",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(age, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.243275571711993e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1913875625563575,
+      "heldout_effect": -0.00704001699606286,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "sharpen F8",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "row drift of loan",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: default-housing, joint age+campaign on y (more complete than campaign-y), loan vs row order.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Bank-marketing-like data. Expect y to depend on duration, poutcome, month and contact. Expect strong redundancy among pdays, previous and poutcome. Expect links between age, job, marital and education, and between contact and month. Expect no row-order structure. Possible joint effects on y from duration, month and poutcome.",
+    "survey": "Only default-housing is clearly real. Weak leads: campaign-y, loan vs row order, housing+loan on y, job+month joint links (marital, duration, contact), contact+month on campaign. Test three-way joint effects on y (duration, poutcome, month) that pairwise screens miss. The rest looks like chance.",
+    "focused": "Leads: default-housing (F1), y jointly on age and campaign (F9, stronger than either alone), loan drift with row order (F7). Other joint tests null.",
+    "nomination": "Nominated default-housing, age+campaign on y, loan vs row order.",
+    "report": "Nothing was confirmed. I nominated three leads: default with housing, age and campaign jointly on y, and loan against row order. Each fell short of the held-out threshold, although the held-out p-values were small and equal to one another, at the smallest value the shuffle count allows. These results hint at an effect but don't establish one. The held-out part therefore gives no solid evidence of dependence between columns, joint effects or row-order structure. The effects seen in exploration were small and are consistent with chance after so many looks."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: default with housing, age and campaign jointly on y, and loan against row order. Each fell short of the held-out threshold, although the held-out p-values were small and equal to one another, at the smallest value the shuffle count allows. These results hint at an effect but don't establish one. The held-out part therefore gives no solid evidence of dependence between columns, joint effects or row-order structure. The effects seen in exploration were small and are consistent with chance after so many looks."
+}

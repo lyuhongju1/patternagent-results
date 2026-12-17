@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0e276c7d5d87dac6",
+    "explore_hash": "677ba0d67f48c22d",
+    "heldout_hash": "854b54170f2e189b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952232.131
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I have not run any tests yet. The table has 6 columns: a small integer (int, 0-4), a 4-level category (cat), three roughly Gaussian columns (g1, g3, g2), and a heavy-tailed positive column (logn, probably lognormal). I expect the columns to be mostly independent, so I would not expect structure along the row order. The most plausible real patterns are these: (1) dependence between g1, g2 and g3, such as a correlation or a nonlinear link; (2) dependence of the Gaussian columns or logn on cat or int, for example group-specific means or variances; (3) possibly a cluster structure. I will test column links with permute_columns or permute_column nulls, and row-order structure with permute_rows. I will keep the number of tests small so the multiple-testing bar stays low.",
+    "survey": "Nothing in the survey is significant. The smallest p-value is 0.09, which does not come close to the corrected threshold. The data looks mostly like independent columns with no row-order structure. The weak hints are these: (a) the cluster on int, g1 and g2 with cat, g3 and logn kept (S23 and S25), which hints at a link between {int, g1, g2} and {cat, g3, logn}; (b) cat with g2 and g3 (S15, S14); (c) the g1, g2 or g3 columns with logn (S19, S21, S22). These are probably noise. In the focused search I will run only a few targeted tests. First, a joint test of g1, g2 and g3 with permute_columns, since pairwise correlation or nonlinear dependence among the Gaussians has not been checked directly. Second, a test of whether the spread of g2 or logn depends on cat, for example sort_by cat with keep g2 under permute_column on cat. I will keep the number of tests small so the threshold stays loose.",
+    "focused": "No evidence of structure. Both targeted tests are far from significant: the link among g1, g2 and g3, and the dependence of g2 and logn on cat. The data looks like independent columns.",
+    "report": "No pattern was confirmed. The survey and the focused tests found no link that cleared the corrected threshold. This covered row order, links among the three Gaussian columns, and links between the category column and the other columns. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Small effects could be missed with this many rows and this few tests."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found no link that cleared the corrected threshold. This covered row order, links among the three Gaussian columns, and links between the category column and the other columns. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Small effects could be missed with this many rows and this few tests."
+}

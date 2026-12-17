@@ -1,0 +1,145 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d07f0df1d28d84de",
+    "explore_hash": "1fdace8be4dea2e7",
+    "heldout_hash": "865497e2766ecc1b",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797244152.398
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 20,
+  "nominated": [
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(n_bids ; start_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "n_bids"
+        ],
+        "y": "start_pr"
+      },
+      "explore_p": 2.9581082986278733e-59,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.8707119093991595,
+      "heldout_effect": 0.44691479551143587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The number of bids an auction receives depends on its starting price: listings with a lower opening price attract more bids than those opened higher. This is a genuine, monotone relationship and is the single dominant driver of bid count among the variables examined \u2014 shipping price, shipping service, stock photo, condition, and listing duration all show no comparable link."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "dcor(start_pr, wheels ; total_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr",
+          "wheels"
+        ],
+        "y": "total_pr"
+      },
+      "explore_p": 2.462464220385846e-80,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.961637197580245,
+      "heldout_effect": 0.4252647758053788,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Does final price depend jointly on starting price and wheels?",
+      "description": "The final price an item sells for depends jointly on the item's number of wheels and its starting price. Number of wheels acts as a near-categorical item-type driver of final price, and starting price contributes additional information beyond it; condition and stock photo do not add materially to this explanation."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(duration ; cond)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration"
+        ],
+        "y": "cond"
+      },
+      "explore_p": 6.886464322782002e-21,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.071216391806549,
+      "heldout_effect": 0.16868667662989584,
+      "threshold": 0.0033333333333333335,
+      "n_null": 34,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three non-overlapping, complete structures found in the focused search: (1) n_bids depends on start_pr \u2014 the strongest and cleanest bid-driving relationship; (2) total_pr depends jointly on start_pr and wheels, the most complete price explanation; (3) duration depends on cond. Each describes a distinct column-pair structure not covered by the others.",
+  "confirmed": [
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(n_bids ; start_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "n_bids"
+        ],
+        "y": "start_pr"
+      },
+      "explore_p": 2.9581082986278733e-59,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.8707119093991595,
+      "heldout_effect": 0.44691479551143587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The number of bids an auction receives depends on its starting price: listings with a lower opening price attract more bids than those opened higher. This is a genuine, monotone relationship and is the single dominant driver of bid count among the variables examined \u2014 shipping price, shipping service, stock photo, condition, and listing duration all show no comparable link."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "dcor(start_pr, wheels ; total_pr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr",
+          "wheels"
+        ],
+        "y": "total_pr"
+      },
+      "explore_p": 2.462464220385846e-80,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.961637197580245,
+      "heldout_effect": 0.4252647758053788,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Does final price depend jointly on starting price and wheels?",
+      "description": "The final price an item sells for depends jointly on the item's number of wheels and its starting price. Number of wheels acts as a near-categorical item-type driver of final price, and starting price contributes additional information beyond it; condition and stock photo do not add materially to this explanation."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "eBay auction data: total_pr is essentially start_pr + ship_pr, and n_bids is the outcome shaped by starting price, shipping, condition, seller reputation, and photo use.",
+    "survey": "Item type (wheels) is the central driver: total_pr depends near-deterministically on wheels and cond; n_bids depends inversely on start_pr; duration depends on cond. Many pairwise links are likely downstream of wheels.",
+    "focused": "Three independent structures: n_bids depends on start_pr (inversely); total_pr depends on wheels (item type), strengthened by start_pr; duration depends on cond. Seller-rate links are likely skew artifacts.",
+    "nomination": "Nominate the three cleanest, non-overlapping structures: n_bids driven by start_pr, total_pr driven jointly by start_pr and wheels, and duration driven by cond.",
+    "report": "The data shows two independently confirmed structures. First, the final sale price of an item is driven jointly by its number of wheels (which acts as the item-type defining factor) and its starting price, with condition and stock-photo use adding little beyond this. Second, the number of bids an auction receives is driven by its starting price, with lower openings drawing more bids; none of shipping price, shipping service, stock photo, condition, or listing duration show a comparable relationship. A candidate link between listing duration and item condition did not survive confirmation, so it cannot be asserted. Seller-reputation associations looked like artifacts of a heavily skewed reputation distribution and were not claimed."
+  },
+  "summary": "The data shows two independently confirmed structures. First, the final sale price of an item is driven jointly by its number of wheels (which acts as the item-type defining factor) and its starting price, with condition and stock-photo use adding little beyond this. Second, the number of bids an auction receives is driven by its starting price, with lower openings drawing more bids; none of shipping price, shipping service, stock photo, condition, or listing duration show a comparable relationship. A candidate link between listing duration and item condition did not survive confirmation, so it cannot be asserted. Seller-reputation associations looked like artifacts of a heavily skewed reputation distribution and were not claimed."
+}

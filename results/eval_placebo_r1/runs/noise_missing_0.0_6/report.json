@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "421010ec9561679b",
+    "explore_hash": "3da6aba980305031",
+    "heldout_hash": "8130805a78926be1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946956.258
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of 6 mixed columns (ordinal int 0-4, categorical cat with 4 levels, continuous g1,g2,g3, heavy-tailed positive logn) with about 10% of values missing in each column. Row order is probably arbitrary, so I expect little structure along rows. I would look for dependence between columns: g1, g2 and g3 may be correlated; logn may depend on cat or int; g2 looks heavy-tailed and may have outliers. I would test column links with permute_columns and permute_column nulls, and sorting or clustering by int or cat to expose group-dependent structure. I would check row-order structure with permute_rows only as a secondary test. I will keep the number of tests small to keep the correction mild.",
+    "survey": "The survey shows little convincing structure. The p-values look odd: some are tiny while bits saved are negative or z is small, so I don't trust them. The most credible hint is S19, where sorting by g1 and keeping g3 saves bits with z of about 3.8, which suggests a g1-g3 dependence. S20 (logn vs cat) has a large z but a poor p. S15 (g2 vs cat) and S12 (int vs g3) have moderate z. Row order shows nothing. For the focused search I will run a few targeted tests: g1 vs g3 with permute_columns or permute_column, g2 vs cat, logn vs cat, and g1 vs g2 and g2 vs g3 correlations. I will keep the number of tests small.",
+    "focused": "No supported structure. The g1-g3 hint from the survey did not hold up under a direct test, and logn vs cat showed nothing. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and my two follow-up tests found no link between columns and no structure in row order that survived the multiple-testing threshold. A possible link between two of the continuous columns did not hold up when I tested it directly. The data is consistent with independent columns in arbitrary row order. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and my two follow-up tests found no link between columns and no structure in row order that survived the multiple-testing threshold. A possible link between two of the continuous columns did not hold up when I tested it directly. The data is consistent with independent columns in arbitrary row order. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

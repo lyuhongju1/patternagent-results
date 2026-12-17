@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "43422d23949729a9",
+    "explore_hash": "4e690e1d1ed3c342",
+    "heldout_hash": "f9a1ac538d086caa",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951274.451
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 are continuous and may be correlated, since g2 has a heavy left tail, which suggests it depends on g1 or g3 nonlinearly. cat is skewed (a and b dominate) and may shift the numeric columns. int and logn are skewed counts that may be linked to cat or to each other. Row order may carry structure, such as drift or blocks. I will look for column-to-column links using permute_all as the null. I will test cat against the numeric columns by sorting on cat. I will test row-order structure with permute_rows. I will also try clustering on g1, g2 and g3.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The best result is S24, which clusters on cat, g1 and g3 and then looks at g2, int and logn. It has p of about 0.011, which is only suggestive, so I read it as weak evidence that the group of cat, g1 and g3 is linked to g2, int or logn. The other results look like noise. I will run a small number of targeted follow-ups to see which column drives S24. They are: cluster on g1 and g3 only, keeping g2; cluster on cat and g1 and g3, keeping only g2; and cluster on cat and g3, keeping g2. Each uses permute_columns as the null. I will keep the test count low so the correction stays mild.",
+    "focused": "The follow-ups do not support a real pattern. Clustering on g1 and g3 and keeping g2 was not significant, and neither was clustering on cat, g1 and g3 and keeping g2. The survey's S24 result looks like noise, or it comes from int and logn. I found no confirmed structure.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. One survey result, clustering on cat, g1 and g3 and then looking at g2, int and logn, was suggestive but not strong enough. The follow-ups did not reproduce it, so it was probably noise. The data is consistent with mostly independent columns. This does not rule out weak effects that this sample size could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. One survey result, clustering on cat, g1 and g3 and then looking at g2, int and logn, was suggestive but not strong enough. The follow-ups did not reproduce it, so it was probably noise. The data is consistent with mostly independent columns. This does not rule out weak effects that this sample size could not detect."
+}

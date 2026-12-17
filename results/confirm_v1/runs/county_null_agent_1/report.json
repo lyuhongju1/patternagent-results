@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797128370.257
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5288996342807705,
+      "heldout_effect": -0.006281892885716234,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead that survived multiple-test scale in the screen.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like US county data. I expect strong pairwise links between the income measures (per_capita_income and median_hh_income) and poverty. I expect the three population columns to be tightly linked to each other. Smaller links should appear between pop_change and the population columns, between metro and multi_unit/homeownership, and between unemployment and poverty. Joint dependence is possible: for example, median_hh_income may depend jointly on per_capita_income and poverty, and homeownership may depend jointly on multi_unit and metro. State may also be tied to smoking_ban, since bans are set by state law. There may be row-order structure if the rows are sorted by state. Plan: run the survey and screen, then use focused dependence tests on joint x-sets. Compression tests will use permute_column and permute_columns nulls. I will nominate a few of the strongest and most complete tests, to keep the confirmation bar low.",
+    "survey": "The data is surprisingly weak and looks mostly like noise or shuffled columns. The survey and screen contain few strong leads. The leads are: (1) homeownership vs unemployment_rate, the strongest pairwise result, which may be real. (2) pop2017 sorted compression, a weak lead that may be chance. (3) A weak lead for the smoking_ban/metro link. I will test these leads, then joint dependence: unemployment_rate on homeownership, multi_unit and metro, and median_hh_income on poverty, per_capita_income and unemployment_rate. I will also test pop2017 on pop2000 and pop2010 jointly, and pop_change jointly. I will nominate only the few that hold up.",
+    "focused": "The only lead is homeownership vs unemployment_rate, and it is weak and nonlinear. The joint tests found nothing. I will nominate D79 only.",
+    "nomination": "Nominated only homeownership vs unemployment_rate.",
+    "report": "No finding was confirmed. The only candidate was a weak link between homeownership and unemployment rate. On held-out data it came close to the threshold but did not pass it, so it stays a suggestive lead. The survey, the pairwise screen and the joint dependence tests showed no other reliable structure. Most other leads were consistent with chance."
+  },
+  "summary": "No finding was confirmed. The only candidate was a weak link between homeownership and unemployment rate. On held-out data it came close to the threshold but did not pass it, so it stays a suggestive lead. The survey, the pairwise screen and the joint dependence tests showed no other reliable structure. Most other leads were consistent with chance."
+}

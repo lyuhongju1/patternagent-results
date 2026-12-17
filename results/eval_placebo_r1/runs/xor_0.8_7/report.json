@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "99e5181559dd326d",
+    "explore_hash": "809f1b6dd48023cc",
+    "heldout_hash": "785fc334d10435d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950106.955
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: a 4-level categorical (cat), a skewed positive column (logn, likely lognormal), a small-integer column (int, 0-4), and three Gaussian-like columns g1, g2, g3. Likely structure: dependence between columns, e.g. g2 related to g1/g3 (g2 has a much wider range, maybe a linear combination or scale mixture), logn or g values varying by cat, and int possibly tied to cat. Row order may carry no structure, but I will check for drift or sorted blocks. I'll test column links with permute_columns/permute_column nulls, sort or cluster by cat to look for group-specific structure, and check row-order structure with permute_rows. I'll keep the number of tests small to preserve the significance threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: several tiny p-values go with negative or near-zero bits saved and small z, so they look like artifacts of the compressor rather than real patterns. The z-scores that are large (S20 with g1 and g3, S19 with int and g2, S15 with logn and g3) are not consistent with the p-values or each other. The best candidates are a g1\u2013g3 link, an int\u2013g2 link, and a logn\u2013g3 link. I will run a few targeted tests: permute_column on g1 after sorting by g1 and keeping g3, a check on int against g2, and a check on cat against g2 and g3 for group-dependent scale. I'll keep the test count low, and I expect the data may be mostly independent columns, with perhaps a heteroscedastic relation involving g2.",
+    "focused": "The two survey leads, g1 with g3 and int with g2, did not replicate. Neither was significant on re-testing. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey showed some apparent links between columns, but when I re-tested the strongest ones (g1 with g3, and int with g2) they did not hold. Nothing went to the held-out data. The data is consistent with independent columns and no row-order structure, at the sensitivity of the tests I ran. This does not rule out weak structure or structure my tests did not cover, such as interactions among three or more columns."
+  },
+  "summary": "No pattern was confirmed. The survey showed some apparent links between columns, but when I re-tested the strongest ones (g1 with g3, and int with g2) they did not hold. Nothing went to the held-out data. The data is consistent with independent columns and no row-order structure, at the sensitivity of the tests I ran. This does not rule out weak structure or structure my tests did not cover, such as interactions among three or more columns."
+}

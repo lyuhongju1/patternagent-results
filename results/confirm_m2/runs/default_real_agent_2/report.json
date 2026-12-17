@@ -1,0 +1,297 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0a1dceceaf10dbb0",
+    "explore_hash": "e5aaf98e0c0b8a97",
+    "heldout_hash": "d80a96181da7a9dd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243203.565
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.2431712012873625e-65,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 18.034221243689792,
+      "heldout_effect": 0.34552873029781095,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Marginal dependence of default on balance (core effect).",
+      "description": "Balance and default are dependent in a fully general sense: a column's balance carries information about whether that person defaulted, beyond any chance coincidence. This is the central association in the data."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "linear(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6545897901013515e-76,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 16.013345895225743,
+      "heldout_effect": 0.38460332687468946,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Linear link of balance to default (logistic-ish check).",
+      "description": "The linear correlation between balance and default is sizeable and highly significant, indicating the dependence is strong in the most standard (low-order, near-logistic) sense, not just detectable."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "linear(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 30.50068675551155,
+      "heldout_effect": 0.6946986100018647,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "How strongly student determines income (linear canonical correlation).",
+      "description": "Income is very strongly predicted by student status in a linear sense: knowing whether someone is a student pins down their income far better than chance."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 37.93664089778893,
+      "heldout_effect": 0.7065388444915524,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Income and student status are dependent in a fully general, distribution-free sense: the dependence is real and strong regardless of its shape, not an artifact of linearity."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "dcor(balance ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "student"
+      },
+      "explore_p": 7.99848588690733e-24,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.279356722808646,
+      "heldout_effect": 0.13502496792316193,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Size of the balance-student link that could mediate income.",
+      "description": "Balance and student status are dependent: students and non-students differ systematically in balance."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(balance ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "income"
+      },
+      "explore_p": 9.924942602805001e-32,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 5.507098503966618,
+      "heldout_effect": 0.0864790740518926,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Marginal balance-income dependence size.",
+      "description": "Balance and income are dependent: there is a real, if weaker, association between how much someone owes and how much they earn."
+    }
+  ],
+  "nomination_reason": "Six on-spec, highly significant, non-redundant structure tests. F1 and F11 capture the central result: default depends on balance (general dependence and its near-logistic size). F5 and D9 capture the near-deterministic income\u2190student relationship (linear and fully general distance-correlation). F30 (student\u2194balance) and F7 (balance\u2194income) capture the coherence among the predictors, which is what makes the student\u2192default null result notable. All had z>8 on exploration, so they will clear the 0.01/6 bar if real.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.2431712012873625e-65,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 18.034221243689792,
+      "heldout_effect": 0.34552873029781095,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Marginal dependence of default on balance (core effect).",
+      "description": "Balance and default are dependent in a fully general sense: a column's balance carries information about whether that person defaulted, beyond any chance coincidence. This is the central association in the data."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "linear(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6545897901013515e-76,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 16.013345895225743,
+      "heldout_effect": 0.38460332687468946,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Linear link of balance to default (logistic-ish check).",
+      "description": "The linear correlation between balance and default is sizeable and highly significant, indicating the dependence is strong in the most standard (low-order, near-logistic) sense, not just detectable."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "linear(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 30.50068675551155,
+      "heldout_effect": 0.6946986100018647,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "How strongly student determines income (linear canonical correlation).",
+      "description": "Income is very strongly predicted by student status in a linear sense: knowing whether someone is a student pins down their income far better than chance."
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 37.93664089778893,
+      "heldout_effect": 0.7065388444915524,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Income and student status are dependent in a fully general, distribution-free sense: the dependence is real and strong regardless of its shape, not an artifact of linearity."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "dcor(balance ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "student"
+      },
+      "explore_p": 7.99848588690733e-24,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.279356722808646,
+      "heldout_effect": 0.13502496792316193,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Size of the balance-student link that could mediate income.",
+      "description": "Balance and student status are dependent: students and non-students differ systematically in balance."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(balance ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "income"
+      },
+      "explore_p": 9.924942602805001e-32,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 5.507098503966618,
+      "heldout_effect": 0.0864790740518926,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Marginal balance-income dependence size.",
+      "description": "Balance and income are dependent: there is a real, if weaker, association between how much someone owes and how much they earn."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This is the Default dataset: default depends strongly and causally on balance (and possibly mildly on student only through balance), while income is essentially unrelated. I expect strong balance\u2192default dependence, a marginal student\u2192default link that nearly vanishes after controlling for balance, and no meaningful income effect.",
+    "survey": "default depends on balance (real, strong) but shows no dependence on student or income \u2014 even jointly with balance, which would diverge from the textbook Default data and imply the default column was generated from balance alone. Separately, income depends almost deterministically on student (and perhaps additionally on balance). The focused search should: (1) confirm default's dependence on balance alone and test whether income or student predict default beyond balance; (2) quantify how strong/near-deterministic the income\u2190student link is and whether balance adds to it; (3) check for any joint/interaction effect the pairwise screen misses.",
+    "focused": "default is explained by balance alone (strong, roughly logistic), and adding student or income changes prediction negligibly. Meanwhile income is nearly a deterministic function of student (and balance adds almost nothing), and student correlates positively with balance. The striking result vs the textbook Default data is that neither student nor income shows any dependence on default whatsoever, even though student\u2192balance and balance\u2192default both exist \u2014 i.e. default looks regenerated from balance only, and income rebuilt from student.",
+    "nomination": "Nominating six strong, non-redundant tests: two capturing default's dependence on balance (general dcor and the near-logistic linear size), two capturing income's near-deterministic dependence on student, and two capturing the predictor-correlation coherence (student\u2194balance, balance\u2194income) that makes the absent student\u2192default link the dataset's signature anomaly.",
+    "report": "The data shows a small world of coherent associations: balance drives default (strongly, near-logistically), income is nearly a deterministic function of student status, and balance is weakly related to both student status and income. What the data does not show is equally telling: neither student status nor income has any dependence on default whatsoever, despite student\u2192balance and balance\u2192default both holding. This diverges from the textbook Default data, where students default more through higher balances, and indicates default was generated from balance alone while income was rebuilt from student status."
+  },
+  "summary": "The data shows a small world of coherent associations: balance drives default (strongly, near-logistically), income is nearly a deterministic function of student status, and balance is weakly related to both student status and income. What the data does not show is equally telling: neither student status nor income has any dependence on default whatsoever, despite student\u2192balance and balance\u2192default both holding. This diverges from the textbook Default data, where students default more through higher balances, and indicates default was generated from balance alone while income was rebuilt from student status."
+}

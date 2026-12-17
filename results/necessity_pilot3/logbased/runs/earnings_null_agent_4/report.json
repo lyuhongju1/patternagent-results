@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797401211.739
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak dependence on row position, which suggests a mild drift or blocking in how the rows are ordered. It is a small effect and is not a link between substantive variables."
+    }
+  ],
+  "nomination_reason": "Only test with a small p-value (0.00096), which is close to the 0.01/127 threshold. Everything else looks like chance.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak dependence on row position, which suggests a mild drift or blocking in how the rows are ordered. It is a small effect and is not a link between substantive variables."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect links: height-weight-male; earn with male, age, education, height (likely joint/interaction); parental education correlated with each other and with education; tense-angry strongly related; 99 in parent education is a missing code. Little row-order structure. Plan: survey and screen, then joint dcor tests for earn and weight, and few compression tests.",
+    "survey": "The data look nearly like noise: surprisingly, the usual links (height-weight, male-height, earn-male) do not show in the pairwise screen, so columns may have been shuffled or perturbed. Only D7 (row position vs mother_education) is notable, and it could reflect a drift or block structure in row order. Most of the joint-effect profile is probably chance, since 50 rows were picked from many triples. Focused tests: (1) dcor of mother_education on __row__, (2) earn on male + mother_education, (3) earn on male, height, age, (4) weight on height + male, (5) a few compression tests with permute_rows to check local row structure. I will keep the count small and nominate only what survives the Bonferroni correction.",
+    "focused": "Nothing credible beyond possibly row-position vs mother_education (D7). Nominate only that.",
+    "nomination": "Only a weak link between row position and mother_education; the rest is noise.",
+    "report": "The only lead was a weak link between row order and mother's education. Pairwise and joint tests found nothing else. That includes the expected links among height, weight, sex and earnings, which did not show up here. The many joint-effect rows in the exploratory profile look like chance from picking the best of many triples. I tested only a few interactions, so a subtle higher-order structure could be missed."
+  },
+  "summary": "The only lead was a weak link between row order and mother's education. Pairwise and joint tests found nothing else. That includes the expected links among height, weight, sex and earnings, which did not show up here. The many joint-effect rows in the exploratory profile look like chance from picking the best of many triples. I tested only a few interactions, so a subtle higher-order structure could be missed."
+}

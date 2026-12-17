@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1f25f881672712f7",
+    "explore_hash": "f1137228b4fff6d0",
+    "heldout_hash": "d21ead142b8901da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959245.348
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns of mixed types (small-integer \"int\", categorical \"cat\" with 4 levels, Gaussian-like g1/g2/g3, and skewed positive \"logn\"). I expect mostly independent columns, so most tests should come out null. Possible real structure: dependence between cat or int and the continuous columns (group-dependent means or scales, e.g. g2 has a wide range and may have a cat-dependent variance), correlations among g1/g2/g3, and possibly row-order structure if rows are sorted or drift over time. I'll check these with sort_by/cluster transforms against permute_columns and permute_rows nulls, and keep the number of tests small to preserve the significance threshold.",
+    "survey": "Mostly null. The one notable lead is S23: clustering rows on int, logn and g2 (k=2) then compressing g3, g1 and cat saves bits. This suggests a two-group latent structure where int/logn/g2 jointly relate to g3, g1 or cat. Its p of 0.002 is not below the corrected threshold for 26 tests, so it needs follow-up. The k=4 version did not replicate, so the structure is probably coarse. Secondary leads are g3 sorting (S3), which may mean g3 is related to row order or has heavy tails, and row-order structure (S1, identity | permute_rows). In the focused search I'll use a few targeted tests. First, cluster k=2 on int/logn/g2 keeping each of g3, g1 and cat separately, to find which column carries the link. Second, a permute_rows test on g3 to check for drift. I'll avoid running many tests so the threshold stays workable.",
+    "focused": "The S23 lead is not reproduced in a single column. g3 shows a weak hint (p about 0.06), while g1 and cat show nothing. The data look mostly null, with at most a weak g3 link to int/logn/g2 clusters.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates reached the held-out data. The survey's best lead was a possible link between clusters of int, logn and g2 and the columns g3, g1 and cat. Follow-up tests did not isolate it in any single column, and only g3 showed a weak, non-significant hint. The data look consistent with independent columns and no row-order structure. Weak effects below the detection threshold cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates reached the held-out data. The survey's best lead was a possible link between clusters of int, logn and g2 and the columns g3, g1 and cat. Follow-up tests did not isolate it in any single column, and only g3 showed a weak, non-significant hint. The data look consistent with independent columns and no row-order structure. Weak effects below the detection threshold cannot be ruled out."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d589c117f5076f0d",
+    "explore_hash": "391f7e462caf23fa",
+    "heldout_hash": "8172e2d864bf2a99",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948643.473
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table: g1 and g3 look roughly Gaussian, g2 is heavy-tailed, logn is skewed positive, cat has 4 levels, int has 5 levels. I expect dependence between columns, for example g2 scaled by logn, or cat/int shifting the continuous columns, and possibly cluster structure. Row order may carry structure, which I will check with permute_rows. I will run few, targeted tests.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to negative or tiny bits saved and small z, so they are not real signals. Examples are S21, S13 and S11. The p-values look unreliable for this compressor. The only results with both positive bits and a sizeable z are S19 (g1 sorted, int kept), S15 (logn sorted, g3 kept) and S4 (g1 sorted). S20 has a high z but a poor p. The weak hints are a link between g1 and int, and a link between logn and g3. Row order shows nothing (S1 is negative). Focused search plan: a few targeted tests. (1) g1 against int with permute_columns. (2) logn against g3 and g2, including a heteroscedastic check. (3) cat against g3. I will keep the number of tests small to protect the multiple-testing threshold, and I expect the data may be mostly null.",
+    "focused": "No evidence of structure. The tests on g1 with int, g2 with logn, and g1 with g3 all gave non-significant results. The data looks mostly null, so I am stopping to keep the multiple-testing threshold low.",
+    "report": "Nothing was confirmed. The survey and my three follow-up tests found no pattern that compresses better than its shuffled copies and also passes the corrected threshold. I tested for links between columns, including g1 with int, g2 with logn and g1 with g3. I also tested for row-order structure and cluster structure. Some survey p-values looked small, but they came with negative or tiny bits saved, so they are not evidence of structure. The data is consistent with independent columns in no particular row order. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and my three follow-up tests found no pattern that compresses better than its shuffled copies and also passes the corrected threshold. I tested for links between columns, including g1 with int, g2 with logn and g1 with g3. I also tested for row-order structure and cluster structure. Some survey p-values looked small, but they came with negative or tiny bits saved, so they are not evidence of structure. The data is consistent with independent columns in no particular row order. This does not rule out weak effects that these tests were too coarse to detect."
+}

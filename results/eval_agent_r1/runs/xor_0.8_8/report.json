@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1f25f881672712f7",
+    "explore_hash": "f1137228b4fff6d0",
+    "heldout_hash": "d21ead142b8901da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945343.597
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with columns int (0-4 ordinal), cat (4 levels, imbalanced), g1/g2/g3 (roughly Gaussian, g2 with wider spread), and logn (positive, heavy right tail, likely lognormal). Likely structure: dependence between columns (e.g. g's correlated with each other or shifted by cat/int groups, g2 maybe scaled by a group) rather than row-order structure, since rows are probably i.i.d. I will look for column links using permute_column/permute_columns nulls, group-dependent means or variances via sort_by/cluster on cat or int, and check row-order structure with permute_rows. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "Weak evidence overall. The best lead is S23: clustering rows on int, logn and g2 (k=2) gives groups that predict g3, g1 and cat better than shuffles. That suggests a latent two-group structure linking int, logn and g2 to g3/g1/cat. The k=4 versions did not replicate it. A second lead is g3 sorting (S3) and row order (S1), which hints at a drift or order effect in g3. It is only marginal and might be a by-product of the cluster result. The focused search should run a few targeted tests. First, a k=2 cluster on int, logn and g2 keeping only g3, then only g1, then only cat, to see which column carries the link. Second, a row-order check on g3 alone with permute_rows. I will keep the number of tests small because each one raises the significance bar.",
+    "focused": "No single column clearly carries the S23 cluster link. g3 is the strongest but not significant after correction, so the S23 lead remains weak and likely a chance result or a diffuse one.",
+    "report": "No pattern was confirmed. The survey's best lead was a possible two-group link between int, logn and g2 and the other columns. Follow-up tests did not isolate it to any single column, and nothing passed the corrected threshold. The data looks consistent with mostly independent columns and no row-order structure. This is not proof that no structure exists, only that none was detected with the tests run."
+  },
+  "summary": "No pattern was confirmed. The survey's best lead was a possible two-group link between int, logn and g2 and the other columns. Follow-up tests did not isolate it to any single column, and nothing passed the corrected threshold. The data looks consistent with mostly independent columns and no row-order structure. This is not proof that no structure exists, only that none was detected with the tests run."
+}

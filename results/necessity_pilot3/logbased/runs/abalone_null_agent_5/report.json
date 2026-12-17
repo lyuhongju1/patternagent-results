@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797405936.858
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by length gave a slightly better compression of shucked weight than shuffled data. The effect is weak and isolated, and no other test on these columns supports it, so treat it cautiously."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value, but it probably will not survive the correction.",
+  "confirmed": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by length gave a slightly better compression of shucked weight than shuffled data. The effect is weak and isolated, and no other test on these columns supports it, so treat it cautiously."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong size/weight correlations, rings increasing with size and shell weight, infants smaller than M/F, no row-order structure expected. Plan: survey, then a few joint dependence tests (weights on size columns, rings on shell weight plus size) and sort-based compression tests.",
+    "survey": "Unlike real abalone data, the pairwise links are essentially absent: length-diameter, size-weight and weight-rings all show near-zero dependence. The columns look independently shuffled. Only S22 (length sorting vs shucked_weight, p=0.0007) stands out, and it may be chance given 95 tests. Nothing else is near a Bonferroni threshold. The dcor profile gains (about 0.02) are the size expected from selecting the best of many triples. Focused search should be small: (1) re-test the S22 link with dcor(length; shucked_weight), (2) a few joint tests such as rings on sex+diameter and viscera_weight on length+shucked_weight, (3) a possible row-position drift in viscera_weight. Expect mostly null results.",
+    "focused": "No real structure beyond possibly S22; focused tests were null.",
+    "nomination": "Only S22 nominated; probably chance.",
+    "report": "The columns look like abalone measurements, but the usual links between size, weight, sex and rings are almost absent. The one confirmed lead is a weak link between length and shucked weight. Other pairwise and joint tests found nothing, and I saw no row-order structure. Weak or very specific structure that these tests cannot detect remains possible."
+  },
+  "summary": "The columns look like abalone measurements, but the usual links between size, weight, sex and rings are almost absent. The one confirmed lead is a weak link between length and shucked weight. Other pairwise and joint tests found nothing, and I saw no row-order structure. Weak or very specific structure that these tests cannot detect remains possible."
+}

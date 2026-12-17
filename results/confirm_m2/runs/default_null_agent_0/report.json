@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243452.402
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.526512053186299,
+      "heldout_effect": 0.016614758426573804,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Rank-based balance-default dependence, robust to skew.",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "linear(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 6.626150130209904e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.119396452926018,
+      "heldout_effect": 0.04221711159997463,
+      "threshold": 0.0033333333333333335,
+      "n_null": 45,
+      "rationale": "Linear association of balance with default (canonical correlation view).",
+      "description": null
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 0.00030858417501350037,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.8148209850681438,
+      "heldout_effect": 0.030674951874490895,
+      "threshold": 0.0033333333333333335,
+      "n_null": 31,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These three independently capture the only real structure \u2014 dependence of default on balance \u2014 via rank, linear, and distance correlation. The others showed no marginal or additional signal and need not be confirmed.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Balance is the dominant driver of default; student status is associated but largely confounded by balance; income carries little independent signal.",
+    "survey": "Balance is the only real driver of default; student and income add no marginal signal. Focused search should test joint dependence of default on balance+student, balance+income, and all three, to confirm that balance alone carries the relationship.",
+    "focused": "Balance is the single driver of default (monotone positive). Student and income carry no marginal or additional signal; any association is absent. Nominating the balance-default dependence tests.",
+    "nomination": "Balance drives default; the three balance-default dependence tests should confirm at 0.0033.",
+    "report": "The exploration data showed a consistent, moderately strong dependence of default on balance (monotone/rank, linear, and distance correlation all agreed) and no evidence of any effect of student or income, marginal or conditional. However, none of the nominated tests crossed the confirmation threshold on the held-out data, falling just short. So no finding is confirmed: the data suggest balance is the leading driver of default while student and income carry no detectable signal, but this structure was not established at the pre-specified evidence bar."
+  },
+  "summary": "The exploration data showed a consistent, moderately strong dependence of default on balance (monotone/rank, linear, and distance correlation all agreed) and no evidence of any effect of student or income, marginal or conditional. However, none of the nominated tests crossed the confirmation threshold on the held-out data, falling just short. So no finding is confirmed: the data suggest balance is the leading driver of default while student and income carry no detectable signal, but this structure was not established at the pre-specified evidence bar."
+}

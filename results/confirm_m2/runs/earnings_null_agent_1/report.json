@@ -1,0 +1,70 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797245077.295
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "sort_by(by=['height'],keep=['father_education']) | permute_column(col=father_education)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "height"
+                ],
+                "keep": [
+                  "father_education"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "father_education"
+          }
+        }
+      },
+      "explore_p": 0.0016351341731231457,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.5454408777547471,
+      "heldout_effect": 10.088447446261398,
+      "threshold": 0.01,
+      "n_null": 7,
+      "rationale": "Compression check of whether father's education varies with height-sorted order.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The only consistent exploration signal across survey, dependence, and compression tests is the link between height and father's education. F21 is the strongest, cleanest single-test description of it (sorting by height compresses father's education against column shuffles), so a single nomination keeps the confirmation threshold at 0.01 and maximizes the chance of confirming this one real structure.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This is survey-style data (demographics, health, earnings, emotions). I expect strong dependencies among columns rather than row-order structure: height\u2194male, height\u2194weight, earnings\u2194education and age, one's education\u2194mother/father education, walk\u2194exercise, tense\u2194angry, and male\u2194earnings. I would first run the fixed survey of pairwise dependence (dcor/linear/rank between every column pair) and a pairwise screen, then use targeted compression tests (e.g. sort/cluster on height vs male, on education vs earnings) and joint dependence tests to find structure that pairwise tests miss, before nominating the strongest, most complete candidates for confirmation.",
+    "survey": "The survey compression tests show no convincing single-column/row-order structure (all p \u2265 0.123, and the best is a weak tense effect likely chance). The pairwise distance-correlation screen is also consistent with mostly chance: the top hit D21 (height\u2013father_education, p=0.0038) is only mild, and with 105 pairs it is well below the multiple-testing threshold, so it should not be treated as confirmed yet. Several other nominal pair leads (father_education with tense/smokenow/weight/male, height with earn/weight/walk, education with age) could be chance or weak marginal traces of stronger joint structure. These batteries cannot see interactions: for example weight depending on height and male jointly, education depending jointly on parents' education, earnings depending jointly on education/age/sex, and emotional variables depending jointly on stress/smoking/exercise. Focused search should test such joint dependencies directly (dcor and linear/rank canonical tests with two- or three-column x), and recheck the height\u2013father_education lead in several forms before deciding whether it is real.",
+    "focused": "Focused search found no evidence for most expected demographic/health links (sex\u2194height, height\u2194weight, education\u2194earnings, parent education\u2194own education), with many dcor/rank tests near chance. The one repeated lead is a small relation between height and father's education: it appeared in the screen D21, replicated as F23, and is sharpened by a rank test F11 and by a height-sorted compression test F21. Joint tests adding sex, age, or weight did not strengthen it much. I will nominate the cleanest height\u2013father_education tests for confirmation, probably favoring the stronger compression and rank forms.",
+    "nomination": "After focused exploration, only the height\u2013father_education relationship appeared repeatedly. I nominated the strongest single description of it, a height-sorted compression test against permuted father's education, on its own so that the held-out test gets the most favorable multiple-testing threshold.",
+    "report": "After exploration and a held-out test, no finding was confirmed. The one repeated exploration lead, a weak association between height and father's education, failed to replicate on the held-out part. The data therefore provide no confirmed evidence of dependence among the demographic, health, education, earnings, or emotional variables examined, nor of meaningful row-order structure."
+  },
+  "summary": "After exploration and a held-out test, no finding was confirmed. The one repeated exploration lead, a weak association between height and father's education, failed to replicate on the held-out part. The data therefore provide no confirmed evidence of dependence among the demographic, health, education, earnings, or emotional variables examined, nor of meaningful row-order structure."
+}

@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797383513.739
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.2156769315768648e-11,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3041684284515622,
+      "heldout_effect": -0.016735145231820542,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Sharpen strongest lead",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 7.221554308233163e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7832992730306602,
+      "heldout_effect": -0.043796245493207035,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "sharpen pair",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 2.6751937869381753e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.7548683038340271,
+      "heldout_effect": 0.011298917168837047,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "sharpen pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three strongest, reproducible pairwise dependences; joint variants did not add over the pairs.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "OWID COVID panel: expect strong redundancy among per-capita/total/smoothed columns and country-constant columns (age, GDP, HDI, life expectancy), structured missingness, and joint dependences (deaths vs cases/age, positive_rate vs cases/tests). Will prioritize non-trivial joint tests and nominate few.",
+    "survey": "Likely real: tests_per_case~population_density, total_cases~total_deaths, new_deaths_per_million~extreme_poverty, total_cases_per_million~cardiovasc_death_rate (country-level confounding). Joint-profile hits are sparse-column artifacts. Focused search: joint dcor for tests_per_case on density+gdp/median_age; total_deaths on total_cases+population/date; deaths_per_million on poverty+age/beds; cases_per_million on cardio+gdp+date; compression after sorting by location,date for within-country persistence.",
+    "focused": "Pairwise leads hold: tests_per_case~population_density, total_cases~total_deaths, extreme_poverty~new_deaths_per_million. Adding population or other country traits to these does not improve on the pair, so the pair is the most complete form. Cases per million on cardiovasc/gdp/date is null. No within-country time structure beyond the pairs.",
+    "nomination": "Nominated three pairwise dependences.",
+    "report": "Nothing was confirmed. The three nominated pairwise dependences were suggestive in exploration, and each had a held-out p-value just above the corrected threshold. They are leads and not established findings. The other joint and compression tests showed no reliable structure, and no within-country time structure was seen. The data does not show any confirmed pattern."
+  },
+  "summary": "Nothing was confirmed. The three nominated pairwise dependences were suggestive in exploration, and each had a held-out p-value just above the corrected threshold. They are leads and not established findings. The other joint and compression tests showed no reliable structure, and no within-country time structure was seen. The data does not show any confirmed pattern."
+}

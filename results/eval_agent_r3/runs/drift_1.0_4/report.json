@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f17caaa5898ccf08",
+    "explore_hash": "5e326de6349c2977",
+    "heldout_hash": "9100fea8e8e75398",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959772.656
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.579269011217074e-15,
+      "explore_bits_saved": 45.293864374074474,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.064721055323858,
+      "heldout_bits_saved": 33.46100099850901,
+      "heldout_threshold": 0.01,
+      "rationale": "Check whether g3 alone has row-order structure."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "I haven't seen the data beyond the description. It has six columns: three Gaussian-looking floats (g1, g2, g3), a skewed positive float (logn, probably lognormal), a small integer (int, 0-4) and a categorical column (cat, 4 levels). I expect little or no row-order structure, so the rows are probably exchangeable. I will look for dependence between columns, using permute_column or permute_columns nulls. Candidates are g1, g2 and g3 correlating with each other, and int or cat shifting the mean or spread of the floats. A group-wise scale difference in g2, which has a wide range, is one example. I will also check logn against the other columns, since a skewed variable may be tied to int or cat. I will sort or cluster on one column and see whether the others compress better. I'll run a few targeted tests, because every test I run raises the bar for the rest.",
+    "survey": "Two survey results stand out. S17 (logn sorted, g3 kept) saved bits with p of about 0.0006. S1 (row order) saved bits with p of about 0.001. Neither clears the multiple-testing bar of 0.01/26 (about 0.0004), but both are suggestive. S17 suggests g3 depends on logn, perhaps through a mean shift or a scale (variance) change. S1 suggests row-order structure, such as drift or autocorrelation in some column. Most other tests are null, so I expect little else. For the focused search I will do the following:\n- Repeat the logn to g3 link with finer sorting, and with permute_columns on logn and g3 together.\n- Try a sort on logn that keeps g3 and g2, and a sort on g3 that keeps logn.\n- Locate the row-order effect with permute_rows on identity restricted to single columns, using select. g3 and logn are the likeliest candidates.\nI'll keep the number of tests small to protect the threshold.",
+    "focused": "g3 has strong row-order structure, such as drift or autocorrelation along the row order. This explains the survey's row-order result. The earlier logn to g3 link did not replicate when the two columns were shuffled together, so I think it was an artifact of g3's own order structure. g1, g2 and logn show no row-order structure.",
+    "report": "No finding was confirmed. The one candidate was row-order structure in g3, which was strong in exploration. On the held-out part it saved bits in the same direction but did not reach significance, so it stays unconfirmed. It may be real but weak, and I can't call it established. The other survey hints did not hold up. The apparent link between logn and g3 disappeared under a test that shuffled the two columns together. The other columns showed no clear row-order structure, and I found no reliable dependence between columns. The data look mostly like independent, unordered columns."
+  },
+  "summary": "No finding was confirmed. The one candidate was row-order structure in g3, which was strong in exploration. On the held-out part it saved bits in the same direction but did not reach significance, so it stays unconfirmed. It may be real but weak, and I can't call it established. The other survey hints did not hold up. The apparent link between logn and g3 disappeared under a test that shuffled the two columns together. The other columns showed no clear row-order structure, and I found no reliable dependence between columns. The data look mostly like independent, unordered columns."
+}

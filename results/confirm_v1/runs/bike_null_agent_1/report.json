@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797124012.551
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.48638842664125154,
+      "heldout_effect": -0.015933791665813213,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "joint temp 2",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 0.0016492943965569625,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.5737782131297599,
+      "heldout_effect": 0.03448370169095824,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "monotone temp-hum",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.005624994923456257,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.2048849237905155,
+      "heldout_effect": -0.009413704105307223,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "yr vs row",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint temp~(hum,weekday), monotone temp~hum, and yr~row position.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-share data: expect cnt driven by temp/season/yr (and weathersit, hum), strong calendar redundancies, temp~atemp, and temporal autocorrelation along row order. Look for joint dependence of cnt on temp+yr+hum and row-order structure; nominate few, complete tests.",
+    "survey": "Columns look largely decoupled (even temp~atemp, season~mnth absent), so real structure is likely subtle/joint. Test: joint dcor of cnt on (temp,yr,hum), (temp,hum,windspeed), (temp,atemp,season); temp on (hum,weekday,season); hum on (temp,weathersit,windspeed); yr vs row; sharpen temp-hum and weekday-temp leads. Pairwise leads are weak and may be chance.",
+    "focused": "temp depends on hum (rank and dcor), with the joint (hum, weekday) test on temp strongest; weekday adds little beyond hum on its own (hum+windspeed is similar), and atemp does not show it. yr~row is a weaker lead. Nominate F4, F7 and F6.",
+    "nomination": "temp relates to hum (possibly with weekday); yr tracks row position.",
+    "report": "Nothing was confirmed. All three nominated tests (temperature against humidity and weekday jointly, temperature against humidity by rank, and year against row position) had held-out p-values just above the corrected threshold. Each is consistent with a weak real effect, but this data does not establish one. The exploration results were also not strong enough to separate real structure from chance. Pairs expected to be near-deterministic, such as temp with atemp and season with mnth, showed almost no dependence, which suggests the columns were largely decoupled. No joint dependence of cnt on other columns was found."
+  },
+  "summary": "Nothing was confirmed. All three nominated tests (temperature against humidity and weekday jointly, temperature against humidity by rank, and year against row position) had held-out p-values just above the corrected threshold. Each is consistent with a weak real effect, but this data does not establish one. The exploration results were also not strong enough to separate real structure from chance. Pairs expected to be near-deterministic, such as temp with atemp and season with mnth, showed almost no dependence, which suggests the columns were largely decoupled. No joint dependence of cnt on other columns was found."
+}

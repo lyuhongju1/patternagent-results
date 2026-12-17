@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79c8087a1f9ae3a7",
+    "explore_hash": "46095028e36b8d77",
+    "heldout_hash": "ca5ec5d14e252224",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945105.347
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00019950824981925208,
+      "explore_bits_saved": 80.27127170174208,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.2776888155846671,
+      "heldout_bits_saved": 4.916488801865853,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with columns: a small-integer (int, 0-4), three roughly Gaussian columns (g1, g2, g3), a skewed positive column (logn, likely lognormal), and a 4-level categorical (cat). Likely structure: dependence between columns (e.g. cat or int shifting means or variances of the g columns, correlations among g1-g3, logn tied to a group variable) rather than row-order structure, since rows seem to be iid samples. I'll look for column-to-column links using permute_column/permute_columns nulls, group-wise structure via sort_by on cat/int and clustering, and check row-order dependence with permute_rows. Heteroscedasticity (g2 has a wide range) by group is a candidate. Keep the number of tests small to preserve the significance threshold.",
+    "survey": "The only strong signal is S1: identity vs permute_rows saves bits, so there is structure along row order (autocorrelation, drift, or regime/block structure) in at least one column. Column-to-column links look weak (all other survey p-values are above 0.02). Focused search: find which column carries the row-order dependence by running select on single columns (int, g3, g1, logn, g2, cat) with permute_rows. g3 (S3) and int (S2) are the likeliest candidates. Then check whether it is a trend or local autocorrelation, and keep the test count small.\"",
+    "focused": "Row-order structure is spread across columns. logn is the strongest single carrier (nominal p about 0.005), probably through drifting or clustered scale. int and cat show weaker hints. No single-column result is likely to clear the corrected threshold, so I'm stopping here to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The one candidate was a hint of row-order structure in the whole table, and it did not hold on the held-out part. The follow-up tests pointed weakly at the skewed positive column, but none of them passed the corrected threshold. The data is consistent with independent rows and weak or absent links between columns. These tests found no reliable pattern."
+  },
+  "summary": "Nothing was confirmed. The one candidate was a hint of row-order structure in the whole table, and it did not hold on the held-out part. The follow-up tests pointed weakly at the skewed positive column, but none of them passed the corrected threshold. The data is consistent with independent rows and weak or absent links between columns. These tests found no reliable pattern."
+}

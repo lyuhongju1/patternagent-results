@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e1d115f0da2af8f0",
+    "explore_hash": "f8cfc5eed7f3b52f",
+    "heldout_hash": "10a381dfbe3b373f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957607.013
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: a categorical (cat, 4 levels), a small integer (int, 0-4), three roughly Gaussian columns (g1, g3, g2; g2 has a wider range, possibly a scaled or mixed variable) and a heavy-tailed positive column (logn, likely lognormal). Possible structures: dependence between columns (e.g. g2 depending on g1/g3, or on cat/int through group means or variances), clusters in the numeric columns, and row-order structure (drift or autocorrelation) if rows are time-ordered. I will look first for cross-column links using column-preserving nulls (permute_all), then check row-order structure with permute_rows, and test whether cat/int explain differences in the numeric columns. I expect many columns may be independent noise, so I will keep the number of tests small to keep the significance bar low.",
+    "survey": "Survey shows nothing significant: the best result has p of about 0.08, far above the corrected threshold. The data look mostly like independent columns with no row-order structure. Weak hints involve g2 and g1 as functions of g3, int and cat, but these are within noise. In the focused search I will run only a few targeted tests that the survey did not cover, such as a joint sort on two keys (cat then int, keeping g2) or a variance/scale dependence of g2 on cat, using permute_column nulls. I expect the most likely outcome to be no confirmed finding, and I will keep the number of tests small.",
+    "focused": "No evidence of structure. Joint tests of g2 against cat/int and against g3/g1 were not significant. The data appear to be independent columns with no row-order structure; I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data look like independent columns with no detectable links between them and no row-order structure. This is not proof that no structure exists. The tests covered only a limited set of transforms, and weak effects could have been missed with this many rows."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data look like independent columns with no detectable links between them and no row-order structure. This is not proof that no structure exists. The tests covered only a limited set of transforms, and weak effects could have been missed with this many rows."
+}

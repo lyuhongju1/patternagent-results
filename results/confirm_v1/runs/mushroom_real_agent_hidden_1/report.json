@@ -1,0 +1,179 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "18fcf1270e42b8e9",
+    "explore_hash": "657db9a40bb09e5b",
+    "heldout_hash": "114ba03a3201608c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797122460.391
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 90.98069793960859,
+      "heldout_effect": 2676.839145145841,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows resemble each other far more than shuffled rows would, so the data is not an independent random sample in the order given. It looks like it drifts or comes in regimes."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c16)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c16"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 47.59365705498618,
+      "heldout_effect": 0.662278744216905,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "row order vs c16",
+      "description": "The value of column c16 depends strongly on row position. Its levels change systematically down the table, which fits the row-order drift found in the whole-table test."
+    },
+    {
+      "id": "D145",
+      "origin": "screen",
+      "test": "dcor(c07 ; c19)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c07"
+        ],
+        "y": "c19"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 39.27764304616722,
+      "heldout_effect": 0.6931701666603755,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Columns c07 and c19 are strongly linked. Knowing the level of one tells you a lot about the other. This link may partly reflect the shared row-order drift. I did not test that."
+    }
+  ],
+  "nomination_reason": "Whole-table row-order structure; strongest row-position dependence (c16); strongest pairwise column link (c07-c19).",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 90.98069793960859,
+      "heldout_effect": 2676.839145145841,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows resemble each other far more than shuffled rows would, so the data is not an independent random sample in the order given. It looks like it drifts or comes in regimes."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c16)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c16"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 47.59365705498618,
+      "heldout_effect": 0.662278744216905,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "row order vs c16",
+      "description": "The value of column c16 depends strongly on row position. Its levels change systematically down the table, which fits the row-order drift found in the whole-table test."
+    },
+    {
+      "id": "D145",
+      "origin": "screen",
+      "test": "dcor(c07 ; c19)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c07"
+        ],
+        "y": "c19"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 39.27764304616722,
+      "heldout_effect": 0.6931701666603755,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Columns c07 and c19 are strongly linked. Knowing the level of one tells you a lot about the other. This link may partly reflect the shared row-order drift. I did not test that."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect pairwise associations among categorical columns (c02/c06 near-duplicates, possible clusters), possible joint dependence of one column on 2-3 others, c14 missingness related to other columns, and possibly row-order structure. Plan: survey, then joint dcor tests and targeted compression tests; nominate few, most complete.",
+    "survey": "Everything is hugely significant, so the main signal is row-order structure (S1; dcor of row position vs c16, c13, c14, c07, c19, c21): the table looks like ordered blocks or regimes along the rows, and many pairwise associations (c07-c19, c16-c20, c11-c12, c02-c06, c03-c15-c20) may be driven by the shared drift in row order rather than being independent links. The focused search should: (1) check whether column links remain after conditioning on row position, e.g. sort by row-related columns or compare dcor within row segments; (2) test the row-order structure with permute_rows on subsets (c16, c13, c14); (3) test joint dependence of c16 or c19 on pairs such as c13+c20, c07+c21, which the pairwise screen cannot see; (4) check c14 missingness against row position and other columns. Nominate the fewest, most complete tests: the whole-table row-order test and one or two joint dependences.",
+    "focused": "Row-order structure is the dominant, most complete signal (identity vs permute_rows; c16, c13, c14 drift with row position). Joint dependences add little beyond it. Nominate the whole-table row-order test and the row-vs-c16 dependence.",
+    "nomination": "Row-order structure plus strong c07-c19 link.",
+    "report": "Three findings were confirmed on held-out data. The table has strong row-order structure. Column c16 changes systematically with row position. Columns c07 and c19 are tightly linked. I did not test whether the column-to-column links survive once row position is accounted for. The joint dependences I tried (three columns together) added little beyond what the single-column tests showed. Most of the other pairwise associations were not confirmed, so I make no claims about them."
+  },
+  "summary": "Three findings were confirmed on held-out data. The table has strong row-order structure. Column c16 changes systematically with row position. Columns c07 and c19 are tightly linked. I did not test whether the column-to-column links survive once row position is accounted for. The joint dependences I tried (three columns together) added little beyond what the single-column tests showed. Most of the other pairwise associations were not confirmed, so I make no claims about them."
+}

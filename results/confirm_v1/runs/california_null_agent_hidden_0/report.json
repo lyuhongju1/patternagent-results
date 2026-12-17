@@ -1,0 +1,94 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "027020bdf6a02cc0",
+    "explore_hash": "0ffbd26d1d007594",
+    "heldout_hash": "04c247882fa6ffde",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126534.745
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['c01'],keep=['c04']) | permute_column(col=c01)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c01"
+                ],
+                "keep": [
+                  "c04"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c01"
+          }
+        }
+      },
+      "explore_p": 0.0036818584863337095,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.24157171282175752,
+      "heldout_effect": 1.926655350013334,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c01, c05, c08 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c05",
+          "c08"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.859675637407253,
+      "heldout_effect": -0.0024362968351318154,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "joint dependence of value on location and income",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two weak leads involving c04 and location/income; few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "California-housing-like table: expect lon/lat dependence, ocean proximity determined by lon+lat, count columns strongly correlated, house value tied to income and location (with a cap at 500001). Plan: check survey/screen, then joint dependence tests (c04 on c08+c01+c05; c10-related), and row-order check.",
+    "survey": "Pairwise structure looks absent (columns appear independently shuffled); S14, S35 and the weak dcor leads are probably chance. Focused search: joint dcor tests of one column on 2-3 others (c04~c01+c05+c08; c10 or c02 ~ c01+c05; count columns c06~c03+c07+c09; c08~c02+c04+c05), plus sharpening of weak leads c01-c04 and c04-c08.",
+    "focused": "Little evidence overall. Only weak leads: c01 sorted vs c04 (S14/F12), joint c01+c05+c08 -> c04 (F1). Probably chance.",
+    "nomination": "Weak leads on c04 vs c01 (and joint with c05, c08); likely chance.",
+    "report": "Nothing was confirmed. Neither nominated lead held up on the held-out part. Both were weak links involving house value and location/income. Their held-out p-values were close to, but did not meet, the corrected threshold, so a small real effect is possible but not established. The pairwise and joint tests found no strong dependence among the columns and no row-order structure. The columns look largely independent of one another, which is unlike real housing data and suggests they were shuffled. I cannot rule out structure of a kind these tests don't detect."
+  },
+  "summary": "Nothing was confirmed. Neither nominated lead held up on the held-out part. Both were weak links involving house value and location/income. Their held-out p-values were close to, but did not meet, the corrected threshold, so a small real effect is possible but not established. The pairwise and joint tests found no strong dependence among the columns and no row-order structure. The columns look largely independent of one another, which is unlike real housing data and suggests they were shuffled. I cannot rule out structure of a kind these tests don't detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "109f35bd41b81785",
+    "explore_hash": "aa94191d6d787d40",
+    "heldout_hash": "fbaaed6fb787c787",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947712.872
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden links. Likely candidates: g1, g2, g3 are Gaussian-like and may be correlated, since g2 has a wider range, perhaps a sum or mixture involving g1 and g3. The cat column is heavily skewed (a dominates), so it may shift the numeric columns' means or variances. int and logn are count-like and heavy-tailed, so they may be linked to cat or to each other. I would also check row-order structure, such as drift or blocks, by sorting by cat or int and comparing against column-wise shuffles. Tests: permute_all for overall dependence, then permute_column or permute_columns for specific links, and permute_rows for order.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: several are tiny while bits saved are negative or z is near zero, so they are probably artifacts of the compressor and not real effects. The tests with some support are int vs cat (S15, z about 2.5), g2 vs logn (S19, z about 3.8) and g3 vs logn (S12). Row order shows nothing, since identity with permute_rows saved no bits. In the focused search I will run a small number of targeted tests: sort_by int keeping cat, sort_by g2 keeping logn, and cat vs logn, each against a column permutation. I will also check g2 against g1 and g3 for a variance link, for example by sorting on cat and keeping g2. I expect mostly null results and will keep the test count low to protect the threshold.",
+    "focused": "Rechecks of the two survey leads, g2 with logn and int with cat, did not hold up. No evidence of structure was found, so I do not expect any confirmed findings.",
+    "report": "No pattern was confirmed. The survey and my two follow-up tests found no link between columns and no structure in row order that survived correction. The leads from the survey did not hold up when rechecked. The data look like independent columns. This does not rule out weak effects that this small set of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and my two follow-up tests found no link between columns and no structure in row order that survived correction. The leads from the survey did not hold up when rechecked. The data look like independent columns. This does not rule out weak effects that this small set of tests could not detect."
+}

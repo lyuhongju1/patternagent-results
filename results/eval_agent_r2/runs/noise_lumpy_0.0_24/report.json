@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "57e8bdcdbf1b71a8",
+    "explore_hash": "032a3513ed6e7ef2",
+    "heldout_hash": "30383f54e0c0e51e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951382.025
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table with a skewed categorical column (cat: 'a' dominant, 'b' second, a long tail of rare levels) and three continuous columns. g2 has a much wider range than g1 and g3, so it may be a scaled or mixture variable. logn looks like a heavy-tailed count (max 127, mean about 3), and int is a small-range integer. I would look for: (1) links between cat and the numeric columns, such as a different mean or spread of g1, g2, g3 or logn per category, tested with permute_column on cat; (2) correlations among g1, g2 and g3, tested with permute_all; (3) cluster structure in the continuous columns; (4) dependence of logn and int on cat or on the g columns; (5) row-order structure, such as drift or runs, tested with permute_rows. Rows may be exchangeable, in which case that last test finds nothing. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey found nothing that clears the bar. The best result was g2 against logn (p about 0.015), which is far above the corrected threshold of 0.01/26. The g2 sort results were weak and mixed, and the cluster results were also weak. Rows look exchangeable, and cat shows no link to the numeric columns. The data may be mostly noise. g2's wide range hints at heavy tails or a variance-structure effect, such as spread that depends on logn. If I search further, I will run a few targeted tests: g2 against logn with sorting and a permute_column null on g2, perhaps with a binned sort. I will not run many tests, since each one raises the bar.",
+    "focused": "No pattern is supported. The g2\u2013logn link was rerun and gave the same marginal result, which is not significant after correcting for the number of tests. I am stopping to avoid raising the bar further.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out data. The strongest hint was a weak link between g2 and logn, but a rerun gave the same marginal result and it does not survive correction for the number of tests. The data show no reliable link between the categorical column and the numeric columns. They also show no reliable correlation among the numeric columns and no reliable row-order structure. The data are consistent with noise, at least for the kinds of structure these tests can detect. This does not rule out weak effects that a dataset of this size could not detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to the held-out data. The strongest hint was a weak link between g2 and logn, but a rerun gave the same marginal result and it does not survive correction for the number of tests. The data show no reliable link between the categorical column and the numeric columns. They also show no reliable correlation among the numeric columns and no reliable row-order structure. The data are consistent with noise, at least for the kinds of structure these tests can detect. This does not rule out weak effects that a dataset of this size could not detect."
+}

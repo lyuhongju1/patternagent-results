@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406550.065
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two strong leads: age vs row position and maritl-race association.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (Mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins, and marital status (married higher, partly via age). Year probably has a weak effect on wage. Likely joint structure: wage depends on age together with education, and marital status is linked to age. Rows are probably unordered, so I expect no row-order structure. Plan: run the survey, then dependence tests of wage on education, age, and on age with education jointly. Also test links between maritl and age, and between health_ins and education or jobclass. Nominate a few of the most complete joint tests.",
+    "survey": "Surprisingly weak signals overall (this looks like a shuffled or altered Wage data). Candidates: age drifts with row position (D2, strongest), maritl-race association (D25), year-wage (S18). Wage-by-age-and-health_ins joint is the top joint lead for wage. Focused search: dcor row vs age, maritl vs race, wage on [age, health_ins], wage on [age, education, health_ins], plus a row-order check of age with sort/permute_rows. Expect most other pairs to be chance.",
+    "focused": "Leads: age vs row position (D2), maritl-race (D25). Others weak.",
+    "nomination": "Age drifts with row order; marital status relates to race.",
+    "report": "Nothing was confirmed. Two leads, a link between age and row position and a link between marital status and race, were strong in exploration. Both came close on held-out data but missed the corrected threshold, so they remain suggestive rather than established. No other pairwise, joint or row-order structure stood out, and no description of a finding can be given."
+  },
+  "summary": "Nothing was confirmed. Two leads, a link between age and row position and a link between marital status and race, were strong in exploration. Both came close on held-out data but missed the corrected threshold, so they remain suggestive rather than established. No other pairwise, joint or row-order structure stood out, and no description of a finding can be given."
+}

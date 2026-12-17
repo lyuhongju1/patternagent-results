@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cf73685b598a00da",
+    "explore_hash": "1c0755eed715e5b7",
+    "heldout_hash": "01ac7e11724a1888",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958139.74
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S12",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.8369379984476814e-06,
+      "explore_bits_saved": 18.4992691069624,
+      "heldout_p": 0.5247544920541198,
+      "heldout_z": 0.6360336463481918,
+      "heldout_bits_saved": 1.8177537579404088,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g3'],keep=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 9.034992853769645e-05,
+      "explore_bits_saved": 19.35050080555311,
+      "heldout_p": 0.7384615384615385,
+      "heldout_z": 0.42885529543211265,
+      "heldout_bits_saved": 1.4954419485727612,
+      "heldout_threshold": 0.005,
+      "rationale": "Confirm g3-cat link by permuting cat instead of g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type (3 continuous Gaussian-like g1,g2,g3; heavy-tailed positive logn, likely lognormal; small integer int 0-4; categorical cat with 4 levels). Row order is probably unstructured, so I expect little from permute_rows. I'd look for dependence between columns: cat or int shifting the mean/scale of g1-g3 or logn, correlations among g1/g2/g3 (g2 has a heavy left tail, possibly scale tied to another column), and cluster structure. Tests will use permute_all or permute_column nulls on sort_by/cluster transforms, kept few to limit multiple-testing cost.",
+    "survey": "The one strong signal is g3 linked to cat (sorting by g3 makes cat compress better), so cat's distribution probably shifts with g3, e.g. certain categories occupy particular g3 ranges. Weaker hints: logn related to int and g1. Everything else, including row order, looks null. Focused search: test g3 vs cat more specifically (sort_by g3 with different bins, keep cat, with permute_column on cat or g3; also cat-grouped sorts keeping g3), and check whether g3 effects hold for int. Also check logn vs int and logn vs g1 with a few targeted tests. Keep the number of tests small.",
+    "focused": "g3 is linked to cat (confirmed in both directions of permutation, strongest when sorting by g3 and keeping cat). Nothing else tested further.",
+    "report": "Nothing was confirmed. The apparent link between g3 and cat in the exploration data did not hold in the held-out part, so it is most likely a chance result. I found no reliable evidence of structure in row order, between columns, or in clusters. This does not prove the data has no structure. It means the tests I ran found nothing that replicated."
+  },
+  "summary": "Nothing was confirmed. The apparent link between g3 and cat in the exploration data did not hold in the held-out part, so it is most likely a chance result. I found no reliable evidence of structure in row order, between columns, or in clusters. This does not prove the data has no structure. It means the tests I ran found nothing that replicated."
+}

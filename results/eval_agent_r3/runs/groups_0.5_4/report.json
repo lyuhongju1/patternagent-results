@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f998529090f21583",
+    "explore_hash": "f7ef8f12c6346d6c",
+    "heldout_hash": "9fb191b4ac0753e8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958600.917
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.4405927880329333e-08,
+      "explore_bits_saved": 32.398001753394055,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8881913216970148,
+      "heldout_bits_saved": 29.139538195725436,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.4405927880329333e-08,
+      "explore_bits_saved": 32.398001753394055,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8881913216970148,
+      "heldout_bits_saved": 29.139538195725436,
+      "heldout_threshold": 0.005,
+      "rationale": "Check the g1-g3 link seen in the survey with a different bin setting."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks log-normal/heavy-tailed (min near 0, max 23) and g2 is heavy-tailed with strong positive skew (max 43), so possible dependence between scale and other columns. g1 and g3 look roughly Gaussian and may be correlated with each other or with g2. cat (4 levels) and int (0-4) may be linked to the continuous columns, e.g. shifting means or variances by group. Row order may carry structure (drift or runs) if the data is time-ordered. I'll look for: column-column links (permute_all null), cat/int-conditional structure via sort_by or cluster, and row-order structure (permute_rows null). I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is a link between g1 and g3 (sorting by g1 makes g3 compress better). It is probably nonlinear or a variance link, since the plain g1 sort doesn't show it and the g1-g2 link is weaker. g2 may also be linked to g3 (weaker). Row order shows nothing, and cat and int look like noise. For the focused search I'll test: g1 vs g3 with finer bins or a select of just those two columns under permute_column on g1; g2 vs g3; and whether g1 and g2 jointly predict g3. I'll keep the number of tests small.",
+    "focused": "The g1-g3 link is the main finding (a repeat of the survey result). The g2-g3 link is weaker and probably doesn't pass the threshold. Nothing else was explored.",
+    "report": "Nothing was confirmed. The one candidate was a link between g1 and g3, and it did not hold on the held-out data, so it may be chance or a weak effect. Other tested links and row-order structure showed nothing reliable. The data shows no confirmed pattern."
+  },
+  "summary": "Nothing was confirmed. The one candidate was a link between g1 and g3, and it did not hold on the held-out data, so it may be chance or a weak effect. Other tested links and row-order structure showed nothing reliable. The data shows no confirmed pattern."
+}

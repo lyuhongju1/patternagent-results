@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0a1dceceaf10dbb0",
+    "explore_hash": "e5aaf98e0c0b8a97",
+    "heldout_hash": "d80a96181da7a9dd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127829.195
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 38.26990674371203,
+      "heldout_effect": 0.7066891267777977,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status and income are strongly linked: students have clearly different, lower incomes than non-students. This is the strongest structure in the table."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 19.056484483739723,
+      "heldout_effect": 0.3451464583610546,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Default is linked to balance: customers who default tend to carry higher card balances."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(student ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 2.1285351376154502e-21,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.347445800406486,
+      "heldout_effect": 0.13384505834441637,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status is modestly linked to balance: students tend to carry somewhat higher balances than non-students."
+    }
+  ],
+  "nomination_reason": "Strongest distinct pairwise links: student-income, default-balance, student-balance. The balance-income link is probably a by-product of the student link.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 38.26990674371203,
+      "heldout_effect": 0.7066891267777977,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status and income are strongly linked: students have clearly different, lower incomes than non-students. This is the strongest structure in the table."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 19.056484483739723,
+      "heldout_effect": 0.3451464583610546,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Default is linked to balance: customers who default tend to carry higher card balances."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(student ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 2.1285351376154502e-21,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.347445800406486,
+      "heldout_effect": 0.13384505834441637,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status is modestly linked to balance: students tend to carry somewhat higher balances than non-students."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect default strongly dependent on balance, student strongly dependent on income (students lower income), a weaker student-balance link, default-student weak. No row-order structure. Will test these pairwise and jointly, then nominate few.",
+    "survey": "Real: student-income (strong), default-balance, student-balance, balance-income (the last may be a by-product of the student link, since students have lower income and higher balance). Chance or weak: row order, default-student, default-income, and the cluster tests. Not visible to the pairwise tests: joint dependence, e.g. default on balance+student+income, or the student-conditional balance-income relation. Focused search: dcor of default on [balance, student, income] jointly; dcor of balance on [student, income]; dcor of income on [student, balance]; and a check of whether balance-income persists within students. Nominate the most complete tests: student-income, default-balance, and the joint tests if they hold up.",
+    "focused": "Joint tests did not beat the pairwise ones. Real: student-income, default-balance, student-balance, balance-income.",
+    "nomination": "Student-income, default-balance and student-balance dependences hold.",
+    "report": "Confirmed: students differ strongly in income, defaulters carry higher balances, and students carry somewhat higher balances. Not found: any link between default and student status or income, and any structure in row order. Joint tests of three columns added nothing beyond the pairwise links. The balance-income link was not nominated, and may only reflect the student link."
+  },
+  "summary": "Confirmed: students differ strongly in income, defaulters carry higher balances, and students carry somewhat higher balances. Not found: any link between default and student status or income, and any structure in row order. Joint tests of three columns added nothing beyond the pairwise links. The balance-income link was not nominated, and may only reflect the student link."
+}

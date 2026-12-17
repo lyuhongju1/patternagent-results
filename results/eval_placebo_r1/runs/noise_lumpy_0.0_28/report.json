@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d1caa79f7a74e79",
+    "explore_hash": "6b79c789f72b1e83",
+    "heldout_hash": "55936a61f40c6f2f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947784.404
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect three continuous columns (g1, g2, g3) that may be correlated, with g2 having a heavy left tail, possibly a nonlinear or outlier-driven link. cat is skewed (a and b dominate) and may shift the continuous columns' means or variances. int and logn are skewed counts that may relate to each other or to cat. Row order may carry drift or blocks. I would look first at links between columns, using permute_all as the null. Then I would test whether cat or the counts explain the structure, using sorting or clustering on them. Last I would test row-order structure with permute_rows. I will keep the number of tests small because each one raises the bar for the rest.",
+    "survey": "The survey shows little. The small p-values pair with negative or tiny bits saved and small z, so they look like artifacts of the null's compression variance, not real structure. The tests with decent z (S19 g1 to g2, z 3.8; S20 int to logn, z 5.2 but p 0.19; S15 cat to logn; S12 g3 to g2) are weak and inconsistent. Row order shows nothing (S1 negative). Candidate follow-ups, kept few: (1) int and logn dependence, using a sort by int with keep logn and permute_all or permute_column; (2) g1 to g2 dependence, perhaps nonlinear or in the tails, using a sort by g1 with keep g2; (3) cat to logn. I expect most of these to be null and will run only a small number.",
+    "focused": "No supported structure. Both follow-ups (logn on int, g2 on g1) were null. The survey's small p-values came with negative or negligible bits saved, so I read them as artifacts. I stopped early to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. In the exploration part, no tested link between columns and no row-order structure compressed better than the shuffled copies once the multiple-testing bar was applied. The two follow-up tests, logn on int and g2 on g1, were null. A few survey results had small raw p-values but negligible or negative bits saved, which looks like noise in the comparison, not real patterns. This does not prove the columns are independent. Weak effects, or ones outside the tests I ran, could remain undetected."
+  },
+  "summary": "Nothing was confirmed. In the exploration part, no tested link between columns and no row-order structure compressed better than the shuffled copies once the multiple-testing bar was applied. The two follow-up tests, logn on int and g2 on g1, were null. A few survey results had small raw p-values but negligible or negative bits saved, which looks like noise in the comparison, not real patterns. This does not prove the columns are independent. Weak effects, or ones outside the tests I ran, could remain undetected."
+}

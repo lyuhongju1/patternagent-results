@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37d192bc2c3801b9",
+    "explore_hash": "3286cb7da2283bf5",
+    "heldout_hash": "742abf960bc0a603",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942839.723
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three continuous Gaussian-like (g1, g2, g3; g2 has a wider spread), one small integer (int, 0-4), one categorical (cat, 4 levels), and one skewed positive column (logn, likely lognormal). I expect possible dependence between columns: for example g2 may scale with or correlate with g1 or g3, int or cat may shift the means or spread of the continuous columns, and logn may relate to int or cat. Row order is probably not meaningful, so I expect little structure along the row order. I will look first at column-to-column links using permute_all and permute_columns nulls, then at sort_by or cluster transforms grouped by cat or int. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing that clears the corrected threshold. The best result was S23, where k=2 clustering on the three Gaussian columns helped compress int, cat and logn (p about 0.018). That hints that the group of g1, g2, g3 relates to the other columns, perhaps through a latent two-group structure. The sorting tests on g1, g2 and g3 are weaker and could be a single signal or noise. Row order shows nothing. In the focused search I will run a few targeted tests. First, cluster on g1, g2, g3 with k=3, and with k=2 on pairs, keeping a single column such as cat or logn. Second, check pairwise links such as sort_by g1 keeping g2 or g3 under permute_column. I will keep the count small, since S23 is probably noise unless it replicates.",
+    "focused": "No pattern survives the corrected threshold. The weak hints (g1 sorting, k=2 clustering) did not replicate in a targeted form, so they are most likely noise. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. Nothing in the exploration part cleared the corrected significance threshold, so no candidates went to the held-out part. The columns look largely independent of each other, and the row order carries no detectable structure. A few weak hints appeared, such as a possible link between the three Gaussian columns and the other columns, and a link involving g1. Follow-up tests did not strengthen them, so they are most likely chance. This does not prove that no structure exists. Small effects could be missed with this amount of data and this number of tests."
+  },
+  "summary": "No pattern was confirmed. Nothing in the exploration part cleared the corrected significance threshold, so no candidates went to the held-out part. The columns look largely independent of each other, and the row order carries no detectable structure. A few weak hints appeared, such as a possible link between the three Gaussian columns and the other columns, and a link involving g1. Follow-up tests did not strengthen them, so they are most likely chance. This does not prove that no structure exists. Small effects could be missed with this amount of data and this number of tests."
+}

@@ -1,0 +1,318 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ae2602afbba10f3f",
+    "explore_hash": "d21e84f3828e16e6",
+    "heldout_hash": "dba872bc2371c9f1",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797237778.28
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.268151926206549e-98,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.492285199214079,
+      "heldout_effect": 0.5351660578730547,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Sex is a strong predictor of survival: survival depends on passenger sex far beyond what would be expected by chance."
+    },
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(survived ; pclass)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "pclass"
+      },
+      "explore_p": 5.248316445475153e-31,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.6369608648451175,
+      "heldout_effect": 0.26992331798687413,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Passenger class is a substantial predictor of survival: survival depends on pclass far beyond chance."
+    },
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "linear(pclass, sex ; survived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "pclass",
+          "sex"
+        ],
+        "y": "survived"
+      },
+      "explore_p": 2.273462808748601e-112,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.493647238807386,
+      "heldout_effect": 0.5735347233783528,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Additive/linear joint effect of sex and class on survival.",
+      "description": "Sex and passenger class jointly predict survival in an additive fashion: together they explain more of the variation in survival than either one alone, with both making independent contributions."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(pclass ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pclass"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 2.763302781826842e-293,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 22.74448955717784,
+      "heldout_effect": 0.5662414037536159,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Fare is tightly tied to passenger class: the two are essentially redundant, with fare acting as a proxy for class rather than a distinct signal."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(parch, sibsp ; survived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "parch",
+          "sibsp"
+        ],
+        "y": "survived"
+      },
+      "explore_p": 2.1617963717928209e-13,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": 2.7440435897513886,
+      "heldout_effect": 0.09484210834872958,
+      "threshold": 0.0016666666666666668,
+      "n_null": 58,
+      "rationale": "Does survival depend on family size (sibsp+parch combined)?",
+      "description": null
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "sort_by(by=['sex', 'pclass'],keep=['survived']) | permute_columns(cols=['sex', 'pclass'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex",
+                  "pclass"
+                ],
+                "keep": [
+                  "survived"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "sex",
+              "pclass"
+            ]
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 25.29593706809618,
+      "heldout_effect": 27.70619491110483,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Compression test: sorting by sex+class should make survived compressible if sex/class predict survival.",
+      "description": "Ordering the rows by sex and then by passenger class makes the survival column compressible, confirming that sex and class together determine a person's likelihood of surviving."
+    }
+  ],
+  "nomination_reason": "These capture the complete, describable structures: sex is the dominant single survival predictor (D11), pclass independently matters (D10), the joint additive effect of sex+pclass is the most complete description of survival (F16), fare is a proxy for class (D22), family size adds a weak distinct effect (F2), and a compression sort by sex+pclass confirms the ordering encodes survival (F24). All have essentially zero exploration p-values and should hold up on held-out data.",
+  "confirmed": [
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(survived ; sex)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "sex"
+      },
+      "explore_p": 2.268151926206549e-98,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.492285199214079,
+      "heldout_effect": 0.5351660578730547,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Sex is a strong predictor of survival: survival depends on passenger sex far beyond what would be expected by chance."
+    },
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(survived ; pclass)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "survived"
+        ],
+        "y": "pclass"
+      },
+      "explore_p": 5.248316445475153e-31,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.6369608648451175,
+      "heldout_effect": 0.26992331798687413,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Passenger class is a substantial predictor of survival: survival depends on pclass far beyond chance."
+    },
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "linear(pclass, sex ; survived)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "pclass",
+          "sex"
+        ],
+        "y": "survived"
+      },
+      "explore_p": 2.273462808748601e-112,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.493647238807386,
+      "heldout_effect": 0.5735347233783528,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Additive/linear joint effect of sex and class on survival.",
+      "description": "Sex and passenger class jointly predict survival in an additive fashion: together they explain more of the variation in survival than either one alone, with both making independent contributions."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(pclass ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pclass"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 2.763302781826842e-293,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 22.74448955717784,
+      "heldout_effect": 0.5662414037536159,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Fare is tightly tied to passenger class: the two are essentially redundant, with fare acting as a proxy for class rather than a distinct signal."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "sort_by(by=['sex', 'pclass'],keep=['survived']) | permute_columns(cols=['sex', 'pclass'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex",
+                  "pclass"
+                ],
+                "keep": [
+                  "survived"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "sex",
+              "pclass"
+            ]
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 25.29593706809618,
+      "heldout_effect": 27.70619491110483,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Compression test: sorting by sex+class should make survived compressible if sex/class predict survival.",
+      "description": "Ordering the rows by sex and then by passenger class makes the survival column compressible, confirming that sex and class together determine a person's likelihood of surviving."
+    }
+  ],
+  "api_calls": 15,
+  "hypotheses": {
+    "scoping": "Survival is jointly driven by sex, passenger class, and fare (with class/fare/deck/embarked heavily correlated among themselves), while age and family size add weaker, partly nonlinear effects. I expect sex and pclass to be the dominant confirmed signals, with fare and deck acting largely as proxies for class.",
+    "survey": "The dominant real structure: fare is a proxy for pclass, sex and pclass are the strongest survival predictors and are mutually confounded, and sibsp/parch are one \"family size\" variable. Focused search should test: (1) joint/interaction dependence of survived on sex+pclass together; (2) survived on combined family size (sibsp+parch); (3) whether deck adds signal beyond pclass/fare; (4) whether age (especially children) and age-missingness add signal; (5) whether embarked adds any survival signal beyond class.",
+    "focused": "Focused search confirms and sharpens the survey. Sex alone captures nearly all the dependence of survival (dcor 0.525); pclass adds a modest but independent additive signal, so the joint linear effect of sex+pclass (0.588) exceeds either alone. Fare, deck, and embarked are pure proxies for class \u2014 their joint statistics never exceed the sex+pclass baseline, so they add nothing. Age contributes nothing (joint sex+age is no stronger than sex alone; no rank signal), and family size (sibsp+parch) adds only a weak effect. The strongest, most complete describable structures are: (1) sex as dominant predictor; (2) the joint/additive effect of sex+pclass; (3) fare/deck/embarked as redundant proxies for pclass. Best confirmation candidates are the joint sex+pclass dependence (linear and dcor) and a compression test sorting by sex+pclass.",
+    "nomination": "Six nominated tests cover the core Titanic structure: sex as the dominant survival driver, pclass as an independent additive contributor, their joint effect, fare as a class proxy, family size as a weak additional effect, and a compression test confirming sex+pclass ordering encodes survival.",
+    "report": "The data show that survival on the Titanic was driven overwhelmingly by sex, with passenger class making a substantial independent, additive contribution \u2014 together they account for the bulk of the explainable variation in who survived. Fare is essentially a proxy for passenger class, not a distinct signal. Gender is the single strongest predictor, with class adding further separation. What the data do not show: fare, deck, and embarkation port carry no survival information beyond class; age adds nothing to the story; and family size (siblings/spouses plus parents/children) shows only a weak effect that did not survive confirmation on held-out data."
+  },
+  "summary": "The data show that survival on the Titanic was driven overwhelmingly by sex, with passenger class making a substantial independent, additive contribution \u2014 together they account for the bulk of the explainable variation in who survived. Fare is essentially a proxy for passenger class, not a distinct signal. Gender is the single strongest predictor, with class adding further separation. What the data do not show: fare, deck, and embarkation port carry no survival information beyond class; age adds nothing to the story; and family size (siblings/spouses plus parents/children) shows only a weak effect that did not survive confirmation on held-out data."
+}

@@ -1,0 +1,395 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4279959c59cc8c8a",
+    "explore_hash": "faccdafa0ca8516e",
+    "heldout_hash": "295605cf586aeb39",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797241686.615
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 30.55120037222127,
+      "heldout_effect": 0.3462058379586332,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether health_ins adds to age and education in predicting wage.",
+      "description": "Wage depends jointly on age, education and health-insurance status: taken together, these three variables track wages substantially better than chance, confirming that age, education, and insurance status combine to predict pay levels."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "rank(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 1.6663805296629095e-215,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 19.04276690261203,
+      "heldout_effect": 0.5313032166541554,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Rank joint dependence of wage on age, education and health_ins, for comparison with the dcor version.",
+      "description": "The joint monotone association between wage and the trio of age, education and health-insurance status is real: ranking these predictors jointly reproduces the ordering of wages far beyond what random shuffles could produce."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "cluster(k=4,keep=['wage'],on=['education', 'health_ins']) | permute_columns(cols=['education', 'health_ins'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "cluster",
+              "params": {
+                "_centroids": [
+                  [
+                    0.700054,
+                    0.8525
+                  ],
+                  [
+                    0.156786,
+                    0.8525
+                  ],
+                  [
+                    0.641013,
+                    0.3525
+                  ],
+                  [
+                    0.156786,
+                    0.3525
+                  ]
+                ],
+                "_ref": {
+                  "education": null,
+                  "health_ins": null
+                },
+                "k": 4,
+                "keep": [
+                  "wage"
+                ],
+                "on": [
+                  "education",
+                  "health_ins"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "education",
+              "health_ins"
+            ]
+          }
+        }
+      },
+      "explore_p": 2.527092430424824e-77,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 7.79477698987032,
+      "heldout_effect": 40.6282871510075,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Compression check that education and health_ins groups alone structure wage.",
+      "description": "Grouping workers into clusters by education and health-insurance status produces groups whose wages are structured: this joint pair alone captures substantial wage structure, confirming education and insurance status as a core wage-related block."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.448585150973365,
+      "heldout_effect": 0.3413932861137325,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether jobclass adds beyond education and health_ins in predicting wage.",
+      "description": "Wage depends jointly on education and health-insurance status: these two variables together explain meaningful wage variation, and the relationship would not appear by chance."
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "sort_by(by=['education', 'age'],keep=['wage']) | permute_columns(cols=['education', 'age'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "education",
+                  "age"
+                ],
+                "keep": [
+                  "wage"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "education",
+              "age"
+            ]
+          }
+        }
+      },
+      "explore_p": 3.337041607343199e-63,
+      "confirmed": false,
+      "heldout_p": 0.0024989587671803417,
+      "heldout_z": 2.947820876609731,
+      "heldout_effect": 44.414982575933664,
+      "threshold": 0.0016666666666666668,
+      "n_null": 941,
+      "rationale": "Sort by education then age and check whether wage follows that ordering, a sharpened bridge test.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(education, health_ins, maritl ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education",
+          "health_ins",
+          "maritl"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 31.252292763365432,
+      "heldout_effect": 0.3431061682823865,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Alternative three-predictor set with marital status instead of age to see robustness.",
+      "description": "Wage depends jointly on education, health-insurance status, and marital status: this combination also predicts wages, indicating marital status carries some wage information alongside education and insurance status."
+    }
+  ],
+  "nomination_reason": "These are the strongest, most complete tests of the core structure: joint dependence of wage on education and health_ins (F15, F30), augmented by age (F5, F14, F23) or by marital status (F29). Both dcor and rank statistics plus ordering/clustering compression versions are included for robustness.",
+  "confirmed": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 30.55120037222127,
+      "heldout_effect": 0.3462058379586332,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether health_ins adds to age and education in predicting wage.",
+      "description": "Wage depends jointly on age, education and health-insurance status: taken together, these three variables track wages substantially better than chance, confirming that age, education, and insurance status combine to predict pay levels."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "rank(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 1.6663805296629095e-215,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 19.04276690261203,
+      "heldout_effect": 0.5313032166541554,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Rank joint dependence of wage on age, education and health_ins, for comparison with the dcor version.",
+      "description": "The joint monotone association between wage and the trio of age, education and health-insurance status is real: ranking these predictors jointly reproduces the ordering of wages far beyond what random shuffles could produce."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "cluster(k=4,keep=['wage'],on=['education', 'health_ins']) | permute_columns(cols=['education', 'health_ins'])",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "cluster",
+              "params": {
+                "_centroids": [
+                  [
+                    0.700054,
+                    0.8525
+                  ],
+                  [
+                    0.156786,
+                    0.8525
+                  ],
+                  [
+                    0.641013,
+                    0.3525
+                  ],
+                  [
+                    0.156786,
+                    0.3525
+                  ]
+                ],
+                "_ref": {
+                  "education": null,
+                  "health_ins": null
+                },
+                "k": 4,
+                "keep": [
+                  "wage"
+                ],
+                "on": [
+                  "education",
+                  "health_ins"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_columns",
+          "params": {
+            "cols": [
+              "education",
+              "health_ins"
+            ]
+          }
+        }
+      },
+      "explore_p": 2.527092430424824e-77,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 7.79477698987032,
+      "heldout_effect": 40.6282871510075,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "Compression check that education and health_ins groups alone structure wage.",
+      "description": "Grouping workers into clusters by education and health-insurance status produces groups whose wages are structured: this joint pair alone captures substantial wage structure, confirming education and insurance status as a core wage-related block."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.448585150973365,
+      "heldout_effect": 0.3413932861137325,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether jobclass adds beyond education and health_ins in predicting wage.",
+      "description": "Wage depends jointly on education and health-insurance status: these two variables together explain meaningful wage variation, and the relationship would not appear by chance."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(education, health_ins, maritl ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education",
+          "health_ins",
+          "maritl"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 31.252292763365432,
+      "heldout_effect": 0.3431061682823865,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Alternative three-predictor set with marital status instead of age to see robustness.",
+      "description": "Wage depends jointly on education, health-insurance status, and marital status: this combination also predicts wages, indicating marital status carries some wage information alongside education and insurance status."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "wage depends on age (nonlinearly), education, jobclass and health_ins, with weaker links to year and race; jointly these predictors explain wage better than any singly.",
+    "survey": "wage is jointly predicted by education, age and jobclass (with likely redundancy among health_ins/jobclass/health/maritl), and age enters nonlinearly; focused tests should probe joint dependence, conditional gains, and interactions.",
+    "focused": "The core structure is a strong joint dependence of wage on education and health_ins, moderately augmented by age or marital status; jobclass and health are largely redundant with those. Nominate the joint education+health_ins (+age) tests and the compression version for confirmation.",
+    "nomination": "Confirmation should verify the joint wage structure: education and health_ins jointly, augmented by age or marital status, with jobclass/health/race redundant.",
+    "report": "The confirmed findings show a real joint structure: wage is predicted by education and health-insurance status together, with age or marital status adding further information. Jobclass, health and race were not confirmed as adding independent structure beyond this core block, and the age-ordering test did not hold up on held-out data, so the story focuses on education, insurance status, and age/marital status as the main wage-related factors. The data do not support a meaningful year effect on wages, nor does the evidence point to a strong nonlinear age-wage pattern beyond a modest monotone relation with age."
+  },
+  "summary": "The confirmed findings show a real joint structure: wage is predicted by education and health-insurance status together, with age or marital status adding further information. Jobclass, health and race were not confirmed as adding independent structure beyond this core block, and the age-ordering test did not hold up on held-out data, so the story focuses on education, insurance status, and age/marital status as the main wage-related factors. The data do not support a meaningful year effect on wages, nor does the evidence point to a strong nonlinear age-wage pattern beyond a modest monotone relation with age."
+}

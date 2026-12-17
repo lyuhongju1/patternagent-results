@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128603.491
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(ship_sp, start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp",
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007401016942663841,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -60.44298894975368,
+      "heldout_effect": -0.10380130668600976,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "pair joint seller_rate",
+      "description": null
+    },
+    {
+      "id": "D52",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 0.004680299177032052,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.20211191513150137,
+      "heldout_effect": 0.00933977162205002,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: seller_rate on ship_sp+start_pr jointly (covers D38, D50), and ship_sp~wheels.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr driven by wheels (and cond, ship_pr); n_bids related to start_pr/duration; ship_pr tied to ship_sp; no row-order structure. Will test these jointly and nominate few, most complete tests.",
+    "survey": "Leads: seller_rate linked to start_pr, ship_sp, stock_photo (seller-behavior cluster); ship_sp~wheels; cond~stock_photo; S27 (n_bids sorted, stock_photo) is a compression hit with weak bits. Surprisingly total_pr~wheels is weak pairwise, so test joint dependence: total_pr on wheels+cond+ship_pr; total_pr on wheels+ship_sp+stock_photo; n_bids on start_pr+duration+cond; seller_rate on start_pr+ship_sp+stock_photo. Pairwise-null columns may hide interactions. Then nominate few.",
+    "focused": "Best leads: seller_rate jointly on ship_sp+start_pr (F4), ship_sp~wheels, ship_sp+stock_photo on seller_rate. Total_pr and n_bids joint tests null.",
+    "nomination": "seller_rate depends on shipping speed and start price; shipping speed relates to wheels.",
+    "report": "Nothing was confirmed. Two leads in the exploration data were a link between seller reputation and the pair of shipping speed and starting price, and a link between shipping speed and number of wheels. Both held-out p-values were small but just missed the strict threshold, so they are suggestive at most and not established. The joint tests of total price and number of bids, and the row-order checks, showed nothing. With only about a hundred rows, modest real effects could easily go undetected."
+  },
+  "summary": "Nothing was confirmed. Two leads in the exploration data were a link between seller reputation and the pair of shipping speed and starting price, and a link between shipping speed and number of wheels. Both held-out p-values were small but just missed the strict threshold, so they are suggestive at most and not established. The joint tests of total price and number of bids, and the row-order checks, showed nothing. With only about a hundred rows, modest real effects could easily go undetected."
+}

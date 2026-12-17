@@ -1,0 +1,161 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3dc972736d6d24b3",
+    "explore_hash": "36ef86e67d984496",
+    "heldout_hash": "a5124f97cb9910d2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949850.377
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S8",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g3']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 4.185715842227509e-43,
+      "explore_bits_saved": 88.62734616513808,
+      "heldout_p": 4.805870063835669e-06,
+      "heldout_z": 4.573088508003491,
+      "heldout_bits_saved": 28.621764521828027,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting rows by g2 and keeping g3 compressed differently from shuffles in which g2 was permuted. This hints at a link between g2 and g3. The evidence is weak, and the held-out part showed only a small effect, so treat it with caution."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g2']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 1.8239690101239723e-05,
+      "explore_bits_saved": 89.73086125950795,
+      "heldout_p": 0.4,
+      "heldout_z": 0.92327398324856,
+      "heldout_bits_saved": 27.744418732740087,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.820970467448958e-13,
+      "explore_bits_saved": 162.53065936625353,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.6827556836682351,
+      "heldout_bits_saved": 29.57555869481621,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.355825875429367e-09,
+      "explore_bits_saved": 35.87978306210334,
+      "heldout_p": 0.52840383001247,
+      "heldout_z": 0.6304444598340564,
+      "heldout_bits_saved": 8.509884566039545,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely a mix of independent noise columns and a few planted dependencies: possible group-dependent location or scale by cat or int, a possible g1/g3 link to the wide-range g2, and logn as skewed noise. Row order is probably exchangeable. I will test the group effects and the pairwise column links with a small number of targeted tests.",
+    "survey": "The survey shows no convincing structure. The listed p-values are inconsistent with the z-scores and bits saved: negative savings and small z come with tiny p, so I don't trust them. The largest z values are S19 (cat vs logn, z 3.8), S12 (g2 vs logn, z 2.94), S15 (g3 vs int), and S20 (g1 vs int, z 5.2, p 0.19), and none is clearly real. Row order looks exchangeable (S1 saved no bits). The focused search will run a few targeted tests: logn's dependence on cat (sort_by cat keeping logn, permute_column logn), g2's scale or location dependence on logn, and int's links to g1 and g3. I will keep the number of tests small, because each one raises the bar for the rest. The default expectation is that most columns are independent noise.",
+    "focused": "No evidence of structure. The two targeted tests, logn against cat and g2 against logn, were both null. The data looks like independent noise columns.",
+    "report": "Overall the data looks mostly like independent columns with no row-order structure. One tentative, weak link between g2 and g3 was marked confirmed, but the effect is small and the held-out evidence is modest. The other candidates did not hold on the held-out part. No dependence involving cat, int or logn was found."
+  },
+  "summary": "Overall the data looks mostly like independent columns with no row-order structure. One tentative, weak link between g2 and g3 was marked confirmed, but the effect is small and the held-out evidence is modest. The other candidates did not hold on the held-out part. No dependence involving cat, int or logn was found."
+}

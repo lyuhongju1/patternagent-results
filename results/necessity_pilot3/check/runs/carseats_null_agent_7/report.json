@@ -1,0 +1,56 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797418704.18
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Income, Sales, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "Sales",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 2.169450952522382e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.14593816305745017,
+      "heldout_effect": -0.0039117466832908065,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "Joint dependence of CompPrice",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The most complete joint test of the CompPrice lead. It covers the ShelveLoc, Income and Sales dependence.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Carseats-like structure: Sales falls with Price, rises with good ShelveLoc and Advertising, falls weakly with Age; CompPrice tracks Price. Possible joint dependence of Sales on Price, Advertising and ShelveLoc. Other columns likely noise, with no row-order structure. I'll test these with dependence tests (pairwise and joint) and nominate few.",
+    "survey": "The data does not look like the real Carseats. Sales-Price, Sales-ShelveLoc and Sales-Advertising are all null in the screen, so my scoping expectations failed. The only strong lead is CompPrice with ShelveLoc (dcor p=0.001). It could be chance, since the screen ran 66 tests. The survey has nothing convincing: the best p is 0.035 and none would survive correction. Row order shows no structure. Leads for the focused search: (1) CompPrice vs ShelveLoc, repeated or sharpened; (2) CompPrice jointly on Sales+ShelveLoc, Income+ShelveLoc, and Income; (3) Income vs Price and Income vs Urban as weak leads; (4) joint dependence of Price on ShelveLoc+US, and of Sales on Age+US, which pairwise tests would miss. Most of the joint profile is probably chance, because it ranks 50 gains of similar size. I will nominate few tests, probably only CompPrice-ShelveLoc or a joint test that contains it.",
+    "focused": "CompPrice depends on ShelveLoc, and jointly on ShelveLoc, Sales and Income (F2 is strongest). The expected Sales ~ Price/Advertising/ShelveLoc structure is absent. Nominate F2, possibly F1 as a backup.",
+    "nomination": "CompPrice depends jointly on ShelveLoc, Sales and Income.",
+    "report": "Nothing was confirmed. The one nominated lead, that CompPrice depends jointly on ShelveLoc, Sales and Income, was strong on the exploration part. On the held-out part it narrowly missed the confirmation threshold, so it remains suggestive but unproven. The relationships I expected going in did not appear: Sales did not show reliable dependence on Price, Advertising or ShelveLoc. The data also showed no reliable structure along row order and no other reliable links between columns."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, that CompPrice depends jointly on ShelveLoc, Sales and Income, was strong on the exploration part. On the held-out part it narrowly missed the confirmation threshold, so it remains suggestive but unproven. The relationships I expected going in did not appear: Sales did not show reliable dependence on Price, Advertising or ShelveLoc. The data also showed no reliable structure along row order and no other reliable links between columns."
+}

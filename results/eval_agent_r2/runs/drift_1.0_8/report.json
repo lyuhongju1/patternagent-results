@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "29e225b315702192",
+    "explore_hash": "63b6f71d496e604c",
+    "heldout_hash": "e07d70f219296bbb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953329.684
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 4.25469692472083e-24,
+      "explore_bits_saved": 61.315174933187336,
+      "heldout_p": 0.012962207688523283,
+      "heldout_z": 2.484805932506201,
+      "heldout_bits_saved": 15.153401852293882,
+      "heldout_threshold": 0.01,
+      "rationale": "Does g3 alone carry row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect dependence among numeric columns (g1,g2,g3,logn), possibly scale/mean differences by cat or int, and possibly row-order structure. Plan few targeted tests: sort_by cat/int with permute_columns nulls, and permute_rows for order effects.",
+    "survey": "Strongest signal is row-order structure (identity|permute_rows, S1), suggesting drift or autocorrelation along row order in one or more columns. S3 (sorting by g1 helps the other columns) hints at g1 linking to other columns, though it is weaker. Pairwise sort_by tests mostly show nothing, so cross-column links look weak. Focused search: permute_rows on single columns via select (g1, g2, g3, logn, int, cat) to find which column carries the order structure, and a g1-versus-rest test with permute_column(g1) on a few selections, such as g1 with g2 and g3 together. Keep the number of tests small.",
+    "focused": "g3 has strong row-order structure (autocorrelation/drift along row order); other columns show none on their own.",
+    "report": "No pattern was confirmed. The one candidate was order structure in g3, which looked strong in the exploration part. On the held-out part it pointed the same way but was not significant enough to count as confirmed. It stays a lead worth rechecking and is not an established finding. The other columns showed no convincing order structure or cross-column links. Beyond that, the data looks mostly like independent noise in the tests run."
+  },
+  "summary": "No pattern was confirmed. The one candidate was order structure in g3, which looked strong in the exploration part. On the held-out part it pointed the same way but was not significant enough to count as confirmed. It stays a lead worth rechecking and is not an established finding. The other columns showed no convincing order structure or cross-column links. Beyond that, the data looks mostly like independent noise in the tests run."
+}

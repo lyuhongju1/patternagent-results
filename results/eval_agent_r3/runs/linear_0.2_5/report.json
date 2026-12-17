@@ -1,0 +1,163 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8dae359813ba056a",
+    "explore_hash": "a04ad76dc135c0cf",
+    "heldout_hash": "0a1793fda5ba25b8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957167.314
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00011577799584305475,
+      "explore_bits_saved": 73.44063923594513,
+      "heldout_p": 0.49230769230769234,
+      "heldout_z": 0.721291267854662,
+      "heldout_bits_saved": 13.01701499603223,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.203749691840413e-09,
+      "explore_bits_saved": 34.04077407313525,
+      "heldout_p": 0.4,
+      "heldout_z": 0.9508746817264757,
+      "heldout_bits_saved": 13.158822081543349,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 6.3055941707042174e-09,
+      "explore_bits_saved": 33.281572920663166,
+      "heldout_p": 0.0067694896139705064,
+      "heldout_z": 2.7079761050872104,
+      "heldout_bits_saved": 11.49632462200725,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check g1-g3 link from the g1 side."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.059928912489797e-11,
+      "explore_bits_saved": 33.358625454121466,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.4244054481097488,
+      "heldout_bits_saved": 6.073807359747661,
+      "heldout_threshold": 0.0025,
+      "rationale": "Nonlinear g3-g1 link with coarse bins."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 to be roughly Gaussian, possibly with cross-column correlations (g2 has a wider spread, maybe a mixture or scaled combination of the others). logn is heavy-tailed and positive (log-normal), so rank-based clustering is better than raw values. cat (4 levels) and int (5 levels) may shift the continuous columns, i.e. group-dependent means or variances. Row order may be random, though I will check for drift or blocks with permute_rows. I will look for: dependence between cat/int and the continuous columns, correlations among g1-g3, nonlinear links such as g2 depending on g1 and g3, and cluster structure. Each of these is tested with a shuffle that preserves the marginals.",
+    "survey": "The strongest signal is a g3-g1 link (sorting by g3 makes g1 compress better), and S6 (sort by g1, other columns kept) is also notable. This suggests a dependence between g1 and g3, possibly nonlinear (for example a variance or a quadratic relation) rather than just linear. The g2-logn link is weak and borderline. cat and int look independent of the rest, and row order looks random. For the focused search I will test: (1) g1 vs g3 with permute_column on g1 as well as g3, to confirm it is symmetric; (2) a coarser-binned sort_by on g3 with keep g1, to check for a nonlinear or heteroscedastic relation; (3) whether g2 adds to the g1-g3 link, using sort_by g1 with keep g3 and g2; (4) a possible g2-logn link, with a small number of tests so the multiple-testing bar stays low.",
+    "focused": "g1 and g3 are linked, and the link shows from both directions. It is likely a simple relation such as a correlation. I found no other structure to test.",
+    "report": "No finding was confirmed on the held-out data. The exploration part suggested a link between g1 and g3. On held-out data it was weak or absent, and one version showed only a hint, so I can't treat it as real. The other columns (cat, int, logn, g2) and the row order showed nothing reliable. The data are consistent with mostly independent columns. A weak g1-g3 relation is possible but unconfirmed."
+  },
+  "summary": "No finding was confirmed on the held-out data. The exploration part suggested a link between g1 and g3. On held-out data it was weak or absent, and one version showed only a hint, so I can't treat it as real. The other columns (cat, int, logn, g2) and the row order showed nothing reliable. The data are consistent with mostly independent columns. A weak g1-g3 relation is possible but unconfirmed."
+}

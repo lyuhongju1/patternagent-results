@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797389918.859
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does in shuffled copies. This suggests that whether a store is in the US is related to the size of its population. The effect is small in absolute terms, and a direct distance-correlation test on the same pair did not show it."
+    }
+  ],
+  "nomination_reason": "Only result with a p-value far below the threshold of 0.01/140, about 7e-5.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does in shuffled copies. This suggests that whether a store is in the US is related to the size of its population. The effect is small in absolute terms, and a direct distance-correlation test on the same pair did not show it."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Likely Carseats data: Sales decreases with Price and Age, increases with Advertising and good ShelveLoc; CompPrice correlates with Price; possible joint Sales dependence on Price and CompPrice. Other columns likely noise; row order likely random.",
+    "survey": "Mostly null. Only S52 (Population sort, US kept) is strong, and its saving is tiny, so it may be a US-by-Population link or a coding artifact. S28 (CompPrice, Age) is marginal. The pairwise screen shows nothing after correction; the Sales-Price link is weaker than in the real Carseats data. Focused search: (1) re-test the Population-US link with dcor and a compression test; (2) Sales jointly on Price+CompPrice, Price+Advertising, and Price+ShelveLoc-type interactions; (3) CompPrice on Price+Age; (4) Population/Urban/US joint dependence. Use a small number of tests to keep the Bonferroni bar low.",
+    "focused": "Focused dependence tests found nothing beyond S52, which is the only candidate for nomination.",
+    "nomination": "Only S52 shows possible structure: when rows are sorted by Population, the US column compresses better than in shuffles. Everything else looks like chance.",
+    "report": "The data is mostly consistent with chance. One compression result links the US flag to Population ordering. The pairwise screen and the few joint dependence tests found nothing else. The expected relationships, such as Sales with Price, Advertising and shelf location, did not appear. The search was limited, so weak or complex structure may remain undetected."
+  },
+  "summary": "The data is mostly consistent with chance. One compression result links the US flag to Population ordering. The pairwise screen and the few joint dependence tests found nothing else. The expected relationships, such as Sales with Price, Advertising and shelf location, did not appear. The search was limited, so weak or complex structure may remain undetected."
+}

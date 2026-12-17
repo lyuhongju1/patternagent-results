@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797385237.577
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.2587427434725506,
+      "heldout_effect": -0.002655081939270547,
+      "threshold": 0.01,
+      "n_null": 7,
+      "rationale": "income drift along rows",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead not explained by structural missingness; the one-test threshold is the least strict.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect mostly structural census dependencies: family pointers (momloc, sploc, nchild, eldch/yngch) tied to relateg, age and marst; income and work columns tied to employment status and age, with N/A codes; housing value and rent tied to ownership; and possibly household clustering along row order. I will test row order first, then pairwise links, then joint tests of 2-3 columns, and nominate the few most complete ones.",
+    "survey": "Survey is null; screen leads mostly structural missingness (labforce-ind1950) or likely chance. Joint profile dominated by sparse, heavily-missing categoricals (artifact). Test: income drift along row order (inctot, incbus vs __row__); joint dcor of inctot on age/relateg/empstatg; rent on ownershg/value/movedin; sploc on relateg/marst; poverty on ftotinc/famsize/nchild. Expect most to be structural or null.",
+    "focused": "Only lead: inctot (and weakly incbus) vary with row position (dcor). Joint structural tests were null. Nominate dcor(__row__; inctot).",
+    "nomination": "Income (inctot) varies with row position.",
+    "report": "Nothing was confirmed. The single nominated lead, a link between total income and row position, did not pass on the held-out rows. It came close but missed the threshold, so it is not established. The survey, the pairwise screen and the joint tests of family, housing and income columns showed no reliable structure beyond the expected overlap in which work-related columns are missing together. The data shows no confirmed patterns, and we cannot say whether a weak income drift along the rows exists."
+  },
+  "summary": "Nothing was confirmed. The single nominated lead, a link between total income and row position, did not pass on the held-out rows. It came close but missed the threshold, so it is not established. The survey, the pairwise screen and the joint tests of family, housing and income columns showed no reliable structure beyond the expected overlap in which work-related columns are missing together. The data shows no confirmed patterns, and we cannot say whether a weak income drift along the rows exists."
+}

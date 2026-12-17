@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f55c7a8d402ded84",
+    "explore_hash": "cdc913c8188673b6",
+    "heldout_hash": "e508dbd66ee13d2a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952477.912
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed-type table with 6 columns (g1, g3 roughly Gaussian; g2 wider, skewed left; logn lognormal-like; cat with 4 levels; int with 5 levels). Row order is probably arbitrary, so I don't expect structure along rows. I'd look for dependence between columns: g2 or logn tied to g1/g3, or to cat/int (group-dependent means or scales), and clusters. Tests would use permute_columns/permute_column nulls, which isolate links between columns. permute_rows would check for row-order structure. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows nothing significant. The smallest p-value is about 0.07, and the multiple-testing bar is far below that. The weak hints are int and g3 (S4, S7, S19) and int with logn. Most likely the data is independent noise. In the focused search I will run only a few targeted tests: int vs g3 and int vs logn with permute_column on int, and possibly the cluster test with k=2 (S23). I expect nothing to survive.",
+    "focused": "Nothing reaches significance. The one follow-up, int against g3 and logn, was weak at p about 0.09. The data looks like independent noise.",
+    "report": "No pattern was confirmed. In the exploration data, no test passed the multiple-testing threshold, so nothing went to confirmation. The weak hints involved the integer column with g3 and logn, but they were consistent with chance. The data looks like independent columns with no row-order structure. This does not rule out small effects that these tests were too few or too weak to detect."
+  },
+  "summary": "No pattern was confirmed. In the exploration data, no test passed the multiple-testing threshold, so nothing went to confirmation. The weak hints involved the integer column with g3 and logn, but they were consistent with chance. The data looks like independent columns with no row-order structure. This does not rule out small effects that these tests were too few or too weak to detect."
+}

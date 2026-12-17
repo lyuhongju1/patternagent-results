@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797389925.731
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Sales, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Sales",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 5.260534134179188e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.1129938278581788,
+      "heldout_effect": 0.028038240129158315,
+      "threshold": 0.005,
+      "n_null": 11,
+      "rationale": "Which pair drives it",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Income, Sales, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "Sales",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 2.169450952522382e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.000717035584700647,
+      "heldout_effect": -2.373877985265005e-05,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "Joint dependence of CompPrice",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint dependence of CompPrice on Sales+ShelveLoc (strongest) and on Income+Sales+ShelveLoc (more complete).",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Carseats-like structure: Sales strongly negatively dependent on Price, higher with Good ShelveLoc, positive with Advertising, weaker negative with Age; Price tied to CompPrice; Advertising higher in US. Joint dependence of Sales on Price+Advertising+Age worth testing. Probably no row-order structure.",
+    "survey": "Mostly null data. Only lead: CompPrice vs ShelveLoc (dcor p~0.001). Test it, joint CompPrice~ShelveLoc+Income+Sales, Sales~Price+ShelveLoc+Advertising, Price~ShelveLoc+US+Education, and CompPrice/Income/Price links. Most other survey/profile hits look like chance.",
+    "focused": "CompPrice depends jointly on Sales and ShelveLoc (F8 strongest), also with Income (F2). Sales/Price/Advertising structure absent.",
+    "nomination": "CompPrice depends jointly on Sales and ShelveLoc, possibly Income.",
+    "report": "Nothing was confirmed. The two nominated tests (CompPrice depending jointly on Sales and ShelveLoc, and on Income, Sales and ShelveLoc) were strong on the exploration part. On the held-out part they came close to the threshold but did not pass it. That points to a possible weak link between CompPrice and the shelf location and sales columns, but this data does not establish it. The relationships I expected, such as Sales against Price, Advertising or shelf location, were not found. The compression survey and the row-order tests also showed nothing. Treat the data as showing no reliable structure."
+  },
+  "summary": "Nothing was confirmed. The two nominated tests (CompPrice depending jointly on Sales and ShelveLoc, and on Income, Sales and ShelveLoc) were strong on the exploration part. On the held-out part they came close to the threshold but did not pass it. That points to a possible weak link between CompPrice and the shelf location and sales columns, but this data does not establish it. The relationships I expected, such as Sales against Price, Advertising or shelf location, were not found. The compression survey and the row-order tests also showed nothing. Treat the data as showing no reliable structure."
+}

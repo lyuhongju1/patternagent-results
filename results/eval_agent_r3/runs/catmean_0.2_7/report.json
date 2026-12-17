@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac7077c4338aacc6",
+    "explore_hash": "63b812fa89ed83c3",
+    "heldout_hash": "5fb8c12e1a9177da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958112.651
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with possible links among the numeric columns. g1 and g3 look roughly Gaussian and may be correlated. g2 and logn are heavy-tailed or skewed, and g2 might depend on g1 or g3 nonlinearly. cat is a 4-level categorical and int is a 5-level integer, and either could shift the numeric columns' means or variances. Row order may carry drift or blocks, so I'll check for it. I'll look for cat or int effects on the numeric columns, correlations among g1, g2 and g3, and row-order structure. I'll use permute_all as the baseline for column links and permute_rows for order.",
+    "survey": "The only notable lead is that g3 differs by cat (S9, p about 0.004). That is not yet below the corrected threshold, so it needs a targeted follow-up. Nothing else stands out, and there is no row-order structure. g2 and logn are heavy-tailed, which may inflate the compression gains from sorting. The focused search should do a few tests. First, a cat-to-g3 test with a sort and a permute_columns null, which should be cleaner. Second, cat against g2 and logn, in case the effect is in the variance or the tails. Third, a g1-to-g3 correlation test. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "The g3-by-cat link replicates under a different null, at about the same strength (p about 0.0035). It is still above the corrected threshold of roughly 0.01/28. There is no g1-g3 link. I found nothing else, so I'm stopping to keep the threshold from rising.",
+    "report": "Nothing was confirmed. The only lead was a possible link between the category column and g3, which showed up in two related tests. It did not pass the corrected significance threshold, so it did not go to confirmation. The data show no reliable row-order structure and no link between g1 and g3. The other column pairs I checked also showed nothing beyond chance. The data are consistent with mostly independent columns. A weak category effect on g3 cannot be ruled out, but this analysis does not support it."
+  },
+  "summary": "Nothing was confirmed. The only lead was a possible link between the category column and g3, which showed up in two related tests. It did not pass the corrected significance threshold, so it did not go to confirmation. The data show no reliable row-order structure and no link between g1 and g3. The other column pairs I checked also showed nothing beyond chance. The data are consistent with mostly independent columns. A weak category effect on g3 cannot be ruled out, but this analysis does not support it."
+}

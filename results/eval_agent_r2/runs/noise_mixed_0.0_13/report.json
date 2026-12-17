@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1030bddbd0719e41",
+    "explore_hash": "fa161811340248e2",
+    "heldout_hash": "d5014ca32b075f85",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950692.483
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['int']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 1.6506143096692144e-05,
+      "explore_bits_saved": 15.726365848374826,
+      "heldout_p": 1.0,
+      "heldout_z": -0.835370273061101,
+      "heldout_bits_saved": -3.3985173760047473,
+      "heldout_threshold": 0.01,
+      "rationale": "Check cat-int link from the int side."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three Gaussian-like numerics (g1, g2, g3; g2 has a wider scale), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, probably lognormal). I expect mostly independent columns, with possible dependence between some numerics (g1/g2/g3 correlations), or between cat/int and the numerics (e.g. group-dependent means or scale). Row order is probably unstructured, but I will check permute_rows for drift or blocks. I will look for: cross-column links using permute_all as the null, then column-specific links via permute_column; sorting by cat or int to see whether numeric columns differ by group; and clustering on the numerics. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The only notable signal is a link between cat and int (sorting by cat and keeping int, p about 0.0016, which does not clear the corrected bar of 0.01/26). Everything else looks like noise, and row order shows nothing. Focused search: test the cat-int link directly with a few tests, e.g. sort_by int keeping cat with permute_column on int, and the cat-int pair via permute_columns. I will also check whether cat affects the spread or scale of g2 or logn, since the survey only covered cat vs g1, g2 and logn by sorting. I'll keep the test count small.",
+    "focused": "The int distribution depends on cat (strong when sorted by cat and permuting int). Other columns look independent.",
+    "report": "No pattern was confirmed. One candidate, a link between the category column and the small-integer column, looked promising in the exploration part but did not hold on the held-out part, so it is most likely chance. Nothing else stood out: row order, the numeric columns and the other cross-column links showed no reliable structure. The data looks like largely independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. One candidate, a link between the category column and the small-integer column, looked promising in the exploration part but did not hold on the held-out part, so it is most likely chance. Nothing else stood out: row order, the numeric columns and the other cross-column links showed no reliable structure. The data looks like largely independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

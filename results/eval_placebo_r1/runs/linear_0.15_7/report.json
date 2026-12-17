@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5f417e276387f400",
+    "explore_hash": "150d45d9faddf3b8",
+    "heldout_hash": "45036ff846de897f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948198.772
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels), three continuous columns (g1, g2, g3; g2 has a heavy tail/wide range, so it may depend on g1/g3 or on cat), a small-integer column int (0-4), and a skewed positive logn. I expect possible links between cat and the continuous columns (group-wise shifts or variance differences), correlations among g1/g2/g3, and perhaps dependence of int or logn on cat. Row order is probably random, so I expect little row-order structure. I will look for column-to-column links using column-permutation nulls, and for cluster structure, while avoiding too many tests.",
+    "survey": "The survey shows little convincing structure. The tiny p-values pair with negative or tiny bits saved and z-scores near zero, which looks like an artefact of the p-value computation. The positive z-scores that are large (g3 sorted against logn, g1 sorted against int, g2 sorted against int) have modest bits saved and weak or non-significant p. Candidate weak links are g3 with logn, g2 with int, and cat with logn. In the focused search I will run a few targeted tests: sort_by g3 keep logn with permute_column g3, sort_by cat keep logn, and sort_by g2 keep int. Each will also be checked against permute_all. I will probably also look for heavy-tail or variance structure in g2 by cat. I will keep the number of tests small. The default expectation is that the data is mostly independent noise.",
+    "focused": "No evidence of structure found; the data looks like independent columns with no row-order structure. The two follow-up tests (logn against g3, g2 against cat) were not significant.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The columns look independent of each other and show no row-order structure. This does not rule out weak links, such as logn with g3 or g2 with cat. The survey and the few follow-up tests I ran were too weak to detect them."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The columns look independent of each other and show no row-order structure. This does not rule out weak links, such as logn with g3 or g2 with cat. The survey and the few follow-up tests I ran were too weak to detect them."
+}

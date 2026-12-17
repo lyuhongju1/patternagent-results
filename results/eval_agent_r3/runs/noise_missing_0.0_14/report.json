@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ec79cd84c5de64dd",
+    "explore_hash": "32d377d416ef7cbd",
+    "heldout_hash": "611b53f68a7ff84d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955761.309
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns with about 10% missing in each column. The columns are three roughly Gaussian numeric columns (g1, g2, g3), a skewed positive column (logn, likely lognormal), a 5-level integer column (int) and a 4-level categorical column (cat). I expect most columns to be independent of each other, so I expect little or no row-order structure. Possible structure: dependence between g1, g2 and g3 (g2 has a much wider range, so it may be a scaled or noisy mix of the others). There may also be links between cat or int and the numeric columns, such as group-dependent means or variances. I'll look for these with column-permutation nulls and with cluster or sort_by transforms. I will also run one row-permutation check for drift or order effects. I'll keep the number of tests small because each test raises the significance bar.",
+    "survey": "Nothing in the survey passes a corrected threshold. The strongest hit is int sorted against logn (p about 0.005, uncorrected), which suggests logn may depend on int, for example through a shifted mean or a different variance by level. A weaker hint is int against all other columns. Everything else looks like noise, including row order, cat, and the g columns. For the focused search I will run a few targeted tests. First, sort by int and keep logn, with permute_column on int or logn, to confirm the link. Second, check whether the int-logn dependence shows up in the spread of logn, using sort_by with several bins. Third, check whether g2 is related to the other g columns. I will keep the number of tests small.",
+    "focused": "logn may depend on int. The replication with permute_columns gave p of about 0.001, which is suggestive but above the corrected threshold. The cat-and-int combination showed nothing. I'm stopping here to avoid raising the bar further.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The only hint was a possible link between the integer column and the skewed positive column (logn). It was suggestive in exploration but did not reach the bar, and I can't claim it. The data show no reliable evidence of row-order structure, of dependence between the Gaussian columns, or of links involving the categorical column."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The only hint was a possible link between the integer column and the skewed positive column (logn). It was suggestive in exploration but did not reach the bar, and I can't claim it. The data show no reliable evidence of row-order structure, of dependence between the Gaussian columns, or of links involving the categorical column."
+}

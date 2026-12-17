@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127187.361
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two results are strong enough to be worth the cost: age against row position and marital status against race. F4 repeats D2, so I leave it out.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Wage depends on education, non-linearly on age, and on marital status, job class, health and insurance. Possible age-by-education interaction. Row order is likely random. Plan: pairwise and joint dcor tests with wage as y, then nominate a few complete tests.",
+    "survey": "Real leads: age varies with row position (D2) and marital status is associated with race (D25). Other pairwise results look like chance. Focused search should test joint dependence of wage on [age, education, year], [age, maritl, jobclass] and [education, health, health_ins], and of age on [row, year, maritl], to find interactions that pairwise tests miss.",
+    "focused": "Joint wage tests showed nothing. Age varies non-monotonically with row position (dcor strong, rank weak). Marital status is associated with race. Nominate D2 (or F4, same test) and D25.",
+    "nomination": "Age varies with row position and marital status is associated with race.",
+    "report": "Nothing was confirmed. Both nominated leads, age varying with row position and marital status being associated with race, were suggestive on held-out data but just missed the corrected threshold. I cannot call either one established. The survey, the pairwise screen and the joint wage tests found no other reliable structure. Wage showed no dependence on any column or combination I tried, so the relationships I expected, such as wage with education or age, were not detected here."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, age varying with row position and marital status being associated with race, were suggestive on held-out data but just missed the corrected threshold. I cannot call either one established. The survey, the pairwise screen and the joint wage tests found no other reliable structure. Wage showed no dependence on any column or combination I tried, so the relationships I expected, such as wage with education or age, were not detected here."
+}

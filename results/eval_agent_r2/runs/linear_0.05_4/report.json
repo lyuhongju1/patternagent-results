@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d70088467b330e56",
+    "explore_hash": "44674e1e714242d9",
+    "heldout_hash": "00c965d5c3961309",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951515.503
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect dependence between columns: correlations among g1/g2/g3, cat or int shifting the mean or variance of the continuous columns, and possible heteroscedasticity in g2 linked to logn or cat. Row-order structure is less likely, so I will check it once. Cluster structure in the continuous columns is also possible. Plan: use permute_all first, then permute_column or permute_columns to localise the links. Keep the number of tests small.",
+    "survey": "The survey is mostly null. The only notable result is S5: sorting by g2 compresses better than a shuffled g2 (p about 0.003). The survey's Bonferroni bar is 0.01 divided by the number of tests, so this result probably doesn't clear it. The S5 test keeps all other columns, but the g2 sort shows no gain when only int or cat is kept (S20, S21). A gain with g2 sorted against g1, g3 or logn would point to a link between g2 and one of those columns, possibly in its spread, since g2 has a wide range. The g3-to-g2 and g1-to-g2 sorts show weak hints (S10, S14), which could mean g2 depends on g1 and g3 jointly. Focused search plan: a few targeted tests, with g2 as the target.\n1. Sort by g2 keeping g1, g3 and logn, against permute_columns of g2.\n2. Sort by g1 or g3 and keep g2, to look for a nonlinear or variance link.\n3. Possibly a cluster on g1 and g3 that keeps g2.\nI will keep the test count small. Row-order structure and cat/int links look absent.",
+    "focused": "Both follow-up tests were null. g2's links to g1, g3 and logn did not show up, either sorted on g2 or on g3 and g1 together. S5 looks like a chance result or a g2-only effect, such as a heavy tail. I found no evidence of structure beyond it.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no structure that survived the multiple-testing threshold, and no candidates went to confirmation. The strongest hint was a weak gain from sorting by g2 in the survey. It did not reappear when g2 was tested against the other continuous columns, so it is most likely chance. I found no evidence of links between the columns, of dependence on category or integer level, of cluster structure, or of row-order structure. This does not show that no structure exists. With a modest number of rows and a small number of tests, only moderate or strong effects would have been detectable."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no structure that survived the multiple-testing threshold, and no candidates went to confirmation. The strongest hint was a weak gain from sorting by g2 in the survey. It did not reappear when g2 was tested against the other continuous columns, so it is most likely chance. I found no evidence of links between the columns, of dependence on category or integer level, of cluster structure, or of row-order structure. This does not show that no structure exists. With a modest number of rows and a small number of tests, only moderate or strong effects would have been detectable."
+}

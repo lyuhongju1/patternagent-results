@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243578.194
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 13,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 1.1561233282989474,
+      "heldout_effect": 0.025716519435590987,
+      "threshold": 0.01,
+      "n_null": 29,
+      "rationale": "Check default dependence on balance with rank statistic for sensitivity to monotone relation.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The rank dependence test of default on balance is the single strongest and most complete description of the one real structure in these data; every joint test was weaker, so nominating only this one keeps the bar low and targets the confirmed signal.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "This appears to be the classic \"Default\" credit-card dataset: binary default (rare, ~3% Yes), student status, credit-card balance, and income. I expect (1) a strong dependence of default on balance (higher balance \u2192 greater default risk), (2) a weaker/modest dependence on student and income, and (3) a possible interaction where students default more at a given balance level. I would look for these via dependence tests of default against balance/student/income (dcor and rank statistics), and a joint test of default on (balance, student) together to capture the interaction, plus compression tests isolating each column's link to default.",
+    "survey": "The one clear signal is D6: default depends strongly on balance (dcor z=3.42, the only small p). Everything else looks like chance or degenerate tests: the near-total failure of default against income and student (z<-7, z<-69) is an artifact of default being rare (3%) and income being almost fully unique, so dcor on the raw binary/continuous pair is uninformative rather than evidence of independence. The survey's best (S1 identity|permute_rows, p=0.04) is marginal and likely noise among 15 tests. Neither battery can see an interaction: the classic pattern is students defaulting more at any given balance, which pairwise tests miss. The focused search should test (1) default against balance via rank/linear statistics for sensitivity, and (2) joint dependence of default on (balance, student) together to capture that interaction.",
+    "focused": "The single robust finding is that default depends on balance: the rank test of default against balance is the strongest signal in the whole analysis (z\u22484.0, excess \u22480.06, far better than any joint test). Student and income contribute nothing beyond balance; joint tests with student or income are all weaker than balance alone, so there is no detectable interaction. Nominate the rank dependence test of default on balance.",
+    "nomination": "I nominate the rank dependence test of default on balance (F1) as the single test to confirm, expecting it to hold up on held-out data.",
+    "report": "The analysis found no effect that survived confirmation on the held-out data. In exploration, default appeared to depend on account balance, with no detectable contribution from student status or income, but this did not replicate, so no structure can be claimed. The data do not support any reliable relationship among default, balance, student status, or income."
+  },
+  "summary": "The analysis found no effect that survived confirmation on the held-out data. In exploration, default appeared to depend on account balance, with no detectable contribution from student status or income, but this did not replicate, so no structure can be claimed. The data do not support any reliable relationship among default, balance, student status, or income."
+}

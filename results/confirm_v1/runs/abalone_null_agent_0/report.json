@@ -1,0 +1,70 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797121038.674
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.003339108644234312,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.22945036442589697,
+      "heldout_effect": 3.6837664524719003,
+      "threshold": 0.01,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with a modest p-value; nominating one keeps the bar lowest.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong collinearity among size/weight columns, rings moderately tied to size (esp. shell weight), infants (sex I) smaller with fewer rings, near-additive weight relation (whole ~ shucked+viscera+shell), height outliers. Plan: joint dependence tests, sex-vs-size tests, row-order check; nominate few complete tests.",
+    "survey": "Columns look nearly independent pairwise (even length/diameter), so any structure is likely joint/interaction. Survey leads (sex-shucked, shucked-rings, height-rings) are probably chance. Focused search: joint dcor of one column on 2-3 others (e.g. whole_weight on shucked/viscera/shell; rings on height/shucked/shell; shucked on length/diameter/height), plus rechecks of height-rings and shucked-rings.",
+    "focused": "Joint tests found nothing. Only weak lead: sex vs shucked weight compression (S15), likely chance; height-rings marginal.",
+    "nomination": "Nominated only S15 (sex vs shucked weight); likely chance but the sole plausible lead.",
+    "report": "Nothing was confirmed. The one nominated lead, a link between sex and shucked weight, did not pass the held-out threshold; it was close but should be treated as unconfirmed. The surveys, pairwise screen and joint dependence tests found no reliable structure. Oddly, the columns look nearly independent of each other, with none of the size-weight links expected for this kind of data. The tests cannot rule out weak effects, or structure of a kind they did not examine."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a link between sex and shucked weight, did not pass the held-out threshold; it was close but should be treated as unconfirmed. The surveys, pairwise screen and joint dependence tests found no reliable structure. Oddly, the columns look nearly independent of each other, with none of the size-weight links expected for this kind of data. The tests cannot rule out weak effects, or structure of a kind they did not examine."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400818.872
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default appears weakly linked to whether a person has a housing loan. The link is small and is the only candidate in the table. It may not survive the multiple-testing correction."
+    }
+  ],
+  "nomination_reason": "Only result with a small p-value (0.00019). It is borderline against the correction, but it is the only candidate.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default appears weakly linked to whether a person has a housing loan. The link is small and is the only candidate in the table. It may not survive the multiple-testing correction."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "The table looks like the bank marketing data, with 2000 rows and 17 columns. I expect these links:\n- pdays, previous and poutcome are tied together. pdays = -1 should go with previous = 0 and poutcome unknown.\n- contact, month and day are related through campaign timing.\n- Housing and loan relate to age, job and balance.\n- Job relates to education and age. Marital status relates to age.\n- The outcome y depends on duration, poutcome, month and contact.\n- Possible joint effects: y on duration with month or poutcome, and balance on age with job.\n\nPlan: run the survey and pairwise screen first. Then use focused dependence tests on y and on balance against two or three columns jointly. Row order is probably random, so I expect no structure along it.",
+    "survey": "Little here looks real. The only pairwise result that is strong on its own is default with housing, and it is weak in size. The survey shows nothing significant. The joint-effect profile is dominated by job with month, which is a high-cardinality artifact and is not a test. Most of the rest is probably chance. The data may be close to shuffled bank marketing data with the dependencies destroyed.\n\nFor the focused search I will test only a few targeted hypotheses:\n- y on duration, poutcome and month jointly.\n- y on housing and poutcome jointly.\n- y on housing and loan jointly.\n- Default with housing, to confirm it.\n- Housing on age and campaign jointly.\n- Campaign on loan and y jointly.\n\nI expect to nominate very few findings, possibly just default with housing.",
+    "focused": "The focused tests found nothing beyond chance. The one lead is default with housing from the pairwise screen.",
+    "nomination": "I nominated one candidate, default with housing. Its p-value (0.00019) is above the corrected threshold, so it will probably not stand. Everything else looks like chance.",
+    "report": "The table shows almost no reliable structure. The compression survey found nothing significant. Of the pairwise screen, only the link between credit default and housing loan was notable, and it is weak and borderline after correction. The two joint-dependence tests I ran, on housing and on y, showed nothing beyond chance. I did not rule out other joint effects, because I ran only a few focused tests. The strong-looking joint effects in the exploratory profile, such as job with month, are probably artifacts of columns with many categories."
+  },
+  "summary": "The table shows almost no reliable structure. The compression survey found nothing significant. Of the pairwise screen, only the link between credit default and housing loan was notable, and it is weak and borderline after correction. The two joint-dependence tests I ran, on housing and on y, showed nothing beyond chance. I did not rule out other joint effects, because I ran only a few focused tests. The strong-looking joint effects in the exploratory profile, such as job with month, are probably artifacts of columns with many categories."
+}

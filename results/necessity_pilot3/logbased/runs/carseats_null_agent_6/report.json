@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797413229.525
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. So Population and US are linked: stores with similar population tend to share US status. The saving is small in bits, but it is very unlikely to be chance."
+    }
+  ],
+  "nomination_reason": "Only result passing the Bonferroni threshold (p 6.5e-7 vs 0.01/140); F3 is an identical duplicate.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. So Population and US are linked: stores with similar population tend to share US status. The saving is small in bits, but it is very unlikely to be chance."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Carseats-like structure: Sales decreasing in Price, increasing in Advertising and Good ShelveLoc, decreasing in Age; CompPrice correlated with Price; possible joint Price/CompPrice effect on Sales. Population, Education and Urban likely noise. Will test joint dependence of Sales on small column sets.",
+    "survey": "Data looks mostly decoupled; only S52 (Population ordering vs US) is strongly significant and needs robustness checks. Focused tests: Sales jointly on Price+CompPrice, Price+Advertising, Population+Urban; Price on Advertising+Age; CompPrice on Sales+ShelveLoc. Most expected to be null.",
+    "focused": "Only the Population-sorted/US compression result is strong; joint tests are null or marginal.",
+    "nomination": "Single finding: Population ordering carries information about US.",
+    "report": "Summary: the only structure that held up is a link between Population and the US indicator. The other tests showed nothing reliable. These included the usual expected relationships of Sales with Price, Advertising and shelf location, and the joint tests on Sales. A few marginal hints were consistent with chance after correcting for the many tests run."
+  },
+  "summary": "Summary: the only structure that held up is a link between Population and the US indicator. The other tests showed nothing reliable. These included the usual expected relationships of Sales with Price, Advertising and shelf location, and the joint tests on Sales. A few marginal hints were consistent with chance after correcting for the many tests run."
+}

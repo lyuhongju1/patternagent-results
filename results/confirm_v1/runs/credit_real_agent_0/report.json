@@ -1,0 +1,313 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bab9b3cac3f684d9",
+    "explore_hash": "c3358dc9c21c9c3c",
+    "heldout_hash": "ebe172080ff89ba2",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797126756.332
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S23",
+      "origin": "survey",
+      "test": "sort_by(by=['Limit'],keep=['Rating']) | permute_column(col=Limit)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Limit"
+                ],
+                "keep": [
+                  "Rating"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Limit"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 18.870493516041694,
+      "heldout_effect": 114.74286235629609,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Credit limit and credit rating move almost in lockstep: ordering customers by limit also orders their ratings very tightly."
+    },
+    {
+      "id": "S39",
+      "origin": "survey",
+      "test": "sort_by(by=['Rating'],keep=['Balance']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Balance"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 1.2367085136743694e-148,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 9.450175598154631,
+      "heldout_effect": 59.53651501971433,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Card balance varies systematically with credit rating: customers with similar ratings have similar balances, with higher ratings tending to carry higher balances."
+    },
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['Income'],keep=['Limit']) | permute_column(col=Income)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Income"
+                ],
+                "keep": [
+                  "Limit"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Income"
+          }
+        }
+      },
+      "explore_p": 6.65745735628244e-92,
+      "confirmed": false,
+      "heldout_p": 0.0029985007496251873,
+      "heldout_z": 2.958226026690637,
+      "heldout_effect": 17.89196739514989,
+      "threshold": 0.002,
+      "n_null": 1719,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.330009753629534e-205,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.83585241382759,
+      "heldout_effect": 0.7252434660843441,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Card balance depends strongly on credit limit, consistent with limit and rating both tracking the same underlying creditworthiness."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Income, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.137028697026338e-58,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.521588008215595,
+      "heldout_effect": 0.280227973691042,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Balance on Income and Student",
+      "description": "Income and student status together carry information about card balance, beyond what chance would give, though the dependence is much weaker than that of balance on limit or rating."
+    }
+  ],
+  "nomination_reason": "Strongest, most distinct structures: Limit-Rating, Balance-Rating, Income-Limit, Balance-Limit, Balance on Income+Student.",
+  "confirmed": [
+    {
+      "id": "S23",
+      "origin": "survey",
+      "test": "sort_by(by=['Limit'],keep=['Rating']) | permute_column(col=Limit)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Limit"
+                ],
+                "keep": [
+                  "Rating"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Limit"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 18.870493516041694,
+      "heldout_effect": 114.74286235629609,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Credit limit and credit rating move almost in lockstep: ordering customers by limit also orders their ratings very tightly."
+    },
+    {
+      "id": "S39",
+      "origin": "survey",
+      "test": "sort_by(by=['Rating'],keep=['Balance']) | permute_column(col=Rating)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Rating"
+                ],
+                "keep": [
+                  "Balance"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Rating"
+          }
+        }
+      },
+      "explore_p": 1.2367085136743694e-148,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 9.450175598154631,
+      "heldout_effect": 59.53651501971433,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Card balance varies systematically with credit rating: customers with similar ratings have similar balances, with higher ratings tending to carry higher balances."
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.330009753629534e-205,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 20.83585241382759,
+      "heldout_effect": 0.7252434660843441,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "",
+      "description": "Card balance depends strongly on credit limit, consistent with limit and rating both tracking the same underlying creditworthiness."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Income, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.137028697026338e-58,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 8.521588008215595,
+      "heldout_effect": 0.280227973691042,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Balance on Income and Student",
+      "description": "Income and student status together carry information about card balance, beyond what chance would give, though the dependence is much weaker than that of balance on limit or rating."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong Limit-Rating-Income dependence, Balance driven by Limit/Rating/Income and Student; other columns (Age, Education, Region, Married, Own, Cards) likely noise. Plan: joint dcor tests for Balance on (Limit, Income, Rating) and Rating on (Limit, Income), then nominate few.",
+    "survey": "Real: Limit-Rating (near-deterministic), Income with Limit and Rating, and Balance with Limit and Rating. Weaker but real: Income-Balance and Student-Balance. Likely chance: Education-Balance (S57), Own vs row, Income-Age, and everything else. Pairwise tests cannot show joint effects, so the focused search should test: Balance on (Limit, Income, Student) jointly, Balance on (Rating, Income, Student), Rating on (Limit, Income), and Balance on (Income, Student). Income-Balance is weak pairwise but may matter conditionally on Limit. I will also check Balance against Education, Age and Cards jointly with Limit. Then nominate a few complete tests.",
+    "focused": "Strong: Limit-Rating (S23/D22), Balance on Rating/Limit (S39, D30), Income-Limit (S13). Joint Balance on Income+Limit+Student is real but adds nothing demonstrable over Limit alone. Nominate S23, S39, S13, D21/F3 maybe.",
+    "nomination": "Credit-limit/rating/income cluster and Balance dependence on it plus Student/Income.",
+    "report": "Summary: Limit and rating are nearly redundant, and balance follows them closely. Income and student status also relate to balance, more weakly. The income-to-limit link did not pass confirmation under the stricter threshold. Age, education, cards, region, marital status and home ownership showed no reliable structure, and row order carried none either. The tests do not show causation or separate the effects of limit and rating, which are collinear."
+  },
+  "summary": "Summary: Limit and rating are nearly redundant, and balance follows them closely. Income and student status also relate to balance, more weakly. The income-to-limit link did not pass confirmation under the stricter threshold. Age, education, cards, region, marital status and home ownership showed no reliable structure, and row order carried none either. The tests do not show causation or separate the effects of limit and rating, which are collinear."
+}

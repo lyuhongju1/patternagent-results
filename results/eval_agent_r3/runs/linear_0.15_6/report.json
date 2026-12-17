@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0913c53d01cea2b3",
+    "explore_hash": "587fd410e3abaac7",
+    "heldout_hash": "553627396c76cf03",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957079.001
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.2923838718494692e-07,
+      "explore_bits_saved": 30.79455486232473,
+      "heldout_p": 0.24615384615384617,
+      "heldout_z": 1.4474054560799277,
+      "heldout_bits_saved": 6.98386801032575,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.633050042614701e-05,
+      "explore_bits_saved": 21.264566637182725,
+      "heldout_p": 0.034098140414056184,
+      "heldout_z": 2.1189092104899143,
+      "heldout_bits_saved": 11.904094950622493,
+      "heldout_threshold": 0.005,
+      "rationale": "Check the g1-g3 link from the g3 side."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian and possibly correlated with each other or with g2. g2 has a heavy left tail (min near -27), so it may be a mixture or outlier-driven. logn is skewed, probably log-normal. int (0-4) and cat (4 levels) are discrete and may shift the continuous columns' means or variances. Row order is probably random, but I'll check for drift or blocks. I'll look for: links between cat or int and the continuous columns, correlations among g1, g2 and g3, and row-order structure. Targeted tests will use permute_column or permute_columns for the column links and permute_rows for the order. I'll keep the number of tests small to protect the significance threshold.",
+    "survey": "The strongest signal is a link between g1 and g3. Sorting by g1 and keeping g3 saves bits against a shuffled g1 (S9). The link may be nonlinear, since a plain correlation would probably show up in other tests too. S2 (sort by g1, keeping all other columns) is also nominally significant, probably because of the same g1\u2013g3 link. Nothing else looks real. g2, logn, int and cat show no links, and row order shows nothing. For the focused search I'll run a few tests on g1 and g3. They are: sort_by g3 keeping g1 with permute_column on g3, a g1\u2013g3 test with permute_columns, and sort_by g1 with the g1 bins varied. I'll avoid broad testing so the threshold stays workable.",
+    "focused": "g1 and g3 are linked. The link shows up when sorting by either column and keeping the other. It is probably a nonlinear or local dependence, since a plain unsorted pair test did not show it. Nothing else found.",
+    "report": "No pattern was confirmed. The apparent link between g1 and g3 passed the exploration threshold but did not hold on the held-out part. The held-out results were weak, so this is not evidence of a real effect. The other columns (g2, logn, int, cat) and the row order showed nothing detectable. The data is consistent with mostly independent columns and random row order. A weak g1\u2013g3 dependence cannot be ruled out, but it would need more data to settle."
+  },
+  "summary": "No pattern was confirmed. The apparent link between g1 and g3 passed the exploration threshold but did not hold on the held-out part. The held-out results were weak, so this is not evidence of a real effect. The other columns (g2, logn, int, cat) and the row order showed nothing detectable. The data is consistent with mostly independent columns and random row order. A weak g1\u2013g3 dependence cannot be ruled out, but it would need more data to settle."
+}

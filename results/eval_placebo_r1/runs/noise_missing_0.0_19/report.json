@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b7131648aa70e545",
+    "explore_hash": "7186342ae6c9bc70",
+    "heldout_hash": "edd29d96fbcc8fb7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947162.06
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table with mixed columns: categorical cat (4 levels), integer-like int (0-4), heavy-tailed positive logn (likely lognormal-ish), g1 and g3 roughly standard normal (possibly correlated with each other), and g2 wide-scale (possibly a scaled or heavy-tailed variable). About 10% missing in each column. Row order is probably arbitrary, so I expect little structure along rows. I would look for links between columns: g1 with g3 correlation, g2 or logn scale depending on cat or int, and cat-conditional shifts in the Gaussian columns. Tests: sort_by/cluster on cat or int against permute_columns/permute_column nulls, and permute_rows to check for row-order structure. Missingness patterns may also carry signal.",
+    "survey": "The survey shows little convincing structure. Several p-values are small, but they pair negative or tiny bits saved with small z, which looks like noise in the null spread rather than real signal. The z-scores are mostly modest. The most credible hints are g2 sorted with int kept (z 3.8, 19 bits) and g3 sorted with g1 kept (z 2.5, 48 bits), which suggest g1 and g3 are related, and g2 may be related to int. logn sorted with g1 kept has z 5.2 but a high p, which is probably a heavy-tail artefact. Row order shows no structure. The focused search should run a few targeted tests: g1 vs g3 correlation (sort_by g3, keep g1, with permute_columns), g2 vs int, and cat-conditional shifts in g1 and g3 (sort_by cat, keep g1 and g3). I will keep the number of tests small to hold down the multiple-testing penalty.",
+    "focused": "Targeted tests of g1 against g3 and of g2 against int found no dependence. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. Some survey p-values were small, but they came with negative or tiny savings, which points to noise in the shuffle comparison and not to real structure. Links between the Gaussian-like columns, between g2 and int, and between cat and the other columns were checked and not supported. The data is consistent with independent columns. I tested only a limited set of transforms, so weak or more complex structure cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no structure in row order. Some survey p-values were small, but they came with negative or tiny savings, which points to noise in the shuffle comparison and not to real structure. Links between the Gaussian-like columns, between g2 and int, and between cat and the other columns were checked and not supported. The data is consistent with independent columns. I tested only a limited set of transforms, so weak or more complex structure cannot be ruled out."
+}

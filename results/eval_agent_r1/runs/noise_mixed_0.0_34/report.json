@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "920dfa5e799b06e9",
+    "explore_hash": "a5e57d60bc804c2e",
+    "heldout_hash": "bbc562a7d3dfeda0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942138.721
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three Gaussian-like numerics (g1, g2, g3), a skewed positive column (logn, likely lognormal), a 4-level categorical (cat) and a small integer (int, 0-4). I expect mostly independent columns, so the main candidates are dependence between columns: g2 has a much wider range than g1 and g3 and may be a combination of them, or its variance may depend on cat or int. logn may relate to cat. I'd also check row-order structure (drift or blocks) with permute_rows. I'd use column-wise nulls (permute_all, permute_column) and avoid many tests to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best result is g2 sorted by int, with p about 0.06, and it is weak. The data look mostly independent. A weak candidate is that the spread or level of g2 depends on int, or on g3 or g2 itself, which would be a variance or heteroscedasticity effect. I'll run a few targeted tests, such as sort_by int with g2 kept against permute_column on int, and g2 sorted by g3. I'll keep the number of tests small so the multiple-testing bar stays low. If nothing passes, I'll report no confirmed structure.",
+    "focused": "No evidence of structure. The follow-up tests on int and cat effects on g2 and g3 were not significant. I'm stopping to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. In the survey and the few follow-up tests, none of the results cleared the multiple-testing threshold, so nothing went to confirmation. The data look like largely independent columns with no detectable row-order structure. The best hint was a possible link between g2 and int, but it was weak and did not hold up in the follow-up. This does not show that no structure exists. Small effects could be hidden at this sample size, and only a limited set of transforms was tried."
+  },
+  "summary": "No pattern was confirmed. In the survey and the few follow-up tests, none of the results cleared the multiple-testing threshold, so nothing went to confirmation. The data look like largely independent columns with no detectable row-order structure. The best hint was a possible link between g2 and int, but it was weak and did not hold up in the follow-up. This does not show that no structure exists. Small effects could be hidden at this sample size, and only a limited set of transforms was tried."
+}

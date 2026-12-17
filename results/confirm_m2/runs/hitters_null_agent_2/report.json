@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242647.668
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D16",
+      "origin": "screen",
+      "test": "dcor(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 8.31568388318239e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.262552823768617,
+      "heldout_effect": -0.04321131052084093,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D198",
+      "origin": "screen",
+      "test": "dcor(Division ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 7.458402215947421e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.7088138197940659,
+      "heldout_effect": -0.04952477114838062,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "rank(__row__ ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 0.0004341709147657615,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5744283212240041,
+      "heldout_effect": -0.04529995311768838,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Is row-order vs PutOuts a monotone (sorted) relationship?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two screen results that survived a 210-test Bonferroni correction represent the only clear structure found: (1) row order is tied to PutOuts (rows sorted by fielding), and (2) Division is confounded with fielding (Errors). F17 adds the sharper monotone (\"sorted\") form of the row-order relationship, describing the same fielding-position structure more precisely. These are complementary (ordering vs. a column relationship) and are the findings most likely to reproduce on held-out data.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Strong mutual dependence among batting statistics (single-season and career), with Salary depending on hitting production; League/NewLeague/Division are weak and nearly redundant; row order is noise.",
+    "survey": "Salary depends jointly (nonlinearly) on hitting production, invisible to pairwise tests; the fielding block (PutOuts/Assists/Errors) encodes fielding position, which drives both the Division\u2194Errors and row-order\u2194PutOuts signals as one underlying phenomenon; League/NewLeague are redundant and weak.",
+    "focused": "The rows are strongly sorted by a fielding-related quantity (monotone PutOuts along row order); Division is confounded with fielding position (Errors/PutOuts block); Salary carries only weak, marginal dependence on experience (Years) and no strong hitting-signal.",
+    "nomination": "Row position is sorted by PutOuts, and Division is confounded with the fielding block (Errors); these are the reproducible structures, tested on held-out data.",
+    "report": "No structure survived confirmation on the held-out data. The exploration part showed hints of rows ordered by fielding (PutOuts) and a Division\u2013fielding confound, plus weak mutual dependence among batting statistics and a marginal Salary\u2013experience link, but none of these reproduced at the held-out threshold, so there is no reliably supported finding to report."
+  },
+  "summary": "No structure survived confirmation on the held-out data. The exploration part showed hints of rows ordered by fielding (PutOuts) and a Division\u2013fielding confound, plus weak mutual dependence among batting statistics and a marginal Salary\u2013experience link, but none of these reproduced at the held-out threshold, so there is no reliably supported finding to report."
+}

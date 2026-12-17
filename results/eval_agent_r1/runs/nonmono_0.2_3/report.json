@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2556637114706d0f",
+    "explore_hash": "7e5a67fcaa76b9e7",
+    "heldout_hash": "d3fe8b6694df2627",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943081.245
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.1053883977390736e-08,
+      "explore_bits_saved": 27.950209194696072,
+      "heldout_p": 0.0796011408847035,
+      "heldout_z": 1.7530050463062399,
+      "heldout_bits_saved": 9.7351146964902,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible links between the continuous columns, and between cat or int and the continuous columns (mean or variance shifts). Row order is probably unstructured. I'll test cat/int-sorted and clustered views against column-level shuffles, and run a single row-order check.",
+    "survey": "The strongest signal is a link between g3 and g1 (S10, sorting by g3 and keeping g1, against a g3 shuffle). It is likely a monotone or smooth relationship, and could be nonlinear. Next I'll probe it with sort_by g3 and keep g1, using finer or coarser bins. I'll also test the reverse direction (sort by g1, keep g3, permute g1) and the g3 to g1 link with g2 included. S23 is a weaker cluster signal: g3, cat and g2 jointly relate to int, g1 and logn. It is probably the same g3-g1 link seen through clustering, so I'll check it with a cluster on g3 and g2 alone, keeping g1. Everything else, including row order and the cat and int links, looks like noise, and I'll avoid spending tests on it.",
+    "focused": "The g3 to g1 link from S10 is the only strong signal. The reverse direction and the cluster follow-ups were weak and not significant. The remaining survey results look like noise. I'll stop here to keep the multiple-testing bar low and let S10 go to confirmation.",
+    "report": "No pattern was confirmed. The one candidate, a possible link between g3 and g1, was strong in the exploration part but did not hold on the held-out part. The data is consistent with mostly independent columns and no row-order structure. This does not prove there is no weak g3 and g1 link. It only means the evidence was not enough to confirm one."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a possible link between g3 and g1, was strong in the exploration part but did not hold on the held-out part. The data is consistent with mostly independent columns and no row-order structure. This does not prove there is no weak g3 and g1 link. It only means the evidence was not enough to confirm one."
+}

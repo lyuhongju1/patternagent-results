@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5d1f4e087635dbaf",
+    "explore_hash": "14f31ed90de2a458",
+    "heldout_hash": "13992d3ad1c41ee1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951832.216
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous Gaussian-like g1, g2, g3; a small-integer column int; a 4-level categorical cat; a skewed positive logn). I expect most columns to be roughly independent, but I'd look for (1) dependence between continuous columns, e.g. g2 (wide range) related to g1/g3, possibly nonlinear or via heteroscedasticity; (2) group effects, where cat or int shifts the mean or spread of the continuous columns or logn; (3) possible row-order structure (drift or autocorrelation) if rows are ordered. Tests: sort_by cat/int, cluster, and permute_columns/permute_column nulls to isolate links, and permute_rows for row order.",
+    "survey": "The survey shows nothing significant. The best results (cat vs g3, g3 sorted, g2 vs logn) are weak, with p around 0.06 or higher before multiple-testing correction. The data look mostly independent noise. In the focused search I will run a few targeted tests: cat with g3 and with logn, since group mean or spread shifts are possible. I will also try g2 against logn, and a variance-type link between g2 and the other columns. I will keep the number of tests small to keep the correction mild, and I expect a null result unless one of these holds up.",
+    "focused": "No significant structure found. The data look like independent columns; the weak cat to g3 link did not strengthen.",
+    "report": "Nothing was confirmed. The survey and the two focused tests found no link that survived the multiple-testing threshold, so no candidates went to confirmation. The weak hints, such as cat with g3, were not strong enough to count as patterns. The data are consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two focused tests found no link that survived the multiple-testing threshold, so no candidates went to confirmation. The weak hints, such as cat with g3, were not strong enough to count as patterns. The data are consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ddf3513bc86e5167",
+    "explore_hash": "350c4eb213de3b13",
+    "heldout_hash": "ceebb0ffb3e48b23",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944603.308
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like roughly standard normal columns, and g2 has a wider spread with heavy tails. g2 may depend on g1 or g3 through a nonlinear or product relation, so I will check dependence between the continuous columns. logn is right-skewed (log-normal), so it may be a transform of another column or independent. int has 5 levels and cat has 4 levels, so I will check whether either one groups the continuous columns by shifting their mean or variance. Row order may carry no structure, but I will check it with permute_rows, for example by sorting on cat or int. Plan: use permute_all and permute_column nulls on sort_by and cluster transforms to test column links. I will keep the test count small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey came near significance. The smallest p was about 0.09, for row order (S1), and the Bonferroni threshold is far below that. Columns look mostly independent. S1 hints at weak row-order structure, such as drift or autocorrelation, which sorting on a single column would not catch. For the focused search I would run a few targeted tests only: (1) identity with permute_rows, on a column subset such as g2 alone, to check whether the heavy tails of g2 cluster in time; (2) g2 and logn together, since both are heavy-tailed and may share a variance regime. I will keep the number of tests small, and accept that there may be no real pattern.",
+    "focused": "No significant pattern found. Row-order tests on g2 and on g2 with logn gave weak, non-significant signals only. I conclude the data is likely close to independent columns.",
+    "report": "No pattern was confirmed. No test in the survey or the focused search met the corrected significance threshold, so nothing went to confirmation. The weak hints about row order did not reach significance. The data is consistent with independent columns and no structure in row order. The tests were limited in number, so small effects could still exist but were not detected."
+  },
+  "summary": "No pattern was confirmed. No test in the survey or the focused search met the corrected significance threshold, so nothing went to confirmation. The weak hints about row order did not reach significance. The data is consistent with independent columns and no structure in row order. The tests were limited in number, so small effects could still exist but were not detected."
+}

@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5562b05717f6dfb",
+    "explore_hash": "4f6d1061a125c23f",
+    "heldout_hash": "99cc13a5f4115f12",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948292.398
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.772692119038e-05,
+      "explore_bits_saved": 78.95731357227487,
+      "heldout_p": 1.0,
+      "heldout_z": -0.18504363471965685,
+      "heldout_bits_saved": -2.5316114334200392,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.687122610870985e-10,
+      "explore_bits_saved": 40.31994648646105,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.7254102827246294,
+      "heldout_bits_saved": 9.412302040866962,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a 4-level categorical (cat), a heavy-tailed positive column (logn, likely lognormal), three roughly Gaussian columns (g1, g3, g2; g2 has a much larger scale), and a small integer (int, 0-4). I expect mostly independent columns, so permute_all tests should be mostly null. Possible structure: dependence between cat and the numeric columns (group mean/scale shifts), correlation among g1/g2/g3 (g2 might be a function of g1 or g3, or scale driven by cat), and int related to cat or logn. Row order may carry drift or blocks, which I would check with permute_rows. I'll look for cat-conditional effects using sort_by cat or cluster, with permute_column/permute_columns nulls, and keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little convincing structure. The p-values are inconsistent with the z-scores and bits saved. Some have tiny p with negative or near-zero bits, which looks like an artifact of the null distribution. Only a few results are suggestive: sort by g3 keeping g2 (z 5.2, but p 0.19), sort by g1 keeping int (z 3.8), and sort by cat keeping int or g2 (mixed signs). I treat the data as mostly independent columns with possible weak links between g1/g3 and g2 or int. In focused search I will run a few targeted tests: g2 against g1 and g3 using permute_columns, and cat against g2 scale. I will keep the test count small and not trust the survey p-values.",
+    "focused": "No supported structure found. Targeted tests of g2 against g3 and against cat were not significant. The columns look mostly independent.",
+    "report": "No pattern was confirmed. The two candidates that reached confirmation did not hold on the held-out data. The targeted follow-up tests found nothing either. The data look like largely independent columns, with no reliable links between the categorical, skewed, Gaussian and integer columns and no reliable row-order structure. Weak effects may exist, but this analysis cannot distinguish them from chance."
+  },
+  "summary": "No pattern was confirmed. The two candidates that reached confirmation did not hold on the held-out data. The targeted follow-up tests found nothing either. The data look like largely independent columns, with no reliable links between the categorical, skewed, Gaussian and integer columns and no reliable row-order structure. Weak effects may exist, but this analysis cannot distinguish them from chance."
+}

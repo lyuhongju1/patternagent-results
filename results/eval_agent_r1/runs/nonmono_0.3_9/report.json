@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f85b1166d84436ec",
+    "explore_hash": "5393f73b3beb05c5",
+    "heldout_hash": "9a59e44f73ae7006",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943190.246
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.665704129552649e-07,
+      "explore_bits_saved": 31.594536971325397,
+      "heldout_p": 3.9931830250136135e-09,
+      "heldout_z": 5.884475491670648,
+      "heldout_bits_saved": 23.559088798371704,
+      "heldout_threshold": 0.01,
+      "rationale": "",
+      "description": "g1 and g3 are linked. When rows are ordered by g3, neighbouring g1 values resemble each other more than they do after g3 is shuffled. This held on the held-out data. The test shows a dependence but not its form, which could be a trend or a change in spread."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect little row-order structure (rows likely i.i.d.), so permute_rows tests are low priority. Likely structure is between columns: g1, g2, g3 are Gaussian-like, and g2 has a wider spread (range about \u00b115), so it may be a combination of g1 and g3, or have a variance that depends on another column. logn is positive and right-skewed (log-normal-like), and may relate to cat or int. cat (4 levels) and int (5 levels) may shift the means or variances of the numeric columns. I will look for: correlations among g1, g2 and g3 (use permute_all as the null); differences in the numeric columns by cat and int (use sort_by or cluster with permute_column nulls); and any non-linear dependence of g2 or logn on the other columns. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is a g3\u2013g1 link: sorting by g3 makes g1 compress better. It may be non-linear or a variance link, since the sort uses coarse bins. Next are cat\u2013g2 (g2 differs by category, possibly in variance, since g2 has heavy tails) and logn\u2013g3. Row order looks irrelevant, and int looks unrelated. Focused tests: (1) sort_by g3 keep g1 with permute_columns or permute_all as the null, to confirm the link and check for a monotone relation; (2) sort_by cat keep g2 with permute_column cat; (3) sort_by logn keep g3, with a check that it isn't mediated by g1. I will also try g2 against g1 and g3 jointly, because g2 may be a function of both, and keep the total number of tests small.",
+    "focused": "The g3\u2013g1 link is the main candidate (it was strong in the survey and held when g2 was added). cat\u2013g2 and logn\u2013g3 are weaker. The joint cat+g3 test for g2 showed nothing.",
+    "report": "One pattern was confirmed: g1 depends on g3. The weaker hints, g2 by category and g3 by logn, did not pass the multiple-testing bar. No evidence was found for row-order structure or for a role of int."
+  },
+  "summary": "One pattern was confirmed: g1 depends on g3. The weaker hints, g2 by category and g3 by logn, did not pass the multiple-testing bar. No evidence was found for row-order structure or for a role of int."
+}

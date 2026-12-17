@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc0f70baad0c1d0a",
+    "explore_hash": "086835b6e4a44af7",
+    "heldout_hash": "cf8df6d394ff8c08",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953241.011
+  },
+  "n_tests": 30,
+  "n_survey": 26,
+  "n_focused": 4,
+  "explore_threshold": 0.0003333333333333333,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.833387926435821e-07,
+      "explore_bits_saved": 28.93557305909235,
+      "heldout_p": 0.3080380351207346,
+      "heldout_z": 1.0193474700842977,
+      "heldout_bits_saved": 15.41086563367071,
+      "heldout_threshold": 0.01,
+      "rationale": "Does g3 alone have row-order structure?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, 1400 rows, mixed types. g1 and g3 look like standard normals. g2 has a wide range (about -16 to 24), so it may be a scaled or heavy-tailed variable, or a combination of g1 and g3. logn is positive and skewed, so it is likely lognormal. cat has 4 unbalanced levels, and int takes 5 values.\n\nWhat I would look for:\n1. Dependence between columns. Examples are g2 as a function of g1 and g3, or the scale of g2 or logn varying by cat or int. I would test these with permute_column and permute_columns, which keep the marginals.\n2. Row-order structure such as drift or blocks. I would test this with permute_rows against sorted or clustered views.\n3. Cluster structure in the continuous columns.\n\nI expect the row order to be mostly random. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The strongest signal is S1, identity against permute_rows. It says there is structure along the row order, such as autocorrelation, drift, or regimes in one or more columns. It is the only result likely to survive correction. The sort-by-g3 result (S7) and the g2-to-g1 result (S8) are weaker and may be side effects of the same row-order structure, or of g2's heavy tails. Most cross-column tests show nothing, so cat, int and logn look independent of the other columns.\n\nFocused search plan:\n1. Find which column carries the row-order structure. Use select on a single column (g2, g1, g3, logn) with permute_rows, or with permute_column, which keeps the marginal and tests only order.\n2. Check whether g2 is related to g1 and g3, for example by sorting on g1 or g3 and keeping g2.\n3. Keep the number of tests small.",
+    "focused": "g3 carries row-order structure, probably autocorrelation or drift along the row order. This is the clearest result. g2 shows a weaker hint of the same. g1 and logn show none. I am stopping here to keep the correction threshold low.",
+    "report": "No finding was confirmed. The one candidate was row-order structure in g3. It looked strong in exploration, but it did not hold on the held-out part, so it should not be treated as real. The other signals were weak and did not pass the corrected threshold. These were a hint of row-order structure in g2 and a possible link between g2 and g1. The data show no reliable evidence of dependence between columns or of structure along the row order. This does not prove that none exists. Only a limited set of tests was run, and weak effects could be missed."
+  },
+  "summary": "No finding was confirmed. The one candidate was row-order structure in g3. It looked strong in exploration, but it did not hold on the held-out part, so it should not be treated as real. The other signals were weak and did not pass the corrected threshold. These were a hint of row-order structure in g2 and a possible link between g2 and g1. The data show no reliable evidence of dependence between columns or of structure along the row order. This does not prove that none exists. Only a limited set of tests was run, and weak effects could be missed."
+}

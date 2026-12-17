@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127959.729
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "sharpen D6",
+      "description": "Customers who default tend to have higher card balances than those who do not. The link shows up in a rank-based test, so it does not depend on a straight-line relationship."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 0.00030858417501350037,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Default and balance are statistically dependent in a test that allows any kind of relationship. This agrees with the rank-based finding."
+    }
+  ],
+  "nomination_reason": "Default depends on balance; F4 is the sharper test, D6 is the any-kind-of-dependence version.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "sharpen D6",
+      "description": "Customers who default tend to have higher card balances than those who do not. The link shows up in a rank-based test, so it does not depend on a straight-line relationship."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 0.00030858417501350037,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Default and balance are statistically dependent in a test that allows any kind of relationship. This agrees with the rank-based finding."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "The table looks like the Default credit-card data. I expect default to depend strongly on balance. Student status should be linked to income (students earn less) and possibly to balance. Default probably depends jointly on student and balance: students default less once balance is controlled for. I'll test these with dependence tests (balance, income and student against default, student against income) and with a joint test of default on balance, student and income. I'll also check that row order carries no structure.",
+    "survey": "Real: default depends on balance (D6). Weak and probably chance: S1 (row order), S9 (student vs balance). Student and income look unrelated in this sample, which is odd. Focused search should test: a joint dependence of default on balance, student and income (a student-by-balance interaction); a joint dependence of balance on student and income; a joint dependence of income on student and balance; and a rank or linear test of default on balance to sharpen D6. I'll also recheck row-order structure in a few columns.",
+    "focused": "Only default\u2013balance is supported (D6, and F4 more strongly). Joint tests found nothing beyond it.",
+    "nomination": "Default is linked to balance; nothing else is supported.",
+    "report": "The data show one real pattern: people who default tend to carry higher balances. The two findings are two views of that same pattern. I found no reliable links involving student status or income. I found no row-order structure and no joint or interaction effect, such as student status changing the balance effect. The weak leads in the survey look like chance."
+  },
+  "summary": "The data show one real pattern: people who default tend to carry higher balances. The two findings are two views of that same pattern. I found no reliable links involving student status or income. I found no row-order structure and no joint or interaction effect, such as student status changing the balance effect. The weak leads in the survey look like chance."
+}

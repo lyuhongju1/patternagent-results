@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797406313.471
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Ozone, Wind ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone",
+          "Wind"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 3.518827830547913e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9592346555680645,
+      "heldout_effect": -0.08000914424949329,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Temp on Ozone and Wind",
+      "description": null
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Ozone-Temp is the strongest lead. F4 is the more complete joint test, and D9 is the pairwise version.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend positively on Temp, negatively on Wind, and weakly on Solar_R, with a joint Temp/Wind effect. Expect seasonal structure in Temp by Month and autocorrelation along the row (calendar) order. Plan: joint dcor tests for Ozone, row-order tests, then nominate a few complete tests.",
+    "survey": "The Ozone\u2013Temp dependence is the one lead that looks real. It shows up as D9 (dcor) and S20 (sorting by Temp compresses Month). Everything else is consistent with chance: the joint-gain profile is small and was picked as the best of many triples. The data look surprisingly weak compared with the usual air-quality relationships (Ozone\u2013Wind, Ozone\u2013Solar_R), probably because of the small sample and missing values. Focused search: (1) dcor of Ozone on Temp and Wind jointly, and on Temp, Wind and Solar_R; (2) dcor of Temp on Ozone and Wind; (3) rank and linear tests of Ozone vs Temp to sharpen the leading lead; (4) Temp vs Month as a seasonal effect. Plan to nominate only a few tests: the Ozone\u2013Temp test, or a joint Ozone test if it is stronger.",
+    "focused": "Ozone-Temp is the real lead: D9 and F3 are both significant. F4 (Temp on Ozone and Wind) is the strongest result, but it largely repeats the Ozone-Temp link. Nominate F4 and D9, possibly F3.",
+    "nomination": "Ozone and Temp are linked, and Wind adds to the picture.",
+    "report": "Nothing was confirmed. The Ozone\u2013Temp link looked strong in exploration and the held-out p-values were small, but they narrowly missed the corrected threshold, so it counts as suggestive, not established. The data show no confirmed structure in the other columns (Wind, Solar_R, Month, Day), and no confirmed row-order structure. Joint effects found in exploration were weak and not confirmed."
+  },
+  "summary": "Nothing was confirmed. The Ozone\u2013Temp link looked strong in exploration and the held-out p-values were small, but they narrowly missed the corrected threshold, so it counts as suggestive, not established. The data show no confirmed structure in the other columns (Wind, Solar_R, Month, Day), and no confirmed row-order structure. Joint effects found in exploration were weak and not confirmed."
+}

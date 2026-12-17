@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797242994.579
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "dcor(ShelveLoc, Urban ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ShelveLoc",
+          "Urban"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 9.136418390561695e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.06647139137042604,
+      "heldout_effect": 0.002530445727010472,
+      "threshold": 0.0025,
+      "n_null": 9,
+      "rationale": "Does CompPrice depend on location/urban jointly?",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "dcor(ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.0025054141124938437,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.0045104438024883,
+      "heldout_effect": 0.034545961323527635,
+      "threshold": 0.0025,
+      "n_null": 11,
+      "rationale": "Is CompPrice tied to ShelveLoc alone?",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "rank(CompPrice ; Income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Income"
+      },
+      "explore_p": 0.0026070277871015567,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.2823458071600365,
+      "heldout_effect": -0.014859965829850164,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "Monotone CompPrice-Income link (screen lead).",
+      "description": null
+    },
+    {
+      "id": "D26",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.7529780810262798,
+      "heldout_effect": 0.0222501653784708,
+      "threshold": 0.0025,
+      "n_null": 8,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The strongest, most sharply-defined findings that were consistent across batteries: CompPrice depends jointly on ShelveLoc and Urban (F14), CompPrice depends on ShelveLoc alone (F19, via dcor; D26 is the identical screening sighting), and Income is monotonically related to CompPrice (F10). Nominating the joint test plus its component leads; fewer nominations keeps the confirmation bar low.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Sales is a function of several predictors (especially Price, ShelveLoc, Advertising, CompPrice), with possible interactions; some predictors (Price, Income, Age) are likely derived from others (CompPrice, Population, Education) via deterministic relationships, and there may be little to no row-order structure.",
+    "survey": "The only clear pairwise structure is CompPrice\u2194ShelveLoc (likely because Price is built from CompPrice plus a shelf-location offset). Sales has no detectable univariate dependence, so any structure is joint: test whether Price is a function of (CompPrice, ShelveLoc), whether Sales depends jointly on (Price, ShelveLoc, Advertising), and whether Income is a function of (CompPrice, Education, Population); also check rank/monotone versions.",
+    "focused": "The dataset contains no detectable dependence of Sales on any predictor, but there is clear structure among the predictors: CompPrice depends jointly on ShelveLoc and Urban (and on ShelveLoc alone), and Income is monotonically related to CompPrice.",
+    "nomination": "Three candidate structures sent to confirmation: CompPrice depends jointly on ShelveLoc and Urban; CompPrice depends on ShelveLoc; and Income depends monotonically on CompPrice.",
+    "report": "No structure held up on held-out data. The promising predictor-side relationships seen in exploration (CompPrice linked to shelf location and urban/rural status, Income linked to CompPrice) did not replicate, and Sales showed no dependence on any predictor in either battery. The data appears unstructured relative to these hypotheses; any apparent couplings in the exploration split were likely chance, and none survived confirmation."
+  },
+  "summary": "No structure held up on held-out data. The promising predictor-side relationships seen in exploration (CompPrice linked to shelf location and urban/rural status, Income linked to CompPrice) did not replicate, and Sales showed no dependence on any predictor in either battery. The data appears unstructured relative to these hypotheses; any apparent couplings in the exploration split were likely chance, and none survived confirmation."
+}

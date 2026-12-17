@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37f7191f5d035f09",
+    "explore_hash": "490c8031ba76e35a",
+    "heldout_hash": "cf73ff6d1c6b0b13",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947622.13
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3 look like roughly standard normals; g2 is heavy-tailed (max 22, so possibly a mixture or scale dependent on another column). Likely links: g2 with g1/g3 (correlation or variance dependence), cat (skewed, 'a' dominant) possibly shifting means or variances of the numeric columns, and int/logn (count-like, skewed) possibly related to cat or to each other. Row order probably has no structure, but I will check for drift or blocks with permute_rows. Plan: use sorting/clustering by cat and int to test column links against permute_column/permute_columns nulls, and avoid many tests to keep the correction mild.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: some are very small while bits saved are negative or z is near zero, so they are probably artifacts of the test statistic. The only mildly consistent signals are int sorted with logn kept (z about 3.8, S19) and g2 sorted with cat kept (z about 2.5, S15). Both hint at a link between int and logn (count-like columns) and a link between g2's heavy tail and cat. Row order looks structureless. The focused search will run a few targeted tests: g2 against cat with permute_column on g2; int against logn with sort_by int keeping logn; and possibly a variance link, with g2 sorted by cat. I expect mostly null results and will keep the number of tests small.",
+    "focused": "No evidence of structure in the targeted tests; likely null data.",
+    "report": "No pattern was confirmed. The survey and the two targeted follow-up tests (g2 against cat, int against logn) found nothing that survived the multiple-testing threshold, and nothing went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a small number of tests were run, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the two targeted follow-up tests (g2 against cat, int against logn) found nothing that survived the multiple-testing threshold, and nothing went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a small number of tests were run, and weak effects could be missed."
+}

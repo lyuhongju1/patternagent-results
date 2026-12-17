@@ -1,0 +1,138 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3d3dd589b486c78",
+    "explore_hash": "ba19f13585396613",
+    "heldout_hash": "f7ed14cb5310ad9e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957325.419
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.7028495821745323e-06,
+      "explore_bits_saved": 31.280033018396352,
+      "heldout_p": 2.460274265985801e-05,
+      "heldout_z": 4.2184134029149885,
+      "heldout_bits_saved": 23.58267846696799,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Confirm g1-g3 link from the other direction.",
+      "description": "Rows sorted by g1 show a smoother, more compressible g3 than shuffled copies do. This means g1 and g3 are linked, and it held on the held-out data. The test does not say whether the link is linear or what shape it has."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.928422700652691e-16,
+      "explore_bits_saved": 51.58092029609725,
+      "heldout_p": 0.43118530517544207,
+      "heldout_z": 0.7871649620651796,
+      "heldout_bits_saved": 3.8959700638620234,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1', 'g2']) | permute_columns(cols=['g1', 'g2'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1",
+            "g2"
+          ]
+        }
+      },
+      "explore_p": 1.1028701776118318e-07,
+      "explore_bits_saved": 35.789583753914485,
+      "heldout_p": 0.3978754168889209,
+      "heldout_z": 0.8454217287612307,
+      "heldout_bits_saved": 14.157404848873739,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g1 and g2 jointly depend on g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 are roughly Gaussian-like numeric columns, and g2 has a wider range, so it may be a combination of g1 and g3 plus noise. Look for correlations or nonlinear links among g1, g2 and g3. logn looks log-normal and skewed. int is a 5-level count and cat is a 4-level categorical, and either may shift the means or variances of the numeric columns. Row order is probably arbitrary, so I expect no row-order structure. Plan: test column links with permute_column and permute_columns nulls. Sorting by cat or int and then checking the numeric columns is a good follow-up. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The strong result is g3 linked to g1 (S10, sorting by g3 and keeping g1). It is probably a linear or monotone relation, and may be nonlinear. g1 and g3 are probably also linked to g2, but weakly. The sorts of g3 and g1 alone are only marginal, which is consistent with that link. The int, cat and logn links look weak or absent, and there is no row-order structure. Focused tests: (1) sort_by g1 keeping g3, with permute_column on g1, to confirm the link from the other direction. (2) sort_by g3 with g1 and g2 kept, using permute_columns on g1 and g2, to check whether g2 depends on g3 and g1 jointly. (3) Possibly a finer binned sort, such as by=[g1, g3] with bins, to catch a nonlinear or interaction structure. I'll keep the test count small.",
+    "focused": "g1 and g3 are clearly linked, and the link shows from both sort directions. g1 and g2 together also depend on g3. The int, cat and logn columns and row order show nothing.",
+    "report": "Only one pattern was confirmed: g1 and g3 are linked. Two other candidates did not hold on the held-out data. These were the g3-to-g1 sort test and the test of g1 and g2 together against g3. So the g2 dependence is not established. The int, cat and logn columns and the row order showed nothing. The shape of the g1-g3 link was not characterised."
+  },
+  "summary": "Only one pattern was confirmed: g1 and g3 are linked. Two other candidates did not hold on the held-out data. These were the g3-to-g1 sort test and the test of g1 and g2 together against g3. So the g2 dependence is not established. The int, cat and logn columns and the row order showed nothing. The shape of the g1-g3 link was not characterised."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243967.734
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "linear(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.0009144780893539031,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.9342655213067453,
+      "heldout_effect": -0.01868042008127761,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Linear version of the strongest relationship.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(homeownership, multi_unit ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership",
+          "multi_unit"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.047324510400035685,
+      "heldout_effect": 0.0001679845021679005,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "Joint housing dependence of unemployment.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F21 (linear homeownership -> unemployment_rate) is the cleanest, most strongly supported relationship across survey, screen, and focused tests. F29 is the more complete joint description (homeownership + multi_unit together capture the housing structure driving unemployment). Two nominations keep a per-test bar of 0.005 while covering both the core and the fuller structure.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "US county demographic data with strong correlations among population-years, among income/education/poverty, a housing inverse relation, an urban/rural axis, and state-level policy clustering (smoking_ban by state).",
+    "survey": "Population years are mutually dependent (dcor understates it due to extreme skew: one ~10M county). The income/education/poverty block and housing inverse (homeownership vs multi_unit) are real but dwarfed by skew, so rank statistics will reveal them. smoking_ban clusters by state; unemployment_rate is the strongest simple correlate of homeownership. Also worth checking: row order carries region/state signal (multi_unit follows row position). Focused tests should use rank/linear statistics and joint tests of income on education+metro.",
+    "focused": "The single robust structure is that unemployment_rate depends on housing characteristics: negatively and near-linearly on homeownership, and additionally (jointly) on multi_unit. Other expected relationships (population persistence, income-education) are absent in these data.",
+    "nomination": "Confirming that unemployment_rate depends on housing: linearly on homeownership (F21) and jointly on homeownership and multi_unit (F29).",
+    "report": "No structure was confirmed. The exploration phase suggested unemployment_rate depends on housing characteristics (homeownership, and jointly with multi_unit), but neither nominated test survived confirmation on held-out data. The data do not show reliable dependence among population years, among income/education measures, or between state and smoking_ban; the apparent housing-unemployment signal did not replicate."
+  },
+  "summary": "No structure was confirmed. The exploration phase suggested unemployment_rate depends on housing characteristics (homeownership, and jointly with multi_unit), but neither nominated test survived confirmation on held-out data. The data do not show reliable dependence among population years, among income/education measures, or between state and smoking_ban; the apparent housing-unemployment signal did not replicate."
+}

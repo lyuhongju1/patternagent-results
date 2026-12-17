@@ -1,0 +1,122 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239264.534
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "Re-check default-housing single-link with fresh shuffle.",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(housing, loan ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing",
+          "loan"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.3603482362587967,
+      "heldout_effect": -0.0102150517262116,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "Test whether default depends jointly on housing and loan.",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "linear(campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.0024033570155875205,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.0846328860618757,
+      "heldout_effect": 0.02001046574246547,
+      "threshold": 0.0025,
+      "n_null": 14,
+      "rationale": "Check linear joint dependence of y on campaign and duration.",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0025,
+      "n_null": 8,
+      "rationale": "Confirm loan's row-order structure directly.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominate the four cleanest, non-redundant leads: the direct default\u2013housing link (F23) and its more complete joint form with loan (F10) establishing a debt-flag cluster; the joint linear dependence of y on campaign+duration (F19), the most complete form of the campaign/contact-history effect (campaign alone is its driver, duration adds little but does not hurt); and the row-order structure in loan (F11). Fewer nominations keep the confirmation bar low for the most credible findings.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This is the classic bank telemarketing dataset. The target y (term-deposit subscription) should be most strongly tied to duration (longer calls \u2192 success) and to the previous-campaign outcomes (poutcome success \u2192 success), with pdays and previous encoding the recency/frequency of past contacts that themselves determine poutcome. Secondary associations likely involve month (may), campaign count (more contacts \u2192 lower success), contact type, and demographics (job, education, marital, age, balance, housing/loan). I expect strong dependence tests of y on duration, y on poutcome, and structural redundancy among pdays/previous/poutcome; pairwise/screen tools can find the one-column links, while joint dependence tests (e.g. y on pdays+previous+poutcome, or y on duration+poutcome) and compression tests on the previous-campaign trio would expose interactions and redundancy that single-column tests miss.",
+    "survey": "The strongest single signal is the pairwise link between default and housing (D77, z=4.49), which is the only result that looks robustly real after accounting for the 153-way screen \u2014 though with default being very rare (31 'yes'), part of that may be a small-cell artifact, so it needs a focused confirmation. A cluster of weaker signals points to row-order/temporal structure (loan, balance, campaign, marital all correlate with row position), but none survives correction. Strikingly, the expected bank-dataset links are absent or weak among the top results: y shows only modest links to campaign, age, and marital, and duration/poutcome barely register pairwise, which suggests the target dependence may be conditional or interactive rather than marginal. I do not plan many single-column tests. The focused search will test: (1) joint dependence of y on duration+poutcome and on duration+poutcome+campaign, since the interaction may be invisible to pairwise dcor; (2) whether the default\u2013housing association is direct or mediated through balance/loan, using joint dependence tests on the default-housing-loan-balance set; and (3) whether loan's row-order structure reflects a genuine sort (sort_by loan against whole-row shuffles).",
+    "focused": "Three structures survive scrutiny. First and strongest, default and housing are linked (default-housing dcor z=4.49, p=3.6e-6), and default is explained jointly by housing+loan (z=2.14), pointing to a debt-flag cluster rather than a single covariate. Second, y is monotonically linked to campaign: linear z=3.21, rank z=2.78, dcor z=2.56 \u2014 more prior contacts predict non-subscription, and this strengthens when duration is added jointly (linear campaign+duration z=2.82, dcor z=2.39; campaign+previous linear z=2.42). Third, loan shows genuine row-order structure (dcor vs row z=2.94). Notably, duration alone does NOT predict y (dcor z=-0.64, linear z=-0.53, rank z=-1.2), overturning the classic-bank expectation and indicating the effect here is carried by the campaign/contact history rather than call length. The previous-campaign trio (pdays/previous/poutcome) is not predictive either alone or jointly. These are the candidates for confirmation.",
+    "nomination": "Holding back the survey/screen/focused chance results, I nominate four tests that each capture a distinct structure: the default\u2013housing association (and its housing\u2013loan joint form), the y \u223c campaign+duration link, and the loan row-order effect.",
+    "report": "No structure survived confirmation: every nominated test that looked promising on the exploration part vanished on the held-out part, including the default\u2013housing and housing\u2013loan associations, the campaign-plus-duration dependence of the subscription outcome, and the apparent row-order patterning of the loan variable. The exploration-phase signals \u2014 a few strong single links, monotone effects of campaign contact count, and joint effects that pairwise measures had missed \u2014 were all consistent with chance after proper correction and the held-out re-run. The clearest conclusion is negative: this table, despite resembling the known bank telemarketing data, shows no dependable between-column or row-order structure in these data. In particular, call duration does not predict the outcome once the contact-history variables are accounted for, and the classic demographic and previous-campaign predictors do not reproduce here. The data should be treated as largely noise at this scale."
+  },
+  "summary": "No structure survived confirmation: every nominated test that looked promising on the exploration part vanished on the held-out part, including the default\u2013housing and housing\u2013loan associations, the campaign-plus-duration dependence of the subscription outcome, and the apparent row-order patterning of the loan variable. The exploration-phase signals \u2014 a few strong single links, monotone effects of campaign contact count, and joint effects that pairwise measures had missed \u2014 were all consistent with chance after proper correction and the held-out re-run. The clearest conclusion is negative: this table, despite resembling the known bank telemarketing data, shows no dependable between-column or row-order structure in these data. In particular, call duration does not predict the outcome once the contact-history variables are accounted for, and the classic demographic and previous-campaign predictors do not reproduce here. The data should be treated as largely noise at this scale."
+}

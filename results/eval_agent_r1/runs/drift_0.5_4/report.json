@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "db728e11cc505a36",
+    "explore_hash": "bb98aa31fcfe9c3c",
+    "heldout_hash": "28f73f17245360f2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945765.36
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 (Gaussian-like) may be correlated with each other, since g2 has a much wider range and could be a mix of g1 and g3 plus noise. The categorical column (cat) and the integer column (int) may shift the means or spreads of the continuous columns. logn is skewed (log-normal), so it may relate to the others only after a rank-based transform. Row order is probably arbitrary, but I will check it with permute_rows. I will look first for cross-column links using permute_all, then use permute_column and permute_columns to see which column is driving each link. I will also try sorting by cat or clustering to expose group structure. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "Nothing in the survey is significant after correction; the best results have p around 0.06. The weak hints are that g3 is linked to logn (S11) and that cat, g1 and g2 jointly cluster in a way that relates to g3, int and logn (S24). Row order looks arbitrary (S1 is null). Most likely the data is mostly independent noise, possibly with a weak g3-logn link or a cluster structure between {cat, g1, g2} and {g3, logn}. In the focused search I will run a few targeted tests: sort_by g3 keeping logn, with permute_all and permute_columns as nulls, and cluster k=2 on g3 and logn. I will also check whether g2 is a function of g1 and g3 using select and sort_by. I will keep the number of tests small.",
+    "focused": "Weak hint of a g3-logn link (p about 0.007), which does not clear the corrected threshold. g1 and g2 show no link. Most likely the data is mostly noise. I'm stopping to avoid raising the bar further.",
+    "report": "No pattern was confirmed. The fixed survey and the few focused tests found no result that passed the corrected significance threshold. The best hint was a possible weak link between g3 and logn, but it was not strong enough to go to confirmation. Row order showed no structure, and g1 and g2 showed no link. The data looks consistent with mostly independent columns. This does not rule out a small real effect that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The fixed survey and the few focused tests found no result that passed the corrected significance threshold. The best hint was a possible weak link between g3 and logn, but it was not strong enough to go to confirmation. Row order showed no structure, and g1 and g2 showed no link. The data looks consistent with mostly independent columns. This does not rule out a small real effect that these tests were too weak to detect."
+}

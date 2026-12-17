@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "06a4e4c8db2980ad",
+    "explore_hash": "3391fed3193880c1",
+    "heldout_hash": "1230210d9d8282fd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952852.121
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks like a heavy-tailed, log-normal-like positive variable (max about 26 vs mean about 1.6). g1 and g3 look roughly standard normal. g2 has a wider spread, which may mean it depends on another column, for example a scale that changes with cat, int or logn. cat has 4 unbalanced levels and int has 5 levels with a mean near 2, perhaps binomial-like. I will look for: (1) dependence between columns, such as g2 variance or mean by cat or int, or g1 vs g3 correlation. This is tested with column-permutation nulls. (2) Row-order structure such as drift or blocks, tested with permute_rows. (3) Cluster structure on the Gaussian columns. I'll prefer a few targeted tests, since every test raises the multiple-testing bar.",
+    "survey": "The only notable survey signal is S13: sorting by g2 makes cat compress better than when g2 is permuted. So g2 may be linked to cat, for example a different mean or spread of g2 per cat level. The p-value of that test (about 0.0009) is near the threshold but may not pass the correction for 26+ tests. Everything else looks like noise, and there is no row-order structure. In the focused search I will test g2 against cat directly, e.g. sort_by g2 and keep cat with permute_column on cat, and select [g2, cat] with permute_columns. I will also try a few variants that the survey did not cover, such as logn vs cat or int with sort_by, and g2 vs logn with a coarse bin. I will keep the number of tests small.",
+    "focused": "The g2\u2013cat link seen in S13 reappeared when cat was permuted (p about 0.0016), but it does not clear the corrected threshold. Sorting by cat did not show g2 differing by level. The link is weak or noise, and I found no confirmed structure.",
+    "report": "No pattern was confirmed. The only hint was a weak link between g2 and cat, seen when rows were sorted by g2. It appeared in two tests, but neither passed the multiple-testing threshold, so nothing went to confirmation. The data show no row-order structure and no clear links between columns. This does not prove that no structure exists. A small effect could have been missed with this sample size and the limited set of tests."
+  },
+  "summary": "No pattern was confirmed. The only hint was a weak link between g2 and cat, seen when rows were sorted by g2. It appeared in two tests, but neither passed the multiple-testing threshold, so nothing went to confirmation. The data show no row-order structure and no clear links between columns. This does not prove that no structure exists. A small effect could have been missed with this sample size and the limited set of tests."
+}

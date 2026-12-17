@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797406162.427
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "recheck top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "D157",
+      "origin": "screen",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.005,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount~people_liable and age~personal_status_sex (plausible).",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect German Credit-like structure: credit_risk depends on status, credit_history, duration, amount, savings (and maybe age/property); duration strongly linked to amount; amount linked to purpose/job; age linked to employment/housing. No row-order structure expected. Plan: use survey/screen leads, then joint dcor tests (2-3 x columns) on credit_risk and amount, and nominate a few strongest.",
+    "survey": "The survey and screen are mostly weak. Real structure here is subtler than my priors. Leads for the focused search:\n- S1 (row-order, identity | permute_rows) is the only nominal survey hit. It is probably chance or mild order structure. Check it with dcor of __row__ against a few columns, such as credit_risk and present_residence, and with a sort test.\n- Strongest pairwise leads are amount~people_liable and personal_status_sex~age. Both are plausible: sex/marital status relates to age. Amount~people_liable is odd and may be chance, but it survives a 231-test correction by a wide margin, so re-test it.\n- Other leads are weaker: duration~property, status~credit_risk, housing~credit_risk, number_credits~credit_risk. These are likely chance or small effects.\n- Joint effects to test with multi-column dcor:\n  - credit_risk on status+savings\n  - credit_risk on purpose+property\n  - duration on purpose+property\n  - duration on status+savings\n  - purpose on savings+employment_duration\n  Pairwise tests miss these.\n- Expected dependence of credit_risk on status, credit_history and duration is weak in this part. Test credit_risk jointly on status, duration and credit_history.\nI will nominate only the few most robust results.",
+    "focused": "Best lead: amount ~ people_liable (dcor F3, rank F6 both significant in exploration). Weaker: age~personal_status_sex, duration~property. Joint risk tests found nothing. Nominate F3 (maybe F6, F8).",
+    "nomination": "amount depends on people_liable; age relates to personal_status_sex.",
+    "report": "Nothing was confirmed. Two leads, loan amount versus number of people liable and age versus personal status/sex, looked promising in exploration. On held-out data each came close but missed the stricter threshold set by nominating two tests. They are suggestive and may be real but weak, and this analysis cannot establish them. The joint-dependence tests for credit risk and the row-order tests showed no reliable structure. The data shows no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Two leads, loan amount versus number of people liable and age versus personal status/sex, looked promising in exploration. On held-out data each came close but missed the stricter threshold set by nominating two tests. They are suggestive and may be real but weak, and this analysis cannot establish them. The joint-dependence tests for credit risk and the row-order tests showed no reliable structure. The data shows no confirmed structure."
+}

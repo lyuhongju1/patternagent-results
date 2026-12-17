@@ -1,0 +1,102 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797240329.699
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.8644212542274499,
+      "heldout_effect": -0.017100232293375553,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Value depends jointly on location and block size.",
+      "description": null
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "dcor(latitude, longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "latitude",
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.001749354036084118,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.2729435046031867,
+      "heldout_effect": -0.0009017215185164323,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Full joint location+rooms dependence of value.",
+      "description": null
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "linear(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0011473291830725674,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.13487559062263,
+      "heldout_effect": -0.019089179650480834,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Linear joint location+rooms model of value.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The single robust structure is the joint dependence of median_house_value on longitude and total_rooms. F11 (dcor, longitude+total_rooms) is the cleanest and strongest; F14 (dcor, adding latitude) is the most complete spatial form; F18 (linear, longitude+total_rooms) confirms the same structure under a parametric statistic. Three nominations keeps the bar low (0.0033) while covering the finding end-to-end.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This is the California housing dataset: strong spatial autocorrelation by location, a steep median_income\u2192median_house_value relationship (censored at the top), household-composition ties among rooms/bedrooms/population/households, and geographic (ocean proximity) effects on value.",
+    "survey": "Real structure: geographic position (longitude) and raw block size (total_rooms) relate to house value. To confirm/sharpen: (1) median_income\u2192value may be monotone/linear and was missed by dcor \u2014 test with linear and rank statistics; (2) value depends on the joint longitude+latitude location, not just longitude; (3) the total_rooms effect is really a per-household scale effect (rooms/households); (4) ocean_proximity carries location\u2192value structure. Focused search should use joint dependence tests and monotone statistics.",
+    "focused": "median_house_value depends jointly on longitude (east\u2013west/coast\u2013inland gradient) and total_rooms (block size). This is robust under both dcor and linear statistics and is the structure worth taking to confirmation. Notably, median_income does not relate to value here (null under linear, rank, and dcor), unlike the canonical dataset; ocean_proximity, latitude, and housing_median_age alone are also not value's drivers.",
+    "nomination": "Confirming the joint location+block-size model of house value via three tightly-related tests (two dcor, one linear), the most parsimonious yet complete representation of the one robust structure found.",
+    "report": "The exploration data showed a single promising pattern \u2014 median_house_value jointly associated with longitude and total_rooms, robust under both distance-correlation and linear statistics \u2014 but none of the three nominated tests replicated on held-out data, so nothing is confirmed. The data therefore gives no confirmable evidence of any dependence of house value on location, block size, income, age, or ocean proximity; the apparent signals in the survey and screen (longitude\u2194value, total_rooms\u2194value) were exploration-phase chance findings that did not hold up. median_income in particular showed no relationship with value under any statistic."
+  },
+  "summary": "The exploration data showed a single promising pattern \u2014 median_house_value jointly associated with longitude and total_rooms, robust under both distance-correlation and linear statistics \u2014 but none of the three nominated tests replicated on held-out data, so nothing is confirmed. The data therefore gives no confirmable evidence of any dependence of house value on location, block size, income, age, or ocean proximity; the apparent signals in the survey and screen (longitude\u2194value, total_rooms\u2194value) were exploration-phase chance findings that did not hold up. median_income in particular showed no relationship with value under any statistic."
+}

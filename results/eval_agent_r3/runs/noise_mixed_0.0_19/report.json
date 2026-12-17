@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0dd5b9379a0a1805",
+    "explore_hash": "37c6940049650f21",
+    "heldout_hash": "3267ee742fc115d3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953604.743
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table: categorical cat (4 levels), small integer int (0-4), heavy-tailed positive logn, and three roughly Gaussian columns g1, g3, g2 (g2 has a much wider spread, possibly a combination of g1/g3 or scaled by a group). Look for: dependence between columns (cat or int shifting the means/variances of the g columns, g2 related to g1 and g3 linearly or via variance), and row-order structure (drift or blocks). Use column-linking nulls (permute_all vs permute_column) and sorting by cat/int; keep the number of tests small to preserve the multiple-testing bar.",
+    "survey": "Survey is weak: nothing passes the corrected bar (0.01/26). Leads: g1 vs g3 (and weakly g2), cat's relation to the other columns, and int vs g1/g2. Hypothesis: g1, g3, g2 are linked (g2 perhaps a function of g1 and g3, or a variance link), and cat/int may shift g1 or g2. Focused tests, few in number: sort by g1 keeping g3 and g2 together under permute_columns; sort by cat keeping g1,g2,g3 under permute_columns; and int vs g1,g2. Row order shows no structure.",
+    "focused": "Only a weak g1 link to g3/g2 (p~0.006), not below the corrected threshold; cat shows no link to the Gaussian columns. Likely mostly noise.",
+    "report": "No pattern was confirmed. The exploration part showed only weak hints that g1 is linked to g3 and g2. These did not pass the corrected threshold, so nothing went to confirmation. I found no sign that the categorical column affects the Gaussian columns, and no sign of structure in row order. Most of what I saw is consistent with noise. A real but small g1 link cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The exploration part showed only weak hints that g1 is linked to g3 and g2. These did not pass the corrected threshold, so nothing went to confirmation. I found no sign that the categorical column affects the Gaussian columns, and no sign of structure in row order. Most of what I saw is consistent with noise. A real but small g1 link cannot be ruled out."
+}

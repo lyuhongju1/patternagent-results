@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797398899.517
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. The link is probably caused by the same players turning up repeatedly in the log. It does not look like a causal effect."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The names in the fourth and sixth teammate slots are linked. The likely cause is the same regular teammates being queued together again and again."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(round ; capscore)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "round"
+        ],
+        "y": "capscore"
+      },
+      "explore_p": 4.99464912072055e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "round vs capscore lead",
+      "description": "The round of a match is weakly linked to the capture score. This makes sense from how the game works, but the effect is small."
+    }
+  ],
+  "nomination_reason": "Strongest p-values: two teammate/enemy name-column links and round~capscore.",
+  "confirmed": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. The link is probably caused by the same players turning up repeatedly in the log. It does not look like a causal effect."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The names in the fourth and sixth teammate slots are linked. The likely cause is the same regular teammates being queued together again and again."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(round ; capscore)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "round"
+        ],
+        "y": "capscore"
+      },
+      "explore_p": 4.99464912072055e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "round vs capscore lead",
+      "description": "The round of a match is weakly linked to the capture score. This makes sense from how the game works, but the effect is small."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Overwatch match log: expect row-order/time drift in SR, deterministic relations (sr_delta = finish-start, team_sr_delta = my-enemy), result linked to sr_delta and streak, role/map/round links, block-wise missingness of stat columns. Will check joint dependencies in focused search.",
+    "survey": "Survey is mostly weak. Only S3 (rows grouped by date; the date column has structure with the other columns) looks like real structure, and S1 (row order) is borderline. The strongest pairwise results are dcor between high-cardinality name columns (my_team_2/enemy_team_4, my_team_4/my_team_6), which are probably artifacts of repeated names and sparse categories; the dcor excess is tiny. The better candidates are round~capscore, time~healing, streak_number~communication, and result~eliminations (missingness-driven). The joint-effect profile is dominated by sparse columns with few rows and high-cardinality ones, so it is probably inflated by selection. Focused tests: (1) date and row order vs result/sr_delta/season; (2) a few joint dependence tests, e.g. result on sr_delta plus team_sr_delta, and streak_number on result plus row; (3) round~capscore. Keep the number of tests small.",
+    "focused": "Only round~capscore (F1) is strong; time~healing is weaker and based on few rows. Other leads are weak.",
+    "nomination": "Name-column links likely reflect repeated players. round~capscore is the more plausible structural link, but it is borderline.",
+    "report": "The data is a personal match log. The only links I found are repeated player names across teammate and enemy slots, plus a weak link between round and capture score. The survey, the joint-dependence tests and the row-order tests found nothing else strong. I found no reliable link between skill-rating changes, match results and streaks. The sparse stat columns are too thin to support any claim."
+  },
+  "summary": "The data is a personal match log. The only links I found are repeated player names across teammate and enemy slots, plus a weak link between round and capture score. The survey, the joint-dependence tests and the row-order tests found nothing else strong. I found no reliable link between skill-rating changes, match results and streaks. The sparse stat columns are too thin to support any claim."
+}

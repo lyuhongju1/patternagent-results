@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "69be75884ed4eb7d",
+    "explore_hash": "5c838a5c2de2585e",
+    "heldout_hash": "2a3dfa841e03b583",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946754.793
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a right-skewed (log-normal-like) positive column; cat is categorical (4 levels, unbalanced); g1, g2, g3 look roughly Gaussian, with g2 having a wider scale; int is a small count/ordinal (0-4). Row order is probably unstructured, so I expect no row-order effects. Likely candidates: cat linked to the numeric columns (shifts in mean or scale of logn, g2 by category), correlations among g1, g2, g3, and int depending on cat or logn. I will check these with permute_column or permute_columns nulls, sort_by or cluster on cat, and compare against permute_all. I will also run a permute_rows test for row-order drift. I will keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows no convincing structure. The small p-values sit alongside bits saved that are negative or tiny, with z near zero. That looks like an artifact of the p-value calculation rather than real signal. The only moderately sensible hints are g1 sorted with g3 kept (z 3.8) and g2 sorted with int kept (z 5.2, but p 0.19). Both are weak and may be noise. My working hypothesis is that the columns are mostly independent, with g1, g2, g3 Gaussian-like and cat and int unrelated to the others. In the focused search I will run a few targeted tests: g1 vs g3 using permute_columns, g2 vs int, and cat vs logn scale. I will keep the number of tests small and accept that there may be nothing to find.",
+    "focused": "Targeted follow-ups found nothing: g3 against g1, and g2 against cat and logn, were all null. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable link between columns and no structure along the row order. The few small p-values in the survey came with negligible or negative bits saved, so they were not real signal. The data is consistent with independent columns. This does not rule out weak or more complex structure that these tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable link between columns and no structure along the row order. The few small p-values in the survey came with negligible or negative bits saved, so they were not real signal. The data is consistent with independent columns. This does not rule out weak or more complex structure that these tests could not detect."
+}

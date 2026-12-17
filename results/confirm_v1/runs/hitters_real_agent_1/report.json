@@ -1,0 +1,148 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b48647f7496aa873",
+    "explore_hash": "3da788f7d3b75f4a",
+    "heldout_hash": "47b384aa3ad5fd5d",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797127384.694
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(CHits, Hits, Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHits",
+          "Hits",
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.937665696299449e-128,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.055629071210591,
+      "heldout_effect": 0.4505093148450089,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Joint dependence of Salary on experience and performance",
+      "description": "A player's salary depends jointly on how long he has played, his career hits and his current-season hits. Players with longer, more productive careers tend to be paid differently from newer or less productive ones. The link is not limited to a straight line, and it holds on the held-out data."
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Assists, Errors ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Assists",
+          "Errors"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 6.559696197517885e-25,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.7233327589354563,
+      "heldout_effect": 0.08598673850848393,
+      "threshold": 0.0033333333333333335,
+      "n_null": 101,
+      "rationale": "Fielding joint without league",
+      "description": null
+    },
+    {
+      "id": "D195",
+      "origin": "screen",
+      "test": "dcor(League ; NewLeague)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "League"
+        ],
+        "y": "NewLeague"
+      },
+      "explore_p": 5.7676297099419095e-157,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.851407070211756,
+      "heldout_effect": 0.7549713531423481,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "A player's league and his league at the start of the following season are strongly linked. Most players stay in the same league, and only a few switch."
+    }
+  ],
+  "nomination_reason": "Joint Salary dependence on experience/performance; fielding joint dependence of PutOuts; League-NewLeague link.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(CHits, Hits, Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHits",
+          "Hits",
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.937665696299449e-128,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 13.055629071210591,
+      "heldout_effect": 0.4505093148450089,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Joint dependence of Salary on experience and performance",
+      "description": "A player's salary depends jointly on how long he has played, his career hits and his current-season hits. Players with longer, more productive careers tend to be paid differently from newer or less productive ones. The link is not limited to a straight line, and it holds on the held-out data."
+    },
+    {
+      "id": "D195",
+      "origin": "screen",
+      "test": "dcor(League ; NewLeague)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "League"
+        ],
+        "y": "NewLeague"
+      },
+      "explore_p": 5.7676297099419095e-157,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.851407070211756,
+      "heldout_effect": 0.7549713531423481,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "A player's league and his league at the start of the following season are strongly linked. Most players stay in the same league, and only a few switch."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong correlated blocks (season stats; career stats with Years), Salary depending nonlinearly on career totals/Years, League\u2248NewLeague, possible fielding clusters (PutOuts/Assists/Errors), no row-order structure. Plan: survey, then joint dependence tests for Salary and fielding, then nominate few complete tests.",
+    "survey": "Real: strong collinear blocks among career stats and Years, among season stats (AtBat/Hits/Runs/RBI/Walks), League~NewLeague, and Salary dependent on career totals (CWalks, etc.). Likely chance/weak: row order, Division, Errors, Assists, NewLeague alone. Pairwise tests are dominated by trivial collinearity, so the focused search should test: (1) Salary jointly on Years+CHits+Hits or CRBI+Years+Walks (interaction beyond pairs); (2) PutOuts/Assists/Errors joint structure (position effect) and PutOuts vs League/Division; (3) Salary vs League/Division/NewLeague; (4) whether season performance per career stat (e.g. Hits relative to CHits/Years) depends on Years (aging). Then nominate a few complete tests, preferring joint ones over pairs.",
+    "focused": "Salary depends strongly and jointly on career/experience stats (F1 best, comparable F4, F5); fielding Assists+Errors jointly predict PutOuts (F6); league/division don't predict Salary. Nominate F1 and F6, plus perhaps the career-sort survey tests.",
+    "nomination": "Salary depends jointly on Years, CHits, Hits; PutOuts depends on Assists and Errors; League and NewLeague agree.",
+    "report": "Confirmed: salary depends jointly on experience and hitting output, and league closely matches the new league. The fielding link (assists and errors with putouts) did not pass the stricter held-out threshold, so it is not established. Many other strong links in the survey, such as the career-total columns tracking one another, are expected collinearity. They were not nominated, so they were not tested on held-out data. Row order, division and league effects on salary showed no clear structure in exploration."
+  },
+  "summary": "Confirmed: salary depends jointly on experience and hitting output, and league closely matches the new league. The fielding link (assists and errors with putouts) did not pass the stricter held-out threshold, so it is not established. Many other strong links in the survey, such as the career-total columns tracking one another, are expected collinearity. They were not nominated, so they were not tested on held-out data. Row order, division and league effects on salary showed no clear structure in exploration."
+}

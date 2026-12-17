@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5443c89b1d91bc84",
+    "explore_hash": "bd835872f9e01e48",
+    "heldout_hash": "0e1d77a3a030efe8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959715.323
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three continuous (g1, g2, g3; roughly Gaussian, g2 has wider spread), a skewed positive column (logn, likely lognormal), a 4-level categorical (cat), and a small integer (int, 0-4). I expect possible dependence between columns: g1/g2/g3 may be correlated or g2 may be a scaled mix of the others; cat may shift the means or variance of continuous columns; int may relate to logn or cat. Row order is likely random, so I expect little row-order structure. I would test column-link nulls (permute_all, permute_columns) with sort_by/cluster on cat or int, and check for heteroscedasticity by group. I will keep the number of tests small to preserve the significance threshold.",
+    "survey": "Nothing in the survey is significant after correction; the strongest hint is a weak link between logn and g2 (sorting by logn helps compress g2), and a weaker one between logn and int. Otherwise columns look independent and row order is random. The focused search should be small: test logn vs g2 further (e.g. sort_by logn with bins, keep g2, with permute_column logn; and possibly a variance/magnitude relation, since g2 has wide spread and the link may be in its scale, not its mean), and perhaps logn vs int. Expect mostly a null result; avoid many tests.",
+    "focused": "No significant structure found. The logn\u2013g2 hint remains weak (p about 0.06) and does not survive correction; cat/int vs g2 also null. Data look essentially independent columns with random row order.",
+    "report": "No pattern was confirmed. Exploration showed only weak hints, a possible link between logn and g2 and a faint one between cat/int and g2. None passed the corrected threshold, so none went to confirmation. The data look like independent columns in random row order. This does not prove no structure exists. Small effects could be missed with this many rows and the few tests I ran."
+  },
+  "summary": "No pattern was confirmed. Exploration showed only weak hints, a possible link between logn and g2 and a faint one between cat/int and g2. None passed the corrected threshold, so none went to confirmation. The data look like independent columns in random row order. This does not prove no structure exists. Small effects could be missed with this many rows and the few tests I ran."
+}

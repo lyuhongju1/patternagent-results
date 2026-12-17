@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cca4af5d22888153",
+    "explore_hash": "cfeb32304d624384",
+    "heldout_hash": "8d96e69a18e040e4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950486.696
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.7951334378896138e-06,
+      "explore_bits_saved": 192.51731873129756,
+      "heldout_p": 0.7384615384615385,
+      "heldout_z": 0.49661389257283767,
+      "heldout_bits_saved": 9.149669671878655,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with possible links: g1, g2, g3 may be correlated (g2 has a wider range and may depend on g1 or g3); logn is heavy-tailed (lognormal-like), so rank-based links may show up. The int column (5 levels) and cat (4 levels) may shift the means or spreads of the Gaussian columns. The row order is probably random, so I expect no row-order structure. I'll look for column-to-column links using permute_all as the null, then check cat- and int-conditioned structure with sort_by or cluster. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: some are tiny while bits_saved is negative or z is near zero, so they look like artifacts of the compressor and not real savings. The best-supported candidates are weak: g2 sorted with g1 kept (z 3.8, 61 bits saved), and logn sorted with cat kept (z 2.5). The first may point to a g1\u2013g2 link, and the second to a link between cat and logn, since logn is heavy-tailed and could differ by category. For the focused search I will run a few targeted tests: sort_by g2 keeping g1 under permute_columns, and sort_by cat or cluster on cat keeping logn and g2. I will also try sort_by int and cat together. I will keep the number of tests small. The null expectation is that the data is mostly independent noise, so I should not force a finding.",
+    "focused": "No pattern found. The g1\u2013g2 link and the cat\u2013logn link were both not significant. The data looks like independent columns.",
+    "report": "No pattern was confirmed. The only candidate, row-order structure, did not hold on the held-out part. The targeted checks of links between columns (g1 with g2, and logn with cat) were not significant. The data is consistent with independent columns in random row order. This does not rule out weak effects that this number of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The only candidate, row-order structure, did not hold on the held-out part. The targeted checks of links between columns (g1 with g2, and logn with cat) were not significant. The data is consistent with independent columns in random row order. This does not rule out weak effects that this number of tests could not detect."
+}

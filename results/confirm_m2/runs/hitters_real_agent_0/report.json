@@ -1,0 +1,383 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b48647f7496aa873",
+    "explore_hash": "3da788f7d3b75f4a",
+    "heldout_hash": "47b384aa3ad5fd5d",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242364.736
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 18.36305677168007,
+      "heldout_effect": 0.592990523156323,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether career at-bats depend jointly on years and season at-bats.",
+      "description": "Career at-bats are determined jointly by years in the league and the current season's at-bats: a player's cumulative at-bat total depends near-deterministically on how long he has played and how much he batted this season."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Hits, Years ; CHits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "Years"
+        ],
+        "y": "CHits"
+      },
+      "explore_p": 6.59983787336181e-211,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 19.47215231447455,
+      "heldout_effect": 0.6160214456944336,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether career hits depend jointly on years and season hits.",
+      "description": "Career hits are determined jointly by years in the league and the current season's hits, mirroring the at-bat relationship: cumulative hits track the combination of experience and this season's production."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CHits, CHmRun, CRBI ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHits",
+          "CHmRun",
+          "CRBI"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 7.239580453046304e-59,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 12.885258097788013,
+      "heldout_effect": 0.4799059108719207,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether Salary depends jointly on career offensive totals.",
+      "description": "A player's salary depends jointly on his career offensive output, specifically career hits, career home runs, and career RBI taken together, not on any one of them alone."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "rank(CHmRun, CRBI ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "CHmRun",
+          "CRBI"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.5401764067883277e-39,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 9.081553585617161,
+      "heldout_effect": 0.6775365745026114,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Given the heavy skew in career stats and Salary, check whether the dependence is stronger on ranks.",
+      "description": "Salary depends on career home runs and career RBI (jointly), and these two career power statistics together predict salary robustly even on a rank scale."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, Years ; RBI)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "Years"
+        ],
+        "y": "RBI"
+      },
+      "explore_p": 2.8085748886316085e-233,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 21.212951899218847,
+      "heldout_effect": 0.6035565882266583,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Check season RBI depends on years plus hits and home runs jointly.",
+      "description": "A player's season RBI total depends jointly on his season hits, season home runs, and years of experience, so runs batted in track a combination of contact, power, and tenure."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "select(cols=['AtBat', 'Hits', 'HmRun', 'Runs', 'RBI', 'Walks']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "AtBat",
+                  "Hits",
+                  "HmRun",
+                  "Runs",
+                  "RBI",
+                  "Walks"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 4.401522730138085e-05,
+      "confirmed": false,
+      "heldout_p": 0.0021420921099607284,
+      "heldout_z": 2.54578446731835,
+      "heldout_effect": 37.678639008782284,
+      "threshold": 0.0014285714285714286,
+      "n_null": 56,
+      "rationale": "Test whether the season counting stats are mutually dependent as a block (beyond their individual skew).",
+      "description": null
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['Years', 'CAtBat', 'CHits', 'CHmRun', 'CRuns', 'CRBI', 'CWalks']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "Years",
+                  "CAtBat",
+                  "CHits",
+                  "CHmRun",
+                  "CRuns",
+                  "CRBI",
+                  "CWalks"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 1.6654524363042604e-09,
+      "confirmed": true,
+      "heldout_p": 0.0007140307033202428,
+      "heldout_z": 5.265029993996591,
+      "heldout_effect": 83.77903104802817,
+      "threshold": 0.0014285714285714286,
+      "n_null": 2800,
+      "rationale": "Test the whole career-plus-years block for internal joint dependence.",
+      "description": "The career counting statistics (career at-bats, hits, home runs, runs, RBI, and walks) together with years of experience form a single mutually dependent block, reflecting that they are all cumulative measures driven by the same underlying amount of playing time."
+    }
+  ],
+  "nomination_reason": "These capture the core structure: career totals are near-deterministic functions of Years plus their season counterpart (F25, F26); Salary depends jointly on career offensive production (F2, robust on ranks F24); season RBI depends on hits/home runs/years (F29); and the season (F9) and career (F30) counting-stat blocks are internally mutually dependent. Each is strong and complete, well above any multiple-comparison threshold.",
+  "confirmed": [
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 18.36305677168007,
+      "heldout_effect": 0.592990523156323,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether career at-bats depend jointly on years and season at-bats.",
+      "description": "Career at-bats are determined jointly by years in the league and the current season's at-bats: a player's cumulative at-bat total depends near-deterministically on how long he has played and how much he batted this season."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Hits, Years ; CHits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "Years"
+        ],
+        "y": "CHits"
+      },
+      "explore_p": 6.59983787336181e-211,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 19.47215231447455,
+      "heldout_effect": 0.6160214456944336,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether career hits depend jointly on years and season hits.",
+      "description": "Career hits are determined jointly by years in the league and the current season's hits, mirroring the at-bat relationship: cumulative hits track the combination of experience and this season's production."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CHits, CHmRun, CRBI ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHits",
+          "CHmRun",
+          "CRBI"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 7.239580453046304e-59,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 12.885258097788013,
+      "heldout_effect": 0.4799059108719207,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Test whether Salary depends jointly on career offensive totals.",
+      "description": "A player's salary depends jointly on his career offensive output, specifically career hits, career home runs, and career RBI taken together, not on any one of them alone."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "rank(CHmRun, CRBI ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "CHmRun",
+          "CRBI"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.5401764067883277e-39,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 9.081553585617161,
+      "heldout_effect": 0.6775365745026114,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Given the heavy skew in career stats and Salary, check whether the dependence is stronger on ranks.",
+      "description": "Salary depends on career home runs and career RBI (jointly), and these two career power statistics together predict salary robustly even on a rank scale."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, Years ; RBI)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "Years"
+        ],
+        "y": "RBI"
+      },
+      "explore_p": 2.8085748886316085e-233,
+      "confirmed": true,
+      "heldout_p": 0.0007137758743754461,
+      "heldout_z": 21.212951899218847,
+      "heldout_effect": 0.6035565882266583,
+      "threshold": 0.0014285714285714286,
+      "n_null": 1400,
+      "rationale": "Check season RBI depends on years plus hits and home runs jointly.",
+      "description": "A player's season RBI total depends jointly on his season hits, season home runs, and years of experience, so runs batted in track a combination of contact, power, and tenure."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "select(cols=['Years', 'CAtBat', 'CHits', 'CHmRun', 'CRuns', 'CRBI', 'CWalks']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "Years",
+                  "CAtBat",
+                  "CHits",
+                  "CHmRun",
+                  "CRuns",
+                  "CRBI",
+                  "CWalks"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 1.6654524363042604e-09,
+      "confirmed": true,
+      "heldout_p": 0.0007140307033202428,
+      "heldout_z": 5.265029993996591,
+      "heldout_effect": 83.77903104802817,
+      "threshold": 0.0014285714285714286,
+      "n_null": 2800,
+      "rationale": "Test the whole career-plus-years block for internal joint dependence.",
+      "description": "The career counting statistics (career at-bats, hits, home runs, runs, RBI, and walks) together with years of experience form a single mutually dependent block, reflecting that they are all cumulative measures driven by the same underlying amount of playing time."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "Season counting stats are mutually dependent; career stats depend on Years and their season counterparts; Salary depends on offensive performance (and possibly League/Division), with row order carrying little signal.",
+    "survey": "Real structure: (1) the season counting stats (AtBat, Hits, Runs, RBI, Walks, HmRun) form a mutually dependent block; (2) career C* columns are cumulative versions tracking Years and their season counterparts; (3) Salary depends on performance (best single link CWalks), and likely jointly on offensive totals; (4) League and NewLeague are near-redundant duplicates. The sort_by/permute_column tests reflect each column's own skew, not relationships, and Assists/Errors/row order look like chance. The screen misses joint dependence (e.g. Salary on several stats at once) and interactions, which I will probe with joint dependence tests.",
+    "focused": "Career counting totals are near-deterministically cumulative in Years and their season counterpart (strongest joint tests F25/F26); Salary depends jointly on career offensive production (strongest on career hits/home runs/RBI, and robust on ranks); season RBI depends jointly on hits, home runs, and years; and the season and career counting-stat blocks are internally mutually dependent. League/NewLeague are near-redundant and neither predicts Salary; row order carries no signal.",
+    "nomination": "Seven tests are nominated for confirmation: cumulative career totals (F25, F26), joint career-offense dependence of Salary (F2, F24), season RBI dependence (F29), and the internal mutual dependence of the season (F9) and career (F30) counting-stat blocks.",
+    "report": "The data show a coherent picture of baseball offensive production and pay. Career cumulative counting totals are near-deterministically driven by years of experience together with the current season's counterpart (at-bats and hits both confirmed), and the whole career block of counting stats hangs together as one mutually dependent mass of accumulated playing time. Salary is explained jointly by career offensive output, notably career hits, home runs, and RBI, and this holds robustly even on a rank scale. Season RBI in turn tracks a combination of hits, home runs, and tenure. What the data do not show: League and NewLeague are near-redundant labels carrying no salary signal, and row order carries no structure. The one nomination that failed to confirm (the mutual dependence of the season-level counting block on the held-out data) is the weakest and most redundant of the group, consistent with the overall cumulative-dependence story being the primary, most durable signal."
+  },
+  "summary": "The data show a coherent picture of baseball offensive production and pay. Career cumulative counting totals are near-deterministically driven by years of experience together with the current season's counterpart (at-bats and hits both confirmed), and the whole career block of counting stats hangs together as one mutually dependent mass of accumulated playing time. Salary is explained jointly by career offensive output, notably career hits, home runs, and RBI, and this holds robustly even on a rank scale. Season RBI in turn tracks a combination of hits, home runs, and tenure. What the data do not show: League and NewLeague are near-redundant labels carrying no salary signal, and row order carries no structure. The one nomination that failed to confirm (the mutual dependence of the season-level counting block on the held-out data) is the weakest and most redundant of the group, consistent with the overall cumulative-dependence story being the primary, most durable signal."
+}

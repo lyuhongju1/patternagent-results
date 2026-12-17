@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "67650a93ac866805",
+    "explore_hash": "e29e213c166d8267",
+    "heldout_hash": "cdec3b164f2cd701",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948497.012
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen the rows yet, so these are expectations from the column summaries only. g1 and g3 look roughly standard normal. g2 has a wider range and may be a mix or a scaled combination of other columns. logn is positive and right-skewed, so it is probably log-normal or similar. int takes 5 values and cat has 4 unbalanced levels. I'd look for three things. First, dependence between columns, such as g2 tracking g1 or g3, or logn and g2 varying by cat or int. This is tested with column-permutation nulls and sorting or clustering by cat or int. Second, row-order structure such as drift or autocorrelation, tested with permute_rows. Third, group-dependent variance or mean. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows no convincing structure. The p-values are odd. Some are tiny while bits saved is negative or z is near zero (S21, S13), so I don't trust them. The bits and z values are small and inconsistent in sign, which looks like compression noise rather than real dependence. Weak hints are logn with cat (S19, z 3.8, 10.7 bits), g3 with g1 (S15, z 2.5) and g2 with cat (S12). int with g1 had a large z but a p of 0.19. Row order shows no structure (S1 is negative). The data may be mostly independent noise, with perhaps a weak link between logn or g2 and cat. In the focused search I'll run a few targeted tests: cat against logn and g2 with permute_column(cat) or permute_columns, and g1 against g3. I'll keep the test count small and expect that nothing may survive.",
+    "focused": "Nothing significant. Neither the logn-by-cat check nor the g1-by-g3 check held up. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey and the two focused follow-ups found no dependence between columns and no row-order structure that cleared the multiple-testing threshold. Several survey results had small p-values but little or no compression gain, or gains of inconsistent sign, so I treated them as artifacts. The data is consistent with independent columns. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two focused follow-ups found no dependence between columns and no row-order structure that cleared the multiple-testing threshold. Several survey results had small p-values but little or no compression gain, or gains of inconsistent sign, so I treated them as artifacts. The data is consistent with independent columns. This does not rule out weak effects that these tests were too coarse to detect."
+}

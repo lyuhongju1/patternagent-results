@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "483ffd98b78dc76c",
+    "explore_hash": "366953663b04453b",
+    "heldout_hash": "9ec6719a6402d314",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797244750.166
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 17,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 7.329685503851693e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.6573003997072725,
+      "heldout_effect": 0.03310727774070167,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5123232890076228,
+      "heldout_effect": -0.008672910382753557,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Joint dcor of kid_score on mom_hs and mom_iq.",
+      "description": null
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "linear(mom_hs ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.11379960404106823,
+      "heldout_effect": 0.007970134385214378,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Linear (binary group mean) check of the mom_hs effect.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "D6 (dcor kid_score~mom_hs) is the single strongest, most robust signal across both batteries with a large excess over shuffles. F3 captures the joint dependence of kid_score on mom_hs and mom_iq together (the education-moderated effect), the one joint test with a clear excess. F13 is the linear binary-group check of the same mom_hs effect. These three cover the core finding with minimal redundancy, and keeping the list short lowers the confirmation bar.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "This looks like a classic child cognitive-test-score dataset. I expect kid_score to be the response, most strongly associated with mom_iq (positive), and also with mom_hs (binary, mother completed high school), plus a likely interaction: mom_iq's effect may be weaker when the mother completed high school (education compensating). mom_work (categorical work status) and mom_age may have weaker or no independent effects, possibly confounded with mom_iq or mom_hs. I would first survey overall compressibility under column permutation (are columns linked at all?), then screen pairwise dependence of kid_score on each predictor and the mom_hs\u00d7mom_iq interaction, and finally test joint dependence to see whether mom_hs and mom_iq add information beyond each other.",
+    "survey": "The clearest real structure is D6: kid_score depends on mom_hs (very strong). mom_hs and mom_iq are weakly related (D10), but the pairwise dcor between kid_score and mom_iq is weak (D7) \u2014 possibly because the relationship is linear and dcor is not ideal here, or because mom_iq's effect is conditioned on education. Sweep hits (S4, S13) hint at weak structure but are not significant. The row-order tests show nothing (no ordering). Focused search should (1) re-check kid_score~mom_iq with a linear/rank statistic, (2) test joint dependence of kid_score on mom_hs and mom_iq together (to detect an education-moderated IQ effect that pairwise tests miss), and (3) check whether mom_age adds anything beyond mom_hs/mom_iq.",
+    "focused": "The dominant, robust structure is the dependence of kid_score on mom_hs (repeatedly significant, excess far above shuffle). mom_iq contributes little on its own (weak pairwise and solo z), and adding mom_iq or mom_work to mom_hs does not increase the raw bits/excess over shuffles \u2014 the joint statistics' excess actually shrinks when extra columns are folded in, so those columns add negligible predictive power beyond mom_hs. The joint dependence of kid_score on mom_hs and mom_iq together is the only slightly-enhanced signal and worth confirming, since an IQ-within-education effect is a classic finding here. No row-order structure exists. Nothing in this run points to a real mom_iq or mom_work effect on its own.",
+    "nomination": "Nominating the strong pairwise mom_hs effect (D6), the joint mom_hs+mom_iq dependence (F3), and the linear mom_hs group-mean check (F13) for confirmation on held-out data.",
+    "report": "No finding survived confirmation on held-out data. On the exploration part, kid_score appeared strongly associated with mom_hs (and the joint dependence on mom_hs together with mom_iq showed the largest shuffle excess), but none of the nominated tests passed the held-out threshold, and the other predictors (mom_iq, mom_work, mom_age) showed no robust signal, with no evidence of row-order structure. The data thus provides no confirmed relationship between any maternal characteristic and child test score; effects that looked promising in the exploration sample did not hold up out of sample."
+  },
+  "summary": "No finding survived confirmation on held-out data. On the exploration part, kid_score appeared strongly associated with mom_hs (and the joint dependence on mom_hs together with mom_iq showed the largest shuffle excess), but none of the nominated tests passed the held-out threshold, and the other predictors (mom_iq, mom_work, mom_age) showed no robust signal, with no evidence of row-order structure. The data thus provides no confirmed relationship between any maternal characteristic and child test score; effects that looked promising in the exploration sample did not hold up out of sample."
+}

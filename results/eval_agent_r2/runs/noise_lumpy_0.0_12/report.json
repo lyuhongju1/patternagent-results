@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bc99c82c7eb38076",
+    "explore_hash": "69d4135090513a1a",
+    "heldout_hash": "aca77d3f1ed55f6e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951283.869
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 'cat' is highly skewed (a and b dominate, a long tail of rare levels), so it may link to the numeric columns, for example through a different mean or spread of g1, g2 or g3 per category. g1, g3 and g2 look roughly Gaussian, and g2 has a wider scale, so look for correlations among them and for heteroscedasticity. 'logn' is a count-like column with a heavy tail (max 105, mean about 3), and may depend on cat or on the g columns. 'int' has a mean of exactly 5.5 with 50 unique values, which suggests a repeating index, perhaps row position mod 50 or a block pattern, so I would check row-order structure with permute_rows and sort_by. Plan: test cat against the numeric columns with permute_column, test the g columns against each other with permute_columns, test row-order effects, and keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing significant. The best result, cat versus int, has p of about 0.06 and would not survive correction for 26 tests. The data looks mostly like independent columns with no row-order structure. The most plausible weak lead is a link between cat and int (S12), plus possibly a g1/g3 link through clustering (S24, not significant). In the focused search I will run only a few targeted tests: cat against int and against g2 variance, a sort by cat then g2 with permute_columns, and one check on whether int is a function of row position. I expect a null result overall and will keep the number of tests small.",
+    "focused": "The only lead is a weak link between cat and int. It is not strong enough to clear the corrected threshold, and the reverse-direction test showed nothing. I expect no confirmed findings and am stopping to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The survey and the few follow-up tests found no pattern that cleared the corrected threshold. The columns look largely independent of each other and show no row-order structure. One weak hint of a link between the category column and the integer column appeared, but it was not strong enough to qualify for confirmation. The data does not rule out small effects. It only shows that no reliable structure was detected with the tests run."
+  },
+  "summary": "Nothing was confirmed. The survey and the few follow-up tests found no pattern that cleared the corrected threshold. The columns look largely independent of each other and show no row-order structure. One weak hint of a link between the category column and the integer column appeared, but it was not strong enough to qualify for confirmation. The data does not rule out small effects. It only shows that no reliable structure was detected with the tests run."
+}

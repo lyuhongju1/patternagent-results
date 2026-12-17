@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797378780.619
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D43",
+      "origin": "screen",
+      "test": "dcor(fare ; embarked)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "fare"
+        ],
+        "y": "embarked"
+      },
+      "explore_p": 0.0010937444415709805,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Fare paid differs somewhat by port of embarkation. The link is weak and only borderline against the multiple-testing bar."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.0012790618768235217,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Passenger age differs somewhat by deck, among the few passengers with a recorded deck. The link is weak and only borderline against the multiple-testing bar."
+    }
+  ],
+  "nomination_reason": "Best candidates: fare~embarked and age~deck; weak, may not pass correction.",
+  "confirmed": [
+    {
+      "id": "D43",
+      "origin": "screen",
+      "test": "dcor(fare ; embarked)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "fare"
+        ],
+        "y": "embarked"
+      },
+      "explore_p": 0.0010937444415709805,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Fare paid differs somewhat by port of embarkation. The link is weak and only borderline against the multiple-testing bar."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.0012790618768235217,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Passenger age differs somewhat by deck, among the few passengers with a recorded deck. The link is weak and only borderline against the multiple-testing bar."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival to depend strongly on sex and class, with a sex-by-class interaction and an age effect. Expect fare to track class, deck to be present mostly for first class, age to relate to class and family size, and sibsp to correlate with parch. Plan: use the survey and screen to find the pairwise links, then run a few joint dependence tests with up to three x columns, such as survived on sex, pclass and age.",
+    "survey": "Mostly null so far. Neither fare~embarked nor age~deck is likely to survive the correction. Focused tests: survived on sex+pclass+age jointly; fare on pclass+embarked+sibsp; age on pclass+sex+sibsp; and retest fare~embarked. Run few tests to keep the correction small.",
+    "focused": "No joint effect on survival. Fare weakly depends on embarked (and class/sibsp), likely too weak to survive the correction.",
+    "nomination": "Only weak candidates nominated; likely mostly null.",
+    "report": "The data shows at most two weak links: fare with port of embarkation, and age with deck. Neither is strong, and both are borderline against the multiple-testing correction. I found no evidence of the strong survival effects (sex, class, age) I expected, either singly or jointly. I also found no row-order structure and no other joint effects. The rest of the survey and screen is consistent with chance."
+  },
+  "summary": "The data shows at most two weak links: fare with port of embarkation, and age with deck. Neither is strong, and both are borderline against the multiple-testing correction. I found no evidence of the strong survival effects (sex, class, age) I expected, either singly or jointly. I also found no row-order structure and no other joint effects. The rest of the survey and screen is consistent with chance."
+}

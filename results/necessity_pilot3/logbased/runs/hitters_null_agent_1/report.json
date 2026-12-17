@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797384474.186
+  },
+  "n_survey": 25,
+  "n_screen": 210,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 3.5914535374924707e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division depends jointly on batting stats",
+      "description": "A player's Division (East or West) is jointly related to his season Hits, home runs and RBI. The three batting columns together say more about Division than any one of them does. The link is a statistical association, not a causal one."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 3.572880459472192e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits joint dependence on PutOuts and Division",
+      "description": "Season Hits depends jointly on PutOuts and Division. Hits varies with the fielding column PutOuts and with the player's Division taken together, more than with either alone."
+    }
+  ],
+  "nomination_reason": "Strongest joint dependences, p far below 0.01/239.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 3.5914535374924707e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division depends jointly on batting stats",
+      "description": "A player's Division (East or West) is jointly related to his season Hits, home runs and RBI. The three batting columns together say more about Division than any one of them does. The link is a statistical association, not a causal one."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 3.572880459472192e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits joint dependence on PutOuts and Division",
+      "description": "Season Hits depends jointly on PutOuts and Division. Hits varies with the fielding column PutOuts and with the player's Division taken together, more than with either alone."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Hitters-like data: strong redundancy among career stats and Years, and among season stats. Salary should depend on career stats and Years, possibly jointly and nonlinearly. NewLeague should mostly match League. PutOuts, Assists and Errors likely reflect position clusters. I'll test these with a few targeted joint dependence tests and a cluster compression test.",
+    "survey": "Data looks mostly weakly dependent/noisy. Candidates: Division related to batting stats (Hits, RBI, HmRun), Hits-PutOuts, Runs-CAtBat, Hits sort compression (S3). Test joint 3-column dependences: Division~Hits+RBI+HmRun, Hits~PutOuts+Division, Salary~Years+CHits, HmRun~AtBat+Salary. Keep test count low; expect most to be chance.",
+    "focused": "Division is jointly related to Hits, HmRun, RBI (F1 strongest); Hits relates to PutOuts and Division (F2). Salary leads are weak.",
+    "nomination": "Division relates jointly to Hits, HmRun, RBI; Hits relates to PutOuts and Division.",
+    "report": "Two joint dependences involving Division were confirmed. Division is tied to Hits, home runs and RBI together. Hits is tied to PutOuts and Division together. The rest of the table looked mostly like noise. The Salary leads, the sort and cluster compression tests, and the row-order tests did not hold up. I did not test for causes or for subgroup-only effects. Given how many tests were run, other weak effects could exist but cannot be told apart from chance."
+  },
+  "summary": "Two joint dependences involving Division were confirmed. Division is tied to Hits, home runs and RBI together. Hits is tied to PutOuts and Division together. The rest of the table looked mostly like noise. The Salary leads, the sort and cluster compression tests, and the row-order tests did not hold up. I did not test for causes or for subgroup-only effects. Given how many tests were run, other weak effects could exist but cannot be told apart from chance."
+}

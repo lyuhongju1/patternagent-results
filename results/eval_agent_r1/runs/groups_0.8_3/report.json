@@ -1,0 +1,201 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "065bbe7b9a4315c8",
+    "explore_hash": "4cdf25cda59c9618",
+    "heldout_hash": "508ca8308949a274",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944866.475
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g2']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 1.2664162608430833e-05,
+      "explore_bits_saved": 82.37410193958203,
+      "heldout_p": 3.269171138749733e-09,
+      "heldout_z": 5.917477224047173,
+      "heldout_bits_saved": 75.49685658260205,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "Ordering rows by g2 makes the whole table more compressible than a shuffle of g2 does. So g2 is linked to at least one other column."
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g3']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 3.8501898052848137e-16,
+      "explore_bits_saved": 47.052561060495464,
+      "heldout_p": 3.0310297535050403e-07,
+      "heldout_z": 5.1215073173219,
+      "heldout_bits_saved": 31.01485854583916,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "When rows are ordered by g2, g3 becomes smoother and more predictable. This means g2 and g3 are related."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g2'],keep=['g1', 'g3']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g1",
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 2.4351257075581065e-30,
+      "explore_bits_saved": 74.97092143468763,
+      "heldout_p": 0.0008649020447020547,
+      "heldout_z": 3.3311428553353277,
+      "heldout_bits_saved": 17.879532591706266,
+      "heldout_threshold": 0.002,
+      "rationale": "Joint link of g2 with g1 and g3.",
+      "description": "Ordering by g2 makes g1 and g3 together more compressible than a shuffle of g2 does. The held-out gain was smaller than in exploration, and g3 probably accounts for most of it."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.7450226339372263e-23,
+      "explore_bits_saved": 58.26675494513256,
+      "heldout_p": 2.472976569487876e-10,
+      "heldout_z": 6.328661051883463,
+      "heldout_bits_saved": 35.207308484837085,
+      "heldout_threshold": 0.002,
+      "rationale": "Reverse direction g3 to g2.",
+      "description": "Ordering rows by g3 makes g2 more compressible than a shuffle of g3 does. The g2\u2013g3 link therefore shows up in both directions."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g1']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 1.294751592391463e-06,
+      "explore_bits_saved": 38.45810746579082,
+      "heldout_p": 0.008241395943744022,
+      "heldout_z": 2.642016834445101,
+      "heldout_bits_saved": 13.241753833174243,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with mixed columns: a small-integer column (int), a 4-level categorical (cat), a lognormal-like skewed positive column (logn), and three continuous Gaussian-like columns (g1, g2, g3). g2 has a wide range and a heavy right tail, so it may be a mixture or a scaled combination of the others. I expect links between columns rather than row-order structure, because the rows look i.i.d. I would look for: (1) dependence of g1, g2 and g3 on each other, such as correlation or g2 being a function of g1 and g3. (2) Dependence of the continuous columns on cat or int, such as group-specific means or variances. (3) Cluster structure in the continuous columns. (4) Any row-order drift, tested with permute_rows. Because each test raises the multiple-testing bar, I will run few, targeted tests.",
+    "survey": "g2 is linked to g3 and to g1. Sorting by g2 makes g3 (z about 8) and g1 (z about 5) compress better than under a g2 shuffle. The link could be nonlinear or a variance link, since g2 is heavy-tailed. Possibilities: g2 = f(g1, g3), or g2's spread depends on g3 or g1. Nothing else is significant: no row-order structure, and int, cat and logn look independent. Focused tests: (a) sort by g2 and keep both g1 and g3, with permute_column on g2, to see the joint link. (b) sort by g3 and keep g2, to check the direction and shape. (c) sort by g1 and keep g2. (d) sort by g2 with a coarse bin and then g3, to test for interaction. I will keep the number of tests small.",
+    "focused": "g2 is strongly linked to g3 and g1 jointly; the link holds in both directions. Confirmation should test it.",
+    "report": "The data shows a confirmed link between g2 and g3, seen in both directions. A joint g2 link with g1 and g3 was also confirmed, but it is probably driven by g3. The separate g2\u2013g1 link did not hold up on the held-out data. The tests found no evidence of structure in row order, and none involving int, cat or logn. The tests do not show what form the g2\u2013g3 relation takes, for example whether it is linear or a link in the spread."
+  },
+  "summary": "The data shows a confirmed link between g2 and g3, seen in both directions. A joint g2 link with g1 and g3 was also confirmed, but it is probably driven by g3. The separate g2\u2013g1 link did not hold up on the held-out data. The tests found no evidence of structure in row order, and none involving int, cat or logn. The tests do not show what form the g2\u2013g3 relation takes, for example whether it is linear or a link in the spread."
+}

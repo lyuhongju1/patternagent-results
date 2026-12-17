@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f55c7a8d402ded84",
+    "explore_hash": "cdc913c8188673b6",
+    "heldout_hash": "e508dbd66ee13d2a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949598.955
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns: g1, g3 roughly standard normal; g2 wider and skewed left (possible dependence on g1 or cat); logn is log-normal and heavy-tailed; cat and int are discrete. I'll look for links between columns (cat or int vs. the continuous ones, g2 vs g1/g3, logn vs cat) using column-permutation nulls. I'll also check row-order structure, such as drift or blocks, with a row-permutation null. Few tests, to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The small p-values sit on results with negative or tiny bits saved and z near zero, so they look like artifacts of the null's variance, not real savings. The only positive hints are weak: int sorted with g3 kept (z 3.8), g2 sorted with logn kept (z 5.2 but p 0.19), and cat sorted with logn kept (z 2.5). Probably mostly independent columns. For the focused search I'll run a few targeted tests: logn against cat, g2 against logn, and g3 against int, each using permute_column. I'll also run one permute_rows test on identity for row-order structure. I'll keep the test count low and expect mostly null results.",
+    "focused": "Follow-up tests on g2 vs logn and int vs g3 found nothing. The data look like independent columns with no row-order structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no row-order structure beyond what shuffling gives. The data look like independent columns. This does not rule out weak effects that these few tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no reliable links between columns and no row-order structure beyond what shuffling gives. The data look like independent columns. This does not rule out weak effects that these few tests could not detect."
+}

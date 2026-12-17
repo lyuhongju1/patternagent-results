@@ -1,0 +1,295 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b48647f7496aa873",
+    "explore_hash": "3da788f7d3b75f4a",
+    "heldout_hash": "47b384aa3ad5fd5d",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242484.246
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(CHmRun, Hits, Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "Hits",
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.3211478519705522e-152,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.6872572362022,
+      "heldout_effect": 0.3862533559210152,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Re-confirm the flagship salary joint test with the same spec to lock the finding.",
+      "description": "Salary depends jointly on career home runs, current-season hits, and years of experience taken together, beyond what any single one of these variables explains on its own. The relationship is largely linear, meaning players with more career power, more current hits, and more experience tend to be paid more."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 1.7153169324324367e-88,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.899696782738486,
+      "heldout_effect": 0.8139026332094546,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank version of career at-bats relation; check near-monotone structure.",
+      "description": "Career at-bats (CAtBat) is determined jointly by current-season at-bats and years of experience, in a strongly monotone (rank-preserving) way: more current at-bats and more years together produce more career at-bats. This is the clearest instance of the general career-total \u2248 current-year \u00d7 experience relation."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Assists, PutOuts ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Assists",
+          "PutOuts"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 3.9020282992854013e-150,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 14.021966531752856,
+      "heldout_effect": 0.48173586131135004,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Do fielding stats form their own cluster (position-driven)?",
+      "description": "Fielding errors are determined jointly by put-outs and assists, confirming that the defense statistics form their own position-driven cluster: players who field more chances (more put-outs and assists) tend to commit more errors."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(Division, League ; NewLeague)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "League"
+        ],
+        "y": "NewLeague"
+      },
+      "explore_p": 9.637535383856157e-103,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.1480960694931,
+      "heldout_effect": 0.5714919526397642,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Check near-redundancy: NewLeague determined by League and Division jointly.",
+      "description": "NewLeague is largely determined by the combination of League and Division: these three categorical columns are near-redundant, encoding essentially the same sub-league/division membership information."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "select(cols=['CAtBat', 'CHits', 'CRuns', 'CRBI', 'CWalks', 'CHmRun']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "CAtBat",
+                  "CHits",
+                  "CRuns",
+                  "CRBI",
+                  "CWalks",
+                  "CHmRun"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 1.0239664069546477e-14,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 6.586649035565418,
+      "heldout_effect": 103.8746879701107,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Does the career-total block compress far better than independent columns, confirming the career cluster?",
+      "description": "The six career-total columns (career at-bats, hits, home runs, runs, RBI, and walks) compress far better together than independent columns would, confirming they all measure one underlying quantity: cumulative career productivity."
+    }
+  ],
+  "nomination_reason": "Five tests capture the distinct real structures: the flagship joint Salary relation (career homers + current hits + experience), the near-monotone career=current\u00d7Years bridge, the position-driven fielding cluster, the League/Division\u2192NewLeague redundancy, and the career-total block compression. Each is a separate finding, none a chance artefact.",
+  "confirmed": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(CHmRun, Hits, Years ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "Hits",
+          "Years"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 1.3211478519705522e-152,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.6872572362022,
+      "heldout_effect": 0.3862533559210152,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Re-confirm the flagship salary joint test with the same spec to lock the finding.",
+      "description": "Salary depends jointly on career home runs, current-season hits, and years of experience taken together, beyond what any single one of these variables explains on its own. The relationship is largely linear, meaning players with more career power, more current hits, and more experience tend to be paid more."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 1.7153169324324367e-88,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.899696782738486,
+      "heldout_effect": 0.8139026332094546,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Rank version of career at-bats relation; check near-monotone structure.",
+      "description": "Career at-bats (CAtBat) is determined jointly by current-season at-bats and years of experience, in a strongly monotone (rank-preserving) way: more current at-bats and more years together produce more career at-bats. This is the clearest instance of the general career-total \u2248 current-year \u00d7 experience relation."
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(Assists, PutOuts ; Errors)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Assists",
+          "PutOuts"
+        ],
+        "y": "Errors"
+      },
+      "explore_p": 3.9020282992854013e-150,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 14.021966531752856,
+      "heldout_effect": 0.48173586131135004,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Do fielding stats form their own cluster (position-driven)?",
+      "description": "Fielding errors are determined jointly by put-outs and assists, confirming that the defense statistics form their own position-driven cluster: players who field more chances (more put-outs and assists) tend to commit more errors."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(Division, League ; NewLeague)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "League"
+        ],
+        "y": "NewLeague"
+      },
+      "explore_p": 9.637535383856157e-103,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.1480960694931,
+      "heldout_effect": 0.5714919526397642,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Check near-redundancy: NewLeague determined by League and Division jointly.",
+      "description": "NewLeague is largely determined by the combination of League and Division: these three categorical columns are near-redundant, encoding essentially the same sub-league/division membership information."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "select(cols=['CAtBat', 'CHits', 'CRuns', 'CRBI', 'CWalks', 'CHmRun']) | permute_all",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "select",
+              "params": {
+                "cols": [
+                  "CAtBat",
+                  "CHits",
+                  "CRuns",
+                  "CRBI",
+                  "CWalks",
+                  "CHmRun"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_all",
+          "params": {}
+        }
+      },
+      "explore_p": 1.0239664069546477e-14,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 6.586649035565418,
+      "heldout_effect": 103.8746879701107,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "Does the career-total block compress far better than independent columns, confirming the career cluster?",
+      "description": "The six career-total columns (career at-bats, hits, home runs, runs, RBI, and walks) compress far better together than independent columns would, confirming they all measure one underlying quantity: cumulative career productivity."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "This is the Hitters dataset: strong clusters among current counting stats, among career totals, and between the two (via Years); Salary depends on recent batting performance and Years; League/Division/NewLeague are near-redundant categoricals.",
+    "survey": "Real structure: a career-volume cluster (C* columns), a current-season cluster (AtBat/Hits/Runs/RBI/Walks/HmRun), Years as the bridge scaling current into career, Salary jointly driven by several performance columns, and League/NewLeague near-redundant. Focused search should test joint (multi-column) dependence for Salary, and the career \u2248 Years \u00d7 current functional relation.",
+    "focused": "Focused search confirms: (1) Salary depends jointly on career homers + current hits + experience (dcor ~0.64, largely linear), a relation no pairwise test could see; (2) the career-total bridge is real and near-monotone: each career total (CAtBat, CHits, CHmRun, CRBI, CRuns, CWalks) depends jointly on its current-year counterpart and Years (rank-dcor up to 0.95); (3) fielding stats form their own position-driven cluster (Assists/PutOuts -> Errors); (4) NewLeague is largely determined by League+Division (near-redundancy). Division and defense contribute almost nothing to Salary.",
+    "nomination": "Nominating the five tests representing distinct confirmed structures: joint Salary dependence, the career=current\u00d7Years bridge, the fielding cluster, the League/Division\u2192NewLeague redundancy, and career-block compression.",
+    "report": "The data is a set of baseball player statistics with five confirmed structural findings. Salary depends jointly on career home runs, current hits, and experience \u2014 a multi-variable relationship that no pairwise test could detect. Each career total is a nearly monotone function of the corresponding current-year statistic and years of experience, most clearly for at-bats. The defense statistics form their own position-driven cluster (errors rise with put-outs and assists). League and NewLeague are near-redundant with Division. And all six career-total columns measure one shared cumulative-productivity quantity. What the data does not show: no meaningful dependence of salary on fielding or division once batting and experience are accounted for, and no row-order structure in the table."
+  },
+  "summary": "The data is a set of baseball player statistics with five confirmed structural findings. Salary depends jointly on career home runs, current hits, and experience \u2014 a multi-variable relationship that no pairwise test could detect. Each career total is a nearly monotone function of the corresponding current-year statistic and years of experience, most clearly for at-bats. The defense statistics form their own position-driven cluster (errors rise with put-outs and assists). League and NewLeague are near-redundant with Division. And all six career-total columns measure one shared cumulative-productivity quantity. What the data does not show: no meaningful dependence of salary on fielding or division once batting and experience are accounted for, and no row-order structure in the table."
+}

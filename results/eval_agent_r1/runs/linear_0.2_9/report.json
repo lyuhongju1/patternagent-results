@@ -1,0 +1,134 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "11c6200ec299d159",
+    "explore_hash": "5637c201c91298b3",
+    "heldout_hash": "b77452ac79d87197",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942951.452
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S18",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.5075226681515413e-05,
+      "explore_bits_saved": 29.403151482773865,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.2532051028380802,
+      "heldout_bits_saved": 6.893201191574462,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_columns(cols=['g3'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g3"
+          ]
+        }
+      },
+      "explore_p": 0.0001354214693372183,
+      "explore_bits_saved": 30.119527165389627,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9129956907714157,
+      "heldout_bits_saved": 6.255638396468839,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check g1-g3 link by permuting g3 instead of g1."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.696629187459321e-08,
+      "explore_bits_saved": 40.44644466746013,
+      "heldout_p": 0.3863387711577779,
+      "heldout_z": 0.8662760970314198,
+      "heldout_bits_saved": 4.750056003100326,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Reverse direction of the g1-g3 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely dependence of g2/logn scale or level on cat/int, possible g1-g2-g3 links, little row-order structure. Plan a few targeted tests: sort_by cat/int with permute_column, cluster on numeric columns, and one row-order check.",
+    "survey": "The only strong signal is S18: sorting by g1 makes g3 more compressible, so g1 and g3 are linked, possibly nonlinearly (e.g. g3's variance or level depends on g1). Cluster on g2/g1/g3 has a weak signal in the other columns (p about 0.06). Focused search: test the g1-g3 link with finer binning and the reverse direction (sort by g3, keep g1), and with permute_columns. Also check g2 against g1/g3 jointly. Keep the number of tests small.",
+    "focused": "g1 and g3 are linked (consistent in both directions); nature of the link (likely nonlinear) unresolved.",
+    "report": "No pattern was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold on the held-out part, so it is probably chance or too weak to detect. Other column links and row-order structure showed nothing notable. The data is consistent with no detectable structure at this sample size."
+  },
+  "summary": "No pattern was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold on the held-out part, so it is probably chance or too weak to detect. Other column links and row-order structure showed nothing notable. The data is consistent with no detectable structure at this sample size."
+}

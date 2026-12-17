@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "89cb3a923d315fb8",
+    "explore_hash": "71e337163a9b3de9",
+    "heldout_hash": "f81c8c597c11513b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956202.987
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with about 10% missing values in each. logn is positive and right-skewed (log-normal-like). g1, g2 and g3 are roughly Gaussian, and g2 has heavy tails. cat is categorical with 4 levels, and int is a small integer from 0 to 4. I'd look for (1) dependence between columns, e.g. g1, g2 and g3 correlated with each other, or cat shifting the mean of logn or of the g columns; (2) row-order structure such as drift or runs, which a permute_rows null would test; (3) cluster structure in the continuous columns. I'd compare against permute_all for any link between columns and against permute_rows for order. Because each test raises the multiple-testing bar, I'll run only a few targeted tests.",
+    "survey": "Nothing in the survey is significant after correction. The best result, S24, is a cluster on cat, g2 and int that sorts the remaining columns (p about 0.02), and S23 is weaker. Together they hint at a weak link between {cat, g2, int} and {logn, g1, g3}. The cat-sorted results are also mildly positive. Row order shows nothing (S1). Most likely the data is mostly independent noise, with at most a weak cat-related or cluster-related dependence. The focused search should be small: (1) cat against single columns, e.g. sort_by cat keeping logn, tested with permute_column on cat, since logn under cat was not tested with that keep; (2) a cluster on g2 and int alone, or on cat and g2, to see which column drives S24; (3) maybe g2 against g1 and g3, since g2 is heavy-tailed. Few tests, to keep the bar low.",
+    "focused": "No supported structure. Follow-ups found nothing: cat does not shift logn, and the g2/int cluster alone does not reproduce the S24 signal. The data looks like independent columns, so I expect no confirmed findings.",
+    "report": "No pattern was confirmed. No test cleared the corrected threshold, so nothing went to confirmation. The data look like independent columns with no detectable row-order structure and no reliable links between columns. The strongest hint, a weak link between the categorical, g2 and integer columns and the others, did not hold up under follow-up. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. No test cleared the corrected threshold, so nothing went to confirmation. The data look like independent columns with no detectable row-order structure and no reliable links between columns. The strongest hint, a weak link between the categorical, g2 and integer columns and the others, did not hold up under follow-up. This does not rule out small effects that these tests were too weak to detect."
+}

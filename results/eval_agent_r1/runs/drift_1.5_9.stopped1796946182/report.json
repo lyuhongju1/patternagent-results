@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8c9c8b577b69b858",
+    "explore_hash": "4d6855e172bf0da6",
+    "heldout_hash": "74756ff2eb571428",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946043.506
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.0859677836692375e-09,
+      "explore_bits_saved": 101.50385154514879,
+      "heldout_p": 7.834872352688633e-05,
+      "heldout_z": 3.949395752032284,
+      "heldout_bits_saved": 57.06298698673163,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than with rows shuffled, so neighbouring rows are related. Follow-up single-column tests point to the g3 column as the main source of this order structure."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.426299603239542e-68,
+      "explore_bits_saved": 108.0563505291666,
+      "heldout_p": 3.213899059599356e-16,
+      "heldout_z": 8.165017017775547,
+      "heldout_bits_saved": 41.87947870469361,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 carry row-order structure?",
+      "description": "The g3 column on its own is not random along the row order. Neighbouring values resemble each other, as with a slowly drifting or serially correlated series. This held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns (g1, g3), with possible group effects of cat/int on g2 and logn, and a possible scale or dependence link between logn and g2. Row-order structure is unlikely. Plan: a few targeted tests of cat/int-driven structure and the logn-g2 link, with few tests overall.",
+    "survey": "Row-order structure exists (S1), likely serial dependence or drift in one or more columns, e.g. autocorrelation in logn or g2, or runs in cat/int. Cross-column links look absent. Focused search: test which column carries the order structure, using identity restricted via select to single columns against permute_rows, and perhaps a check that it persists after sorting is not applied. Keep the number of tests small.",
+    "focused": "g3 has strong serial structure along row order (autocorrelation or drift); g2 has weaker order structure. Other columns look order-free and cross-column links are absent.",
+    "report": "The data shows row-order structure, driven mainly by g3, which behaves like a smooth or serially correlated series. It does not show reliable links between columns or group effects of the categorical or integer columns. The other columns, including g2 (weak order signal that was not carried to confirmation), show no confirmed structure. The tests cannot say what form the g3 dependence takes."
+  },
+  "summary": "The data shows row-order structure, driven mainly by g3, which behaves like a smooth or serially correlated series. It does not show reliable links between columns or group effects of the categorical or integer columns. The other columns, including g2 (weak order signal that was not carried to confirmation), show no confirmed structure. The tests cannot say what form the g3 dependence takes."
+}

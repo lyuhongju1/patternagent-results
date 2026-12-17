@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7af0d0e4923d3c4b",
+    "explore_hash": "178dd17ef3d5e758",
+    "heldout_hash": "7f1bf9ca76c163ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943216.824
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.9806150855263104e-47,
+      "explore_bits_saved": 94.5306848572136,
+      "heldout_p": 7.014268768751667e-15,
+      "heldout_z": 7.784223459102595,
+      "heldout_bits_saved": 42.220442565380836,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether the g1-g3 link is symmetric by sorting on g3 and compressing g1.",
+      "description": "g1 and g3 are linked. Ordering rows by g3 makes g1 compress better than it does when g3 is shuffled, and this held on the held-out data. The link is a dependence between the two columns, not a pattern in row order."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.165419114471824e-05,
+      "explore_bits_saved": 98.59965967411699,
+      "heldout_p": 0.28550645176330725,
+      "heldout_z": 1.0680311700033962,
+      "heldout_bits_saved": 19.369703936110454,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S18",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.3225660114055794e-14,
+      "explore_bits_saved": 46.532450068494654,
+      "heldout_p": 0.2153846153846154,
+      "heldout_z": 1.4408205429909107,
+      "heldout_bits_saved": 23.560900737894826,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3', 'g2']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.3392662954471555e-05,
+      "explore_bits_saved": 26.396222307488642,
+      "heldout_p": 1.0,
+      "heldout_z": -0.9083594794388592,
+      "heldout_bits_saved": -13.98678687694155,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether g2 adds to the g1 link with g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: logn looks log-normal or heavy-tailed (max about 34 against a mean near 1.6), so it may relate to the other columns through scale or rank. cat has four unbalanced levels and int has five levels. These may shift the means or variances of g1, g2 and g3. g1, g2 and g3 are Gaussian-like. g2 has a wider spread and may be a linear combination of g1 and g3 plus noise, so I'll look for dependence among the g columns. Row order may be random, so I'd test permute_rows only as a check. Plan: use permute_all to look for any cross-column link. Then use sort_by or cluster on cat, int and logn to find group-dependent structure in the g columns. Then use permute_column or permute_columns to see which columns carry it. Few tests, to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is a link between g1 and g3 (S18, sorting by g1 and compressing g3, z about 7.6). S6 and S4 are weaker and probably reflect the same g1-g3 dependence. It may be nonlinear, since sorting by g1 helps. Other columns show nothing clear: logn, cat, int and g2 are mostly null. Row order has no structure (S1). Focused search plan: (1) Test g1 against g3 with permute_columns or permute_column, using sort_by g1 with keep g3 and sort_by g3 with keep g1. This checks whether the link is symmetric. (2) Try a coarser bins setting to see whether the link is monotone or non-monotone, for example a U shape or a variance link. (3) Check whether g2 depends on the g1-g3 pair, since g2 has a wider spread. I'll run only a few tests to keep the correction small.",
+    "focused": "g1 and g3 are linked. The link shows both ways: sorting by g3 and compressing g1 is strong, and so is sorting by g1 and compressing g3. g2 adds nothing clear beyond that. Other columns look null.",
+    "report": "The one confirmed pattern is a dependence between g1 and g3. The other candidates did not hold on held-out data, and the survey showed no clear structure in logn, cat, int, g2 or row order. I did not establish the form of the g1-g3 link, and I found no role for g2 in it."
+  },
+  "summary": "The one confirmed pattern is a dependence between g1 and g3. The other candidates did not hold on held-out data, and the survey showed no clear structure in logn, cat, int, g2 or row order. I did not establish the form of the g1-g3 link, and I found no role for g2 in it."
+}

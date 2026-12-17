@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "938d9be89d86f564",
+    "explore_hash": "39fcc791983ea7f3",
+    "heldout_hash": "7eac7f74cc7c403e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947687.669
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, 1400 rows: a skewed categorical (cat, dominated by 'a' and 'b'), three continuous Gaussian-like columns (g1, g2, g3; g2 has a wider scale), a count-like integer (int) and a heavy-tailed count (logn). I'll look for: (1) dependence between cat and the numeric columns (e.g. group-specific means or scales), (2) correlations among g1-g3 or with int/logn, (3) row-order structure (drift or blocks) via permute_rows. Mixed-scale outliers in g2 and logn may hide scale or heteroscedastic links. I'll prioritize tests that keep column marginals fixed (permute_column/permute_columns) and keep the number of tests small.",
+    "survey": "The survey shows no convincing structure. The small p-values are inconsistent with their bits_saved and z: several have negative savings or z near zero, which looks like an artifact of the compressor and the null rather than a real pattern. The nominal best results are weak: g1 sorted against logn (z 3.8, 19.7 bits) and g3 sorted against int (z 2.5, 13 bits). The row-order test (permute_rows) saved negative bits, so I expect no drift or blocks along row order. I'll run only a few targeted follow-ups: g1 vs logn, g3 vs int, and cat vs the continuous columns, using permute_columns and sorting on the relevant column. If those don't hold up, the data is probably mostly independent columns. I'll keep the test count low to keep the multiple-testing threshold manageable.",
+    "focused": "No evidence of structure found; columns appear independent and rows unordered.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to confirmation. The survey's small p-values came with negative or tiny savings, which I read as artifacts and not as patterns. The two follow-ups (g1 against logn, and cat against the continuous columns) showed nothing. The data is consistent with independent columns and no row-order structure. This does not rule out weak or nonlinear effects that these few tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to confirmation. The survey's small p-values came with negative or tiny savings, which I read as artifacts and not as patterns. The two follow-ups (g1 against logn, and cat against the continuous columns) showed nothing. The data is consistent with independent columns and no row-order structure. This does not rule out weak or nonlinear effects that these few tests were too coarse to detect."
+}

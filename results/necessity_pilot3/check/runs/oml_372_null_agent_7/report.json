@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "115c38a5812e6173",
+    "explore_hash": "7c5e104996ddd35f",
+    "heldout_hash": "03186d044779627e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418886.095
+  },
+  "n_survey": 77,
+  "n_screen": 2628,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(Major_Occupation, Not_Purchasing_Cant_find ; Race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Major_Occupation",
+          "Not_Purchasing_Cant_find"
+        ],
+        "y": "Race"
+      },
+      "explore_p": 3.6535703244300063e-09,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.7119461258820596,
+      "heldout_effect": 0.011022407553350932,
+      "threshold": 0.0025,
+      "n_null": 9,
+      "rationale": "Race joint",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Community_Membership_None ; How_You_Heard_About_Survey_Usenet_News)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Community_Membership_None"
+        ],
+        "y": "How_You_Heard_About_Survey_Usenet_News"
+      },
+      "explore_p": 1.6704885062250017e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.7071067811865475,
+      "heldout_effect": -0.0133144491851876,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Pair lead",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(How_You_Heard_About_Survey_Mailing_List ; Not_Purchasing_Uncomfortable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "How_You_Heard_About_Survey_Mailing_List"
+        ],
+        "y": "Not_Purchasing_Uncomfortable"
+      },
+      "explore_p": 6.17222361221054e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.7433676674577798,
+      "heldout_effect": -0.01842053143771781,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Pair lead",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Community_Membership_None, Not_Purchasing_Enough_info, Web_Ordering ; How_You_Heard_About_Survey_Usenet_News)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Community_Membership_None",
+          "Not_Purchasing_Enough_info",
+          "Web_Ordering"
+        ],
+        "y": "How_You_Heard_About_Survey_Usenet_News"
+      },
+      "explore_p": 0.00019894393568114211,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.8936517878951264,
+      "heldout_effect": -0.003004203932231067,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Joint dependence of Usenet_News on three columns",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads. F3 is the joint Race test (covers the Race/Cant_find pair), F8 and F1 cover Usenet_News, and F10 covers Mailing_List.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect demographic links (age/occupation/education/income, country/language/region), internet experience linked to web creation/ordering, and mutual exclusion within the dummy-coded blocks. Row order is probably uninformative. I'll discount the trivial deterministic pairs, test joint dependences with dcor, and nominate only a few robust tests.",
+    "survey": "Survey is null (min p 0.06; row order uninformative). Screen hits are weak, mostly sparse-indicator/rare-category driven, and probably chance, although the Usenet_News and Not_Purchasing/Censorship links recur. Joint-gain profile is dominated by high-cardinality columns (Age, Country, Actual_Time), so it is likely a cardinality artifact. The focused search will test (1) Usenet_News on Community_Membership_None, Enough_info and Web_Ordering jointly, (2) Opinions_on_Censorship on Cant_find, Enough_info and Disability_Motor, (3) Race on Major_Occupation and Cant_find, (4) rank-based Age with Household_Income and Education, (5) Registered_to_Vote on Marital_Status and Computing_Platform, and (6) the top pairwise hits. Nominate only the few that hold up.",
+    "focused": "Weak leads: Race with Not_Purchasing_Cant_find (and jointly with Major_Occupation, F3), Usenet_News with Community_Membership_None (F8, joint F1), Mailing_List with Not_Purchasing_Uncomfortable (F10). Expected demographic joint links did not appear. Most of the structure is probably chance or sparse-category artifacts.",
+    "nomination": "Nominated Race joint, the two Usenet_News links and the Mailing_List link.",
+    "report": "Nothing was confirmed. All four nominated tests came close on held-out data but missed the corrected threshold, so I treat them as unconfirmed leads and not as findings. They were weak links involving Race and occupation, Usenet-news respondents, and mailing-list respondents. The compression survey and row-order tests showed nothing, and the expected demographic links did not show up. Apart from those near-misses, the table looks close to independent noise in this sample, and the pairwise dependence screen mainly picked up artifacts from sparse indicators and high-cardinality columns."
+  },
+  "summary": "Nothing was confirmed. All four nominated tests came close on held-out data but missed the corrected threshold, so I treat them as unconfirmed leads and not as findings. They were weak links involving Race and occupation, Usenet-news respondents, and mailing-list respondents. The compression survey and row-order tests showed nothing, and the expected demographic links did not show up. Apart from those near-misses, the table looks close to independent noise in this sample, and the pairwise dependence screen mainly picked up artifacts from sparse indicators and high-cardinality columns."
+}

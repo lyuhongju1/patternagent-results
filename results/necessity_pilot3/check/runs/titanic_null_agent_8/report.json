@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797423629.387
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(embarked ; fare)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "embarked"
+        ],
+        "y": "fare"
+      },
+      "explore_p": 3.740428991425123e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.3201573028230121,
+      "heldout_effect": 0.007035155022230552,
+      "threshold": 0.01,
+      "n_null": 18,
+      "rationale": "Sharpen the fare-embarked lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead; fare depends on embarkation port.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival driven by sex and pclass (with a sex x pclass interaction and age effects), fare tied to pclass, deck present mainly for first class, sibsp/parch correlated, and age related to pclass and family size. I'll test joint dependences in the focused search and nominate a few strong, non-redundant tests.",
+    "survey": "Surprisingly, the expected Titanic links are absent here. Survived vs sex and pclass, and pclass vs fare, show nothing, so the data may be altered or the effects hidden. The only clear lead is fare vs embarked (D43, p about 1e-4), which is probably real. Sex vs age and age vs deck are weak leads. Most other results look like chance. The deck pairs in the joint-effect profile are probably noise, since deck is mostly missing. For the focused search I will test: (1) fare vs embarked, and fare jointly on embarked and pclass; (2) survived jointly on sex, pclass and age, to catch an interaction that pairwise tests miss; (3) survived on sex and embarked; (4) age on sex, sibsp and pclass; (5) a few compression checks on the sex/deck and embarked sorts. I will nominate only what is strong.",
+    "focused": "Only fare vs embarked holds up (F3, with D43 the same test in the screen). The joint tests found nothing: survived on sex, pclass and age; age on pclass, sex and sibsp; survived on sex and embarked. Fare on embarked and pclass was weaker than embarked alone. I will nominate fare vs embarked.",
+    "nomination": "Fare depends on port of embarkation; nothing else is credible.",
+    "report": "Nothing was confirmed. The one nominated lead, a link between fare and port of embarkation, was strong in exploration. On the held-out rows it was close to the threshold but did not pass it, so I can't call it real. The data showed no other reliable structure. That includes the survival links with sex and class that I expected, and the joint tests with two or three columns. This could mean there is no structure, or that the effects are too weak for this sample size to detect."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a link between fare and port of embarkation, was strong in exploration. On the held-out rows it was close to the threshold but did not pass it, so I can't call it real. The data showed no other reliable structure. That includes the survival links with sex and class that I expected, and the joint tests with two or three columns. This could mean there is no structure, or that the effects are too weak for this sample size to detect."
+}

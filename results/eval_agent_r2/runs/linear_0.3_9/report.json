@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3d3dd589b486c78",
+    "explore_hash": "ba19f13585396613",
+    "heldout_hash": "f7ed14cb5310ad9e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951799.68
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.7028495821745323e-06,
+      "explore_bits_saved": 31.280033018396352,
+      "heldout_p": 2.460274265985801e-05,
+      "heldout_z": 4.2184134029149885,
+      "heldout_bits_saved": 23.58267846696799,
+      "heldout_threshold": 0.005,
+      "rationale": "Check the g1\u2013g3 link from the other direction.",
+      "description": "g1 and g3 are linked. When rows are ordered by g1, the g3 values compress better than they do after g3 is shuffled. This held on the held-out data. The test does not show the shape of the link."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.928422700652691e-16,
+      "explore_bits_saved": 51.58092029609725,
+      "heldout_p": 0.43118530517544207,
+      "heldout_z": 0.7871649620651796,
+      "heldout_bits_saved": 3.8959700638620234,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: g1, g2, g3 look like Gaussian-ish continuous variables (g2 has a wider range, possibly a combination of g1 and g3 or heavy-tailed), logn is positive and right-skewed (log-normal-like), int is a 5-level count, and cat has 4 unequal categories. I'll look for (1) dependence between columns, e.g. g2 as a function of g1 and g3, or logn/int differing by cat, tested with column-permutation nulls; (2) row-order structure (drift or blocks) with permute_rows; (3) cluster structure in the continuous columns. I expect that some columns are independent noise, so I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is a g3\u2013g1 link: sorting by g3 and keeping g1 compresses far better than the shuffles. It is probably a nonlinear or non-monotone relationship, because the sort-only tests on g3 and g1 are weaker. The g2 link to g3 is absent, and the logn/int/cat links are weak. Row order shows no structure. Focused tests should look at g1 vs g3 more closely, for example sort_by g1 keeping g3, sort_by g3 with different bins, and sort_by g3 and g1 together keeping g2. They should also check whether g2 depends on g1 and g3 jointly, e.g. sort_by g1 then g3 keeping g2. I'll keep the test count small.",
+    "focused": "g1 and g3 are linked, and the link shows from both sort directions. g2 shows no joint dependence on g1 and g3. I found nothing else worth testing.",
+    "report": "The data shows one confirmed link, between g1 and g3. The reverse-direction version of this link (sorting by g3, keeping g1) did not hold on held-out data. The data showed no row-order structure and no joint dependence of g2 on g1 and g3. The other columns (logn, int, cat) showed no reliable links to the rest."
+  },
+  "summary": "The data shows one confirmed link, between g1 and g3. The reverse-direction version of this link (sorting by g3, keeping g1) did not hold on held-out data. The data showed no row-order structure and no joint dependence of g2 on g1 and g3. The other columns (logn, int, cat) showed no reliable links to the rest."
+}

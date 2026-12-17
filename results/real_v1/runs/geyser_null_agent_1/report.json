@@ -1,0 +1,70 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a1fa083345310b8d",
+    "explore_hash": "3a37ec9975e54265",
+    "heldout_hash": "27403aa055f8d7dc",
+    "n_explore": 190,
+    "n_heldout": 82,
+    "created": 1797049558.071
+  },
+  "n_survey": 6,
+  "n_screen": 3,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['duration'],keep=['waiting']) | permute_column(col=duration)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "duration"
+                ],
+                "keep": [
+                  "waiting"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "duration"
+          }
+        }
+      },
+      "explore_p": 0.09230769230769231,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.4966118229991488,
+      "heldout_effect": 3.1470958153190054,
+      "threshold": 0.01,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead (sort by duration compresses waiting); everything else null. Nominate one to keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the Old Faithful geyser data (eruption duration and waiting time). I expect a strong positive dependence between duration and waiting, probably nonlinear and bimodal (two clusters: short duration with short waits, long duration with long waits). I would check it with dependence tests (dcor, linear, rank) of waiting on duration, and with a cluster-based compression test against permute_all. Row order may also carry weak serial structure (long waits often follow short eruptions), which I can check with permute_rows.",
+    "survey": "Nothing here looks significant. The duration-waiting dcor is weak and not above shuffles. That is surprising for geyser-like data, so this sample may have been altered or the dependence may have been broken. The compression leads (S4, S6, S2) are weak and probably chance. The focused search should run dcor, linear and rank tests of waiting on duration to confirm the absence of dependence. It should also run a few cluster and sort compression variants and a row-order check. I expect few or no real findings, and I will nominate very little.",
+    "focused": "No dependence between duration and waiting was found (linear, rank and dcor all null). The weak compression leads look like chance. I will nominate nothing, or at most one weak lead.",
+    "nomination": "Likely no real structure; S4 is a weak long shot.",
+    "report": "No structure was confirmed."
+  },
+  "summary": "No structure was confirmed."
+}

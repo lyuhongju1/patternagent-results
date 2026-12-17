@@ -1,0 +1,122 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797240422.356
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.8644212542274499,
+      "heldout_effect": -0.017100232293375553,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Combined size + location prediction of value.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "linear(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0011473291830725674,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.13487559062263,
+      "heldout_effect": -0.019089179650480834,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Linear joint location+size prediction of value.",
+      "description": null
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "linear(longitude ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "longitude"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -10.019876035971127,
+      "heldout_effect": -0.025410110485561126,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Linear east-west dependence of value on longitude.",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "rank(total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.3655346601867482,
+      "heldout_effect": -0.011258585853172565,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "Monotone dependence of value on total_rooms.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The single robust structure is median_house_value driven by longitude and total_rooms. F17 (joint dcor) and F29 (joint linear) are the most complete descriptions; F14 (linear longitude alone) and F8 (rank total_rooms alone) confirm the two contributing components. Keeping the set small tightens the confirmation bar and avoids nominating the scrambled (broken) links, which cannot be confirmed as positive findings.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "California housing: median_house_value depends mainly on median_income, spatial location, and ocean_proximity; the four housing-count columns are mutually redundant; the data carry artificial caps on income and house value.",
+    "survey": "Real structure is spatial: median_house_value follows longitude (and likely 2-D location via latitude) and house size; latitude orders ocean_proximity and bedroom counts. The canonical income\u2192value and count-group collinearity links appear scrambled/broken and need confirmation.",
+    "focused": "Focus on the single robust signal: median_house_value depends jointly on longitude and total_rooms (and monoelementally on each). The income, ocean_proximity, and count-collinearity links are scrambled/near-absent.",
+    "nomination": "House value depends on longitude and total_rooms, jointly and separately (linear and monotone forms). Four tests nominated, held-out threshold 0.0025 per test.",
+    "report": "Nothing held up on held-out data. The exploration part showed house value tracking longitude and house size, but every nominated test failed confirmation, so none of the apparent structure is established as real. The data is most plausibly close to noise: the canonical California-housing links (income and location and size driving value, the count-group collinearity, the geographic coherence of ocean_proximity) are all either absent or too weak to reproduce, and no positive finding survives."
+  },
+  "summary": "Nothing held up on held-out data. The exploration part showed house value tracking longitude and house size, but every nominated test failed confirmation, so none of the apparent structure is established as real. The data is most plausibly close to noise: the canonical California-housing links (income and location and size driving value, the count-group collinearity, the geographic coherence of ocean_proximity) are all either absent or too weak to reproduce, and no positive finding survives."
+}

@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3a5cb65e9018195",
+    "explore_hash": "b4313cd28f54726d",
+    "heldout_hash": "2f2ec99fc4f3b5d5",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797389562.595
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D43",
+      "origin": "screen",
+      "test": "dcor(fare ; embarked)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "fare"
+        ],
+        "y": "embarked"
+      },
+      "explore_p": 0.0010937444415709805,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ticket fare differs somewhat by port of embarkation. The link is weak and may be chance."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.0012790618768235217,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Passenger age differs somewhat by deck. The link is weak and may be chance."
+    }
+  ],
+  "nomination_reason": "These are the two strongest leads, fare with embarked and age with deck. Both are weak and may not pass the correction.",
+  "confirmed": [
+    {
+      "id": "D43",
+      "origin": "screen",
+      "test": "dcor(fare ; embarked)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "fare"
+        ],
+        "y": "embarked"
+      },
+      "explore_p": 0.0010937444415709805,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ticket fare differs somewhat by port of embarkation. The link is weak and may be chance."
+    },
+    {
+      "id": "D35",
+      "origin": "screen",
+      "test": "dcor(age ; deck)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "deck"
+      },
+      "explore_p": 0.0012790618768235217,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Passenger age differs somewhat by deck. The link is weak and may be chance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival to depend on sex, pclass and age, with a sex-by-class interaction. Expect fare to track pclass and deck, and sibsp to correlate with parch. Expect age to relate to family size and class. Expect missing deck and missing age to concentrate in third class. Expect no row-order structure. I will test joint dependence on 2-3 columns in the focused search.",
+    "survey": "Likely mostly null: the expected Titanic links (sex, class and fare with survival) are absent, so the data looks decoupled. Weak candidates are fare with embarked and age with deck. The focused search will test joint dependence: survived on sex, pclass and age; survived on sex, pclass and fare; fare on pclass, embarked and deck; age on pclass, sibsp and parch. I will keep the test count small and report only what survives the Bonferroni threshold.",
+    "focused": "No lead is strong enough to survive the correction. The best leads are fare with embarked and deck, and age with deck. Both are weak and probably chance.",
+    "nomination": "Only weak leads were nominated. The data is mostly null.",
+    "report": "The data shows little reliable structure. The expected links, such as survival with sex and class, were absent. Only two weak leads appeared: fare with port, and age with deck. Both were borderline and may be chance. The joint tests I ran found no hidden interactions. I cannot rule out structure that these tests were not designed to detect."
+  },
+  "summary": "The data shows little reliable structure. The expected links, such as survival with sex and class, were absent. Only two weak leads appeared: fare with port, and age with deck. Both were borderline and may be chance. The joint tests I ran found no hidden interactions. I cannot rule out structure that these tests were not designed to detect."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797412827.853
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.48638842664125154,
+      "heldout_effect": -0.015933791665813213,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint temp on weekday and hum",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.005624994923456257,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.2048849237905155,
+      "heldout_effect": -0.009413704105307223,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "recheck row-yr",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F1 is the joint temp~(weekday,hum), the strongest lead and more complete than its pairs. F4 is row~yr, a moderate lead.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Daily bike-share data. Expect trivial deterministic links (mnth->season, workingday from weekday/holiday, temp~atemp), row-order (time) structure, and cnt depending non-linearly on temp, yr, weathersit/hum. Look for joint dependence of cnt on (temp, yr, hum) and row-order autocorrelation; nominate few, complete tests.",
+    "survey": "The data looks heavily scrambled. temp and atemp should be nearly identical, but their dcor is at chance level, and mnth and season barely relate. So the expected deterministic links are absent and any real structure is weak. Leads, in order of strength:\n- temp~hum (dcor p about 0.0007).\n- weekday~temp (p about 0.001). This one is odd and may be chance.\n- row position~yr (p about 0.006). This could be a block structure in row order.\n- temp~cnt (p about 0.06).\nMost compression-survey hits (p about 0.06 and up) are chance. The best of them are sort_by weathersit or season with permute_column.\n\nFocused search plan:\n1. Retest temp~hum and weekday~temp.\n2. Retest row~yr, and also row against other columns.\n3. Test joint dependence of cnt on (temp, yr, weathersit), (temp, hum) and (weathersit, hum).\n4. Test joint dependence of temp on (weekday, hum), and of weathersit on (yr, workingday).\n5. Try rank and linear statistics on temp~cnt.\nNominate only what is strong, and prefer joint tests over their pairs.",
+    "focused": "Strongest lead: temp depends jointly on weekday and hum (very strong in exploration), which is more complete than the temp~hum and temp~weekday pairs. Weaker lead: row position vs yr. The joint cnt tests and weathersit~(yr, workingday) are not supported.",
+    "nomination": "temp depends jointly on weekday and hum; possible row-order block structure in yr.",
+    "report": "Nothing was confirmed. Two leads were nominated: temperature depending jointly on weekday and humidity, and year varying with row position. Both looked promising in exploration. On held-out data each came close but missed the corrected threshold, so they remain suggestive and unproven. The other leads were weak and I did not nominate them. The data lacks the deterministic links I expected, such as temp with atemp and month with season, so the columns appear heavily scrambled. I found no reliable structure."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: temperature depending jointly on weekday and humidity, and year varying with row position. Both looked promising in exploration. On held-out data each came close but missed the corrected threshold, so they remain suggestive and unproven. The other leads were weak and I did not nominate them. The data lacks the deterministic links I expected, such as temp with atemp and month with season, so the columns appear heavily scrambled. I found no reliable structure."
+}

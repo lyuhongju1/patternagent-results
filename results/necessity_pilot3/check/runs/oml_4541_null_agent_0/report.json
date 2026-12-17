@@ -1,0 +1,142 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797380161.802
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "row drift in gender",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 3.116190794825778e-08,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -6.442879081673475,
+      "heldout_effect": -0.010828988643611426,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 1.224545463987712e-06,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.6182215906871523,
+      "heldout_effect": 0.015208287035258172,
+      "threshold": 0.002,
+      "n_null": 11,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "change"
+      },
+      "explore_p": 0.0007904782246585619,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -10.563870766537677,
+      "heldout_effect": -0.011440104647503037,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; skipped F2 (weaker) and null joint tests.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect readmitted to depend on number_inpatient (and other prior-visit counts), stay-length/medication/lab counts to correlate, age to relate to diagnoses and meds, deterministic links among insulin/change/diabetesMed, and links among diag codes and missingness patterns. Will test with dependence tests and a few joint/compression tests, then nominate few.",
+    "survey": "Survey is null (best p~0.06; possible row-order drift). Screen leads worth checking: row-position dependence of gender and number_emergency; diag_2~rosiglitazone and age~diag_2 (may be high-cardinality artefacts); number_emergency~pioglitazone/change. Joint profile driven by weight (97% missing) and high-cardinality diag codes, likely artefact. Focused search: row-drift tests, joint readmitted ~ prior-visit counts, joint stay-length ~ meds/labs, and sharpen screen leads.",
+    "focused": "Best leads: gender drifts with row position (F1), diag_2~rosiglitazone (F3), number_emergency~pioglitazone (F4), age~diag_2 (F7), number_emergency~change (F8), emergency~row (F2). Joint readmitted and stay-length tests null.",
+    "nomination": "Row drift in gender; diag_2 links to rosiglitazone and age; number_emergency links to pioglitazone and change.",
+    "report": "Nothing was confirmed. All five nominated leads (gender drift along row order, diag_2 with rosiglitazone and with age, number_emergency with pioglitazone and with change) fell just short of the held-out threshold, so I treat them as unconfirmed. They may be weak real effects that the held-out part was too small to confirm, or chance, and the data cannot say which. The survey found no significant row-order or column-level structure. The joint tests of readmission against prior-visit counts and of stay length against medication and lab counts showed nothing. The joint-effect profile was dominated by the mostly-missing weight column and the high-cardinality diagnosis codes, which I judged to be artefacts. The data show no established structure and do not rule out small effects."
+  },
+  "summary": "Nothing was confirmed. All five nominated leads (gender drift along row order, diag_2 with rosiglitazone and with age, number_emergency with pioglitazone and with change) fell just short of the held-out threshold, so I treat them as unconfirmed. They may be weak real effects that the held-out part was too small to confirm, or chance, and the data cannot say which. The survey found no significant row-order or column-level structure. The joint tests of readmission against prior-visit counts and of stay length against medication and lab counts showed nothing. The joint-effect profile was dominated by the mostly-missing weight column and the high-cardinality diagnosis codes, which I judged to be artefacts. The data show no established structure and do not rule out small effects."
+}

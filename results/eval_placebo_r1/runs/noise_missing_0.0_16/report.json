@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6914ca0daa65f1b7",
+    "explore_hash": "405178c5228313b3",
+    "heldout_hash": "ef40a5401ccea8ba",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947110.57
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed columns: logn is positive and right-skewed (lognormal-like), g1/g3 look roughly Gaussian, g2 is heavier-tailed, int is a 5-level ordinal, and cat has 4 levels. About 10% of each column is missing, which looks random. I will look for dependence between columns, such as cat or int shifting the means of the continuous columns, and for correlations among g1, g2, g3 and logn. I will also look for row-order structure such as drift or blocks, using permute_rows. Sorting by cat or int, or clustering, may reveal group structure. I expect most of this to be null, so I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows little. Many of the small p-values come with negative or tiny bits saved, or with z-scores that disagree with the p-values, so they look like artifacts of the compressor and not real structure. The most plausible leads are int vs g3 (S19, z 3.8, bits saved 58.8) and g2 vs cat (S15, z 2.5, bits saved 10.0). g1 vs cat (S20) has a high z but a poor p-value. I will run a few targeted tests: sort_by int keeping g3 and g2, with permute_column on int; sort_by cat keeping g2 and logn; and a check of whether g2 differs across cat levels. I will keep the number of tests small. The default expectation is that the data is mostly null with perhaps one weak group-mean effect.",
+    "focused": "No evidence of structure. The follow-ups on g2 against cat and int were not significant. The data is most likely null apart from marginal distribution shapes.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no relationship between columns and no row-order structure that survived the multiple-testing threshold. The small p-values in the survey mostly came with negative or negligible savings and so were not credible. The two leads I followed, g2 against cat and g2 against int, did not hold up. The data is consistent with independent columns, though weak effects below this test's power cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no relationship between columns and no row-order structure that survived the multiple-testing threshold. The small p-values in the survey mostly came with negative or negligible savings and so were not credible. The two leads I followed, g2 against cat and g2 against int, did not hold up. The data is consistent with independent columns, though weak effects below this test's power cannot be ruled out."
+}

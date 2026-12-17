@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08e6cdfb2c1cb358",
+    "explore_hash": "51fd2a0a423d1903",
+    "heldout_hash": "d5172b85ca67c3df",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958684.781
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type (3 Gaussian-like g1,g2,g3 with g2 wider scale; a small-integer column int; a heavy-tailed positive logn; a 4-level categorical cat). Rows probably have no meaningful order, so I expect little from permute_rows. I'd look for cross-column links: dependence among g1/g2/g3 (correlation or scale relationships), cat or int shifting the mean/spread of the Gaussians or of logn, and possibly clusters. I'll prefer tests with permute_all or permute_column nulls, using sort_by on cat/int and cluster on the Gaussians, and keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Nothing in the survey is significant after correction; the best result is g3 sorted against g2 (a g3-g2 link, possibly in scale/variance since g2 is wide), p about 0.02 uncorrected. Weak hints: int vs logn, and clusters on g3/logn/g2. Most likely the data is mostly independent noise, with at most a weak g3-g2 dependence (perhaps heteroscedastic) or an int-logn link. Focused search should be small: sort_by g3 keep g2 with permute_column g3 (variants with finer bins), a check that g2 spread varies with g3 or logn, and int vs logn. Avoid many tests.",
+    "focused": "Weak g3-g2 link (p 0.007 uncorrected, likely not surviving correction with ~28 tests); int-logn weaker. Stopping to avoid raising the bar further.",
+    "report": "No pattern was confirmed. Nothing in the exploration part passed the corrected threshold, so no candidates went to the held-out part. The strongest hints were a possible weak link between g3 and g2, and a weaker one between int and logn. Neither survived correction for the number of tests run, so they are most likely chance. The data looks mostly like independent columns with no meaningful row order. This does not rule out a small real effect that a dataset of this size could not detect."
+  },
+  "summary": "No pattern was confirmed. Nothing in the exploration part passed the corrected threshold, so no candidates went to the held-out part. The strongest hints were a possible weak link between g3 and g2, and a weaker one between int and logn. Neither survived correction for the number of tests run, so they are most likely chance. The data looks mostly like independent columns with no meaningful row order. This does not rule out a small real effect that a dataset of this size could not detect."
+}

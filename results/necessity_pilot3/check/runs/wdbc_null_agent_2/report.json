@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797389621.607
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Re-run top lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 1.0865651815289411e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.0049473388016197,
+      "heldout_effect": -0.0394038187606955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Re-run lead 2",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.309533068202346e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.24537551571061128,
+      "heldout_effect": -0.0019324729246917027,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Re-run lead 3",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Three strongest pairwise dcor leads that survived the screen's multiplicity and re-ran identically; joint tests added nothing.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect the breast-cancer-like structure. Size columns (radius, perimeter, area) are near-deterministically linked. Mean and worst versions are linked. Compactness, concavity and concave points form a block. Diagnosis (M) should be associated with large size and high concavity values, jointly and strongly. Little row-order structure is expected. Plan: joint dependence tests of diagnosis on 2-3 columns, cluster/sort compression tests against column-permutation nulls, and a row-order check. I will nominate only a few complete tests.",
+    "survey": "Most of the table looks decoupled, so the expected geometric links are weak or absent. Three pairwise leads look real: concavity_mean with fractal_dimension_se, concave_points_mean with smoothness_se, and symmetry_mean with texture_se. The focused search will (1) re-run these as dcor tests and check whether they are monotone (rank/linear) or non-monotone; (2) test joint dependence of each of these y columns on its partner plus a third column, such as the other concavity or fractal columns, to see if a joint test is more complete; (3) check the concavity_se and concavity_worst sort leads once more; (4) check row-order dependence only lightly. Weak triple gains and the borderline pairs are treated as chance unless a joint test lifts them clearly.",
+    "focused": "Three pairwise dependences hold up on re-run: concavity_mean with fractal_dimension_se (non-monotone), concave_points_mean with smoothness_se (partly monotone), and symmetry_mean with texture_se (partly monotone). Joint tests with a second column did not improve on the single-column pairs. I will nominate the three pairwise dcor tests: F1, F3, F5.",
+    "nomination": "Three pairwise dependences: concavity_mean/fractal_dimension_se, concave_points_mean/smoothness_se, symmetry_mean/texture_se.",
+    "report": "Nothing was confirmed. The three pairwise dependences that looked strong in the exploration part did not pass the held-out threshold. Their held-out p-values were small but above the corrected bar, so they may be weak real effects or chance. The data gave no confirmed structure, and the exploration results should not be read as findings. The expected links, such as size columns tracking each other or diagnosis tracking size, did not appear as strong effects in this part."
+  },
+  "summary": "Nothing was confirmed. The three pairwise dependences that looked strong in the exploration part did not pass the held-out threshold. Their held-out p-values were small but above the corrected bar, so they may be weak real effects or chance. The data gave no confirmed structure, and the exploration results should not be read as findings. The expected links, such as size columns tracking each other or diagnosis tracking size, did not appear as strong effects in this part."
+}

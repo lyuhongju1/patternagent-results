@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "68286e594e60972d",
+    "explore_hash": "cb26c20814f4495e",
+    "heldout_hash": "37aff51b25449935",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946664.226
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 1400 rows and 6 columns: an ordinal int (0-4), a categorical cat (p, q, r, s), and four continuous columns. g1, g2 and g3 look roughly Gaussian, and g2 has a wider spread. logn is positive and right-skewed, probably log-normal. I expect dependence between columns, such as correlations among g1, g2 and g3. I also expect cat and int to shift the continuous columns' means or variances, and logn may relate to the scale of g2. Row order may carry structure like drift or blocks, but I have no evidence for that yet. In the survey I'll check cross-column links first, using permute_all and permute_column as nulls. Then I'll check row-order structure with permute_rows. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved are negative or z is near zero. This suggests the p-value and the z/bits columns disagree, so I trust bits and z more. Only a few results have positive bits and a decent z. S19 (logn sorted, kept cat; z 3.8, 13 bits) hints that cat relates to logn. S20 (g2 sorted, kept g1; z 5.2, 76 bits) hints that g1 relates to g2, but its p is 0.19. S15 (g3 with g1; z 2.5) hints at a g3-g1 link. S12 hints at an int-cat link. Row order (S1) shows nothing. For the focused search I'll test these pairwise links directly: g1 against g2, g1 against g3, cat against logn, and cat against int. I'll use permute_column nulls and sort_by on one column while keeping the other. I'll also try variance-type links, such as g2's spread varying with cat or int. I'll keep the number of tests small.",
+    "focused": "No supported structure found. The g1-g2 and cat-logn links were not significant in the focused tests, so the data is consistent with independent columns.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no reliable structure. The suggested links between g1 and g2 and between cat and logn did not hold up. No row-order structure appeared either. The data is consistent with independent columns, but I only ran a small number of tests. Weak effects could still be there."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no reliable structure. The suggested links between g1 and g2 and between cat and logn did not hold up. No row-order structure appeared either. The data is consistent with independent columns, but I only ran a small number of tests. Weak effects could still be there."
+}

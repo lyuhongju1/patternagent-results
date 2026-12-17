@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797428455.422
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(weekly_hosp_admissions ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weekly_hosp_admissions"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 1.1395018678047554e-08,
+      "confirmed": false,
+      "heldout_p": 1.0,
+      "heldout_z": 0.0,
+      "heldout_effect": 0.0,
+      "threshold": 0.0033333333333333335,
+      "n_null": 0,
+      "untestable": "only 13 rows without missing values",
+      "rationale": "recheck top lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(hosp_patients ; new_vaccinations_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hosp_patients"
+        ],
+        "y": "new_vaccinations_smoothed"
+      },
+      "explore_p": 6.482555252077704e-08,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 4.087101109992565,
+      "heldout_effect": 0.2508231598635107,
+      "threshold": 0.0033333333333333335,
+      "n_null": 88,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.0033333333333333335,
+      "n_null": 55,
+      "rationale": "row order effect",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; F5 is a row-order effect, F1 and F2 are pairwise dependences on sparse columns.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect OWID COVID data: country-constant demographic columns tightly interlinked, derived/per-million redundancy, date-driven vaccination/cumulative columns, and possible joint dependences (e.g. life expectancy on age/HDI/GDP; deaths on age and vaccination). Will test those and nominate few non-trivial ones.",
+    "survey": "The survey shows nothing real: all compression p-values are above 0.06, and row order is not significant. The screen's top hits mostly involve sparse columns (hosp, icu, weekly admissions, boosters), where the dcor is computed on a few dozen rows and is probably inflated. Some pairs are probably chance, e.g. dcor(new_deaths_per_million; population) and dcor(gdp_per_capita; handwashing_facilities). The joint-triple profile is likely a selection artifact from scanning many triples and from small overlapping samples. The more credible leads are D1351 (weekly_hosp_admissions vs people_fully_vaccinated_per_hundred) and D1170 (hosp_patients vs new_vaccinations_smoothed), which probably reflect a shared date/era effect. D43 (row position vs people_fully_vaccinated_per_hundred) hints at the same thing. Focused search plan: (1) check these with dcor and rank tests; (2) test joint dependence of new_vaccinations_smoothed on new_deaths and hosp_patients, which has a high joint dcor; (3) test life_expectancy against median_age, HDI and GDP as a sanity check; (4) test for a row-order or date effect on the vaccination columns. Nominate only what is both strong and not a sparse-column artifact.",
+    "focused": "Leads: F1 (weekly_hosp_admissions vs people_fully_vaccinated_per_hundred), F2 (hosp_patients vs new_vaccinations_smoothed), F5 (row position vs people_fully_vaccinated_per_hundred). All are on sparse columns, so they may be fragile. Country-level columns showed no dependence (F4), which suggests the rows have been decoupled. Nominate F1, F2, F5.",
+    "nomination": "Nominated F1, F2 and F5.",
+    "report": "Nothing was confirmed. None of the three nominated leads passed on the held-out part. Two of them, the link between hospital patients and smoothed new vaccinations and the link between row position and the fully-vaccinated share, were close to the threshold but did not meet it. The other, weekly hospital admissions against the fully-vaccinated share, showed no dependence at all on held-out data. The survey showed no significant structure either. The exploration signals most likely came from sparse columns and from the large number of comparisons. The country-level demographic columns showed no joint dependence in the exploration data. The data does not support any reliable pattern here."
+  },
+  "summary": "Nothing was confirmed. None of the three nominated leads passed on the held-out part. Two of them, the link between hospital patients and smoothed new vaccinations and the link between row position and the fully-vaccinated share, were close to the threshold but did not meet it. The other, weekly hospital admissions against the fully-vaccinated share, showed no dependence at all on held-out data. The survey showed no significant structure either. The exploration signals most likely came from sparse columns and from the large number of comparisons. The country-level demographic columns showed no joint dependence in the exploration data. The data does not support any reliable pattern here."
+}

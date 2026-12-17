@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797413384.727
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(height ; father_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "height"
+        ],
+        "y": "father_education"
+      },
+      "explore_p": 0.0038449350151468073,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.3796838921254772,
+      "heldout_effect": -0.004428675144935272,
+      "threshold": 0.01,
+      "n_null": 9,
+      "rationale": "best screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; nominating just one keeps the confirmation threshold as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the survey of heights and earnings. I expect these links: male with height and weight (strong); weight with height; earn with male, education, height and age; education with mother_education and father_education; tense with angry; and exercise, walk and smokenow with age or education. Father_education has a max of 99, which is probably a missing-value code, so it may distort results. I'll start with the survey and the pairwise screen. In the focused search I'll test joint dependence, such as earn on male, height and education, and weight on height and male (an interaction). I'll nominate only the strongest and most complete tests.",
+    "survey": "The survey and screen show almost nothing. No compression test is significant. The best screen result, height with father_education, has a nominal p near 0.004. Across 105 tests that is weak, and father_education's code 99 may be driving it. The surprising part is that the expected strong links (male with height, male with weight, height with weight, earn with male) do not appear. That suggests the columns may have been shuffled or decoupled, or that the dcor screen is underpowered. The joint-dependence profile is mostly noise, since its gains are small and it covers many triples. For the focused search I'll directly test the expected links: height on male and weight, weight on height and male, earn on male, height and education, and height on father_education. I'll also run a few linear and rank tests and a row-order check. I'll nominate only what stays strong.",
+    "focused": "The data looks mostly decoupled. Even the expected links (height with male and weight, earn with male, height and education) are weak here. The only lead is height with father_education, which shows in both dcor and rank at p of about 0.004 to 0.005. It is a weak, possibly chance result. I'll nominate the dcor version only.",
+    "nomination": "Weak dependence between height and father_education.",
+    "report": "Nothing was confirmed. The one lead was a weak link between height and father's education. On the held-out rows it came close but missed the threshold, so I can't call it real. The survey, the pairwise screen and the joint tests found no other reliable structure. That includes the links I expected, such as sex with height and weight, and earnings with sex, height and education. Those links were weak or absent in the exploration part. I can't say whether they are truly absent or just too weak to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. The one lead was a weak link between height and father's education. On the held-out rows it came close but missed the threshold, so I can't call it real. The survey, the pairwise screen and the joint tests found no other reliable structure. That includes the links I expected, such as sex with height and weight, and earnings with sex, height and education. Those links were weak or absent in the exploration part. I can't say whether they are truly absent or just too weak to detect at this sample size."
+}

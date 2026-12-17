@@ -1,0 +1,13 @@
+# Pattern report (table)
+
+Tests run on the exploration part: 28 (26 survey, 2 focused). Candidate threshold p < 3.57e-04 (alpha 0.01 / tests). Model: claude-sonnet-5-5.
+
+## Summary
+
+Nothing was confirmed. The only hint was a weak link between logn and g2, which did not survive the multiple-testing correction, so no candidates went to confirmation. The data is consistent with no reliable structure among its columns or in its row order. This covers the cat groupings, the count columns, g1 and g3, and the cluster structures I tried. The tests I ran have limited power, so small effects could still be present but undetected.
+
+## Confirmed (0)
+
+## Failed confirmation (0)
+
+(none)

@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797393486.637
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage is weakly related to how many jungle monsters they killed. The link is small and probably reflects role differences, because junglers farm monsters and carry a different damage load."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's deaths are weakly related to their monster kills. The link is small and probably reflects role, since junglers differ from other roles in both."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise hits (p ~1e-8), on dense columns; F4 duplicates D2229. Others are weak or sparse-column artifacts.",
+  "confirmed": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage is weakly related to how many jungle monsters they killed. The link is small and probably reflects role differences, because junglers farm monsters and carry a different damage load."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's deaths are weakly related to their monster kills. The link is small and probably reflects role, since junglers differ from other roles in both."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Esports match data. I expect near-deterministic links (rates = counts / length, diffs = differences, totals = sums), missingness tied to position (team rows vs player rows), and real dependence of result on early gold/xp/cs diffs and kills. I also expect possible joint dependence (result on teamkills with teamdeaths, length on kills with deaths) and time structure in patch and date. I'll check the multi-column dependences in the focused search.",
+    "survey": "Most survey and screen hits are weak or chance. Sparse columns (dragons__type_unknown, barons, elementals) inflate dcor and the profile gains, so I treat those as artifacts. Plausibly real: position-driven links (damageshare and deaths vs monsterkills), result vs early gold/xp/cs diffs, gamelength vs kills/deaths. Focused tests will use dense columns only and joint dcor on 2-3 columns, plus a few row-order checks.",
+    "focused": "The columns look largely independent, since even result vs early diffs showed nothing. The only lead is a weak monsterkills-deaths link, which also shows in damageshare vs monsterkills. I'll nominate the monsterkills-deaths test and the damageshare-monsterkills screen hit.",
+    "nomination": "Only weak monsterkills links (to damageshare and deaths) are nominated; the rest looks like noise.",
+    "report": "The table shows only weak structure. Monster kills are modestly linked to damage share and to deaths, probably through player role. Nothing else held up. The joint tests (result against early gold, xp and cs differences, game length against kills and deaths, damage share against monster kills plus position) found nothing. Sparse-column hits and the exploratory profile are likely artifacts of missingness. The role explanation is my interpretation. I did not test it."
+  },
+  "summary": "The table shows only weak structure. Monster kills are modestly linked to damage share and to deaths, probably through player role. Nothing else held up. The joint tests (result against early gold, xp and cs differences, game length against kills and deaths, damage share against monster kills plus position) found nothing. Sparse-column hits and the exploratory profile are likely artifacts of missingness. The role explanation is my interpretation. I did not test it."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8bbbb7b060ac1b93",
+    "explore_hash": "fe38a3c6e991a482",
+    "heldout_hash": "4774539c76e546d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955662.733
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect roughly independent columns with possible links among them. g1 and g3 look like standard Gaussians, g2 has a wider range, and logn looks log-normal. g2 and logn have identical missing counts and unique counts, so logn may be a deterministic transform of g2, or the two may be tied together. cat and int are low-cardinality, and about 9% of values are missing in every column, which looks like random missingness. I will look for: (1) dependence between cat and the numeric columns, using permute_column or permute_columns; (2) correlations between g1, g2 and g3; (3) row-order structure such as drift or blocks, using permute_rows; (4) cluster structure. Each test raises the multiple-testing bar, so I will keep the number of tests small.",
+    "survey": "The only strong signal is S4: sorting by int and then permuting int saves bits. That points to int being linked to some other column, with all columns kept. S18 (keep logn) is weaker and S19 (keep g3) is weaker still, and S17 (keep g1) shows nothing. The link may therefore run through g2 or logn, or through cat, which was not tested as a kept column with int as the sort key. Focused tests: sort_by int keeping g2 alone, then keeping cat alone, each against permute_column(int). I would also try a sort_by int test with permute_columns on int plus a kept column. Everything else looks like noise, including row order (S1) and the cluster tests. I will keep the test count small to protect the significance threshold.",
+    "focused": "int appears linked to g2/logn (these two look tied together), not to cat. The evidence is moderate and did not clear the threshold apart from the survey result S4.",
+    "report": "No pattern was confirmed. The one lead was a possible link between the integer column and the wide-range numeric columns (g2 and its transform logn). It was suggestive in exploration but did not clear the corrected threshold, so it was not tested on held-out data. The data shows no evidence of row-order structure, cluster structure, or links involving the category column. Apart from that lead, the data is consistent with independent columns."
+  },
+  "summary": "No pattern was confirmed. The one lead was a possible link between the integer column and the wide-range numeric columns (g2 and its transform logn). It was suggestive in exploration but did not clear the corrected threshold, so it was not tested on held-out data. The data shows no evidence of row-order structure, cluster structure, or links involving the category column. Apart from that lead, the data is consistent with independent columns."
+}

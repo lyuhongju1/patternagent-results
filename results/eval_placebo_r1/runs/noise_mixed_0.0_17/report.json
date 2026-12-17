@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb8254de54d89406",
+    "explore_hash": "f4715b2b55d5478c",
+    "heldout_hash": "0bc597d7e3f4b428",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946612.465
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a categorical column (cat, 4 levels), three Gaussian-like numeric columns (g1, g2, g3; g2 has a much wider spread), a heavy-tailed positive column (logn, likely log-normal), and a small-integer column (int, 5 levels). I expect most columns to be independent noise. I would look for: (1) links between cat or int and the numeric columns, such as group-dependent means or variances; (2) correlations among g1, g2 and g3, possibly a shared latent factor or cluster structure; (3) dependence of logn's scale on other columns; (4) row-order structure such as drift or runs, if the rows are ordered by time. I will use targeted tests with the column-level shuffles and keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows little that is convincing. The small p-values come with negative or tiny bits saved and tiny z, so they look like artifacts of the p-value computation and not real structure. The most plausible weak signals are g3 sorted with g1 kept (z 3.8, 58 bits saved) and the g2 to int link (z 2.5). Both are modest. The cluster tests on g2, logn and g1 saved some bits with small z, which could hint at a shared scale or mixture structure. I expect the data to be mostly independent noise. In the focused search I will run a small number of tests: g3 against g1 (a linear or nonlinear link), g2 against int, and a cat-conditional check on the variance of g2 or logn. I will use permute_column nulls and keep the count low to keep the significance bar loose.",
+    "focused": "No real structure found. The g3 to g1 link and the cat to g2 link were not significant. The data looks like independent columns.",
+    "report": "Nothing was confirmed. The tests found no reliable links between columns and no structure along the row order. The data is consistent with independent columns. I ran only a few follow-up tests, so weak effects cannot be ruled out. A few survey results had small p-values but saved no bits or had tiny effects, and I treated them as artifacts and not as findings."
+  },
+  "summary": "Nothing was confirmed. The tests found no reliable links between columns and no structure along the row order. The data is consistent with independent columns. I ran only a few follow-up tests, so weak effects cannot be ruled out. A few survey results had small p-values but saved no bits or had tiny effects, and I treated them as artifacts and not as findings."
+}

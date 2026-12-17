@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797428237.806
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(new_tests, population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests",
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.764818468555238e-16,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "follow up on the strongest pair lead",
+      "description": "The number of tests performed per detected case depends jointly on how many new tests are done and on a country's population density. This is a more complete description than population density alone."
+    },
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Tests per case varies with population density. The link is not a straight line, and it is the simpler version of the joint finding."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "New deaths per million are related to the number of new tests. The link is not a straight line and is modest."
+    }
+  ],
+  "nomination_reason": "Strongest results: tests_per_case on population_density (joint with new_tests is the more complete form) and new_deaths_per_million on new_tests. F3 and the other screen hits are weaker and not nominated.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(new_tests, population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests",
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.764818468555238e-16,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "follow up on the strongest pair lead",
+      "description": "The number of tests performed per detected case depends jointly on how many new tests are done and on a country's population density. This is a more complete description than population density alone."
+    },
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Tests per case varies with population density. The link is not a straight line, and it is the simpler version of the joint finding."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "New deaths per million are related to the number of new tests. The link is not a straight line and is modest."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect country-constant demographic columns tightly inter-correlated, deterministic derived columns (per-million, smoothed, totals), and possible joint dependence such as positive_rate or tests_per_case on new_tests and new_cases, plus stringency and reproduction_rate dependence on date. Plan: survey, then a few targeted joint dependence tests, avoiding trivial duplicates.",
+    "survey": "Survey compression tests are weak: only S56 (male_smokers) and S38 are nominally significant, and neither survives correction over about 1800 tests. Most pairwise screen hits are probably chance or artifacts of small samples among sparse columns (hosp/icu/vaccination columns have few non-missing rows). The strongest candidate is D1432 (tests_per_case vs population_density), which is plausibly real. D792 and D288 are also plausible. The 3-column profile is dominated by sparse columns such as hosp_patients and icu_patients, which are likely small-n artifacts. Focused search plan: use few tests. (1) tests_per_case on new_tests and new_cases, and on positive_rate with population_density. (2) new_deaths_per_million on new_tests with new_cases_per_million. (3) Country-constant demographics jointly, for example life_expectancy on HDI with median age, as a sanity check. (4) Row-order and country-grouping compression tests such as sort_by location. Report only what survives Bonferroni.",
+    "focused": "tests_per_case depends on population_density, alone and jointly with new_tests. The joint test is the more complete of the two. A weaker lead is new_deaths_per_million on new_tests with new_cases_per_million.",
+    "nomination": "tests_per_case depends on population_density and new_tests; new_deaths_per_million is linked to new_tests.",
+    "report": "The data shows that testing intensity relative to cases is tied to how densely populated a country is, and that deaths per million relate to testing volume. Most other survey and screen hits looked like chance or came from columns with very few non-missing rows. I found no reliable row-order structure. The focused search was small, so subtler joint effects may remain untested."
+  },
+  "summary": "The data shows that testing intensity relative to cases is tied to how densely populated a country is, and that deaths per million relate to testing volume. Most other survey and screen hits looked like chance or came from columns with very few non-missing rows. I found no reliable row-order structure. The focused search was small, so subtler joint effects may remain untested."
+}

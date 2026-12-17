@@ -1,0 +1,193 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6bfb9e830e5794a8",
+    "explore_hash": "b0f0b4b12bfc99d8",
+    "heldout_hash": "c02ef0a070f7cfa5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942983.047
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.7056560313153458e-06,
+      "explore_bits_saved": 123.08869359980963,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.596395868663167,
+      "heldout_bits_saved": 39.370330151290545,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0001181138725562761,
+      "explore_bits_saved": 67.52518270940709,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.06352026314957912,
+      "heldout_bits_saved": 2.0439780665274156,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 7.063123241862074e-31,
+      "explore_bits_saved": 69.13066793508006,
+      "heldout_p": 0.4307692307692308,
+      "heldout_z": 0.8934884521445439,
+      "heldout_bits_saved": 5.183624100764973,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 5.317732387567802e-32,
+      "explore_bits_saved": 77.52402700680432,
+      "heldout_p": 0.18507009035363808,
+      "heldout_z": 1.3253047615490683,
+      "heldout_bits_saved": 19.986425510358913,
+      "heldout_threshold": 0.002,
+      "rationale": "Check the g1-g3 link from the other side: sort by g3, see if g1 compresses better."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.7880638399843376e-32,
+      "explore_bits_saved": 70.0660438668092,
+      "heldout_p": 0.5230769230769231,
+      "heldout_z": 0.8146813148258343,
+      "heldout_bits_saved": 4.753271507995578,
+      "heldout_threshold": 0.002,
+      "rationale": "Repeat the g1-g3 link with a different bin setting as a robustness check."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: three continuous roughly Gaussian (g1, g3, g2, with g2 having a much wider spread), one small-integer column (int, 0-4), one categorical (cat, 4 levels, unbalanced), and one right-skewed positive column (logn, likely log-normal). I expect row order to be mostly random (no sequence structure), so permute_rows tests are probably null. Possible links to look for: dependence between g1, g2, g3 (correlation or a shared factor, perhaps g2 as a scaled combination of the others), dependence of continuous columns on cat or int (group-wise shifts or variances), and dependence of logn on cat/int. I'll use the survey to check column-pair links with permute_all as a null, then follow up in focused search with sort_by/cluster on the likely driver columns, using permute_column or permute_columns nulls to test specific links. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strong signal is a link between g1 and g3 (sorting by g1 makes g3 compress much better than when g1 is shuffled). The g1-sorted whole-table and g3-sorted results probably come from the same link. Other columns (int, cat, logn, g2) look unrelated to g1/g3 and to each other. Open question: is the g1-g3 link linear (correlation) or nonlinear, such as a variance dependence or a curved relation? Focused search: (1) sort_by g1 keeping g3 with a permute_columns null on [g1,g3] or permute_column g3, to confirm from the other side; (2) sort_by g3 keeping g1 with permute_column g1; (3) coarser binning or a two-key sort (e.g. g1 then g3) to check for nonmonotone shape. I'll keep the test count small. I also want to check whether g2 depends on g1/g3 jointly, since sorting by g1 alone didn't show it, and whether logn relates to g2 (weak hint, S22 p=0.06), but I'll treat these as low-priority.",
+    "focused": "g1 and g3 are strongly linked, confirmed from both directions and robust to binning. Other columns appear unrelated.",
+    "report": "Nothing was confirmed. A link between g1 and g3 looked strong in the exploration part and survived changes in direction and binning there. It did not hold on the held-out part, so I can't call it a real pattern. It may be a feature of the exploration sample, or it may be real but too weak to detect in the held-out part. The other columns (int, cat, logn, g2) and the row order showed no evidence of structure."
+  },
+  "summary": "Nothing was confirmed. A link between g1 and g3 looked strong in the exploration part and survived changes in direction and binning there. It did not hold on the held-out part, so I can't call it a real pattern. It may be a feature of the exploration sample, or it may be real but too weak to detect in the held-out part. The other columns (int, cat, logn, g2) and the row order showed no evidence of structure."
+}

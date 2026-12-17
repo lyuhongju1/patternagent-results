@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4deaacbe485d0e7b",
+    "explore_hash": "b69f5bbf6d6d7132",
+    "heldout_hash": "fa43ab5255417538",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943098.744
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 roughly Gaussian with possible cross-correlation, logn heavy-tailed, cat and int categorical. Look for column dependencies (cat or int vs. continuous), row-order structure, and clusters, using few tests.",
+    "survey": "The only notable survey result is S23: a 2-cluster split on g2, int and g3 makes cat, g1 and logn compress better than when those three columns are shuffled together. Its p is 0.001, which is not below the corrected threshold of 0.01 divided by the number of tests. It suggests a latent two-group structure involving g2, int and g3, with cat, g1 or logn depending on it. Next I will try variants of that split: clustering on g2 and g3 only, clustering on g2 and int only, k=2 with keep restricted to single columns (cat, g1 or logn), and sort_by int then g2 against permute_columns. The aim is to find which column pair drives the effect, and which dependent column carries it. The int sort result (S4) is weak, and may be tied to the same structure. There is no evidence of row-order structure (S1 is null). I will keep the number of tests small.",
+    "focused": "The weak signal is a two-group structure in g2 and g3, which are the clustered columns. It links them to the other columns, and int adds little. None of the follow-ups clearly beats the corrected threshold. The result is tentative.",
+    "report": "Nothing was confirmed. The exploration showed one weak hint: a two-group split on g2 and g3 seemed to help compress the other columns. It did not pass the corrected threshold, so no candidates reached the held-out part. The data shows no reliable row-order structure and no reliable link between the columns. The hint may be chance, and these tests cannot show it is real."
+  },
+  "summary": "Nothing was confirmed. The exploration showed one weak hint: a two-group split on g2 and g3 seemed to help compress the other columns. It did not pass the corrected threshold, so no candidates reached the held-out part. The data shows no reliable row-order structure and no reliable link between the columns. The hint may be chance, and these tests cannot show it is real."
+}

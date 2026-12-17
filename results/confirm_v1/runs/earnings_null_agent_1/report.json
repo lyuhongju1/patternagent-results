@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797129073.899
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D21",
+      "origin": "screen",
+      "test": "dcor(height ; father_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "height"
+        ],
+        "y": "father_education"
+      },
+      "explore_p": 0.0038449350151468073,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.3796838921254772,
+      "heldout_effect": -0.004428675144935272,
+      "threshold": 0.01,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only lead; nominating a single test keeps the threshold highest.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the survey data on earnings and height. I expect the following structure. Height and weight should be positively related. Height should differ strongly by sex (the male column). Earnings should depend on sex, education, age and height. Education should be linked to mother's and father's education. Tense and angry should be correlated with each other. Smoking may relate to education. Father's education has a 99 code for missing values, which may produce outliers. Missingness in weight and the parent education columns may carry structure. I will start with the fixed survey and the pairwise screen. In the focused search I will test joint dependence, for example earn on male, education and age, and weight on height and male. I will nominate only a few strong, complete tests.",
+    "survey": "Nothing in the survey or screen is convincing. The best lead is height against father_education (dcor p about 0.004), but it is one of 105 tests, and the 99 code in father_education may be driving it. The compression survey is all noise. The expected strong links (height with male, earn with male) do not show up, which is odd. The data may be unusual, or the dcor screen on binary columns may have low power. The pairwise screen cannot see joint structure. In the focused search I will test: (1) earn on male, height and education jointly; (2) weight on height and male jointly; (3) height on male and father_education; (4) the linear and rank forms for height against male and for earn against male; (5) tense and angry against jointly chosen predictors. I will nominate only the few strongest results.",
+    "focused": "The only modest lead is height against father_education (dcor and rank both about p 0.004\u20130.005). Everything else, including the joint tests, is consistent with noise. I will nominate D21 only, or D21 with F7.",
+    "nomination": "Height may be weakly related to father_education; otherwise no structure.",
+    "report": "No finding was confirmed. The one lead, a weak link between height and father's education, did not pass the held-out threshold. It came close, so it may be a small real effect, but this data cannot show that. The compression survey, the pairwise screen and the joint tests of several columns found no other reliable structure. Expected links such as sex with height and earnings with sex or education did not show up in the exploration part either."
+  },
+  "summary": "No finding was confirmed. The one lead, a weak link between height and father's education, did not pass the held-out threshold. It came close, so it may be a small real effect, but this data cannot show that. The compression survey, the pairwise screen and the joint tests of several columns found no other reliable structure. Expected links such as sex with height and earnings with sex or education did not show up in the exploration part either."
+}

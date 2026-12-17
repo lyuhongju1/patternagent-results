@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4447a3a5cabdbc0a",
+    "explore_hash": "45be0fb2e45817c5",
+    "heldout_hash": "aa7311655133ab97",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950053.837
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: three continuous (g1, g2, g3), one small integer (int), one categorical (cat, 4 levels), and one positive skewed (logn, probably log-normal). I expect the columns to be mostly independent. g2 has a wide range, so it may have heavy tails or depend on another column. I would look for dependence between the categorical or integer columns and the continuous ones, such as shifts in mean or variance by cat or int. I would also check for correlations among g1, g2 and g3, and for a link between logn and the other columns. Row order may carry drift or clustering, but I don't expect it. Tests: sort_by or cluster on cat or int with permute_columns nulls, and identity with permute_rows for order structure. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: some tiny p-values go with negative or near-zero bits saved and tiny z. That suggests the p-values are unreliable for those tests, so I won't trust them. The results with decent z and positive bits are weak: g2 sorted with logn kept (z 3.8), sort by int keeping g1 (z 2.5), and sort by cat keeping g1 (z 5.2, but p 0.19). Possible weak links are g2 to logn, int to g1, and cat to g1. In the focused search I will run a few targeted tests: g1 against cat and int, using sort_by with permute_column or permute_columns; logn against g2; and a variance-by-group check with cat as the sort key and g2 kept, since g2 is heavy-tailed. I'll keep the number of tests small. The default expectation is that the columns are independent and the rows are exchangeable.",
+    "focused": "I found no reliable structure. The two follow-up tests, g1 by cat and logn by g2, did not replicate the weak survey signals. The data look like independent columns with exchangeable rows.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no structure in row order that held up. The weak signals, such as g1 by category and logn by g2, did not replicate. The data are consistent with independent columns and exchangeable rows. Only a small set of tests was run, so weak effects could still be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no structure in row order that held up. The weak signals, such as g1 by category and logn by g2, did not replicate. The data are consistent with independent columns and exchangeable rows. Only a small set of tests was run, so weak effects could still be missed."
+}

@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dcf627c3b9e0d62",
+    "explore_hash": "a8d75360aec1babd",
+    "heldout_hash": "0011d4f0d02d6ca6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952265.613
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 4.6515515984175096e-05,
+      "explore_bits_saved": 22.492302348660814,
+      "heldout_p": 0.40733800322893876,
+      "heldout_z": 0.8285872533662126,
+      "heldout_bits_saved": 10.068629580038305,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3', 'logn']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3",
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 8.815724893263181e-05,
+      "explore_bits_saved": 26.910769551001067,
+      "heldout_p": 1.0,
+      "heldout_z": 0.08417832790141096,
+      "heldout_bits_saved": 0.49667623964705854,
+      "heldout_threshold": 0.005,
+      "rationale": "Check cat links to g3 and logn jointly."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible structure: g1, g2, g3 are Gaussian-like (g2 has a heavy right tail, possibly a mixture or scale dependent on cat or g1); logn is skewed positive (log-normal-like) and may depend on cat; int is a small count that may relate to cat or to other columns. I will look for column-to-column links (cat vs numeric columns, correlations among g1/g2/g3, heteroscedasticity) using column-preserving shuffles, and for row-order structure (drift or clustering) using permute_rows. I'll keep the number of tests small to preserve the significance threshold.",
+    "survey": "The only strong signal is a link between cat and g3: sorting by cat makes g3 compress better than when cat is shuffled. This is probably a shift in g3's mean or spread by category. Other links, such as cat with logn or g2 with int, are weak and likely noise. The focused search should test cat vs g3 in a few variants, for example sorting by cat and keeping g3 with permute_columns, to separate a location shift from a scale difference. It should also run a small number of checks on cat vs logn and on the g2 tail. I will keep the test count low.",
+    "focused": "cat is linked to g3, with logn possibly adding a little. I ran only one extra test.",
+    "report": "No pattern was confirmed. The exploration data hinted at a link between the category column and g3, but it did not hold on the held-out data. It is most likely chance. The other columns showed no reliable links or row-order structure. The data is consistent with independent columns."
+  },
+  "summary": "No pattern was confirmed. The exploration data hinted at a link between the category column and g3, but it did not hold on the held-out data. It is most likely chance. The other columns showed no reliable links or row-order structure. The data is consistent with independent columns."
+}

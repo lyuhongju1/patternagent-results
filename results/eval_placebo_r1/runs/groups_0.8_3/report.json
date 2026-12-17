@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "065bbe7b9a4315c8",
+    "explore_hash": "4cdf25cda59c9618",
+    "heldout_hash": "508ca8308949a274",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949784.628
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g2']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 1.2664162608430833e-05,
+      "explore_bits_saved": 82.37410193958203,
+      "heldout_p": 3.269171138749733e-09,
+      "heldout_z": 5.917477224047173,
+      "heldout_bits_saved": 75.49685658260205,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting rows by g2 made the table compress slightly better than it did after g2 was shuffled. The effect is weak. It most likely reflects g2's skewed, heavy-tailed distribution and not a link to other columns. I would treat it with caution."
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g3']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 3.8501898052848137e-16,
+      "explore_bits_saved": 47.052561060495464,
+      "heldout_p": 3.0310297535050403e-07,
+      "heldout_z": 5.1215073173219,
+      "heldout_bits_saved": 31.01485854583916,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting by g2 and keeping only g3 did not make g3 compress better than the shuffled version did. This is not evidence of a real link between g2 and g3. The survey's small p-value came from the compressor's behaviour, not from a gain in compression."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g1']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 1.294751592391463e-06,
+      "explore_bits_saved": 38.45810746579082,
+      "heldout_p": 0.008241395943744022,
+      "heldout_z": 2.642016834445101,
+      "heldout_bits_saved": 13.241753833174243,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g2'],keep=['g1']) | permute_columns(cols=['g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 3.9390931129831254e-09,
+      "explore_bits_saved": 39.44428659744335,
+      "heldout_p": 0.010509539871064774,
+      "heldout_z": 2.5585973210254283,
+      "heldout_bits_saved": 13.821713769542384,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether g1 is linked to g2 ordering."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: an integer column (0-4), a categorical column (p,q,r,s), a lognormal-like skewed column (logn), and three Gaussian-like columns (g1, g2, g3). g2 has a wide range and may be a scaled or mixture variable. Likely structure: dependence between columns, such as g2 depending on g1 or g3, or logn and cat/int linked. Possibly row-order structure or clusters. I will look for column-pair links using permute_columns or permute_column nulls, group differences by cat or int, and row-order structure using permute_rows. I expect row order to be mostly random unless the survey shows otherwise.",
+    "survey": "The survey shows no convincing structure. The tiny p-values pair with negative or near-zero bits saved and small z, so they look like artifacts of the compressor and null variance rather than real patterns. The only moderately positive results are logn sorted against g3 (z 3.8), int against g3 (z 2.9), g2 against g1 (z 5.2, but p 0.19), and cat against g1 (z 2.5). Row order shows nothing (permute_rows saved negative bits). My working hypothesis is that the columns are mostly independent noise, with at most a weak link of g3 or g1 to logn, int or g2. The focused search should use only a few tests, to keep the multiple-testing bar low: g1 and g3 sorted by g2, and g3 sorted by logn and by int, each against a permute_columns null that preserves the structure within the sorted columns. If none holds, report no finding.",
+    "focused": "No evidence of structure. The targeted follow-ups on logn with g3, and g2 with g1, were not significant. The columns look independent.",
+    "report": "The data show no robust cross-column structure. The two confirmed results involve g2 and are weak. They most likely come from its skewed distribution and the compressor's behaviour, not from real links to other columns. Row order carries no pattern. The links between logn, int, cat, g1, g2 and g3 that I tested did not hold up. I cannot rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "The data show no robust cross-column structure. The two confirmed results involve g2 and are weak. They most likely come from its skewed distribution and the compressor's behaviour, not from real links to other columns. Row order carries no pattern. The links between logn, int, cat, g1, g2 and g3 that I tested did not hold up. I cannot rule out weak effects that these tests were too few or too coarse to detect."
+}

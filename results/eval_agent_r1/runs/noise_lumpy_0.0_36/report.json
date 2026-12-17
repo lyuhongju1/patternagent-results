@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f989d51d83d4e963",
+    "explore_hash": "d92d968ea81fde07",
+    "heldout_hash": "6f60f52736e10280",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942705.947
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns: g1, g2, g3 look like Gaussian noise (g2 has a wider spread), and int and logn look like skewed count data. cat is dominated by level \"a\". Possible structure: dependence between columns, such as g2 scaling with g1 or g3, or cat shifting the counts or Gaussians. Row order may carry drift or blocks. I will look at cross-column links with permute_all and permute_column nulls, then at sorting by cat or int. I will also check row-order structure with permute_rows. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result, g3 sorted against g1, has p of about 0.06, which is weak and would not survive correction. The data looks mostly like independent columns with no row-order structure. If I search further, I will run a small number of targeted tests. One is whether g1 depends on g3 (for example in variance), using sort_by g3 with keep g1 and permute_columns. Another is whether int and logn are linked, or whether either is linked to cat. I expect nulls overall and will not run many tests.",
+    "focused": "The one targeted test, g1 against g3, gave a weak result (p about 0.09), which does not clear the corrected threshold. I conclude the columns are essentially independent noise, with no real pattern found.",
+    "report": "No pattern was confirmed. The survey and the one follow-up test found no link between columns and no row-order structure that survived the multiple-testing threshold. The only hint was a weak association between g1 and g3. It was not strong enough to pass the threshold, so it went to no confirmation. The data is consistent with independent columns. The tests could not rule out a small effect, because I ran few tests."
+  },
+  "summary": "No pattern was confirmed. The survey and the one follow-up test found no link between columns and no row-order structure that survived the multiple-testing threshold. The only hint was a weak association between g1 and g3. It was not strong enough to pass the threshold, so it went to no confirmation. The data is consistent with independent columns. The tests could not rule out a small effect, because I ran few tests."
+}

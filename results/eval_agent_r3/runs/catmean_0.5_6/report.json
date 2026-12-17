@@ -1,0 +1,163 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "77fb73331fabd7ca",
+    "explore_hash": "5ccc82025f481878",
+    "heldout_hash": "7898089f963794a6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958327.947
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.107522603689069e-09,
+      "explore_bits_saved": 87.87319633000516,
+      "heldout_p": 1.178425707478294e-06,
+      "heldout_z": 4.859231007285348,
+      "heldout_bits_saved": 63.3666583814811,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting rows by category makes the whole table compress better than when the category labels are shuffled, so category is tied to the other columns. The g3 column is the main source of this link."
+    },
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.4625831839971575e-08,
+      "explore_bits_saved": 100.59858025657377,
+      "heldout_p": 7.86307873381775e-12,
+      "heldout_z": 6.841020891158014,
+      "heldout_bits_saved": 111.96540923759676,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Sorting by g3 compresses the table better than when g3 is shuffled, so g3 is linked to other columns. The category column accounts for this link."
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 3.0150597177225482e-50,
+      "explore_bits_saved": 108.49317734698889,
+      "heldout_p": 2.0465508303170687e-51,
+      "heldout_z": 15.084553277278479,
+      "heldout_bits_saved": 77.87991303764102,
+      "heldout_threshold": 0.0025,
+      "rationale": "",
+      "description": "Within category groups, g3 values are more alike than expected by chance, so g3 has a different typical level in different categories."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 5.368557474066761e-179,
+      "explore_bits_saved": 99.02204472967242,
+      "heldout_p": 7.180438992966122e-36,
+      "heldout_z": 12.503090656341717,
+      "heldout_bits_saved": 51.24851320926496,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check cat-g3 link from the g3-sorted direction.",
+      "description": "Ordered by g3, the category labels fall into runs rather than mixing at random. This is the same category-to-g3 link seen from the other direction."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table: categorical cat (4 levels, unbalanced), three numeric columns g1, g3, g2 (g2 heavy left tail, g3 shifted), skewed positive logn, and small-integer int (0-4). Likely structure: dependence between columns (e.g. cat shifting numeric means, g1/g3/g2 correlated or nonlinearly related, int related to cat or logn). Row order structure is possible but less likely. I will look for cross-column links using permute_all as null, then column-specific tests with sort_by/cluster on cat and int, and check row order with permute_rows.",
+    "survey": "Main signal: cat is linked to g3 (g3 distribution differs by category, e.g. mean/scale shift). S4 (sort by g3 vs permuted g3, all columns kept) is likely driven by the same cat-g3 link. g2 with logn is a weak candidate (maybe heavy-tail/scale link). Focused tests: cat vs g3 with permute_column on cat, sorting by cat then keeping g3 with different bins; sort by g3 keeping cat; check if cat also drives g2 spread (g2 outliers by category); g2 vs logn with sort_by g2 / logn. Keep the number of tests small to preserve the multiple-testing threshold.",
+    "focused": "Confirmed-candidate: cat is strongly linked to g3 (g3 values differ by category). g2-logn link is weak and not significant. No other structure found.",
+    "report": "The data shows one real pattern: category is linked to g3, so g3 has a different typical level in different categories. All four confirmed findings describe this link. The data does not show convincing links of g1, g2, logn or int to anything else, and it shows no row-order structure. A weak g2 and logn link was not significant."
+  },
+  "summary": "The data shows one real pattern: category is linked to g3, so g3 has a different typical level in different categories. All four confirmed findings describe this link. The data does not show convincing links of g1, g2, logn or int to anything else, and it shows no row-order structure. A weak g2 and logn link was not significant."
+}

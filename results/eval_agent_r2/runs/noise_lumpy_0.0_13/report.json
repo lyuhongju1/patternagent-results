@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "61f143ba293670d2",
+    "explore_hash": "1c42300501650778",
+    "heldout_hash": "a3a773b173f1d0e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951292.631
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a skewed categorical (cat, dominated by a and b), three continuous columns (g1, g2 with heavy tails, g3), a count-like int column and a heavy-tailed logn count. Likely structure is dependence between columns, e.g. cat shifting the means or variances of g1/g2/g3, or int/logn tied to cat or to g2's scale. Row order may carry little structure, though drift or blocks are possible. I'll look first for cat-conditional structure (sort by cat, permute_columns/permute_column nulls), then for monotone or scale links among the numeric columns, and check row-order effects with permute_rows. I'll keep the number of tests small to hold the multiple-testing bar low.",
+    "survey": "The survey found nothing significant. The best result was g1 sorted against its own shuffle (p about 0.1), which is only a marginal hint and is likely a distributional effect rather than a link between columns. The data looks mostly independent noise, with no row-order structure and no cat or cluster links. In the focused search I will run only a few extra tests, for example cat against the g2 scale, and int against logn. Otherwise I'll accept the null and keep the multiple-testing bar low.",
+    "focused": "No evidence of structure. The extra tests were null, and the data looks like independent columns with no row-order or cross-column links.",
+    "report": "No pattern was confirmed. None of the survey or focused tests cleared the corrected significance bar, so no candidates went to the held-out part. The data is consistent with independent columns: no detectable row-order structure, no category-related shifts in the numeric columns, and no links among the numeric and count columns. The weak hint in the first continuous column was not significant and should not be treated as a finding. Subtle effects smaller than this sample could detect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. None of the survey or focused tests cleared the corrected significance bar, so no candidates went to the held-out part. The data is consistent with independent columns: no detectable row-order structure, no category-related shifts in the numeric columns, and no links among the numeric and count columns. The weak hint in the first continuous column was not significant and should not be treated as a finding. Subtle effects smaller than this sample could detect cannot be ruled out."
+}

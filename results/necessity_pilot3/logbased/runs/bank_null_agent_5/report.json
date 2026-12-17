@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406374.737
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they have a housing loan. The link is small and was the only pairwise signal that stood out. It may not survive the strict correction."
+    }
+  ],
+  "nomination_reason": "Only result with a p-value near the corrected threshold.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly linked to whether they have a housing loan. The link is small and was the only pairwise signal that stood out. It may not survive the strict correction."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing data. I expect real dependence between several columns: poutcome, pdays and previous (poutcome is unknown when pdays is -1); contact and month; housing and month or age; job and education, age and marital; and the outcome y with duration, poutcome and month. I don't expect row-order structure unless the rows are sorted. Plan: run the survey, then use a few focused joint dependence tests (for example y against duration, poutcome and month, and balance against age and job). I will report only the most complete tests that survive the multiple-testing correction.",
+    "survey": "Only default-housing in the pairwise screen looks real, and it is weak. The survey is null: none of the compression tests is significant. The joint-effect profile is probably mostly noise, since it picks the best of many triples and job and month have many levels. Obvious structure such as poutcome with pdays and previous was not flagged, so this may be a subsampled or shuffled version of the data. Focused tests, few and targeted: dcor of housing on (age, campaign); dcor of y on (housing, poutcome); dcor of campaign on (loan, y); dcor of duration on (job, month); and dcor of default on housing as a check. I expect most of these to fail the Bonferroni threshold.",
+    "focused": "The joint leads are not significant. Only the default-housing pair from the screen is a candidate.",
+    "nomination": "Only default-housing is a candidate. The rest looks like chance.",
+    "report": "The data shows at most one weak link, between default and housing loan. The compression survey, the other pairwise screens and the focused joint tests were not significant after correction. They show no clear row-order structure and no reliable joint dependence. This does not rule out small effects that these tests lacked the power to detect."
+  },
+  "summary": "The data shows at most one weak link, between default and housing loan. The compression survey, the other pairwise screens and the focused joint tests were not significant after correction. They show no clear row-order structure and no reliable joint dependence. This does not rule out small effects that these tests lacked the power to detect."
+}

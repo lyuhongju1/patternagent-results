@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5443c89b1d91bc84",
+    "explore_hash": "bd835872f9e01e48",
+    "heldout_hash": "0e1d77a3a030efe8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945825.252
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (g1, g2, g3 Gaussian-like; logn skewed positive, likely lognormal; cat with 4 levels; int with 5 levels). I don't know yet whether the columns are linked. g2 has a much wider range than g1 and g3, so it may be a combination of them plus noise. Possible links: cat or int shifting the means or scales of the continuous columns, and dependence among g1, g2, g3 or logn. Row order is probably random, but I'd check it for drift or blocks. Plan: use permute_all to look for any cross-column structure, then sort_by or cluster on cat/int and use permute_column to localise it. I'd test row-order structure with permute_rows. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey passes the multiple-testing bar. The best result is logn linked to g2 (p about 0.02), and it is weak. A weaker hint links logn and int. The row order shows no structure. The cat column looks unrelated to the others. Focused search plan: a few targeted tests of whether g2's scale or mean depends on logn, for example sort_by logn keeping g2 with permute_column on logn. I could also check whether g2's variance changes with int. I'll keep the number of tests small, since each one raises the threshold. If these also fail, the likely conclusion is that the data is mostly independent noise.",
+    "focused": "No pattern reaches significance. A weak hint that g2 depends on logn, and perhaps on int, shows up again but stays well above the corrected threshold. The data is most likely independent noise across columns.",
+    "report": "No pattern was confirmed. No test cleared the corrected significance threshold, so nothing went to held-out confirmation. A weak hint of a link between g2 and logn, and possibly int, appeared in the survey and again in the focused search. It stayed within what chance could produce, so I don't treat it as real. The row order showed no structure, and the categorical column showed no link to the others. The data looks like largely independent columns. This does not rule out a small effect that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. No test cleared the corrected significance threshold, so nothing went to held-out confirmation. A weak hint of a link between g2 and logn, and possibly int, appeared in the survey and again in the focused search. It stayed within what chance could produce, so I don't treat it as real. The row order showed no structure, and the categorical column showed no link to the others. The data looks like largely independent columns. This does not rule out a small effect that these tests were too weak to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "920dfa5e799b06e9",
+    "explore_hash": "a5e57d60bc804c2e",
+    "heldout_hash": "bbc562a7d3dfeda0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946869.444
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table: three Gaussian-like columns (g1, g2, g3), a right-skewed positive column (logn, likely lognormal), a 4-level categorical (cat) and a small-integer column (int). Row order is probably arbitrary, so permute_rows is unlikely to find anything. I would look for cross-column links: g1/g2/g3 correlations (g2 has a wider range, possibly a combination of g1 and g3), dependence of numeric columns on cat or int (group means or variances differing by cat), and logn related to the others. Tests would use permute_all, permute_column and permute_columns as nulls, with sort_by or cluster on cat/int to expose group structure. I will keep the number of tests small to preserve the significance threshold.",
+    "survey": "The survey shows little robust structure. The p-values look odd: several have tiny p with negative or near-zero bits saved, so I treat them as artifacts and not as signal. The most credible lead is cat linked to g2: sorting by cat and keeping g2 saved bits with z of 3.8. A weaker lead is int or g1 linked to g2, and logn linked to int. Row order shows nothing (permute_rows is null). For the focused search I will run a few targeted tests: g2 by cat (also variance differences by group), g2 against g1 and g3 (possibly a linear or nonlinear combination), and logn against int. I will keep the number of tests small.",
+    "focused": "No supported structure found. Tests of g2 against cat and against g1 were not significant. The survey leads look like noise, so I report no confirmed pattern.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link that survived correction for multiple testing, and nothing reached the held-out stage. The data look like independent columns with no order structure. Some survey results had small p-values but saved few or negative bits, so I read them as artifacts of the test, not as signal. I cannot rule out weak effects that I did not test, since I ran only a few follow-ups."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link that survived correction for multiple testing, and nothing reached the held-out stage. The data look like independent columns with no order structure. Some survey results had small p-values but saved few or negative bits, so I read them as artifacts of the test, not as signal. I cannot rule out weak effects that I did not test, since I ran only a few follow-ups."
+}

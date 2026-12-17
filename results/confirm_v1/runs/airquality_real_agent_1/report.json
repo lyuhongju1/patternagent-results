@@ -1,0 +1,159 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fd23ef1d483e6751",
+    "explore_hash": "d108e9f81b047cab",
+    "heldout_hash": "8747baf649db01ce",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124558.268
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.60875220434949,
+      "heldout_effect": 0.48810063555681144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Joint Temp and Wind",
+      "description": "Ozone depends jointly on Temp and Wind. Ozone is higher on hot, calm days and lower on cool, windy days. The dependence is not limited to a straight line."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2297977619177123e-121,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.586621632945081,
+      "heldout_effect": 88.29335643321201,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows, which are consecutive days, resemble each other far more than shuffled rows would. Values drift gradually through the season instead of jumping around at random."
+    },
+    {
+      "id": "D4",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 1.559730855121477e-28,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.684337153134967,
+      "heldout_effect": 0.13082641922017524,
+      "threshold": 0.0033333333333333335,
+      "n_null": 79,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint Ozone~Temp,Wind; row-order structure; Temp seasonal trend along rows.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.60875220434949,
+      "heldout_effect": 0.48810063555681144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Joint Temp and Wind",
+      "description": "Ozone depends jointly on Temp and Wind. Ozone is higher on hot, calm days and lower on cool, windy days. The dependence is not limited to a straight line."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2297977619177123e-121,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.586621632945081,
+      "heldout_effect": 88.29335643321201,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table has structure along its row order. Neighbouring rows, which are consecutive days, resemble each other far more than shuffled rows would. Values drift gradually through the season instead of jumping around at random."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to rise with Temp and fall with Wind, with Solar_R contributing jointly. Expect Temp to depend on Month and on row order, because the rows are in date order. Expect Wind and Temp to be negatively related. Plan: test Ozone jointly on Temp, Wind and Solar_R, test row-order structure, and nominate a few complete tests.",
+    "survey": "Real structure: row order and Month are trivially tied, since rows are in date order. Temp follows a seasonal pattern along the rows. Ozone depends strongly on Temp and on Wind, and more weakly on Solar_R. Wind and Temp are related. Likely chance: the Day links and most Solar_R pairs. The pairwise screen cannot see a joint dependence of Ozone on Temp, Wind and Solar_R together, or an interaction between Temp and Wind. Focused search: (1) dcor of Ozone on [Temp, Wind, Solar_R] jointly; (2) dcor of Ozone on [Temp, Wind]; (3) Ozone on Temp and Month, to check whether the seasonal effect adds anything beyond Temp; (4) Temp on row position as a seasonal trend. Nominate the joint Ozone test and the row-order test, since both are the more complete descriptions.",
+    "focused": "Ozone depends jointly on Temp and Wind. Adding Solar_R or Month does not strengthen it. Nominate the Temp and Wind joint test (F2), the row-order test (S1), and possibly the Ozone and Temp pair (D9).",
+    "nomination": "Ozone depends on Temp and Wind jointly; the table has strong temporal structure along row order.",
+    "report": "Two findings were confirmed. First, Ozone depends jointly on Temp and Wind. Second, the rows are strongly ordered in time, so neighbouring days resemble each other. The separate claim that Temp follows a trend along the row order was not confirmed on the held-out part, although it was borderline. This does not show that Solar_R or Day add anything. It also does not show causation, and the exploration sample was small."
+  },
+  "summary": "Two findings were confirmed. First, Ozone depends jointly on Temp and Wind. Second, the rows are strongly ordered in time, so neighbouring days resemble each other. The separate claim that Temp follows a trend along the row order was not confirmed on the held-out part, although it was borderline. This does not show that Solar_R or Day add anything. It also does not show causation, and the exploration sample was small."
+}

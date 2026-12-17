@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395660.601
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8644212542274499,
+      "heldout_effect": -0.017100232293375553,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "joint of two leads",
+      "description": null
+    },
+    {
+      "id": "D39",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00026437483813276713,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -8.468125751386122,
+      "heldout_effect": -0.025480012375210026,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: joint longitude+total_rooms on value (most complete), and total_rooms-value pair.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect California housing structure: lon/lat strongly linked and jointly predicting house value and ocean_proximity; income predicts value; rooms/bedrooms/population/households strongly collinear; no row-order structure. Will test joint dependence of value on lon+lat(+income) and nominate few complete tests.",
+    "survey": "The data looks largely decoupled: the expected lon/lat, income-value and size-column links are absent, so the columns seem to have been independently scrambled. Weak leads: total_rooms-value, longitude-value, households sorted vs ocean_proximity, and latitude vs total_bedrooms. Focused search: joint dcor of value on longitude+latitude, on longitude+total_rooms, and on rooms+income+lon; check lon/lat and rooms/households/bedrooms jointly. Most results are probably chance, so I'll nominate few.",
+    "focused": "Weak, possibly real dependence of house value on longitude and total_rooms (F1 is the most complete). Everything else looks like chance.",
+    "nomination": "Value depends weakly on longitude and total_rooms.",
+    "report": "No finding was confirmed. The two nominated leads, house value against total rooms and against longitude plus total rooms, looked weakly related in the exploration part. On the held-out part they came close but missed the corrected threshold, so they remain suggestive and unproven. The geographic links, the income-value link and the links among the size columns that I expected from this kind of housing data were not visible. The columns appear largely unrelated to each other, and the table shows no row-order structure."
+  },
+  "summary": "No finding was confirmed. The two nominated leads, house value against total rooms and against longitude plus total rooms, looked weakly related in the exploration part. On the held-out part they came close but missed the corrected threshold, so they remain suggestive and unproven. The geographic links, the income-value link and the links among the size columns that I expected from this kind of housing data were not visible. The columns appear largely unrelated to each other, and the table shows no row-order structure."
+}

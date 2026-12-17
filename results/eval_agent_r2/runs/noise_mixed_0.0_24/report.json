@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6a14bf590a9bdd",
+    "explore_hash": "8a6012fb2dc0329c",
+    "heldout_hash": "12d7dcb039f2b904",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950788.481
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: g1, g2, g3 look like roughly Gaussian numeric columns (g2 has wide spread and heavy tails), logn is positive and skewed (log-normal-like), int is a 5-level ordinal, cat is a 4-level categorical. I don't know the row order yet, so I'll check for row-order structure such as drift or runs with permute_rows. I'll also look for links between columns: cat or int shifting the mean or variance of the numeric columns, correlations among g1, g2 and g3, and a dependence of g2's scale on logn (heteroscedasticity). Possible cluster structure too. Tests will use permute_all as the baseline for any dependence, and permute_column or permute_columns to isolate specific links. I'll keep the number of tests small because every test raises the significance bar.",
+    "survey": "The survey found nothing that clears the bar. The best result is S4, where g3 sorted and compared against a shuffled g3 saves bits with p of about 0.008. That is a weak signal across 26 tests, and it is probably a single-column distribution effect such as skew or heavy tails in g3, not a link to other columns. When g3 was paired with g1, int or cat (S17, S18, S19), nothing appeared, but g3 with g2 (S9) gave a small, non-significant saving. Row order (S1) shows nothing. Most cross-column links look null.\n\nFocused search plan, with few tests:\n1. Check whether g3's effect is about its marginal shape or about its link to g2. The test is sort_by g3 keeping g2, against permute_column g3.\n2. Check for a variance-type dependence of g2 on logn, with a possible non-monotone link. The test is sort_by logn keeping g2, against permute_column logn.\n3. Possibly test g3 together with g1 and g2 as a joint cluster.\n\nI expect mostly null results. I'll treat S4 as likely a false positive unless it replicates.",
+    "focused": "Nothing significant. g3 with g2 gives a weak hint (p about 0.06) that doesn't clear the corrected threshold. g2 and logn show no link. The data is most likely mostly null, with at most a weak g3\u2013g2 association.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no row-order structure and no reliable links between columns. The only hint was a weak association between g3 and g2. It did not pass the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no structure beyond each column's own distribution. The tests were few, so a small effect could still be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no row-order structure and no reliable links between columns. The only hint was a weak association between g3 and g2. It did not pass the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no structure beyond each column's own distribution. The tests were few, so a small effect could still be missed."
+}

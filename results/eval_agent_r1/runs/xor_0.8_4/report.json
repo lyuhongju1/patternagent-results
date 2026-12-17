@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3c8aff5955e188be",
+    "explore_hash": "42e0f0b76f6fa0b7",
+    "heldout_hash": "cd141d04435b37b6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945286.66
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect columns g1, g2, g3 to be roughly Gaussian (g2 has a wider spread), so possible linear or scale links among them. 'int' (5 levels) and 'cat' (4 levels) may relate to the continuous columns, for example shifting the mean or variance of g2 or logn by group. 'logn' is skewed and positive, so it may be log-normal. There is no obvious reason to expect row-order structure, though I will check it. I will look for dependence between columns using permute_column or permute_columns nulls. I will also look at sorting or clustering by cat and int to find group-dependent structure. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The only notable signal is S24. Clustering on g3, g2 and logn into 2 groups, then looking at g1, int and cat, compresses better than the shuffle. Its p is about 0.008, which will not clear the corrected threshold unless few more tests are run. The likely structure is a joint, possibly scale-based or heavy-tailed, dependence among g2, g3 and logn. For example, g2 has extreme values (min near -20), so outlier rows may form a cluster. S21, the g2 to logn link, is weak. Focused tests to run: (1) cluster on g2 and logn only, keeping the rest, with permute_columns on those two; (2) cluster on g2 and g3 with permute_columns; (3) a g2-to-logn test with a different null. I will keep the number of tests small. Everything else looks like independent noise, with no row-order structure.",
+    "focused": "No follow-up reached significance. The g2 and logn cluster test was weak, and g3 with g2 showed nothing. S24 is likely a chance result or a weak g2/logn/g3 dependence. I found no confirmed structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The survey and focused search found only weak hints of a link between the continuous columns, g2, g3 and logn, and the other columns. These hints could easily be chance. The data show no reliable evidence of row-order structure, group effects from the integer or category columns, or dependence among the columns. They look consistent with independent noise. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The survey and focused search found only weak hints of a link between the continuous columns, g2, g3 and logn, and the other columns. These hints could easily be chance. The data show no reliable evidence of row-order structure, group effects from the integer or category columns, or dependence among the columns. They look consistent with independent noise. This does not rule out small effects that these tests were too weak to detect."
+}

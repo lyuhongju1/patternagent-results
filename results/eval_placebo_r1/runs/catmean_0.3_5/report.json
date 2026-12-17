@@ -1,0 +1,126 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f422757f9570b15b",
+    "explore_hash": "f8fe768c06b57add",
+    "heldout_hash": "bdc16ddc7ba1d430",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949360.81
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 4.582274063754956e-15,
+      "explore_bits_saved": 100.75376474920995,
+      "heldout_p": 0.15384615384615385,
+      "heldout_z": 1.5044442212467086,
+      "heldout_bits_saved": 23.99094037730356,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00018035759873035674,
+      "explore_bits_saved": 87.02026041771751,
+      "heldout_p": 1.0,
+      "heldout_z": -0.6547015300182684,
+      "heldout_bits_saved": -21.12261540216423,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.0020759125696234e-05,
+      "explore_bits_saved": 30.535381371541916,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.33030166459331595,
+      "heldout_bits_saved": 1.6956154281970157,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect: logn is a heavy-tailed, right-skewed positive column (log-normal-like). g1, g2 and g3 are continuous, roughly Gaussian, and g2 has a heavy left tail. cat is categorical with 4 levels, and int is an integer from 0 to 4. I do not know the row order, so I'll check for order structure (drift or autocorrelation) with permute_rows. I'll look for dependence between columns, such as cat or int shifting the means or scales of logn or the g columns, and for correlations among g1, g2 and g3. I'll use permute_all as the baseline for column links. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to negative or tiny bit savings and z-scores near zero, so they look like artifacts of the compressor's null noise rather than real patterns. The best-supported hints are weak and unconfirmed. S19 (g2 sorted, with int kept; z 3.8) and S15 (cat sorted, with g3 kept; z 2.5) are the main ones. S20 (g1 sorted, with g3 kept; z 5.2) is a possible g1\u2013g3 link, but its p is 0.19. Row order showed nothing (S1 is negative). For the focused search I'll run a few targeted tests: g1 and g3 together using permute_columns, g2 against int or cat, and logn against cat. The rest of the table is probably independent noise, so I'll keep the test count low.",
+    "focused": "The focused tests found nothing. The g1\u2013g3 link and the cat effect on g3 and logn were not significant. The data looks like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. Three candidates from the survey did not hold on the held-out data. The two follow-up tests I ran in the focused search also showed nothing. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. Three candidates from the survey did not hold on the held-out data. The two follow-up tests I ran in the focused search also showed nothing. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and weak effects could be missed."
+}

@@ -1,0 +1,267 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b48647f7496aa873",
+    "explore_hash": "3da788f7d3b75f4a",
+    "heldout_hash": "47b384aa3ad5fd5d",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797242382.917
+  },
+  "n_survey": 23,
+  "n_screen": 210,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(CHmRun, CRBI, CWalks ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "CRBI",
+          "CWalks"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 6.536074744780207e-157,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.158284106877526,
+      "heldout_effect": 0.44616098716396846,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Salary from career RBI, walks, homers (the productive metrics).",
+      "description": "Salary depends jointly on career home runs, career RBIs and career walks: a player's accumulated power and on-base production (not raw tenure or season stats) is the strongest single summary of his pay, with the dependence partly non-monotone as the linear check was weaker."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "dcor(CHmRun, CRBI, CWalks ; CRuns)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "CRBI",
+          "CWalks"
+        ],
+        "y": "CRuns"
+      },
+      "explore_p": 4.360998542924035e-269,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.465314473251365,
+      "heldout_effect": 0.7537177894949803,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Career block as one joint structure: CRuns from other career stats.",
+      "description": "The career counting statistics form one rigid block: given career home runs, RBIs and walks, career runs are almost fully determined, so these career totals are highly redundant with each other."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "dcor(Hits, RBI, Walks ; Runs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "RBI",
+          "Walks"
+        ],
+        "y": "Runs"
+      },
+      "explore_p": 2.3501223303987152e-191,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.914601460240284,
+      "heldout_effect": 0.699157689907588,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Season block as one joint structure: Runs from other season stats.",
+      "description": "The season counting statistics likewise form one rigid block: given hits, RBIs and walks, runs are almost fully determined, meaning season batting totals are also highly redundant with each other."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(NewLeague ; League)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "NewLeague"
+        ],
+        "y": "League"
+      },
+      "explore_p": 4.2247660812186125e-123,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.549917000918716,
+      "heldout_effect": 0.758870091665764,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Redundancy check: NewLeague predicts League.",
+      "description": "League and NewLeague are near-duplicate encodings of the same split: knowing one almost entirely predicts the other, so they carry essentially a single piece of information."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 18.182097464393447,
+      "heldout_effect": 0.5926978835165926,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does season at-bats add to tenure for explaining career at-bats.",
+      "description": "Career at-bats are reconstructed from tenure plus the current season's at-bats, confirming that the season and career blocks are linked through the number of years played rather than through any independent extra signal."
+    }
+  ],
+  "nomination_reason": "These five capture the distinct real structures found: (1) F28 \u2014 Salary depends jointly on career home runs, RBIs and walks (the clearest, strongest joint salary relation); (2) F17 \u2014 the career counting-stats block is internally rigid (one career variable nearly reconstructs another); (3) F18 \u2014 the season counting-stats block likewise; (4) F10 \u2014 League and NewLeague are near-duplicate encodings; (5) F15 \u2014 season at-bats plus tenure jointly reconstruct career at-bats, confirming the bridging mechanism. Each is a separate structure, jointly more than pairwise, and none overlaps another.",
+  "confirmed": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(CHmRun, CRBI, CWalks ; Salary)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "CRBI",
+          "CWalks"
+        ],
+        "y": "Salary"
+      },
+      "explore_p": 6.536074744780207e-157,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.158284106877526,
+      "heldout_effect": 0.44616098716396846,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Salary from career RBI, walks, homers (the productive metrics).",
+      "description": "Salary depends jointly on career home runs, career RBIs and career walks: a player's accumulated power and on-base production (not raw tenure or season stats) is the strongest single summary of his pay, with the dependence partly non-monotone as the linear check was weaker."
+    },
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "dcor(CHmRun, CRBI, CWalks ; CRuns)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CHmRun",
+          "CRBI",
+          "CWalks"
+        ],
+        "y": "CRuns"
+      },
+      "explore_p": 4.360998542924035e-269,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.465314473251365,
+      "heldout_effect": 0.7537177894949803,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Career block as one joint structure: CRuns from other career stats.",
+      "description": "The career counting statistics form one rigid block: given career home runs, RBIs and walks, career runs are almost fully determined, so these career totals are highly redundant with each other."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "dcor(Hits, RBI, Walks ; Runs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "RBI",
+          "Walks"
+        ],
+        "y": "Runs"
+      },
+      "explore_p": 2.3501223303987152e-191,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.914601460240284,
+      "heldout_effect": 0.699157689907588,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Season block as one joint structure: Runs from other season stats.",
+      "description": "The season counting statistics likewise form one rigid block: given hits, RBIs and walks, runs are almost fully determined, meaning season batting totals are also highly redundant with each other."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(NewLeague ; League)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "NewLeague"
+        ],
+        "y": "League"
+      },
+      "explore_p": 4.2247660812186125e-123,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 12.549917000918716,
+      "heldout_effect": 0.758870091665764,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Redundancy check: NewLeague predicts League.",
+      "description": "League and NewLeague are near-duplicate encodings of the same split: knowing one almost entirely predicts the other, so they carry essentially a single piece of information."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(AtBat, Years ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "AtBat",
+          "Years"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 18.182097464393447,
+      "heldout_effect": 0.5926978835165926,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "Does season at-bats add to tenure for explaining career at-bats.",
+      "description": "Career at-bats are reconstructed from tenure plus the current season's at-bats, confirming that the season and career blocks are linked through the number of years played rather than through any independent extra signal."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "The table encodes baseball performance with three families of tightly correlated counting variables (season stats, career stats linked through Years), and Salary acts as a response that depends jointly on several of these plus Years, while League/Division/NewLeague are categorical attributes with only weak independent signal.",
+    "survey": "The dominant structure is three blocks \u2014 season stats, career stats, and the Years bridge that links them \u2014 plus Salary as a response depending jointly on production and tenure, and League/NewLeague being near-duplicate categoricals. The focused search should pin down Salary's joint predictors, the League/NewLeague duplication, and the Years-mediated season-to-career relationship.",
+    "focused": "Salary depends jointly and nonlinearly on the career production block (career home runs, RBIs, walks \u2014 dcor \u2248 0.65, best single summary found), which already encodes tenure better than raw Years; season stats add little beyond this. League and NewLeague are near-duplicate encodings of the same split (dcor \u2248 0.90), while League and Division are independent. The season and career counting-stat blocks are each internally rigid (one variable nearly reconstructs the others). For confirmation I will nominate the joint Salary-from-career-production test, the League/NewLeague duplication, and the two block-coherence tests.",
+    "nomination": "Five tests nominated: Salary's joint nonlinear dependence on career power/RBI/walks, the internal coherence of the career and season counting-stat blocks, the League/NewLeague duplication, and the tenure-plus-season bridge to career totals.",
+    "report": "The data show a baseball performance table organized into two internally-redundant blocks of counting statistics (season and career), bridged by years played, with salary as a response that depends jointly and nonlinearly on a player's accumulated power and on-base production (career home runs, RBIs, walks). League and NewLeague are near-duplicate encodings of one split, while League and Division are essentially independent. The data do not support strong independent roles for defensive stats or for the League/Division categoricals in determining salary."
+  },
+  "summary": "The data show a baseball performance table organized into two internally-redundant blocks of counting statistics (season and career), bridged by years played, with salary as a response that depends jointly and nonlinearly on a player's accumulated power and on-base production (career home runs, RBIs, walks). League and NewLeague are near-duplicate encodings of one split, while League and Division are essentially independent. The data do not support strong independent roles for defensive stats or for the League/Division categoricals in determining salary."
+}

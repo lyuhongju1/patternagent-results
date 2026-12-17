@@ -1,0 +1,70 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797384391.486
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['TV'],keep=['newspaper']) | permute_column(col=TV)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "TV"
+                ],
+                "keep": [
+                  "newspaper"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "TV"
+          }
+        }
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.02977282961559685,
+      "heldout_effect": 0.21313801567293922,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weakly suggestive lead; nominating one keeps the bar as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the advertising dataset. I expect sales to depend strongly on TV and on radio, and possibly on their interaction (a synergy effect). I expect newspaper to be mostly unrelated to sales, though it may correlate weakly with radio. I'll check these with dependence tests: sales against TV, sales against radio, and sales against TV and radio jointly. I'll also test newspaper against sales and against radio. I'll nominate the joint TV+radio test on sales as the most complete one.",
+    "survey": "Nothing in the survey or screen is convincing. The best results (S7, row vs sales, S1) are weak and probably chance. Surprisingly, TV vs sales shows no dependence, which is odd for advertising data. This may be because the exploration part is small or because the relationship is not detectable by dcor. In the focused search I will test the joint dependence of sales on TV and radio, and on all three columns together. I will also run linear and rank tests of sales on TV, and check sales against row position for drift. I expect few or no results to be worth nominating.",
+    "focused": "No dependence found: the joint and single-column tests on sales are all null. Nothing is worth nominating with confidence. The weak leads (S7, row vs sales) are likely chance.",
+    "nomination": "Likely no real structure; S7 is a long shot.",
+    "report": "Nothing was confirmed. The one nominated test, a link between TV and newspaper, was suggestive in the exploration part. It missed the stricter held-out threshold, though its held-out p-value was fairly small. I found no reliable dependence of sales on TV, radio or newspaper, singly or jointly. I also found no reliable drift along the row order. This does not show that no structure exists. The exploration part was small, and only a few tests could be run on it. A weak TV\u2013newspaper link remains possible but unconfirmed."
+  },
+  "summary": "Nothing was confirmed. The one nominated test, a link between TV and newspaper, was suggestive in the exploration part. It missed the stricter held-out threshold, though its held-out p-value was fairly small. I found no reliable dependence of sales on TV, radio or newspaper, singly or jointly. I also found no reliable drift along the row order. This does not show that no structure exists. The exploration part was small, and only a few tests could be run on it. A weak TV\u2013newspaper link remains possible but unconfirmed."
+}

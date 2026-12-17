@@ -1,0 +1,133 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "97d3298a783ee995",
+    "explore_hash": "e16dfdd0e8e12cfa",
+    "heldout_hash": "4cb979388efeb144",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943166.702
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.506222821616231e-06,
+      "explore_bits_saved": 99.56431326059464,
+      "heldout_p": 0.0007155364140453678,
+      "heldout_z": 3.3835558935157666,
+      "heldout_bits_saved": 42.152971264658845,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "When rows are sorted by g3, the table compresses better than when g3 is shuffled against the other columns. So g3 is linked to one or more of the other columns. The test does not show which columns or what form the link takes. The narrower g3\u2013g1 test did not hold up on held-out data."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.4715853097373092e-09,
+      "explore_bits_saved": 40.01797906888805,
+      "heldout_p": 0.12934575015387523,
+      "heldout_z": 1.5166869124477635,
+      "heldout_bits_saved": 8.564827026245439,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_columns(cols=['g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 1.034610531040628e-08,
+      "explore_bits_saved": 39.51068138548544,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.4992273757390577,
+      "heldout_bits_saved": 7.701748806312935,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check g1 depends on g3 ordering when g1 is shuffled against the rest."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely structure: dependence of continuous columns (g1-g3, logn) on cat/int (mean or variance shifts), possible correlations among the g columns, possible clusters, and possibly no row-order structure. I'll test a few targeted ones with few tests.",
+    "survey": "g3 and g1 are linked: sorting by g3 makes g1 compress better than when g3 is shuffled (S15, S3). Nothing else stands out. The link may be linear, monotone, or in the variance, and g3 may also relate weakly to g2 or logn. Focused tests: (1) sort by g3 keeping g1 with permute_columns on g1 and g3 together, to confirm the link. (2) The same sort with finer or coarser bins. (3) Sort by g1 keeping g3. (4) Sort by g3 keeping g1 and g2 together, to see whether g2 adds anything. I'll keep the number of tests small, since each one raises the bar.",
+    "focused": "g1 depends on g3. The dependence shows when rows are sorted by g3 and holds against a shuffle of g1 against the other columns. The reverse sort by g1 shows nothing, so the link may be a non-monotone or variance-type relationship. No other structure was found.",
+    "report": "One finding was confirmed: g3 is linked to the other columns, because sorting by g3 makes the table compress better than a shuffled g3 does. The narrower claim that the link is with g1 was not confirmed on held-out data. No row-order structure, cluster structure, or dependence on cat or int was found. Which columns g3 is linked to remains unresolved."
+  },
+  "summary": "One finding was confirmed: g3 is linked to the other columns, because sorting by g3 makes the table compress better than a shuffled g3 does. The narrower claim that the link is with g1 was not confirmed on held-out data. No row-order structure, cluster structure, or dependence on cat or int was found. Which columns g3 is linked to remains unresolved."
+}

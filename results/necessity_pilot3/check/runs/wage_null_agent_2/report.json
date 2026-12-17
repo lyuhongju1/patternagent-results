@@ -1,0 +1,114 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389849.811
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Confirm age drift with row",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "maritl-race link",
+      "description": null
+    },
+    {
+      "id": "S18",
+      "origin": "survey",
+      "test": "sort_by(by=['year'],keep=['wage']) | permute_column(col=year)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "year"
+                ],
+                "keep": [
+                  "wage"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "year"
+          }
+        }
+      },
+      "explore_p": 0.006327783631789291,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.2702558455012792,
+      "heldout_effect": -1.3340433382441006,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: age vs row, maritl vs race, year-wage ordering.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (Mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins, and marital status (married higher, partly via age). Year probably has a small effect on wage. Education, jobclass and health_ins are probably linked to each other. I expect no structure along row order. Plan: run the survey, then focused dependence tests of wage on age, education, and joint combinations (age with education, age with maritl), and check that the marital effect is not just age. Then nominate a few of the strongest, most complete tests.",
+    "survey": "Leads for the focused search. (1) Age drifts with row position (D2, p about 6e-5), so the table may be ordered or blocked in some way. Test this with dependence tests on row against age and with permute_rows compression after sorting. (2) Marital status and race are linked (D25, p about 1.5e-4). (3) Wage rose over years (S18). Weaker leads: the pair jobclass and health, and wage depending jointly on age with health_ins or education, which pairwise tests miss. Wage against education and age looks surprisingly weak here, so I will check joint dependence of wage on age, education and health_ins, and on year, age and maritl. Most other results look like chance. I will nominate only the few that hold up.",
+    "focused": "Two leads stand out: age varies with row position (F1), and marital status is linked to race (F2). The year-wage lead (S18) is weaker. The joint wage tests found nothing beyond chance.",
+    "nomination": "Nominated age-vs-row, marital-race, year-wage.",
+    "report": "Nothing was confirmed. All three nominated leads were suggestive on the held-out part but did not pass the corrected threshold: age changing with row position, a link between marital status and race, and wage varying with year. They may be real but weak, and this data does not establish them. The joint tests of wage on several other columns showed nothing beyond chance."
+  },
+  "summary": "Nothing was confirmed. All three nominated leads were suggestive on the held-out part but did not pass the corrected threshold: age changing with row position, a link between marital status and race, and wage varying with year. They may be real but weak, and this data does not establish them. The joint tests of wage on several other columns showed nothing beyond chance."
+}

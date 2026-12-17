@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797379785.688
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D1581",
+      "origin": "screen",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 1.9715454163790793e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Labor-force status and industry are linked. People in the labor force have an industry recorded, and the rest mostly do not. This is probably a feature of how the census codes the two columns, not a behavioral finding."
+    }
+  ],
+  "nomination_reason": "Strongest result (z 6.6, p 2e-11), replicated in F1. It is the only one that plausibly clears the Bonferroni threshold of about 5e-6.",
+  "confirmed": [
+    {
+      "id": "D1581",
+      "origin": "screen",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 1.9715454163790793e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Labor-force status and industry are linked. People in the labor force have an industry recorded, and the rest mostly do not. This is probably a feature of how the census codes the two columns, not a behavioral finding."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect mostly structural/definitional dependencies: family pointer columns, income components, housing value/rent vs ownership, age-driven columns, missingness tied to employment. Plan: use survey/screen for strong pairs, then a few joint dependence tests, and report the most complete ones.",
+    "survey": "The survey is mostly noise. Its best result, S59 (movedin), is p=0.007 against a threshold near 0.01/m, so it is weak. In the pairwise screen only labforce~ind1950 (z=6.6) is strong, and it is probably just missingness: both columns are missing for people outside the labor force. The other top pairs have small effect sizes, so they could be chance. The joint-effect profile is dominated by columns with many missing values (chborn, yrlastwk, hrswork2, ind1950, occ1950) and by high-cardinality columns. That makes it largely an artefact of shared missingness and cardinality, not real structure. Neither battery can see three-way interactions among columns with no pairwise signal. Plan for focused search: (1) run a few dcor tests of one column on two or three others that look jointly informative but have no pairwise signal, e.g. rent on yngch plus ownershg and another column, and poverty on stepmom plus nsibs; (2) confirm labforce~ind1950 and rent~yngch; (3) test movedin sorting (S59) once more. Keep the number of tests small and report only what survives Bonferroni.",
+    "focused": "Only labforce~ind1950 is a strong lead (likely a missingness/definition link). Others are weak.",
+    "nomination": "The link between labor-force status and industry is real. It probably reflects the coding: industry is missing for people outside the labor force.",
+    "report": "Only one pattern stood out: labor-force status is tied to industry, most likely through shared missing-value coding. The other survey, screen and joint-dependence leads were weak and were not nominated. I found no convincing hidden multi-column structure."
+  },
+  "summary": "Only one pattern stood out: labor-force status is tied to industry, most likely through shared missing-value coding. The other survey, screen and joint-dependence leads were weak and were not nominated. I found no convincing hidden multi-column structure."
+}

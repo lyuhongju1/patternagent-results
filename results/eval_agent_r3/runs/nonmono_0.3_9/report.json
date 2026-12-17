@@ -1,0 +1,104 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f85b1166d84436ec",
+    "explore_hash": "5393f73b3beb05c5",
+    "heldout_hash": "9a59e44f73ae7006",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957633.614
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.665704129552649e-07,
+      "explore_bits_saved": 31.594536971325397,
+      "heldout_p": 3.9931830250136135e-09,
+      "heldout_z": 5.884475491670648,
+      "heldout_bits_saved": 23.559088798371704,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "g1 and g3 are linked. When rows are ordered by g3, the g1 column becomes more compressible than when g3 is shuffled. So g1 changes systematically with g3. The result held on the held-out data. The test does not show the form of the link."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1', 'g2']) | permute_columns(cols=['g3'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g3"
+          ]
+        }
+      },
+      "explore_p": 0.00032259976895720056,
+      "explore_bits_saved": 23.3471557312605,
+      "heldout_p": 0.03684634519976842,
+      "heldout_z": 2.087462524689829,
+      "heldout_bits_saved": 35.30597823183598,
+      "heldout_threshold": 0.005,
+      "rationale": "Check g3 links to g1 and g2 jointly."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect little row-order structure (rows likely i.i.d.), so permute_rows tests should be null. Likely structure is between columns: g1, g2, g3 are Gaussian-like, and g2 has a wider range, so it may be a combination of g1 and g3 plus noise. logn is positive and skewed (log-normal-like) and may depend on cat or on the size of g's. cat and int may shift the means or variances of the continuous columns. I will look at cat-conditioned differences, sorting by cat or int, and dependence among g1, g2 and g3 using column-wise permutation nulls. I will keep the number of tests small.",
+    "survey": "Strongest signal: g1 depends on g3 (sorting by g3 makes g1 compress better), possibly a linear or nonlinear relation. Secondary leads: g2 varies by cat (maybe a variance or mean shift), and g3 is linked to logn. Plan a few focused tests: sort_by g3 keeping g1 and g2 with permute_columns, a finer sort by cat then g3 for g2, and logn vs g3 or g2 with permute_column. Keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "g1 depends on g3 (S14 is the main lead). g2-cat link is weak and not reproduced with refinement.",
+    "report": "The one confirmed pattern is a link between g1 and g3. Other leads did not survive: g2 varying with cat, a g3-logn link, and a joint g3 link to g1 and g2 did not confirm. No row-order structure was established."
+  },
+  "summary": "The one confirmed pattern is a link between g1 and g3. Other leads did not survive: g2 varying with cat, a g3-logn link, and a joint g3 link to g1 and g2 did not confirm. No row-order structure was established."
+}

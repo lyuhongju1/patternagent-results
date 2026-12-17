@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797380515.541
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 103,
+      "rationale": "row-order drift",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "sort_by(by=['i2_rcf_1_e']) | permute_column(col=i2_rcf_1_e)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "i2_rcf_1_e"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "i2_rcf_1_e"
+          }
+        }
+      },
+      "explore_p": 3.2899953267377596e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.7449437560009132,
+      "heldout_effect": -51.22213610794279,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "recheck best survey lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(i3_rcf_1_p ; o_rcf_2_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i3_rcf_1_p"
+        ],
+        "y": "o_rcf_2_p"
+      },
+      "explore_p": 4.007215397987801e-08,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.0033195756870107763,
+      "heldout_effect": -8.257876185316371e-05,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "top screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: row drift of o_dep_2_e (robust in dcor and rank), i2_rcf_1_e sort effect, and i3_rcf_1_p vs o_rcf_2_p.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Itinerary data (outbound plus up to 3 inbound trips). Expect missingness tied to legs, price/time/hops links within a trip, outbound-inbound similarity, and possible row-order structure in nr. I'll look for joint dependences like dlv_e on hops and dlv_p.",
+    "survey": "Most screen/profile hits are likely selection noise, especially sparse-column joint triples. Test: (1) joint dependence of dense-column targets (o_dlv_e, i1_dlv_p, o_dlv_p) on same-trip dense columns plus hops/legs; (2) i1_rcs_p vs i1_rcf_1_e with rank stat; (3) row-order drift of o_dep_2_e; (4) sort effects for o_rcs_p and i2_rcf_1_e; (5) i3_rcf_1_p vs o_rcf_2_p.",
+    "focused": "Best leads: o_dep_2_e drifts with row position (dcor and rank agree); i2_rcf_1_e sort effect; i3_rcf_1_p vs o_rcf_2_p (dcor only, not rank, so maybe outlier-driven). Dense-column joint tests were null.",
+    "nomination": "Nominated three best leads; others likely chance.",
+    "report": "Nothing was confirmed. Three leads were nominated: o_dep_2_e drifting along row order, a sort effect in i2_rcf_1_e, and a link between i3_rcf_1_p and o_rcf_2_p. All three had small held-out p-values that fell just short of the corrected threshold, so they are suggestive at best and not established. The dense-column joint dependence tests found nothing, and the large joint-effect profile mostly reflects selection among sparse columns. The data shows no reliably established structure beyond the obvious itinerary layout, where missing legs follow the leg count."
+  },
+  "summary": "Nothing was confirmed. Three leads were nominated: o_dep_2_e drifting along row order, a sort effect in i2_rcf_1_e, and a link between i3_rcf_1_p and o_rcf_2_p. All three had small held-out p-values that fell just short of the corrected threshold, so they are suggestive at best and not established. The dense-column joint dependence tests found nothing, and the large joint-effect profile mostly reflects selection among sparse columns. The data shows no reliably established structure beyond the obvious itinerary layout, where missing legs follow the leg count."
+}

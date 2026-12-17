@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86076109d4e6a6be",
+    "explore_hash": "a737c4a12a1dae45",
+    "heldout_hash": "2578043a36a9f54b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958474.293
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows: categorical cat (4 levels), small-integer int (0-4), heavy-tailed positive logn (likely lognormal), and three continuous columns g1, g2, g3 (g2 has a heavy-tailed/skewed range). I will look for: (1) dependence between columns, such as cat or int shifting the means or variances of g1-g3 or logn, tested with permute_column or permute_columns nulls; (2) correlations among g1, g2, g3, which are likely if they share a latent factor; (3) cluster structure in the continuous columns; (4) row-order structure such as drift or autocorrelation, tested with permute_rows. Row order may be meaningless, so I will test it sparingly. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey clears the bar. The best result, int sorted against the other columns (p about 0.009), would not survive correction for 26 tests. The g3 to g1 link and the logn result are weak, and the row-order test is null. The data looks mostly like independent columns. In the focused search I will run a few targeted tests. First, int's link to the other columns, using sort_by int with no keep restriction under permute_column int, to see which column carries the signal. Second, g3 and g1 dependence, perhaps through a nonlinear or variance relation. Third, logn structure on a log scale. I expect most of these to be null and will keep the number of tests small.",
+    "focused": "The only hint is int's link to the other columns, and it is weak (p about 0.007 against a bar near 0.0003). That signal seems to come from the combined cat and logn, not from cat alone. The g3 to g1/g2 link is null. I expect no confirmed finding.",
+    "report": "No pattern was confirmed. Across the survey and the focused tests, no structure beat the shuffled copies once the number of tests was accounted for. The columns look essentially independent, with no row-order structure and no clear cluster structure. The one faint hint was that the integer column may relate to the other columns, but it did not reach the significance bar, so no candidate went to confirmation. It may be chance. Small real effects cannot be ruled out with this sample size."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the focused tests, no structure beat the shuffled copies once the number of tests was accounted for. The columns look essentially independent, with no row-order structure and no clear cluster structure. The one faint hint was that the integer column may relate to the other columns, but it did not reach the significance bar, so no candidate went to confirmation. It may be chance. Small real effects cannot be ruled out with this sample size."
+}

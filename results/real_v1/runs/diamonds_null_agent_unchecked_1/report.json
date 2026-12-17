@@ -1,0 +1,191 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ff05f47e675cb954",
+    "explore_hash": "45127fc5ff536ec3",
+    "heldout_hash": "5af6f030bc50c2a5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797050606.23
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 13,
+  "nominated": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['carat']) | permute_column(col=carat)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "carat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "carat"
+          }
+        }
+      },
+      "explore_p": 0.0004149173449129685,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering the rows by carat makes the whole table compress better than it does when carat is shuffled, so carat is linked to one or more of the other columns."
+    },
+    {
+      "id": "D17",
+      "origin": "screen",
+      "test": "dcor(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.0001622496059993497,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Carat and the x dimension are weakly dependent. The link is small, much weaker than the near-exact relation expected between a diamond's weight and its length."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.005327322131893074,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "monotone nature of carat-x",
+      "description": "A rank-based test also finds a weak link between carat and x, so larger stones tend to have somewhat larger x, though the link is modest."
+    }
+  ],
+  "nomination_reason": "Strongest carat-related leads; the rest looks like chance.",
+  "confirmed": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['carat']) | permute_column(col=carat)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "carat"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "carat"
+          }
+        }
+      },
+      "explore_p": 0.0004149173449129685,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering the rows by carat makes the whole table compress better than it does when carat is shuffled, so carat is linked to one or more of the other columns."
+    },
+    {
+      "id": "D17",
+      "origin": "screen",
+      "test": "dcor(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.0001622496059993497,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Carat and the x dimension are weakly dependent. The link is small, much weaker than the near-exact relation expected between a diamond's weight and its length."
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "rank(carat ; x)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "carat"
+        ],
+        "y": "x"
+      },
+      "explore_p": 0.005327322131893074,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "monotone nature of carat-x",
+      "description": "A rank-based test also finds a weak link between carat and x, so larger stones tend to have somewhat larger x, though the link is modest."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect strong size cluster (carat,x,y,z,price), depth determined jointly by z,x,y, weak cut/color/clarity links to price and carat, no row-order structure.",
+    "survey": "Size columns seem decoupled (carat-x weak), so real structure may be only weak carat-x/carat-sort links plus hidden joint dependencies. Test joint dcor: depth~x,y,z; price~carat,x,y; table~cut,depth; x~carat,y,z; carat~x,y,z; then confirm carat-x and carat sort.",
+    "focused": "Only carat-related structure looks real: carat-x dependence (dcor and rank) and carat-sorted table compresses better than shuffled (S2). Joint tests found nothing else.",
+    "nomination": "Carat links to x and to the rest of the table via sort.",
+    "report": "The only structure that held up involves carat. It is weakly linked to x, and sorting rows by carat helps compression. The joint tests of depth, price, table and the size columns found nothing, and the other pairwise and row-order results look like chance. The usual diamond relationships (size with price, depth from dimensions) are mostly absent, so the table looks heavily scrambled or perturbed."
+  },
+  "summary": "The only structure that held up involves carat. It is weakly linked to x, and sorting rows by carat helps compression. The joint tests of depth, price, table and the size columns found nothing, and the other pairwise and row-order results look like chance. The usual diamond relationships (size with price, depth from dimensions) are mostly absent, so the table looks heavily scrambled or perturbed."
+}

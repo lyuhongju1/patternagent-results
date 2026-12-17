@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797310426.786
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly associated with whether they have a housing loan. The link is small and was the only candidate that came near significance."
+    }
+  ],
+  "nomination_reason": "Only candidate with a small p-value (0.00019); the bar is about 5.6e-5, so it may fail.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has credit in default is weakly associated with whether they have a housing loan. The link is small and was the only candidate that came near significance."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing data. I expect these structures. (1) pdays, previous and poutcome are strongly linked, because pdays = -1 goes with previous = 0 and poutcome = unknown. (2) Contact, month and day are linked through the campaign calendar. (3) The outcome y depends on duration, poutcome, month and contact. (4) Housing and loan relate to age, job and balance. (5) Job relates to education, and age relates to marital status. I will run the survey and the pairwise screen first. Then I will use the focused tests for joint dependence, such as y on duration with poutcome and month, and balance on age with job. I will report only results that survive the correction.",
+    "survey": "Almost everything looks like chance. The strongest result is default vs housing (p=0.00019), but with 175 tests logged it is not clearly below the Bonferroni bar of about 0.01/m. The expected links, such as pdays/previous/poutcome, did not show up. That is odd for the real bank data and suggests the columns may have been shuffled or synthetic. The survey shows no row-order structure. The profile's joint effects are weak, with p around 0.004 to 0.04, and are probably noise from the many triples searched. Focused search plan, kept small: (1) dcor of default on housing, to re-check it; (2) joint tests of a few plausible triples: housing on loan and contact, campaign on marital and y, and y on duration with balance. (3) A check that pdays vs previous vs poutcome is structured. I will nominate only what is strongly significant.",
+    "focused": "No joint structure found. Even the expected pdays/previous/poutcome link is absent, so the columns look independent. I will nominate at most default vs housing (D77).",
+    "nomination": "Only default vs housing is nominated; it is borderline.",
+    "report": "The data shows at most one weak link, between default and housing loan status. Nothing else stood out: the survey, the pairwise screen and the few joint tests found no row-order structure or interactions. Even links I would expect in this kind of data, such as pdays with previous and poutcome, were absent. The columns look largely independent, as if shuffled. The two joint tests I ran were too few to rule out subtle joint structure."
+  },
+  "summary": "The data shows at most one weak link, between default and housing loan status. Nothing else stood out: the survey, the pairwise screen and the few joint tests found no row-order structure or interactions. Even links I would expect in this kind of data, such as pdays with previous and poutcome, were absent. The columns look largely independent, as if shuffled. The two joint tests I ran were too few to rule out subtle joint structure."
+}

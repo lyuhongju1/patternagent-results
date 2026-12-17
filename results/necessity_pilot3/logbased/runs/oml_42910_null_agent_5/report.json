@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797408016.306
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row-position trend in top screen hit",
+      "description": "The second-stop outbound departure value (o_dep_2_e) is linked to where a row sits in the table. Its values drift or cluster along the row order instead of being scattered at random. The link is weak in size but very unlikely to be chance. The test does not say whether the pattern is a smooth trend or local clustering."
+    }
+  ],
+  "nomination_reason": "Only result strong enough to plausibly survive the correction: o_dep_2_e depends on row position (same as screen D84). Others are likely chance or dcor artefacts of heavy-tailed or mostly-missing columns.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "row-position trend in top screen hit",
+      "description": "The second-stop outbound departure value (o_dep_2_e) is linked to where a row sits in the table. Its values drift or cluster along the row order instead of being scattered at random. The link is weak in size but very unlikely to be chance. The test does not say whether the pattern is a smooth trend or local clustering."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect structural dependence: missingness blocks tied to legs/hops, p/e pairs within stages, place-code chaining between stages, possible joint dependence of delivery columns on hops and others. IDs likely noise except possible row-order trend.",
+    "survey": "Most survey and screen hits look like chance or artefacts. The survey's best results (S76, S34) are only modest in z and weak after correction across 103 tests. The pairwise dcor hits are mostly heavy-tailed columns or columns that are mostly missing (i3, and the second and third stops), where dcor is biased and the p-values are unreliable. The joint-effect profile is likely inflated by the same small-sample and missing-data bias, and it is exploratory, not a test. Neither battery covers structure that spans many columns, such as how the leg count (legs) and the hop counts determine which i2/i3 blocks are present. Nor do they cover the chaining of place codes between stages, or the p/e pairs within a stage. Hypotheses for the focused search: (1) legs, i*_hops and o_hops jointly determine the missing blocks, so legs depends on i2_hops and i3_hops jointly; (2) within a stage, the p and e values of the same event are linked (for example o_dlv_p with o_dlv_e, and i1_rcs_p with i1_rcs_e); (3) a place code at one stop links to the place code at the next stop (for example dep_1_place with rcf_1_place); (4) the few top candidates (o_rcs_p and i2_rcf_1_e order effects, o_dep_2_e against row position) may hold up, so test them once each. I will run only a small number of targeted tests.",
+    "focused": "Most hypotheses were null: legs does not depend on the hop counts, and the p/e pairs are essentially unrelated. The one robust lead is that o_dep_2_e drifts or has structure along row position. It is strong enough to survive the large Bonferroni correction. Everything else looks like chance.",
+    "nomination": "o_dep_2_e varies with row position; no other structure is credible.",
+    "report": "Only one pattern stood out: o_dep_2_e is tied to row position. The other survey and screen hits were weak, or were probably artefacts of heavy-tailed or mostly-missing columns. The targeted tests found no link between the leg count and the hop counts. They also found no link between planned and actual values within a stage. I did not test place-code chaining between stages, so I can't say whether it exists. Joint dependence among three columns was only looked at in an exploratory profile, which is not a test, so that profile is not evidence."
+  },
+  "summary": "Only one pattern stood out: o_dep_2_e is tied to row position. The other survey and screen hits were weak, or were probably artefacts of heavy-tailed or mostly-missing columns. The targeted tests found no link between the leg count and the hop counts. They also found no link between planned and actual values within a stage. I did not test place-code chaining between stages, so I can't say whether it exists. Joint dependence among three columns was only looked at in an exploratory profile, which is not a test, so that profile is not evidence."
+}

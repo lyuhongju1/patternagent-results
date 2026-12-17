@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8fd7b67a54c9f738",
+    "explore_hash": "3f5b5c270017470b",
+    "heldout_hash": "36825ed6f91f241a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950004.974
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous Gaussian-like columns (g1, g3, g2, where g2 has a wider spread), a skewed positive column (logn, likely log-normal), a small integer column (int, 0-4) and a categorical column (cat, 4 levels). I expect the columns to be mostly independent, with possible links between some of them: for example g1, g2 and g3 may be correlated, and int or cat may shift the mean or spread of the continuous columns. The row order may be random, but I will check for drift or sorted blocks. I will test column links with permute_columns and permute_column nulls, and test row order with permute_rows. I will use few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: some are tiny while bits saved are negative or z is near zero, so the p-values are unreliable and I do not trust them. The z-scores are more informative. The largest are S20 (sorting by cat, keeping g3, z about 5, but p 0.19), S19 (logn vs g2, z about 3.8) and S12 (g1 vs g2, z about 2.9). Those are weak, mixed signals that hint at a link between cat and g3, and possibly between logn and g2 or g1 and g2. The row order shows no structure (permute_rows saved negative bits). Focused search: a few targeted tests with permute_column(cat) or permute_columns, such as cat vs g3 and cat vs g2 (group mean or variance shifts), logn vs g2, and g1 vs g2. I will keep the number of tests small and treat everything as null unless it is confirmed on the held-out part.",
+    "focused": "Re-tests of the strongest survey hints found nothing: cat vs g3 and logn vs g2 both fail. I conclude the columns are essentially independent noise with no row-order structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and two follow-up tests found no reliable links between columns and no structure in row order. Hints in the survey, such as cat with g3 and logn with g2, did not hold up when retested. The data look like independent columns. Only a limited set of tests was run, so weak structure could still be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and two follow-up tests found no reliable links between columns and no structure in row order. Hints in the survey, such as cat with g3 and logn with g2, did not hold up when retested. The data look like independent columns. Only a limited set of tests was run, so weak structure could still be missed."
+}

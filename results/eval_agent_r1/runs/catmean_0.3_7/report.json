@@ -1,0 +1,163 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "afa70db1a0670501",
+    "explore_hash": "cd8452163aea762e",
+    "heldout_hash": "827846885f94229a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944433.887
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.6663841841141345e-05,
+      "explore_bits_saved": 106.7004152505433,
+      "heldout_p": 0.24615384615384617,
+      "heldout_z": 1.1765975918174785,
+      "heldout_bits_saved": 23.941265282006498,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 8.000367522794064e-39,
+      "explore_bits_saved": 57.158362401369686,
+      "heldout_p": 0.022661529453576423,
+      "heldout_z": 2.2790931361681452,
+      "heldout_bits_saved": 9.603072536725676,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 8.011127248145254e-08,
+      "explore_bits_saved": 36.153445433571505,
+      "heldout_p": 1.0,
+      "heldout_z": -0.664890962478111,
+      "heldout_bits_saved": -3.5623957038101253,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether g3 values depend on cat when rows are grouped by cat."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['cat', 'int']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat",
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.555347693916708e-05,
+      "explore_bits_saved": 37.48463659290701,
+      "heldout_p": 0.46153846153846156,
+      "heldout_z": 0.8485627261201778,
+      "heldout_bits_saved": 5.846229108082298,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check whether g3 order predicts cat and int jointly."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Mostly independent noise columns with possible planted links: g-columns correlated or variance-dependent on cat/int/logn, possible row-order drift, possible latent clusters. Test sparingly with sort_by and cluster against column-permutation nulls.",
+    "survey": "Strongest signal: g3 is linked to cat (sorting by g3 then compressing cat saves bits, z 13). Probably cat's distribution depends on g3, e.g. cat levels occupy different g3 ranges or g3 mean/variance differs by cat. Secondary: weak cluster structure on g2/logn/g1 vs g3/int/cat (p 0.06), probably via g3/cat. Other columns (g1, g2, logn, int) look like independent noise; no row-order structure. Focused tests: g3 vs cat with permute_columns/permute_column nulls, sort_by cat keeping g3, and a check that g3-cat link is not also explained through int. Keep the number of tests small.",
+    "focused": "g3 is linked to cat: g3 values differ by cat level. Tested g3 vs cat from both directions; no other links found.",
+    "report": "Nothing was confirmed. The exploration part showed a link between g3 and cat, but it did not hold on the held-out part. One candidate pointed the same way there, but it fell short of the required threshold. The data therefore gives no reliable evidence of structure. The other columns and the row order showed nothing either. The g3\u2013cat link may be a chance result or a weak effect that this sample size cannot settle."
+  },
+  "summary": "Nothing was confirmed. The exploration part showed a link between g3 and cat, but it did not hold on the held-out part. One candidate pointed the same way there, but it fell short of the required threshold. The data therefore gives no reliable evidence of structure. The other columns and the row order showed nothing either. The g3\u2013cat link may be a chance result or a weak effect that this sample size cannot settle."
+}

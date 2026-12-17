@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6dc5ae46b46490da",
+    "explore_hash": "505c9fab26073b02",
+    "heldout_hash": "7a5091131c16ba80",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947758.635
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden structure. logn looks like a heavy-tailed count (max 137, mean 3), int is a skewed count, and cat is dominated by level a. g1, g2 and g3 are continuous Gaussian-like columns, and g3 is skewed with a long negative tail. I'll look for dependence between columns, such as g1, g2 and g3 correlating with each other or with cat, int or logn. I'll also check for cluster structure and for row-order structure (drift or blocks) using permute_rows. Nonlinear links between the count columns and the category are possible. I'll use permute_all as the baseline for column links and permute_rows for order effects, and I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. The small p-values sit next to bits saved that are negative or tiny, and z values that are small or inconsistent. That pattern suggests a miscalibrated null or compressor noise, not real signal. The p-values are also inconsistent with the z values, so I don't trust them. The most plausible weak leads are int with g1 (S19, z 3.8, bits saved 49) and logn with g1 (S12, z 2.9, bits saved 49), but neither is clear. For the focused search I'll run a few targeted tests: sort_by int keeping g1, sort_by logn keeping g1 with permute_columns, and cluster-based tests on g1 and g2. Row-order structure looks absent, since identity with permute_rows saved negative bits. I'll keep the number of tests small and expect that the data may be mostly null.",
+    "focused": "No evidence of real structure. The follow-up tests on g1 with int and logn did not hold up, so the survey leads look like noise. I'm stopping here to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no pattern that held up as real structure. The few leads, such as g1 with int and g1 with logn, weakened on follow-up and did not reach the significance threshold. The data looks consistent with largely independent columns and no row-order structure. This does not prove that no structure exists. It means none was detectable with the limited tests run here."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no pattern that held up as real structure. The few leads, such as g1 with int and g1 with logn, weakened on follow-up and did not reach the significance threshold. The data looks consistent with largely independent columns and no row-order structure. This does not prove that no structure exists. It means none was detectable with the limited tests run here."
+}

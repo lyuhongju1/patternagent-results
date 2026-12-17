@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797400672.359
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.48638842664125154,
+      "heldout_effect": -0.015933791665813213,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint temp",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 0.0007351327997912633,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.4916915665132012,
+      "heldout_effect": 0.011855370085125133,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "recheck lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint temp~(hum,weekday) is strongest and most complete; temp-hum pair as a separate lead.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-share data in time order. Expect calendar redundancies (season/mnth, workingday/weekday/holiday), temp~atemp, temp~season, and cnt driven by temp, yr and weathersit, possibly jointly with hum. Expect strong row-order structure. Plan: survey, then joint dependence tests on cnt and nominate the most complete ones.",
+    "survey": "Mostly null. Expected strong links (temp~atemp, season~mnth) are absent, suggesting columns decoupled. Weak leads to test: temp-hum, weekday-temp (likely chance), row-yr. Test joint dependence of cnt on (temp, yr, weathersit), (weathersit, hum), and temp on (weekday, hum). Nominate only what is strong.",
+    "focused": "Best lead: temp depends jointly on hum and weekday (F2). Secondary: temp-hum pair, row-yr. Others null.",
+    "nomination": "temp depends jointly on hum and weekday.",
+    "report": "Nothing was confirmed. The two nominated leads, temperature depending on humidity (alone and together with weekday), were only suggestive on the exploration part. On the held-out part they came close to the threshold but did not pass it, so I treat them as unconfirmed and possibly chance. The survey, the pairwise screen and the joint tests turned up no other reliable structure. The relationships I expected in this kind of bike-rental data were also missing. These include temperature with apparent temperature, season with month, and rentals with weather. That suggests the columns are largely decoupled. The data show no established pattern, and the weak temperature\u2013humidity hint would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, temperature depending on humidity (alone and together with weekday), were only suggestive on the exploration part. On the held-out part they came close to the threshold but did not pass it, so I treat them as unconfirmed and possibly chance. The survey, the pairwise screen and the joint tests turned up no other reliable structure. The relationships I expected in this kind of bike-rental data were also missing. These include temperature with apparent temperature, season with month, and rentals with weather. That suggests the columns are largely decoupled. The data show no established pattern, and the weak temperature\u2013humidity hint would need more data to settle."
+}

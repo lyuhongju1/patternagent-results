@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797379019.958
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5699412577121639,
+      "heldout_effect": -0.051409595933494756,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "row trend in sales",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead: sales trend along row order. Nominating a single test keeps the bar as low as possible.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "This looks like the advertising data set: TV, radio and newspaper spend, and sales. I expect sales to depend strongly on TV and on radio. I also expect a TV\u00d7radio interaction, so the effect is super-additive. I expect newspaper to have little or no direct effect, though it may correlate weakly with radio. I don't expect structure along row order. Plan: run dependence tests of sales on TV, radio and newspaper. Then run a joint dcor test of sales on TV and radio together, and one on all three. Nominate the joint test, because it describes the structure more completely than the pairwise tests, and add the pairwise tests only if they are clearly distinct.",
+    "survey": "Nothing in the survey or screen is convincing. The best results are S7 (p=0.06), S1 and D4 (sales drifting with row position), and all of them are plausibly chance. The screen shows no pairwise dependence of sales on TV or radio, which is surprising if this is the advertising data. That makes me suspect the data are shuffled or the structure is non-monotone or interactive. For the focused search I will test: (1) joint dcor of sales on TV and radio; (2) joint dcor of sales on TV, radio and newspaper; (3) linear and rank dependence of sales on TV and radio; (4) sales against row position, to follow up D4; (5) a TV\u00d7radio interaction, since pairwise tests would miss it. I will nominate only leads that look strong, and probably very few.",
+    "focused": "No joint or pairwise dependence among TV, radio, newspaper and sales shows up. The only lead is a weak monotone drift of sales along row position (F4, p about 0.03), which is probably chance. I will nominate F4 alone, or nothing.",
+    "nomination": "Weak lead only: sales drift along row order.",
+    "report": "Nothing was confirmed. In the exploration part, the survey, the pairwise screen and the joint tests found no reliable dependence of sales on TV, radio or newspaper. I tested the columns singly, in pairs and all together. The one lead was a weak drift of sales along row order. It did not meet the confirmation threshold on the held-out part, although its held-out p-value was small. That leaves it suggestive at most, and it could be chance. These results do not show that no structure exists. The exploration part is small, and any real effect would have to be weak or hard to detect with the tests I ran."
+  },
+  "summary": "Nothing was confirmed. In the exploration part, the survey, the pairwise screen and the joint tests found no reliable dependence of sales on TV, radio or newspaper. I tested the columns singly, in pairs and all together. The one lead was a weak drift of sales along row order. It did not meet the confirmation threshold on the held-out part, although its held-out p-value was small. That leaves it suggestive at most, and it could be chance. These results do not show that no structure exists. The exploration part is small, and any real effect would have to be weak or hard to detect with the tests I ran."
+}

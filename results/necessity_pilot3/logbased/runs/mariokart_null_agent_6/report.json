@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797413318.476
+  },
+  "n_survey": 58,
+  "n_screen": 55,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S35",
+      "origin": "survey",
+      "test": "sort_by(by=['cond'],keep=['wheels']) | permute_column(col=cond)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "cond"
+                ],
+                "keep": [
+                  "wheels"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "cond"
+          }
+        }
+      },
+      "explore_p": 0.005756911340576353,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting auctions by item condition (new or used) made the wheels column slightly more compressible. This hints that the number of wheels differs between new and used listings. The effect is weak, and a direct follow-up test did not support it."
+    }
+  ],
+  "nomination_reason": "Only nominal hit (p=0.006). It is unlikely to survive the correction, but nominating it costs little.",
+  "confirmed": [
+    {
+      "id": "S35",
+      "origin": "survey",
+      "test": "sort_by(by=['cond'],keep=['wheels']) | permute_column(col=cond)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "cond"
+                ],
+                "keep": [
+                  "wheels"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "cond"
+          }
+        }
+      },
+      "explore_p": 0.005756911340576353,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting auctions by item condition (new or used) made the wheels column slightly more compressible. This hints that the number of wheels differs between new and used listings. The effect is weak, and a direct follow-up test did not support it."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Expect Mario Kart auction structure: total_pr driven by wheels, cond, ship_pr; n_bids tied to start_pr/duration; ship_pr tied to ship_sp. Plan: survey, then few targeted joint dependence tests, report the most complete ones.",
+    "survey": "Survey is weak overall. S35 (cond vs wheels) is the only nominal hit, p=0.006, and it will not survive correction over roughly 100 tests. D13 (duration vs start_pr) is marginal. The exploratory joint-effect gains are small and look like chance from picking the best of many triples. The expected total_pr ~ wheels/cond/ship_pr relation is not visible pairwise, so a joint test is worth running. Focused plan, kept small: (1) dcor of total_pr on wheels+cond+ship_pr, using a numeric coding if cond is not accepted; (2) cond vs wheels, to follow up S35; (3) n_bids on start_pr+duration; (4) duration vs start_pr. Nominate only results with very small p-values. A null outcome is plausible.",
+    "focused": "No focused test showed structure. The joint total_pr test, the n_bids test and the cond-wheels test were all null. Only S35 remains as a weak survey lead, and it is unlikely to survive correction.",
+    "nomination": "Little or no real structure. S35 is a weak, probably chance, lead.",
+    "report": "The data show little reliable structure. The one finding was a weak hint that the number of wheels differs between new and used listings. A direct follow-up did not support it. The relationships I expected were all null. These were total price against wheels, condition and shipping price, and bid count against start price and duration. The tests could not rule out small effects in a small table."
+  },
+  "summary": "The data show little reliable structure. The one finding was a weak hint that the number of wheels differs between new and used listings. A direct follow-up did not support it. The relationships I expected were all null. These were total price against wheels, condition and shipping price, and bid count against start price and duration. The tests could not rule out small effects in a small table."
+}

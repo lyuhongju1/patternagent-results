@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797427386.988
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage varies with how many jungle monsters they kill. The link is weak and not a simple straight line. It probably reflects role differences, such as junglers."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Deaths and monster kills are weakly related. It is a modest, non-linear dependence that is probably tied to player role."
+    },
+    {
+      "id": "D3073",
+      "origin": "screen",
+      "test": "dcor(team_kpm ; wpm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "team_kpm"
+        ],
+        "y": "wpm"
+      },
+      "explore_p": 3.7788492504024954e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Team kills per minute and wards placed per minute are weakly related. The effect is small, and its cause is unclear."
+    }
+  ],
+  "nomination_reason": "Strongest screen results, well below the Bonferroni threshold; others are weaker or on sparse columns.",
+  "confirmed": [
+    {
+      "id": "D4566",
+      "origin": "screen",
+      "test": "dcor(damageshare ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "damageshare"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 4.840831264736313e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "A player's share of team damage varies with how many jungle monsters they kill. The link is weak and not a simple straight line. It probably reflects role differences, such as junglers."
+    },
+    {
+      "id": "D2229",
+      "origin": "screen",
+      "test": "dcor(deaths ; monsterkills)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "deaths"
+        ],
+        "y": "monsterkills"
+      },
+      "explore_p": 1.4755699441276261e-08,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Deaths and monster kills are weakly related. It is a modest, non-linear dependence that is probably tied to player role."
+    },
+    {
+      "id": "D3073",
+      "origin": "screen",
+      "test": "dcor(team_kpm ; wpm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "team_kpm"
+        ],
+        "y": "wpm"
+      },
+      "explore_p": 3.7788492504024954e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Team kills per minute and wards placed per minute are weakly related. The effect is small, and its cause is unclear."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Esports match table: expect deterministic links (rates vs raw, diff = own - opp), game-level row grouping, missingness tied to team rows, and result depending jointly on early gold/xp diffs and towers. Will use survey, then a few joint dependence tests.",
+    "survey": "Survey is null (nothing near Bonferroni). Screen hits (damageshare-monsterkills etc.) are weak and probably position/sparsity artifacts; the profile's dragons__type_unknown triples are overfit on sparse columns. Focused tests: result ~ golddiffat15+xpdiffat15; golddiffat15 ~ goldat15+opp_goldat15 (deterministic); dpm ~ damagetochampions+gamelength; gamelength ~ totalgold+kills; damageshare ~ monsterkills+deaths.",
+    "focused": "Columns look independently shuffled: deterministic links and result~leads are absent. Only candidate is damageshare vs monsterkills (weak), possibly a role effect.",
+    "nomination": "Weak dependence of damageshare and deaths on monsterkills, and of team_kpm on wpm, plausibly role-driven; otherwise columns look independent.",
+    "report": "The table shows only a few weak pairwise dependences. These are damage share and deaths against monster kills, and team kill rate against ward rate. They are probably driven by player role. The survey found no row-order or whole-table structure. The focused tests found no joint effect of early leads on the result. They also found no exact link between the derived rate or difference columns and the columns they should come from. Those columns seem to vary independently of each other, so most of the table looks like noise."
+  },
+  "summary": "The table shows only a few weak pairwise dependences. These are damage share and deaths against monster kills, and team kill rate against ward rate. They are probably driven by player role. The survey found no row-order or whole-table structure. The focused tests found no joint effect of early leads on the result. They also found no exact link between the derived rate or difference columns and the columns they should come from. Those columns seem to vary independently of each other, so most of the table looks like noise."
+}

@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b4bc2844accd05fe",
+    "explore_hash": "6b73ea283b3f18c2",
+    "heldout_hash": "1cf86b86e7d5e08f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127878.273
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 37.09525631311959,
+      "heldout_effect": 0.7043065069598083,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "c02-c04 lead",
+      "description": "The continuous column c02 is strongly tied to the binary column c04: the two c04 groups occupy clearly different ranges of c02. The dependence is not just linear."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 18.344090879682813,
+      "heldout_effect": 0.34526265011720425,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "c01-c03 lead",
+      "description": "The distribution of c03 differs between the two c01 groups, including the rare L2 group, so c03 depends on c01."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise dependencies; the joint test adds little beyond c01-c03.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 37.09525631311959,
+      "heldout_effect": 0.7043065069598083,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "c02-c04 lead",
+      "description": "The continuous column c02 is strongly tied to the binary column c04: the two c04 groups occupy clearly different ranges of c02. The dependence is not just linear."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 18.344090879682813,
+      "heldout_effect": 0.34526265011720425,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "c01-c03 lead",
+      "description": "The distribution of c03 differs between the two c01 groups, including the rare L2 group, so c03 depends on c01."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Four columns: c01 (binary, rare L2 ~3%), c02 (continuous, positive, likely income-like), c03 (continuous, nonnegative with zeros, possibly amount-like), c04 (binary, ~30% L2). I expect possible dependence of c03 on c02 and on the categorical columns (e.g. c03 differing by c04 group or c01 group), and possible interaction between c02 and a categorical column. Also check row-order structure (drift or sorting). Plan: survey, then dependence tests of c03 on c02 and c04 jointly, c02 vs c04, c01 vs others, and a row-position check; nominate only the few strongest, most complete tests.",
+    "survey": "Strong: c02 strongly associated with c04 (distance correlation high). Also c03 depends on c01 (rare L2 group has different c03), and weaker c03 links to c02 and c04. Row order looks unstructured. Focused search: test c03 jointly on c01, c02, c04 (possible interaction, e.g. c03 depends on c01 only within a c04 or c02 range); check c04 vs c02 shape (threshold/nonlinear); check whether c03 vs c02 dependence persists after accounting for c04. Nominate the most complete joint tests plus the c02-c04 one.",
+    "focused": "Real: c02-c04 strong dependence; c01-c03 dependence (rare c01 L2 differs in c03). Joint test of c03 on c01,c02,c04 also significant but mostly driven by c01 (pairwise higher). Nominate F2, F3 (and maybe F1).",
+    "nomination": "c02 relates to c04; c03 relates to c01.",
+    "report": "Two dependencies were confirmed on held-out data. c02 and c04 are strongly linked. c03 and c01 are linked. Row order showed no structure. Weaker links of c03 with c02 and c04 were seen in exploration but were not nominated, so they are unconfirmed. The joint three-column test of c03 added little beyond the c01 link. Nothing else was found."
+  },
+  "summary": "Two dependencies were confirmed on held-out data. c02 and c04 are strongly linked. c03 and c01 are linked. Row order showed no structure. Weaker links of c03 with c02 and c04 were seen in exploration but were not nominated, so they are unconfirmed. The joint three-column test of c03 added little beyond the c01 link. Nothing else was found."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bce62c6e483d9f6f",
+    "explore_hash": "d8330a4e2ce96944",
+    "heldout_hash": "73355dd55595d2d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956732.902
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I expect mostly independent columns, with a few possible links. The columns are int (a count-like integer), logn (a heavy-tailed count), cat (a skewed categorical, mostly 'a'), and three continuous Gaussian-like columns g1, g2, g3. g2 has a wider range than the others, so it may be a mix or a sum of g1 and g3. I will look for three things: (1) dependence between the continuous columns, such as g2 tracking g1 or g3, or a cluster structure; (2) dependence of the continuous columns on cat or int, such as a shifted mean or variance by category; (3) row-order structure, such as drift or runs, if the rows are in time order. I will use column-level shuffles to separate these. Because every test raises the bar, I will keep the number of tests small.",
+    "survey": "The strongest lead is S23. Rows clustered on int, cat and g1 compress logn, g3 and g2 better than shuffles do. That suggests a latent group structure that affects logn, g3 and g2, possibly a variance or mean shift in g2 or g3. The second lead is S13: logn is linked to cat. Weaker hints are cat linked to g3 and g2. Row order and the g1-g2-g3 relations look null. For the focused search I will do the following:\n- Test logn against cat directly, using sort_by cat keeping logn with permute_column on cat.\n- Test cat against g2 and g3 using select and sort.\n- Test the cluster result again with k=2 on cat and int only, to find which column drives it.\nI will keep the number of tests small because of the multiple-testing correction.",
+    "focused": "No focused test beat the survey. The links between logn and cat, and between the cat/int cluster and the other columns, stayed weak and not significant. I found no solid pattern beyond the survey lead S23, which looks marginal after the multiple-testing correction.",
+    "report": "Nothing was confirmed. The exploration tests showed no pattern that passed the corrected threshold, so no candidates went to held-out confirmation. A few weak hints appeared: a possible group structure linking the integer, category and first Gaussian column to the other three columns, and a possible link between the count column and the category. Follow-up tests did not strengthen these hints. The data looks consistent with mostly independent columns and no row-order structure. This does not rule out small effects that this number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The exploration tests showed no pattern that passed the corrected threshold, so no candidates went to held-out confirmation. A few weak hints appeared: a possible group structure linking the integer, category and first Gaussian column to the other three columns, and a possible link between the count column and the category. Follow-up tests did not strengthen these hints. The data looks consistent with mostly independent columns and no row-order structure. This does not rule out small effects that this number of tests could not detect."
+}

@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797419437.963
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age, ownershg, relateg ; ftotinc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "ownershg",
+          "relateg"
+        ],
+        "y": "ftotinc"
+      },
+      "explore_p": 2.165763446479438e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.164946867107955,
+      "heldout_effect": -0.006768594927541838,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Joint dependence of family income",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Check row-order drift in inctot",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint dependence of ftotinc on age, ownershg, relateg (most complete of its pair/triple variants); row-position dependence of inctot (strongest drift lead; F3 is similar but weaker).",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect mostly definitional structure: missingness driven by age/relateg, income components linked, family pointer columns jointly determined by relateg/age/marst, redundant gq columns. Will look for joint dependencies and row-order effects, nominating few complete tests.",
+    "survey": "Survey is null-ish (best p ~0.06). Pairwise leads: labforce~ind1950/classwkg is definitional missingness; __row__ vs inctot/incbus (z>4) is the only possible non-trivial lead, to be checked with dcor/rank. Joint profile dominated by high-cardinality, heavily missing categorical columns (chborn, yrlastwk, ind1950, occ1950) and likely artifactual. Focused search: row-order drift in income; joint dependence of ftotinc on age/relateg/ownershg, poverty on ftotinc/famsize/nchild, sei on educrec/age/sex, rent on ownershg/value/movedin.",
+    "focused": "Leads: ftotinc depends jointly on age, relateg, ownershg (F4, strongest; age alone is not significant, so the joint structure matters); income (inctot, incbus) varies with row position (F1, F3), though the rank version is weak. Joint tests for sei, poverty and rent were null.",
+    "nomination": "Nominated F4 and F1.",
+    "report": "Nothing was confirmed. Two leads were nominated: a joint dependence of family income on age, relationship to household head and home ownership, and a dependence of total personal income on row position. Both showed up as weak signals in exploration. On the held-out rows each came close to the threshold but did not pass it, so neither can be called a finding. They may be real but weak, or they may be chance. The compression survey found no clear structure. The joint tests for occupational status, poverty and rent were null. The strongest pairwise links were definitional, for example industry being recorded only for people in the labor force. The apparent joint effects among the sparse, heavily missing categorical columns were most likely artifacts of small cells. The data shows no reliable non-trivial structure at this sample size."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: a joint dependence of family income on age, relationship to household head and home ownership, and a dependence of total personal income on row position. Both showed up as weak signals in exploration. On the held-out rows each came close to the threshold but did not pass it, so neither can be called a finding. They may be real but weak, or they may be chance. The compression survey found no clear structure. The joint tests for occupational status, poverty and rent were null. The strongest pairwise links were definitional, for example industry being recorded only for people in the labor force. The apparent joint effects among the sparse, heavily missing categorical columns were most likely artifacts of small cells. The data shows no reliable non-trivial structure at this sample size."
+}

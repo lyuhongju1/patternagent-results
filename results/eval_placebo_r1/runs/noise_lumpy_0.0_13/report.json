@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "61f143ba293670d2",
+    "explore_hash": "1c42300501650778",
+    "heldout_hash": "a3a773b173f1d0e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947568.429
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with a skewed categorical (cat, mostly 'a' and 'b'), three continuous columns (g1, g2, g3; g2 is heavy-tailed), a count-like integer (int) and a heavy-tailed count (logn). I don't know whether the rows are ordered, so I will check row-order structure with permute_rows. The main candidates are links between cat and the numeric columns, such as the mean or spread of g1, g2 or g3 differing by category. I will also look for dependence between the numeric columns, such as g2's scale depending on int or logn. I will check these with sort_by or cluster, using permute_columns or permute_column nulls so that each test measures only structure beyond the marginals. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows little that is convincing. The p-values and z-scores are inconsistent with each other. For example, S21 has p=4.8e-07 with a negative z and negative bits saved, so I don't trust it. The results with positive bits and a sizeable z are weak: S19 (int sorted, g3 kept, z 3.8, 53 bits), S15 (g1 sorted, logn kept, z 2.5), S12 (cat sorted, g3 kept, z 2.9) and S20 (g2 sorted, logn kept, z 5.2 but p 0.19). Together these hint at weak dependence of g3 on int and cat, and of logn on g1 and g2. The identity | permute_rows test saved negative bits, so I see no row-order structure. In the focused search I will run a few targeted tests: sort_by int with keep g3 and the permute_columns null; sort_by cat with keep g3; and sort_by g2 with keep logn. I will also try a scale-dependence check, sorting by logn or int and keeping g2. I expect most of these to be null, and I will keep the number of tests small.",
+    "focused": "Follow-up tests found nothing. The apparent dependence of g3 on int was not reproduced (weak, not significant), and logn showed no link to g2. I conclude the data is probably close to independent columns with no row-order structure, and I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The survey and the follow-up tests found no link between columns that survived the multiple-testing threshold, and no structure along the row order. A few survey results looked suggestive, such as g3 against int and logn against g2, but they did not hold up in follow-up tests. The data looks consistent with independent columns in random row order. These tests cannot rule out weak effects that are too small to detect with this many rows."
+  },
+  "summary": "No pattern was confirmed. The survey and the follow-up tests found no link between columns that survived the multiple-testing threshold, and no structure along the row order. A few survey results looked suggestive, such as g3 against int and logn against g2, but they did not hold up in follow-up tests. The data looks consistent with independent columns in random row order. These tests cannot rule out weak effects that are too small to detect with this many rows."
+}

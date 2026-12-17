@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797413339.041
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "recheck top lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 0.004680299177032052,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.20211191513150137,
+      "heldout_effect": 0.00933977162205002,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise dependence leads.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and ship_pr (possibly jointly); n_bids on start_pr/duration; ship_pr on ship_sp. Check row order too. Plan: dependence tests, including joint ones, then nominate a few strongest.",
+    "survey": "Little is strong. Leads: seller_rate relates to start_pr, ship_sp and stock_photo (the dcor screen's top results, probably heavy-tailed seller_rate); ship_sp relates to wheels; and the survey's S27 (n_bids sorted, stock_photo kept) is the only strong compression result. Neither the pairwise screen nor the survey shows the expected total_pr dependence on wheels/cond/ship_pr, so I will test it jointly (total_pr on cond, wheels and ship_pr; total_pr on cond and ship_sp). Other joint tests: seller_rate on stock_photo and wheels; stock_photo on duration and wheels. Then I'll refine the leads and nominate only the few that hold up. Most other results look like chance.",
+    "focused": "The best lead is seller_rate depending on start_pr (dcor, nonmonotone). Next are seller_rate vs ship_sp and ship_sp vs wheels. The joint tests didn't beat the pairs. total_pr shows nothing.",
+    "nomination": "seller_rate depends on start_pr and ship_sp; ship_sp relates to wheels.",
+    "report": "No finding was confirmed. Three leads were nominated: seller rating against starting price, seller rating against shipping speed, and shipping speed against wheels. Each showed some dependence in the held-out data, but none cleared the corrected threshold, so they can't be separated from chance. I found no reliable structure in the joint tests or in the compression tests. The expected links, such as total price rising with wheels, condition or shipping cost, did not show up in this sample. The sample is small."
+  },
+  "summary": "No finding was confirmed. Three leads were nominated: seller rating against starting price, seller rating against shipping speed, and shipping speed against wheels. Each showed some dependence in the held-out data, but none cleared the corrected threshold, so they can't be separated from chance. I found no reliable structure in the joint tests or in the compression tests. The expected links, such as total price rising with wheels, condition or shipping cost, did not show up in this sample. The sample is small."
+}

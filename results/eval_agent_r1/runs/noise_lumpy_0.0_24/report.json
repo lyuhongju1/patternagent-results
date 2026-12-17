@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "57e8bdcdbf1b71a8",
+    "explore_hash": "032a3513ed6e7ef2",
+    "heldout_hash": "30383f54e0c0e51e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942618.618
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: a skewed categorical (cat, dominated by a and b), three continuous columns (g1, g3 roughly standard normal; g2 wider scale), a heavy-tailed count-like column (logn) and a small-range integer column (int). Possible structure: links between cat and the numeric columns (group-dependent mean or scale), correlations among g1/g2/g3, dependence of logn/int on cat or on the continuous columns, and perhaps row-order structure (drift or blocks). I'll look first at cat-vs-numeric links with permute_column/permute_columns nulls, then correlations among the continuous columns, and check row order with permute_rows. Keep the number of tests small to keep the significance bar low.",
+    "survey": "Survey shows nothing significant after correction. The only weak hint is g2 (wide-scale column) linking to logn when sorted by g2, and perhaps g2 to other columns. No row-order structure and no cat links. Focused search should be small: test g2 vs logn and g2 scale/heteroscedasticity (e.g. sort by g2 keeping logn or g1 with permute_columns), and possibly cluster on g2 with a few columns. Likely the data is mostly noise, so I will run few tests.",
+    "focused": "No supported pattern found; the g2-logn hint did not hold up. Data looks like mostly independent columns.",
+    "report": "No pattern was confirmed. The survey and one follow-up test found nothing that cleared the corrected threshold, and no candidates reached confirmation. The weak hint linking g2 to logn did not hold up in the follow-up. The data look like largely independent columns with no detectable row-order structure and no detectable link between the categorical column and the numeric ones. This does not show that no structure exists. I ran only a few tests, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey and one follow-up test found nothing that cleared the corrected threshold, and no candidates reached confirmation. The weak hint linking g2 to logn did not hold up in the follow-up. The data look like largely independent columns with no detectable row-order structure and no detectable link between the categorical column and the numeric ones. This does not show that no structure exists. I ran only a few tests, and weak effects could be missed."
+}

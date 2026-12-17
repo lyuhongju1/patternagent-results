@@ -1,0 +1,197 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124686.282
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone and Temp are statistically dependent. Days with higher temperature tend to have higher ozone."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "rank check Ozone-Temp",
+      "description": "The rank-based check agrees. Ozone increases fairly steadily with Temp, so the link is not driven by a few extreme values."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are sorted by Temp, the Month column compresses better than it does under shuffling. This reflects the seasonal pattern: warmer days fall in particular months."
+    }
+  ],
+  "nomination_reason": "Ozone-Temp dependence (dcor and rank) and Temp-Month structure. Joint tests add little beyond Temp.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ozone and Temp are statistically dependent. Days with higher temperature tend to have higher ozone."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "rank check Ozone-Temp",
+      "description": "The rank-based check agrees. Ozone increases fairly steadily with Temp, so the link is not driven by a few extreme values."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are sorted by Temp, the Month column compresses better than it does under shuffling. This reflects the seasonal pattern: warmer days fall in particular months."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Ozone to rise with Temp and fall with Wind, with a possible joint effect of Temp and Wind. Expect a weaker Solar_R link. Expect Temp to follow Month and row order (seasonality). Expect Day to be noise. I will test these with pairwise and joint dependence tests.",
+    "survey": "Real leads: Ozone-Temp dependence (D9) and Temp-Month structure (S20). Everything else looks like chance. Ozone-Wind is surprisingly weak and needs checking. Focused search: joint dcor of Ozone on [Temp, Wind], [Temp, Wind, Solar_R] and [Wind, Solar_R], to catch interactions pairwise tests miss. Also Temp on [Month, Wind] and Ozone on [Temp, Month]. Then sharpen with rank/linear on Ozone-Temp. Day and row order are negative controls.",
+    "focused": "Ozone depends on Temp (D9, F4 solid). Joint tests add nothing beyond Temp. Temp-Month sorting (S20) is a secondary lead.",
+    "nomination": "Ozone rises with Temp; Temp is tied to Month.",
+    "report": "The data shows that ozone rises with temperature, and that temperature follows the season (month). The joint tests with wind and solar radiation added nothing beyond temperature. The expected wind-ozone link was not detected in this half of the data. Day and row order showed no structure. Other weak leads looked like chance."
+  },
+  "summary": "The data shows that ozone rises with temperature, and that temperature follows the season (month). The joint tests with wind and solar radiation added nothing beyond temperature. The expected wind-ozone link was not detected in this half of the data. Day and row order showed no structure. Other weak leads looked like chance."
+}

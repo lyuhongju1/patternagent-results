@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "00f12ce32e99f95b",
+    "explore_hash": "e60432b4c0f98d4d",
+    "heldout_hash": "1235722617f22c8c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944311.276
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Columns: g1, g2, g3 look Gaussian-like (g2 has wider spread, maybe heavy tails); logn is positive and skewed (lognormal-like); cat has 4 levels; int has 5 levels with mean near 2 (maybe binomial-like). I expect possible dependence between columns (e.g. g's correlated, or g2's variance/mean depending on cat or int, logn related to cat). Row order is probably random, so I expect little structure along rows. I'll look for column-column links using permute_all and permute_columns nulls, and for group-dependent structure by sorting or clustering on cat/int. Few tests, to keep the multiple-testing bar low.",
+    "survey": "The survey shows little. The best result is cat sorted against the rest of the table (S6, p about 0.009), which is above the survey's multiple-testing bar. The g3 to g1 link (S8) is weaker. Neither is convincing. The survey tests were mostly single-column sorts, so they would miss variance (not mean) links, nonlinear links, and cat-conditional structure. For the focused search I plan a few targeted tests: (1) sort by cat and keep g1, g2, g3 and logn separately, to see which column cat is linked to, for example a shift in mean or scale of g2 or logn by cat; (2) a g3 and g1 link with a coarser sort, using permute_columns; (3) a cluster on g1, g2 and g3 to catch a joint structure. I'll keep the test count low. Row order is probably random.",
+    "focused": "The cat to logn link (logn differing across cat levels) is the best candidate, but it is probably below the corrected threshold. Other links are weak.",
+    "report": "Nothing was confirmed. The exploration tests showed only weak hints, the strongest being a possible link between the category column and the skewed positive column. It did not pass the corrected threshold, so it went to no confirmation. The data show no reliable structure along row order or between columns. This does not rule out small effects that the tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The exploration tests showed only weak hints, the strongest being a possible link between the category column and the skewed positive column. It did not pass the corrected threshold, so it went to no confirmation. The data show no reliable structure along row order or between columns. This does not rule out small effects that the tests were too weak to detect."
+}

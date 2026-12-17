@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c065913e8705735d",
+    "explore_hash": "56e46c7b1a144b01",
+    "heldout_hash": "f0d82f4b36284c46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950397.142
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00014507780175287068,
+      "explore_bits_saved": 101.36921361843633,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.6246885321364952,
+      "heldout_bits_saved": 48.352556698433546,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3, g2 are continuous and roughly Gaussian-like. g2 has a wide range, so it may be a mixture or a scaled combination of g1 and g3. logn is skewed and positive, probably log-normal. cat has 4 unequal levels and int has 5 levels. I would look for (1) dependence between continuous columns, especially g2 on g1 and g3, (2) differences in the continuous columns across cat or int levels, which clustering or sorting by cat would show, (3) row-order structure, which permute_rows would test. I would use permute_all as the baseline for column links, and permute_columns or permute_column to isolate specific links. I would run few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. Several p-values are small, but the bits saved are negative or tiny and z is near zero, so they look like artifacts of the compressor or the null, not real effects. The one result with a large z, S20 (sort by g2, keep logn, z about 5), has p of 0.19, so it is not reliable. S19 (g3 sorted, int kept, z 3.8) and S15 (cat sorted, logn kept, z 2.5) are weak leads. My hypothesis is that the columns are largely independent noise, with possibly a weak link between cat and logn, and between g3 and int. The focused search should run a few targeted tests: cat vs logn, g3 vs int, and g2 vs logn with permute_column nulls. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "Follow-up tests on cat-logn and g2-logn found nothing significant. The data looks like independent noise, with no real pattern found.",
+    "report": "No pattern was confirmed. The one candidate, a possible row-order effect, did not hold on the held-out part. The tests found no reliable links between columns, no differences across category levels, and no row-order structure. The data look like independent noise. This does not rule out weak effects that this number of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a possible row-order effect, did not hold on the held-out part. The tests found no reliable links between columns, no differences across category levels, and no row-order structure. The data look like independent noise. This does not rule out weak effects that this number of tests could not detect."
+}

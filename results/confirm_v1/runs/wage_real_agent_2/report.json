@@ -1,0 +1,245 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4279959c59cc8c8a",
+    "explore_hash": "faccdafa0ca8516e",
+    "heldout_hash": "295605cf586aeb39",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127081.146
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 32.403630210420914,
+      "heldout_effect": 0.34677180552618486,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint dependence of wage on three main predictors",
+      "description": "Wage depends jointly on age, education level and whether the person has health insurance. Taken together, these three columns tell us more about wage than any one of them alone."
+    },
+    {
+      "id": "D18",
+      "origin": "screen",
+      "test": "dcor(age ; maritl)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "maritl"
+      },
+      "explore_p": 6.751353222922369e-254,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.348208430990567,
+      "heldout_effect": 0.31730282863862863,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Age and marital status are linked. Never-married people tend to be younger, and the other statuses are spread over older ages."
+    },
+    {
+      "id": "D36",
+      "origin": "screen",
+      "test": "dcor(education ; jobclass)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education"
+        ],
+        "y": "jobclass"
+      },
+      "explore_p": 2.2744748993313325e-44,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 5.78644583117917,
+      "heldout_effect": 0.11718039288386181,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Education level and job class are linked. Different education levels are split differently between industrial and information jobs."
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['maritl']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "maritl"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 8.136019628664889e-200,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 8.776389416787351,
+      "heldout_effect": 32.03987812968262,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "When rows are sorted by age, marital status becomes more compressible. This confirms the age and marital status link with a different method."
+    }
+  ],
+  "nomination_reason": "Joint wage~age+education+health_ins; age-marital; education-jobclass. Strongest, most complete tests.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(age, education, health_ins ; wage)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "health_ins"
+        ],
+        "y": "wage"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 32.403630210420914,
+      "heldout_effect": 0.34677180552618486,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint dependence of wage on three main predictors",
+      "description": "Wage depends jointly on age, education level and whether the person has health insurance. Taken together, these three columns tell us more about wage than any one of them alone."
+    },
+    {
+      "id": "D18",
+      "origin": "screen",
+      "test": "dcor(age ; maritl)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "maritl"
+      },
+      "explore_p": 6.751353222922369e-254,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.348208430990567,
+      "heldout_effect": 0.31730282863862863,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Age and marital status are linked. Never-married people tend to be younger, and the other statuses are spread over older ages."
+    },
+    {
+      "id": "D36",
+      "origin": "screen",
+      "test": "dcor(education ; jobclass)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education"
+        ],
+        "y": "jobclass"
+      },
+      "explore_p": 2.2744748993313325e-44,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 5.78644583117917,
+      "heldout_effect": 0.11718039288386181,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Education level and job class are linked. Different education levels are split differently between industrial and information jobs."
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['age'],keep=['maritl']) | permute_column(col=age)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "age"
+                ],
+                "keep": [
+                  "maritl"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "age"
+          }
+        }
+      },
+      "explore_p": 8.136019628664889e-200,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 8.776389416787351,
+      "heldout_effect": 32.03987812968262,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "When rows are sorted by age, marital status becomes more compressible. This confirms the age and marital status link with a different method."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset. I expect wage to rise with education, and to follow an inverted-U in age (rising to mid-life, then falling). I also expect higher wage for married people, those with health insurance, those in good health, and those in the information job class. Year should have a small positive effect. Education should be linked to job class, and age to marital status. I plan to look for these with pairwise dependence tests against wage, then joint tests such as age with education on wage, and age with maritl. I will nominate only a few strong, complete tests.",
+    "survey": "Real structure: wage depends on education, marital status, health insurance, age (nonlinear), health and jobclass. Age is linked to marital status, and education to jobclass. Smaller links: age and health, race and jobclass, health and health_ins. Year and race have weak or no effect, and row order is not informative. Pairwise tests miss joint effects. Focused search: wage on age+education jointly (dcor), wage on education+health_ins+age, wage on maritl+age (age may confound marital status), and wage on education+jobclass. I will also check whether health_ins depends on jobclass+education. Then I will nominate the few most complete tests, preferring joint ones over their pairs.",
+    "focused": "Wage depends jointly on age, education and health insurance (strongest joint test). Also age with marital status, and education with jobclass.",
+    "nomination": "Nominated the joint wage test and two strong non-wage associations.",
+    "report": "Four findings were confirmed on held-out data. Wage depends jointly on age, education and health insurance. Age is tied to marital status, and education is tied to job class. The data show association only, not cause. Weaker leads were not nominated, so the data neither confirm nor rule them out: year, race, health and the other pairwise links. I did not test the direction of the age effect on wage in a confirmation step."
+  },
+  "summary": "Four findings were confirmed on held-out data. Wage depends jointly on age, education and health insurance. Age is tied to marital status, and education is tied to job class. The data show association only, not cause. Weaker leads were not nominated, so the data neither confirm nor rule them out: year, race, health and the other pairwise links. I did not test the direction of the age effect on wage in a confirmation step."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797235858.423
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "rank(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.0151932260212905e-14,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Verify the strongest pairwise hit with a rank statistic.",
+      "description": "The rare \"attached\" value of gill_attachment co-occurs almost exactly with specific (rare) values of ring_number. The two columns are small-count categories, and knowing one strongly determines the other: their rank dependence is far above what shuffling ring_number would give, indicating a near-functional relationship between these two otherwise near-constant columns."
+    }
+  ],
+  "nomination_reason": "The only test showing a large, robust effect is the rank dependence between the two rare near-constant columns gill_attachment and ring_number (excess 0.133, z\u22487.5), a near-functional co-occurrence. All class-related and hub leads were weak or chance, so this is the single real structure to confirm.",
+  "confirmed": [
+    {
+      "id": "F17",
+      "origin": "focused",
+      "test": "rank(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.0151932260212905e-14,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Verify the strongest pairwise hit with a rank statistic.",
+      "description": "The rare \"attached\" value of gill_attachment co-occurs almost exactly with specific (rare) values of ring_number. The two columns are small-count categories, and knowing one strongly determines the other: their rank dependence is far above what shuffling ring_number would give, indicating a near-functional relationship between these two otherwise near-constant columns."
+    }
+  ],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "The table is a categorical mushroom edibility dataset; `class` is strongly, nearly deterministically predicted by a small set of columns (especially `odor`, plus gill/spore/stalk features), with heavy redundancy among predictors and several near-constant columns carrying no signal.",
+    "survey": "Real structure: (1) `spore_print_color` is a genuine hub \u2014 strongly tied to other columns and to the rest of the table jointly, likely the main shape signal; `stalk_root` and `bruises` carry weak single-column signal. (2) The `gap` left by shuffles is why `odor` (the classic edible/poisonous rule) appears weak in both batteries \u2014 odor cannot be established by permutation tests unless joint effects are resolved. Pairwise screen is only a catalog of variable dependencies, none clearly real for class except a weak population link. Plan: use dependence tests for class against odor alone and jointly with morphology columns (spore_print_color, gill_color, habitat), to recover the class-odor rule that permutation tests hide; sharpen the spore_print_color hub and the strongest pair hits (gill_attachment-ring_number, bruises-gill_color).",
+    "focused": "The one strong, real structure is a near-deterministic link between the two rare, near-constant columns `gill_attachment` and `ring_number`: the rare \"attached\" gill value co-occurs almost exactly with the rare ring_number values, a functional relationship with huge excess over shuffles (rank excess 0.133, z\u22487.5). Nothing credible ties `class` to any feature \u2014 every class dependence (odor, spore_print_color, gill/habitat joints) was weak or chance, so `class` is effectively independent of the described columns in this table. The `spore_print_color` survey hit is a diffuse hub not reproduced by any focused joint test.",
+    "nomination": "The real structure is a near-functional link between the rare values of gill_attachment and ring_number; class appears independent of the surveyed morphology/ecology columns.",
+    "report": "The data contains one real, strong structure: the two rare near-constant columns gill_attachment and ring_number are tied in a near-functional way \u2014 the rare \"attached\" gill value co-occurs with specific rare ring_number values, so each nearly determines the other. Beyond that, the table shows no credible dependence of class on the surveyed features (odor, spore print color, gill/habitat/stalk columns), and the spore_print_color survey signal was a diffuse effect not reproduced by any focused joint test. The classic edible/poisonous odor rule does not hold in this version of the data."
+  },
+  "summary": "The data contains one real, strong structure: the two rare near-constant columns gill_attachment and ring_number are tied in a near-functional way \u2014 the rare \"attached\" gill value co-occurs with specific rare ring_number values, so each nearly determines the other. Beyond that, the table shows no credible dependence of class on the surveyed features (odor, spore print color, gill/habitat/stalk columns), and the spore_print_color survey signal was a diffuse effect not reproduced by any focused joint test. The classic edible/poisonous odor rule does not hold in this version of the data."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac5ddb45db3fe76b",
+    "explore_hash": "80862bb5f9bf1a58",
+    "heldout_hash": "49d858c03ba1d27c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944317.765
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g2, g3 are continuous and may be correlated (g2 has a much wider range, so it may be a scaled or mixed combination of the others). cat (4 levels) and int (0-4) may shift the means or variances of the continuous columns. logn is skewed and positive, so it may relate to the others through a monotone or scale effect. Row order is probably arbitrary, so I expect little structure along rows. I will look for links between columns first (using permute_all, then permute_column for specific columns), including cat-conditional structure through sort_by or cluster. I will test row-order structure with permute_rows only sparingly, to keep the number of tests low.",
+    "survey": "The survey shows nothing significant. The best result has p of about 0.08, and that is before correction for 26 tests. The data looks close to independent columns with no row-order structure. The only weak leads are int with g1 and g3 with int, and both are probably noise. Possible leftovers that the survey's sort_by and cluster tests would miss are variance (not mean) dependence of g2 on cat or int, and g2 as a mix of g1 and g3. I will run only a few targeted tests, such as sorting by cat and keeping g2 with permute_columns, and then stop. The null hypothesis of no structure is the likely outcome.",
+    "focused": "No evidence of structure. The targeted tests (g2 by cat, g3 and g2 by g1) were not significant. The data looks like independent columns.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure and no detectable links between cat, int, logn and the three continuous columns. The tests covered mean and scale shifts across categories and joint links among the continuous columns. They cannot rule out weak or very specific structure that those tests did not cover."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure and no detectable links between cat, int, logn and the three continuous columns. The tests covered mean and scale shifts across categories and joint links among the continuous columns. They cannot rule out weak or very specific structure that those tests did not cover."
+}

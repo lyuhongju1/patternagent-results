@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6ff7240b0f6f20b6",
+    "explore_hash": "b027ca01440779f0",
+    "heldout_hash": "d676fdf115344852",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942512.269
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 mixed columns. \"cat\" is skewed (a and b dominate, with a long tail of rare levels). \"int\" and \"logn\" look like heavy-tailed counts. g1, g2 and g3 are continuous and roughly Gaussian, though g2 has a wide range. I would look for (1) dependence between cat and the numeric columns, such as a different mean or spread of g1\u2013g3 per category; (2) correlation among g1, g2 and g3, and between the count columns and the Gaussians; (3) row-order structure such as drift or blocks, tested with permute_rows; (4) cluster structure across rows. I would use permute_all to find any cross-column link first, then permute_column or permute_columns to localise it. I expect few real effects, so I will run only a small number of targeted tests to keep the multiple-testing bar low.",
+    "survey": "The only notable signal is S21: logn, when sorted by g3, compresses better than under a shuffled g3 (p about 0.001). It would need to beat the multiple-testing bar, which is roughly 0.01 divided by the total number of tests run. It may be a link between g3 and logn, possibly in the variance or in the tails rather than the mean. S24 is weaker and also involves int, g3 and logn. Everything else looks like noise, including row order. For the focused search I will run a few tests: (1) sort_by g3 keeping logn, against permute_columns of g3 and logn, and a variant with int as the kept column; (2) sort_by logn keeping g3; (3) cluster on g3 and logn keeping the other columns. I will keep the number of tests small.",
+    "focused": "Follow-up tests did not strengthen the g3\u2013logn signal from S21. Sorting by g3 and keeping logn and int was not significant, and the reverse direction, sorting by logn and keeping g3, showed nothing. S21 is probably a chance result and I do not expect a confirmed finding.",
+    "report": "Nothing was confirmed. The survey's best result linked the g3 ordering to logn, but it did not reach the corrected threshold. Two follow-up tests did not strengthen it. The data shows no reliable link between columns, no row-order structure and no cluster structure that survived testing. I cannot rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey's best result linked the g3 ordering to logn, but it did not reach the corrected threshold. Two follow-up tests did not strengthen it. The data shows no reliable link between columns, no row-order structure and no cluster structure that survived testing. I cannot rule out weak effects that these tests were too few or too coarse to detect."
+}

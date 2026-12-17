@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "97855f10e88aa2f7",
+    "explore_hash": "bb04f183262c59ef",
+    "heldout_hash": "d577ebea3f1a7cc7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949970.311
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns: three Gaussian-like numeric columns (g1, g2, g3, with g2 wider), a small-integer column, a 4-level categorical (p most common), and a skewed lognormal column. Possible structure: dependence between columns (e.g. g's correlated with each other, or cat/int shifting a numeric column's level or spread, or logn related to others), and possibly row-order structure (drift or autocorrelation). I'll look first for cross-column links using permute_all as the null, then check row-order structure with permute_rows. Any link found should be tested against column-specific shuffles to see which column drives it. I'll keep the number of tests small to keep the significance threshold manageable.",
+    "survey": "The survey shows no convincing structure. Several p-values are small, but they are inconsistent: the bits saved are often negative or the z is tiny, which points to noise in the compressor and not to a real effect. The only mildly consistent signals are cat with logn (S19, z about 3.8) and int with g3 (S15), and both are weak. Row-order structure looks absent (S1 is negative). My best guess is that the columns are independent, and that at most there is a modest link between cat and logn, such as a level or spread shift. In the focused search I will run a very small number of targeted tests: sort_by cat keeping logn, nulled with permute_column on cat, and perhaps the same for int with g3. If these do not clear the corrected threshold, I will report no findings.",
+    "focused": "The one targeted test, cat against logn, did not replicate the survey signal. I found no evidence of structure and I am not running more tests. The columns look independent.",
+    "report": "Nothing was confirmed. The survey and the one follow-up test found no structure that held up. The columns look independent of each other, and there was no sign of structure in the row order. The one weak lead, a link between the category column and the skewed numeric column, did not replicate in the follow-up. This does not prove the columns are independent. Small effects, or effects these transforms cannot see, could still be present."
+  },
+  "summary": "Nothing was confirmed. The survey and the one follow-up test found no structure that held up. The columns look independent of each other, and there was no sign of structure in the row order. The one weak lead, a link between the category column and the skewed numeric column, did not replicate in the follow-up. This does not prove the columns are independent. Small effects, or effects these transforms cannot see, could still be present."
+}

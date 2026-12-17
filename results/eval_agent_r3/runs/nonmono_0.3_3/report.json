@@ -1,0 +1,129 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7b60c811d2df6131",
+    "explore_hash": "9ef43436bd36af0e",
+    "heldout_hash": "68400b617e13504d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957538.423
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.557436659132639e-06,
+      "explore_bits_saved": 102.46779882772171,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.9156266454423938,
+      "heldout_bits_saved": 55.79874926114644,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00027691520807280196,
+      "explore_bits_saved": 21.46945727394086,
+      "heldout_p": 0.10474210676753583,
+      "heldout_z": 1.62228608479621,
+      "heldout_bits_saved": 24.8536677377424,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g3 depends on g1 when sorted by g1."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 4.937909425704211e-09,
+      "explore_bits_saved": 42.222539413942286,
+      "heldout_p": 0.8307692307692308,
+      "heldout_z": 0.24353009455262647,
+      "heldout_bits_saved": 3.675107233503695,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Reverse direction of the g1-g3 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely mostly independent noise columns, with possible links of cat/int to the continuous columns (especially g2 and logn, e.g. mean or variance shifts), possible g2 dependence on g1/g3, and possible row-order drift. I'll test these with few, targeted tests.",
+    "survey": "The strongest signals are a link between g3 and g1 (sorting by g3 and keeping the rest saves bits, and sorting by g1 and keeping g3 does too). The g3 result is not explained by int, cat, logn or g2 alone, which each give near-zero savings. So the link looks like a pairwise g1-g3 dependence, possibly nonlinear. Row order and cat show weak hints, but nothing solid. Focused tests: sort_by g1 keeping g3, with permute_columns on g1 and g3 together; the reverse sort_by g3 keeping g1; and a check of whether g2 or logn depends on a g1-g3 combination. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are dependent (confirmed in both directions in exploration); likely a nonlinear or monotone relation. No other structure pursued.",
+    "report": "No pattern was confirmed. Candidate links between g1 and g3 looked promising in the exploration part but did not hold on the held-out part, so they may be chance. The data shows no reliable structure from the tests run. This does not rule out weak effects that these tests couldn't detect."
+  },
+  "summary": "No pattern was confirmed. Candidate links between g1 and g3 looked promising in the exploration part but did not hold on the held-out part, so they may be chance. The data shows no reliable structure from the tests run. This does not rule out weak effects that these tests couldn't detect."
+}

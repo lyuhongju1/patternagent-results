@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "df042e32141fa534",
+    "explore_hash": "7672ee72be0586a0",
+    "heldout_hash": "4f856f07d16571b8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951299.55
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: three continuous columns (g1, g2, g3) that are probably correlated with each other, since g2 has a wider range and may mix g1 and g3 plus noise. The categorical column \"cat\" is highly skewed (a and b dominate), so it may shift the means or variances of the continuous columns. The count columns \"int\" and \"logn\" are heavy-tailed and may depend on cat or on the g columns. I don't expect row order to matter, but will check it. Plan: use permute_columns and permute_column nulls to test cat against the g columns, g-to-g links, and whether the heavy-tailed counts depend on cat or the g columns. I will also test sorting or clustering by cat or g1. Few tests, to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing significant. The best result was g3 sorted against int (p about 0.02), which does not clear the multiple-testing bar. The data may be close to independent columns. A few weak hints are worth a small number of targeted follow-ups: a g3-to-int link, an int-to-logn link, and a cat-related effect. The g1/g2/g3 correlations were not directly tested. For the follow-up, I would test g1, g2 and g3 jointly with permute_columns, and sort by g3 keeping int and logn. I will keep the number of tests small, and expect that the data may just be noise.",
+    "focused": "No evidence of structure. Both the joint g1/g2/g3 test and the int/logn/cat test came out null. The data looks like independent columns, so nothing is expected to be confirmed.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The data looks like independent columns. This does not rule out weak effects that these tests were too small to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The data looks like independent columns. This does not rule out weak effects that these tests were too small to detect."
+}

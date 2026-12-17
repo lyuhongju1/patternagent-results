@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d3bfc6cde99467dd",
+    "explore_hash": "23ed497f66297a06",
+    "heldout_hash": "660594851c38c207",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958594.227
+  },
+  "n_tests": 33,
+  "n_survey": 26,
+  "n_focused": 7,
+  "explore_threshold": 0.00030303030303030303,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous (g1, g2, g3, roughly Gaussian, g2 wider), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, likely lognormal). I expect most columns to be independent noise. Possible structure: dependence between cat and the numeric columns (group mean or scale shifts), correlations among g1/g2/g3, int related to cat or logn, and row-order structure if rows are time-ordered (drift or autocorrelation). Plan: use permute_columns / permute_column nulls to test cat and int against the numerics, sort_by cat or cluster to expose group structure, and permute_rows to check order effects. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is row-order structure (identity vs permute_rows), suggesting autocorrelation, drift or regime changes along row order in one or more columns. The sort_by g2 and g1->g2 hits may be a side effect of g1 and g2 being related, or of g2 having order structure. The cat and int columns look unrelated to the numerics. Focused tests: (1) permute_rows on single columns via select (g2, g1, g3, logn, cat) to find which column carries the order structure; (2) g1 against g2 using permute_column to check for a direct link. I will keep the number of tests small.",
+    "focused": "No single column shows order structure. The whole-table order signal may come from a joint g1/g2 pattern, but that is only weakly supported and not significant after correction.",
+    "report": "No pattern was confirmed. The survey showed an apparent row-order signal in the whole table. It did not survive follow-up: no single column showed order structure, and a joint g1/g2 check was only weak. Nothing reached confirmation, so the data is consistent with mostly independent columns and no reliable structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey showed an apparent row-order signal in the whole table. It did not survive follow-up: no single column showed order structure, and a joint g1/g2 check was only weak. Nothing reached confirmation, so the data is consistent with mostly independent columns and no reliable structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

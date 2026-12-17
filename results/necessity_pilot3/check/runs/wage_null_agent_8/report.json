@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423905.563
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "confirm row-age trend",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "maritl-race",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: row-age and maritl-race.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Wage dataset (Mid-Atlantic workers). I expect wage to depend on education, age (nonlinear, rising then falling), jobclass, health, health_ins and marital status, with a likely joint age\u00d7education/marital effect (married and older workers earn more). Year should have a weak effect on wage. Predictors are probably correlated with each other: marital status with age, and health insurance with education and jobclass. Rows are probably unordered, so I expect no row-order structure. Plan: run the survey, then dependence tests of wage on single columns, then joint tests of wage on age with education and with maritl, and check whether year matters. Nominate only the strongest few, preferring the joint tests.",
+    "survey": "Surprisingly weak signal: the usual wage dependence on education and age barely shows. Candidate real leads: (1) row position vs age (D2, strong, suggests the rows are ordered or drifting by age); (2) maritl\u2013race association (D25); (3) year sorted vs wage (S18), weak. Wage vs education, age, health_ins, maritl are plausible but weak pairwise. Everything else looks like chance. Focused search: confirm the row-age trend with dcor and a sort or permute_rows test; test maritl vs race; test wage jointly on age with education, with health_ins and with maritl; test whether age depends jointly on row position and other columns. Nominate only a few of the strongest.",
+    "focused": "Two leads stand out: age depends on row position (nonmonotone, since the dcor result is stronger than the rank result), and marital status is linked to race. Wage joint effects are weak. Nominate F1 and F2.",
+    "nomination": "Row position relates to age, and marital status relates to race.",
+    "report": "Nothing was confirmed. Two leads, a link between row position and age and a link between marital status and race, looked strong in the exploration part. On the held-out part both came close to the threshold but did not pass it, so I can't call either one real. I found no reliable evidence of wage depending on the other columns, alone or jointly. The remaining results look like chance."
+  },
+  "summary": "Nothing was confirmed. Two leads, a link between row position and age and a link between marital status and race, looked strong in the exploration part. On the held-out part both came close to the threshold but did not pass it, so I can't call either one real. I found no reliable evidence of wage depending on the other columns, alone or jointly. The remaining results look like chance."
+}

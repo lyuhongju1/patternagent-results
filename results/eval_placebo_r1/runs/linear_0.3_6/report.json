@@ -1,0 +1,126 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6bfb9e830e5794a8",
+    "explore_hash": "b0f0b4b12bfc99d8",
+    "heldout_hash": "c02ef0a070f7cfa5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948404.683
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.7056560313153458e-06,
+      "explore_bits_saved": 123.08869359980963,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.596395868663167,
+      "heldout_bits_saved": 39.370330151290545,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0001181138725562761,
+      "explore_bits_saved": 67.52518270940709,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.06352026314957912,
+      "heldout_bits_saved": 2.0439780665274156,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 7.063123241862074e-31,
+      "explore_bits_saved": 69.13066793508006,
+      "heldout_p": 0.4307692307692308,
+      "heldout_z": 0.8934884521445439,
+      "heldout_bits_saved": 5.183624100764973,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns, with three continuous roughly Gaussian columns (g1, g3, g2; g2 has a much wider spread), a small-integer column (int, 5 levels), a categorical column (cat, 4 levels, unbalanced), and a right-skewed positive column (logn, probably lognormal). Row order is probably arbitrary, so I expect little structure along rows. I would look for links between columns: dependence of g2 or logn on cat or int (group-wise shifts in mean or scale), correlations among g1, g2, g3, and clusters of rows. Tests would use permute_columns or permute_column nulls, which test links between columns, and permute_rows for any order effect. I would keep the number of tests small because each one raises the bar for all the others.",
+    "survey": "The survey shows little reliable structure. Most small p-values go with negative or tiny bits saved and tiny z, so they come from the compression test's oddities and not from real patterns. The weak candidates with positive savings and a decent z are: g3 sorted against logn (z 3.8), g1 against logn (z 2.9), int against g2 (z 2.5), and cat against g2 (z 5.2 but p 0.19, so not significant). There is a possible scale or mean link of logn and g2 with g3, g1, cat and int. Row order shows no structure. For the focused search I would run a few targeted tests: logn against g3 and g1 (sorting by g3 and keeping logn, with permute_column or permute_columns), g2 grouped by cat (variance or mean differences), and g2 by int. I would keep the number of tests small and expect that nothing may survive.",
+    "focused": "Targeted follow-ups found nothing: g2 by cat and logn by g3 both gave no significant savings. The data looks like independent columns with no reliable structure.",
+    "report": "Nothing was confirmed. The candidates from the survey did not hold up on the held-out data. The targeted follow-ups also showed no link between the columns. The data is consistent with independent columns and no meaningful row-order structure. This does not rule out weak effects that this sample was too small to detect."
+  },
+  "summary": "Nothing was confirmed. The candidates from the survey did not hold up on the held-out data. The targeted follow-ups also showed no link between the columns. The data is consistent with independent columns and no meaningful row-order structure. This does not rule out weak effects that this sample was too small to detect."
+}

@@ -1,0 +1,191 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0bad87b672edd680",
+    "explore_hash": "97ffb5498a75ae01",
+    "heldout_hash": "b442e915fd13302c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949826.515
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.7352304087742887e-35,
+      "explore_bits_saved": 80.00108943846499,
+      "heldout_p": 5.974052005313855e-26,
+      "heldout_z": 10.534752020862113,
+      "heldout_bits_saved": 53.00441436410256,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "Sorting rows by g1 and looking at g3 passed the held-out check against a shuffle of g1. This suggests a link between g1 and g3. The held-out compression gain was essentially nil, so the link is weak or of an unclear kind, and the result should be treated with caution."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g2']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 2.6347918566639786e-07,
+      "explore_bits_saved": 102.89093809176848,
+      "heldout_p": 0.006807676452849057,
+      "heldout_z": 2.706108671035329,
+      "heldout_bits_saved": 45.0445189109505,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.132136488785549e-05,
+      "explore_bits_saved": 82.97431053371838,
+      "heldout_p": 0.4550356873767437,
+      "heldout_z": 0.7470461772852162,
+      "heldout_bits_saved": 23.558012143366795,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 6.464270938028394e-24,
+      "explore_bits_saved": 213.6551531149562,
+      "heldout_p": 0.020523779403054006,
+      "heldout_z": 2.316632133197818,
+      "heldout_bits_saved": 42.0544359983287,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['g3']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 4.536135916534824e-17,
+      "explore_bits_saved": 47.57547361695106,
+      "heldout_p": 0.006913040296023871,
+      "heldout_z": 2.701004500971955,
+      "heldout_bits_saved": 14.358882046770304,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Mixed table. Expect possible dependence between continuous columns (g1, g2, g3, logn), scale or mean effects of cat and int on the continuous columns, and possibly row-order drift. Test cross-column links with permute_all, then sort or cluster by cat, int and logn, and check row order with permute_rows. Keep the number of tests small.",
+    "survey": "Row order is probably unstructured. Focus on a few targeted dependence tests: g3 on int, g1 on cat, g1 on g2, and g3 on logn. Use permute_column on the sorting column, and permute_columns for group-level checks. Run only a handful of tests to keep the multiple-testing bar low.",
+    "focused": "No credible structure found. The two targeted re-tests (g3 on int, g1 on cat) did not hold up. I expect nothing to confirm.",
+    "report": "One result was confirmed: a possible weak link between g1 and g3. The compression gain on held-out data was negligible, so its practical size is doubtful. The other survey candidates did not replicate. The data shows no clear evidence of row-order structure or of dependence involving the categorical columns."
+  },
+  "summary": "One result was confirmed: a possible weak link between g1 and g3. The compression gain on held-out data was negligible, so its practical size is doubtful. The other survey candidates did not replicate. The data shows no clear evidence of row-order structure or of dependence involving the categorical columns."
+}

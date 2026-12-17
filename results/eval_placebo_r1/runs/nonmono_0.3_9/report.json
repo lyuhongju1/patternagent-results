@@ -1,0 +1,67 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f85b1166d84436ec",
+    "explore_hash": "5393f73b3beb05c5",
+    "heldout_hash": "9a59e44f73ae7006",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948771.871
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.665704129552649e-07,
+      "explore_bits_saved": 31.594536971325397,
+      "heldout_p": 3.9931830250136135e-09,
+      "heldout_z": 5.884475491670648,
+      "heldout_bits_saved": 23.559088798371704,
+      "heldout_threshold": 0.01,
+      "rationale": "",
+      "description": "When rows are ordered by g3, the neighbouring g1 values compress slightly better than they do when g3 is shuffled. This suggests a weak link between g3 and g1. The effect is small, and I would treat it cautiously."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table. Likely cross-column dependencies (g2 related to g1/g3, cat or int shifting numeric columns' mean or variance) and possibly row-order drift. Plan: a few targeted tests with column-preserving nulls, and few tests overall to keep the multiple-testing bar low.",
+    "survey": "Survey is mostly noise; row order and clustering show nothing. Candidate cross-column links: g2 depends on g1 and/or g3 (possibly via scale or a nonlinear/product relation), and a cat\u2013int association (also possibly logn\u2013int). Test these with few targeted sorts (by g1 or g3 keeping g2; by cat keeping int) against permute_column nulls on the dependent column.",
+    "focused": "No supported structure found: g2 does not depend on g1/g3 or cat/int in the tests run. Data appears consistent with independent columns.",
+    "report": "The data shows at most one weak link, between g3 and g1. The targeted tests found no dependence of g2 on the other columns, no link between cat and int, no row-order structure and no clustering. Apart from that weak link, the columns look largely independent. The test count was kept low, but a small effect could still have been missed."
+  },
+  "summary": "The data shows at most one weak link, between g3 and g1. The targeted tests found no dependence of g2 on the other columns, no link between cat and int, no row-order structure and no clustering. Apart from that weak link, the columns look largely independent. The test count was kept low, but a small effect could still have been missed."
+}

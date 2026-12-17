@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406674.939
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rate varies a little with a county's median education level. The link is weak but detectable."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(median_edu, unemployment_rate ; homeownership)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_edu",
+          "unemployment_rate"
+        ],
+        "y": "homeownership"
+      },
+      "explore_p": 0.0008776323674169303,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of homeownership on education and unemployment.",
+      "description": "Homeownership depends jointly on median education level and unemployment rate. The link is weak. This test covers the education link and the unemployment link together."
+    }
+  ],
+  "nomination_reason": "Strongest results: homeownership vs median_edu pairwise, and jointly with unemployment_rate.",
+  "confirmed": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rate varies a little with a county's median education level. The link is weak but detectable."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(median_edu, unemployment_rate ; homeownership)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_edu",
+          "unemployment_rate"
+        ],
+        "y": "homeownership"
+      },
+      "explore_p": 0.0008776323674169303,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of homeownership on education and unemployment.",
+      "description": "Homeownership depends jointly on median education level and unemployment rate. The link is weak. This test covers the education link and the unemployment link together."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong links among income, poverty, unemployment, education; near-collinear population columns; metro tied to population, multi_unit and homeownership; smoking_ban tied to state; possible row-order structure by state. Will check joint dependences with multi-column dependence tests and a few compression tests, keeping the number of tests small.",
+    "survey": "Little here looks strong. The data appear close to independent columns (surprisingly weak income/poverty links, so possibly shuffled). The best pairwise candidates are homeownership with median_edu and with unemployment_rate; the row-order test S1 is borderline. The joint-effect profile is chosen from many triples, so it is mostly selection noise. Focused search will be small: dcor of homeownership on median_edu/unemployment_rate jointly, homeownership on multi_unit and metro, and the row-order test on pop2000. I will nominate only what survives the correction.",
+    "focused": "Homeownership depends weakly on median_edu and unemployment_rate. Nominate D81 and F2 (maybe D79).",
+    "nomination": "Homeownership is weakly linked to education level and unemployment.",
+    "report": "The data show a weak link between county homeownership and both education level and unemployment. Almost nothing else stood out. Income, poverty, population, metro status and row order showed no reliable structure. The many joint-effect candidates in the exploratory profile look like selection noise. I did not test them in the focused search, so they are neither confirmed nor ruled out."
+  },
+  "summary": "The data show a weak link between county homeownership and both education level and unemployment. Almost nothing else stood out. Income, poverty, population, metro status and row order showed no reliable structure. The many joint-effect candidates in the exploratory profile look like selection noise. I did not test them in the focused search, so they are neither confirmed nor ruled out."
+}

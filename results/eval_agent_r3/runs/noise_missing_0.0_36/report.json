@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "94b997e94a2d6f55",
+    "explore_hash": "8a52f093f6a46c3e",
+    "heldout_hash": "a507c1d92cf5fd6d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956227.403
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect about 10% missing values in each column. logn looks log-normal and skewed. g1, g2 and g3 look roughly Gaussian, but g2 has heavy tails (min -24). cat has 4 levels and int has 5 levels (0-4). I expect g1, g2 and g3 to be linked to each other, possibly nonlinearly or through a shared factor. cat or int may shift the means or variances of the continuous columns, and logn may depend on cat. Row order is probably random, so I expect no structure along it. I will look at cross-column links by sorting or clustering on cat/int and g columns. I will test against permute_all and permute_column nulls, and I will run few tests to keep the correction mild.",
+    "survey": "Nothing in the survey clears the bar. The best result is S26, where clustering on g3, g2 and int carries logn, g1 and cat along. It is only suggestive at p=0.02. A weaker hint is that g2 and g3 sorted against int (S21, S16). The likely structure is a link between g2/g3 and int, possibly nonlinear or in the variance, since g2 has heavy tails. Row order shows no structure. For the focused search I will run a small number of tests: cluster on g2 and g3 with k=3 or 4 and keep int, nulls permute_columns on g2 and g3 together; sort by int and keep g2 and g3, with permute_column on int; and a check of whether g2 and g3 are linked to each other with permute_column. I will stay at a handful of tests to keep the correction mild.",
+    "focused": "Follow-up tests found nothing. Clusters of g2 and g3 do not explain int, and int does not group g2 and g3. The S26 hint did not replicate in a simpler form. The data appears to be mostly noise or independent columns. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the focused follow-ups found no structure that beat shuffled copies after the multiple-testing correction. The best survey hint, clustering on g2, g3 and int, was weak and did not hold up in simpler follow-up tests. The data shows no evidence of structure along row order, and no evidence of links between the columns. This does not prove such links are absent. Only a limited set of tests was run, and small effects could remain undetected."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused follow-ups found no structure that beat shuffled copies after the multiple-testing correction. The best survey hint, clustering on g2, g3 and int, was weak and did not hold up in simpler follow-up tests. The data shows no evidence of structure along row order, and no evidence of links between the columns. This does not prove such links are absent. Only a limited set of tests was run, and small effects could remain undetected."
+}

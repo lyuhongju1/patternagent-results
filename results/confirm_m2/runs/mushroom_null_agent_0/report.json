@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797235237.454
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 4.0151932260212905e-14,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2525617364022736.5,
+      "heldout_effect": -0.01752499093081961,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Rank robustness of the gill_attachment~ring_number association.",
+      "description": null
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.0,
+      "heldout_effect": -0.05257496779236341,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Verify the D144 feature-feature lead (gill_attachment vs ring_number).",
+      "description": null
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "dcor(bruises ; gill_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "bruises"
+        ],
+        "y": "gill_color"
+      },
+      "explore_p": 0.004476718547607907,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.735658041487413,
+      "heldout_effect": -0.016679871137503285,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Verify the D105 feature-feature lead (bruises vs gill_color).",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F29 (rank) shows the strongest, most robust structure found: gill_attachment and ring_number are closely associated (rare categories co-occur). F25 is the same link under raw dcor, a complementary confirmation. F26 is the secondary feature-feature association (bruises~gill_color). All are feature-feature structure, the only effects that survived robustness checks.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "The class label (edible vs poisonous) is strongly and near-deterministically tied to a handful of categorical features\u2014odor most of all, plus spore print color, bruises, gill/stalk colors\u2014with possible interactions that pairwise checks would miss.",
+    "survey": "No pairwise dependence between class and any single feature survived to significance, and the survey's sort_by+permute_column hits only measure each column's own distribution (spore-print, stalk-root skewed), not class linkage. The focused search should therefore test whether class depends on features JOINTLY (interactions that pairwise dcor cannot see): especially {habitat, spore_print_color}, {odor, spore_print_color}, and {odor, spore_print_color, gill_color}; and use compression (sort_by predictor then select class vs permute class) as a direct, assumption-free test of whether any one feature or feature combination predicts edibility.",
+    "focused": "The one robust structure is a strong association between gill_attachment and ring_number: the rare \"attached\" gill attachment co-occurs with the rare ring-number categories, so two near-constant columns are closely tied even though each alone has low entropy. Class (edibility) shows no confirmable dependence on any single feature or simple combination, and the earlier pairwise class leads dissolve under rank-based and compression tests.",
+    "nomination": "Confirming the strong gill_attachment\u2013ring_number association (rank and dcor) and the secondary bruises\u2013gill_color association; these feature-to-feature links are the structure the data actually contains.",
+    "report": "No structure confirmed. The strong gill_attachment\u2013ring_number association found in the focused search did not replicate on held-out data, so it was a chance fluctuation rather than a real relationship. The same is true of the class-edibility signal: nothing links class to any individual feature or simple combination after proper testing. The data, as analyzed here, shows no robust dependence between edibility and the recorded mushroom features, and no durable association among the near-constant categorical columns."
+  },
+  "summary": "No structure confirmed. The strong gill_attachment\u2013ring_number association found in the focused search did not replicate on held-out data, so it was a chance fluctuation rather than a real relationship. The same is true of the class-edibility signal: nothing links class to any individual feature or simple combination after proper testing. The data, as analyzed here, shows no robust dependence between edibility and the recorded mushroom features, and no durable association among the near-constant categorical columns."
+}

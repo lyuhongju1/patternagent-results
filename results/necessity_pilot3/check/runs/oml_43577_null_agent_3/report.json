@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797399066.355
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(my_team_4 ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 2.182192586636872e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3297977813453743,
+      "heldout_effect": 0.002925264333359684,
+      "threshold": 0.0033333333333333335,
+      "n_null": 10,
+      "rationale": "recheck strongest lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(result ; psychological_condition)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "result"
+        ],
+        "y": "psychological_condition"
+      },
+      "explore_p": 0.0017782079366125481,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.0329439513041454,
+      "heldout_effect": -0.02159980223460614,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "mood vs result",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "map vs role",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Match log: expect sr_delta tied to result, team_sr_delta tied to result, serial structure in streaks and SR over row order, role tied to map, hero choice tied to map and role. Arithmetic identities among SR columns are trivial. Messy string-typed numerics and sparse columns are unreliable.",
+    "survey": "Most survey results are weak. The joint-effect profile is dominated by sparse columns (scoped, healing, offensive_assists, weapon_accuracy), where small samples inflate dcor, so I treat it as artifact. Leads for the focused search: (1) my_team_4 vs team_role, the strongest pairwise result; it may come from a teammate who plays only one role or period. (2) result vs psychological_condition (mood follows wins and losses). (3) map vs team_role, which is structurally plausible since cp maps have no attack or defend. (4) row position vs time_left, and row position vs sr_finish, for drift over time. (5) time of day vs sr_start. (6) result vs sr_delta and team_sr_delta, which I expect to be strong but obvious. (7) streak_number against lagged result, which neither battery can see. I would also test joint dependence of team_role on map and my_team_4, and of result on team_sr_delta and sr_start. I will nominate only a few of the strongest and most complete tests.",
+    "focused": "Leads that held up on re-run: my_team_4 vs team_role (strongest), result vs psychological_condition, and map vs team_role. Adding map to my_team_4 as a joint predictor of role did not improve on the pair. The drift in time_left over row position did not reproduce. I'll nominate the first three.",
+    "nomination": "Nominated my_team_4~team_role, result~psychological_condition, map~team_role.",
+    "report": "Nothing was confirmed. The three nominated leads were the link between the fourth teammate and team role, between result and psychological condition, and between map and team role. On held-out data each had a p-value near the smallest this test can give, but none cleared the corrected threshold. They may be weak real effects, but this data does not establish them. The other survey, screen and joint results looked like chance or artifacts of sparse columns. I make no claim of structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were the link between the fourth teammate and team role, between result and psychological condition, and between map and team role. On held-out data each had a p-value near the smallest this test can give, but none cleared the corrected threshold. They may be weak real effects, but this data does not establish them. The other survey, screen and joint results looked like chance or artifacts of sparse columns. I make no claim of structure."
+}

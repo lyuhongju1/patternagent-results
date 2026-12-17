@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8de7f191030afac7",
+    "explore_hash": "4b4a01b5a5ed39c3",
+    "heldout_hash": "68cd112f64f31c7f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952829.992
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect six columns of mixed types: three continuous (g1, g2, g3), one heavy-tailed positive (logn, likely log-normal), one small integer (int, 0-4) and one categorical (cat, 4 levels). Row order is probably arbitrary, so I don't expect structure along rows. I'll look for dependence between columns: correlations among g1/g2/g3, with g2 having heavy tails or a mixture. I'll also look for cat or int shifting the continuous columns' distributions, and for cluster structure. Row-order tests are lower priority. I'll use column-level shuffles to test links beyond the marginals.",
+    "survey": "Nothing in the survey is significant after correction. The best lead is g2 versus logn (sorting by g2 then looking at logn), which is weak. It could be a link between g2 and the scale (variance) of logn, or a nonlinear/heteroscedastic link. g2's wide range suggests heavy tails. Focused search: a few tests of g2 vs logn, using sort_by g2 with keep logn and permute_columns or permute_column. Also test g2 and logn against g1 and g3, and maybe sort by logn keeping g2. I will keep the number of tests small to protect the threshold. Otherwise the data may be mostly independent noise.",
+    "focused": "No significant structure found. The g2-logn lead stayed weak (p about 0.09) and doesn't survive correction. Data looks mostly independent.",
+    "report": "No pattern was confirmed. The survey and the focused tests found no link between columns and no structure along row order that passed the corrected threshold. The weak lead between g2 and logn did not hold up. The data looks consistent with independent columns, though small effects could be missed with this many rows."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found no link between columns and no structure along row order that passed the corrected threshold. The weak lead between g2 and logn did not hold up. The data looks consistent with independent columns, though small effects could be missed with this many rows."
+}

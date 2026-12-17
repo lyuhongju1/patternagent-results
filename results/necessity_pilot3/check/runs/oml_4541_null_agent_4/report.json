@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797402153.03
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Check row drift in gender",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Sharpen age-diag_2 lead",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "change"
+      },
+      "explore_p": 0.0007904782246585619,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -10.563870766537677,
+      "heldout_effect": -0.011440104647503037,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Sharpen emergency-change lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most plausible leads: gender drift along row order, age-diag_2, emergency visits-change.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect utilization counts (inpatient/emergency/outpatient) to relate to readmitted; time_in_hospital to relate to medications, lab procedures and diagnoses count; insulin/change/diabetesMed to be tightly linked; diagnosis codes to co-occur; missingness of payer_code or specialty to depend on other columns. No row-order structure expected.",
+    "survey": "Weight/diag/specialty joint effects are likely cardinality/missingness artifacts. Real candidates: row-order drift in gender and number_emergency (D2, D12); age~diag_2; number_emergency~change/pioglitazone. Test row-order structure, then joint dependence among low-cardinality numeric columns (utilization counts -> readmitted; time_in_hospital on medications/labs/procedures) which pairwise tests miss.",
+    "focused": "Best leads: gender drifts with row position (F1), age~diag_2 (F5), number_emergency~change (F6), emergency vs row (F2). Joint utilization->readmitted and labs/meds->time_in_hospital were not supported.",
+    "nomination": "Nominated F1, F5, F6.",
+    "report": "Nothing was confirmed. The three nominated leads (gender drift along row order, age with the second diagnosis code, emergency visits with medication change) were suggestive on held-out data but did not clear the corrected threshold. The compression survey, the joint utilization-to-readmission test and the joint length-of-stay test showed nothing convincing. Many apparent joint effects involved heavily missing or high-cardinality columns and are likely artifacts. The data neither shows nor rules out weak structure of this kind."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads (gender drift along row order, age with the second diagnosis code, emergency visits with medication change) were suggestive on held-out data but did not clear the corrected threshold. The compression survey, the joint utilization-to-readmission test and the joint length-of-stay test showed nothing convincing. Many apparent joint effects involved heavily missing or high-cardinality columns and are likely artifacts. The data neither shows nor rules out weak structure of this kind."
+}

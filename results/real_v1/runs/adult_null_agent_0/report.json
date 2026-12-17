@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6badace796c3b718",
+    "explore_hash": "f27cf93a4ef0bf78",
+    "heldout_hash": "47b68b2d0ea82ead",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797052455.185
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(age, workclass ; hours_per_week)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "workclass"
+        ],
+        "y": "hours_per_week"
+      },
+      "explore_p": 0.0010501573992436318,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.6634602154543701,
+      "heldout_effect": -0.009849332003245281,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "sharpen F5",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(education ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "education"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0037439447829402703,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -17.11874132909111,
+      "heldout_effect": -0.009152152974366369,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(age, sex, workclass ; hours_per_week)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "sex",
+          "workclass"
+        ],
+        "y": "hours_per_week"
+      },
+      "explore_p": 0.002964371039683774,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.6682295930711981,
+      "heldout_effect": -0.0043009687450625556,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "joint hours",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: hours on age+workclass (F10), its three-column extension with sex (F5), and education-income (F6). F1 is dropped because it is not clearly more complete than F6.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Adult census data: expect strong links among marital_status, relationship and sex, between education and its schooling level, and between income and age, education, hours, marital status and capital gain, probably with interactions. Workclass and occupation are missing together. Expect no row-order structure and little in fnlwgt. Plan: survey, then joint dcor tests on triples for income and capital_gain, then nominate a few complete tests.",
+    "survey": "Pairwise signal is essentially absent apart from a weak education-income lead (D60); marital_status/relationship being independent suggests columns were decoupled, so any planted structure is likely joint (interactions among 2-3 columns). Focused search: dcor of income on triples (education+age+hours, education+marital+sex, age+hours+sex), capital_gain/loss on age+education+occupation, hours on age+sex+workclass, relationship on sex+marital_status; check education-income sharpening; then nominate the few strongest.",
+    "focused": "Weak leads: hours_per_week depends on age and workclass (F10 strongest, F5 with sex added); income depends on education (F6) and jointly with marital_status and sex (F1). Other triples null. Nominate F10 or F5, F6, maybe F1.",
+    "nomination": "Hours worked depends jointly on age and workclass (possibly sex); income depends on education.",
+    "report": "No finding was confirmed. The three nominated leads were hours worked against age and workclass, with and without sex, and income against education. Each was suggestive on the exploration part. On the held-out part each fell just short of the corrected threshold. These leads may be weak real effects or chance, and this data cannot tell which. The survey, the pairwise screen and the joint tests found no reliable structure. That includes row-order structure and the links between marital status, relationship and sex that I expected from census data. I can't claim any pattern from this run."
+  },
+  "summary": "No finding was confirmed. The three nominated leads were hours worked against age and workclass, with and without sex, and income against education. Each was suggestive on the exploration part. On the held-out part each fell just short of the corrected threshold. These leads may be weak real effects or chance, and this data cannot tell which. The survey, the pairwise screen and the joint tests found no reliable structure. That includes row-order structure and the links between marital status, relationship and sex that I expected from census data. I can't claim any pattern from this run."
+}

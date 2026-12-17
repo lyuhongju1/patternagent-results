@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4123c36592060159",
+    "explore_hash": "bf1e43c21b99aaba",
+    "heldout_hash": "b4a4b5935134799c",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126650.578
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 6.634004707187176e-149,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.592404091775546,
+      "heldout_effect": 0.5972581369953487,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "joint TV+radio",
+      "description": "Sales depend jointly on TV and radio advertising. Rows with higher TV and radio spending tend to have higher sales, and the dependence holds on held-out data. The test detects dependence of any shape, so it does not say whether the effects are additive or interact."
+    }
+  ],
+  "nomination_reason": "Joint TV+radio dependence of sales is the most complete description and covers the pairwise leads.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(TV, radio ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "TV",
+          "radio"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 6.634004707187176e-149,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 14.592404091775546,
+      "heldout_effect": 0.5972581369953487,
+      "threshold": 0.01,
+      "n_null": 500,
+      "rationale": "joint TV+radio",
+      "description": "Sales depend jointly on TV and radio advertising. Rows with higher TV and radio spending tend to have higher sales, and the dependence holds on held-out data. The test detects dependence of any shape, so it does not say whether the effects are additive or interact."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the advertising data set. I expect sales to depend strongly on TV, moderately on radio, and little or not at all on newspaper. I also expect a TV-by-radio interaction, so that sales rise more than additively when both are high. Newspaper may correlate with radio, but that link probably isn't causal. I'll check each of these with dependence tests (dcor, linear, rank). Then I'll run a joint test of sales on TV and radio together to capture the interaction. I'll nominate only a few of the strongest, most complete tests.",
+    "survey": "TV-sales and radio-sales dependence look real. Radio-newspaper looks real too, but is probably indirect. Newspaper-sales is probably a by-product of that radio link. Row order shows nothing. The focused search should test: (1) joint dcor of sales on TV and radio, which would capture the interaction the pairwise tests can't see; (2) the same joint test with newspaper added, to see whether newspaper adds anything; (3) the radio-newspaper link, with sales controlled where possible. I plan to nominate the joint TV+radio test on sales, and possibly TV-sales and radio-newspaper.",
+    "focused": "Sales depend jointly on TV and radio, and the joint dcor test is the strongest. Adding newspaper doesn't help. I'll nominate the joint TV+radio test on sales, F1.",
+    "nomination": "Sales depend jointly on TV and radio.",
+    "report": "Confirmed: sales are tied jointly to TV and radio spending. Not confirmed: any role for newspaper, any pattern along row order, or a specific interaction form. Newspaper's apparent link to sales in exploration was probably indirect, through its association with radio, but I did not test that on held-out data."
+  },
+  "summary": "Confirmed: sales are tied jointly to TV and radio spending. Not confirmed: any role for newspaper, any pattern along row order, or a specific interaction form. Newspaper's apparent link to sales in exploration was probably indirect, through its association with radio, but I did not test that on held-out data."
+}

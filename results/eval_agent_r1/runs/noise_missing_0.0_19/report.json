@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e93969a661eec46f",
+    "explore_hash": "2cb294b71a25a3d8",
+    "heldout_hash": "ae87ad61ff0e6e36",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942304.924
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table with ~8-11% missing per column. g1 and g3 look like standard normals, possibly correlated with each other. g2 is heavy-tailed (range -14 to 22), possibly scale tied to another column or to cat. logn is positive and skewed (log-normal-like). int is a 0-4 count, maybe linked to cat or logn. I would look for: dependence between g1/g3/g2, cat-dependent shifts in the numeric columns, relations of int and logn to others, and row-order structure (drift or blocks), using column-wise shuffles to isolate each link. Missingness may also be non-random.",
+    "survey": "The only notable signal is cat linked to g2 (S9, p<0.001, the one result that clears a corrected bar). Probably g2's scale or mean differs by category, since g2 is heavy-tailed. Other cat links and row-order structure are weak. Focused search: test cat vs g2 more specifically (e.g. sort by cat and keep g2 with permute_columns of cat/g2 together versus others), and check whether g2 relates to g1/g3 or logn within categories. Keep the number of tests small.",
+    "focused": "Cat-g2 link is the only candidate; the repeat is weaker and probably does not clear the corrected bar. Stop here to avoid raising the threshold.",
+    "report": "No pattern was confirmed. The only hint was a possible link between the category column and g2, and it did not pass the corrected threshold, so it went to no held-out check. The other links and the row-order tests showed nothing distinguishable from chance. The data is consistent with mostly independent columns, though weak effects may have gone undetected."
+  },
+  "summary": "No pattern was confirmed. The only hint was a possible link between the category column and g2, and it did not pass the corrected threshold, so it went to no held-out check. The other links and the row-order tests showed nothing distinguishable from chance. The data is consistent with mostly independent columns, though weak effects may have gone undetected."
+}

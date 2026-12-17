@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b620d703815d5bee",
+    "explore_hash": "67e39aac91e05e8a",
+    "heldout_hash": "6ad58d17506ae542",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950326.401
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns (g1, g2, g3 continuous, logn skewed positive, int with 5 levels, cat with 4 levels). g2 has a heavy left tail (min -18.5), so it may depend on other columns, perhaps a mixture or a link with g1 or g3. I will look for: (1) dependence between the continuous columns (g1, g2, g3), such as correlation or nonlinear links; (2) dependence of the continuous columns on cat or int, such as group-wise mean or variance shifts; (3) logn related to cat or int; (4) any row-order structure (drift or autocorrelation) using the permute_rows null. Tests will use permute_all or permute_column nulls to isolate cross-column links. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits_saved is negative or z is near zero, so they look unreliable. The only results with both positive bits and a decent z are weak: cat vs logn (z 2.5), g1 vs g3 (z 3.8, bits 22), and g2 vs g3 (z 2.9). int vs logn has z 5.2 but p 0.19, which is inconsistent. Row order shows nothing. My hypothesis is that the columns are mostly independent noise, with possible weak links: g1-g3 (correlation or nonlinear), logn depending on cat, and g2 (heavy left tail) related to g3. Focused tests, kept few: sort by g1 keeping g3 under permute_column(g3) or permute_columns; sort by g2 keeping g3; sort by cat keeping logn; and sort by int keeping logn. I will use nulls that break only the link in question, and I will not chase marginal results.",
+    "focused": "Targeted follow-ups found nothing: g1-g3, cat-logn and g2-g3 links are all non-significant. Data look like independent columns with no detectable structure.",
+    "report": "No pattern was confirmed. The survey and my targeted follow-ups, which looked at links between the continuous columns and at logn against cat, found nothing that held up. The data look like independent columns with no detectable row-order or cross-column structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and my targeted follow-ups, which looked at links between the continuous columns and at logn against cat, found nothing that held up. The data look like independent columns with no detectable row-order or cross-column structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

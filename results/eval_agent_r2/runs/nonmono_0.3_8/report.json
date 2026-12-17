@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "13df71a9983d3319",
+    "explore_hash": "2dd1bebcdafbbdbd",
+    "heldout_hash": "c63123e336dab63e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951971.621
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S8",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.2697370616610863e-05,
+      "explore_bits_saved": 26.65392599389179,
+      "heldout_p": 0.5230769230769231,
+      "heldout_z": 0.6592136947893975,
+      "heldout_bits_saved": 3.6133774308732427,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian-like, possibly with correlations among them (g2 has heavy tails/outliers, possibly a nonlinear or scale-mixture link to the others). logn is positive and skewed (log-normal-like), maybe tied to the other columns. The int column (5 levels) and cat column (4 levels) may be associated with each other or shift the means or variances of the continuous columns. I'd check for row-order structure (drift or blocks) with permute_rows, and for column-to-column links with permute_all. After that I would try sorting by cat or int to see whether the continuous columns cluster by group. I would keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The one clear signal is a link between g3 and g1: sorting by g3 makes g1 compress better than it does after shuffling g3. The other survey results are weak and look like noise. The link could be linear, or it could be a variance or nonlinear relation, since g3 sorted with g1 kept gave a strong result while the other pairings did not. Focused tests: (1) sort_by g3 keeping g1 with permute_columns or permute_all, to confirm the effect is not specific to one null; (2) sort_by g1 keeping g3, to check the link from the other direction; (3) a coarser or finer bins setting for sorting by g3, to see whether the dependence is smooth or has a threshold or variance shape; (4) maybe g3 with g1 and g2 together, since g2 has outliers. I'll keep the number of tests small to protect the significance threshold.",
+    "focused": "The survey result (g3 sorted, g1 kept) was not reproduced from the other direction (sort by g1 keeping g3 gave nothing). Permuting g3 and g1 together removes nothing, as expected. The g3-g1 link therefore remains a single, direction-specific result that may be chance or a g3-dependent shape in g1. I found nothing further worth the multiple-testing cost, so I stop here.",
+    "report": "No pattern was confirmed. The one candidate, a link between g3 and g1, passed the exploration threshold but did not hold on the held-out data. It also did not appear when tested from the other direction, so it is most likely chance. The data shows no reliable row-order structure and no reliable links among the columns that I could detect. This does not rule out weak effects that these tests lacked power to see."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between g3 and g1, passed the exploration threshold but did not hold on the held-out data. It also did not appear when tested from the other direction, so it is most likely chance. The data shows no reliable row-order structure and no reliable links among the columns that I could detect. This does not rule out weak effects that these tests lacked power to see."
+}

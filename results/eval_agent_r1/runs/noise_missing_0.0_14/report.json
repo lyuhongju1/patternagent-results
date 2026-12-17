@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a2d4a0c1a6f12180",
+    "explore_hash": "05e49a33321e1e02",
+    "heldout_hash": "721d31c5acae598b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942256.823
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three roughly Gaussian columns (g1, g2, g3, with g2 having a much larger scale), a skewed positive column (logn, log-normal-like), a small integer column (int, 0-4) and a categorical column (cat, 4 levels). About 10% of each column is missing, which looks random. I expect mostly independent columns. I will look for (1) correlations between the Gaussian columns, since g2 may be a mix of g1 and g3; (2) links between cat or int and the numeric columns, such as shifted means or variances per category; (3) row-order structure such as drift or blocks, which I would test with permute_rows; (4) a dependence of logn on other columns. Clusters are possible but less likely. I will use column-wise shuffles to isolate each link and keep the number of tests small.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The only hint is int and logn (p about 0.008 before correction), and a weaker int-sorted whole-table result. This may be a link between int and logn, such as a shift in level or spread of logn across int values. It may also be chance. Focused search: a few targeted tests of int against logn, using permute_column on int with sort_by int keeping logn, and perhaps sort_by logn keeping int. I will also check the Gaussian columns for pairwise correlations (g1, g2, g3), which the survey barely covered. I will keep the number of tests small. If nothing stands out, the data is probably mostly independent noise.",
+    "focused": "The only candidate is a link between int and logn (logn varies with int level). Its p value of about 0.001 does not clear the corrected threshold. The g1 to g2/g3 link and the int to g2 link show nothing. Most likely the data is mostly independent noise, with at best a weak int-logn dependence.",
+    "report": "No pattern was confirmed. The survey and focused search found one weak hint, that logn might vary with the int level. It did not pass the corrected threshold, so no candidate reached confirmation. The tests for row-order structure, clusters, and links among the Gaussian columns and the categorical column showed nothing. The data looks like mostly independent columns with random missing values. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and focused search found one weak hint, that logn might vary with the int level. It did not pass the corrected threshold, so no candidate reached confirmation. The tests for row-order structure, clusters, and links among the Gaussian columns and the categorical column showed nothing. The data looks like mostly independent columns with random missing values. This does not rule out small effects that these tests were too weak to detect."
+}

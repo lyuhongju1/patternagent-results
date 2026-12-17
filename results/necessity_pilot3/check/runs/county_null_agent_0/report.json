@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797379187.203
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "recheck lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; multi_unit)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "multi_unit"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.6384544950518144,
+      "heldout_effect": 0.009791833392517768,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "row order",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong collinearity among populations and among incomes, poverty vs income/unemployment, multi_unit vs metro/population, state effects and row-order (state-sorted) structure, smoking_ban linked to state. Will test joint dependences and nominate few, non-redundant tests.",
+    "survey": "Data looks largely weak/shuffled-like; surprisingly no strong income/poverty links. Leads: homeownership-unemployment dcor (D79, strongest), pop2017 sorted compression (S5), metro-smoking_ban (D99), row-order vs multi_unit (D8). Joint triples with state/smoking_ban are mostly noise from high-cardinality state. Focused search: test D79 variants, joint homeownership+poverty/income on unemployment, metro+smoking_ban on unemployment, row position vs multi_unit/pop; then nominate only the few that stay strong.",
+    "focused": "Best leads: dcor(homeownership; unemployment_rate), and weaker row-order of multi_unit. Nominate those two.",
+    "nomination": "Homeownership relates nonlinearly to unemployment; multi_unit may vary with row order.",
+    "report": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and a link between row position and multi_unit. Both fell just short of the held-out threshold, so I can't call either one established. Neither the survey nor the focused search turned up other reliable structure. The few other small p-values in the exploration part are consistent with chance. The data shows no confirmed pattern. The held-out p-values were small, so these two leads might be weak real effects. This analysis can't tell them apart from noise."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and a link between row position and multi_unit. Both fell just short of the held-out threshold, so I can't call either one established. Neither the survey nor the focused search turned up other reliable structure. The few other small p-values in the exploration part are consistent with chance. The data shows no confirmed pattern. The held-out p-values were small, so these two leads might be weak real effects. This analysis can't tell them apart from noise."
+}

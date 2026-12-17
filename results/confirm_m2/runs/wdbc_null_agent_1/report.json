@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797238700.611
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "linear(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 3.836657808705326e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.3135990631281418,
+      "heldout_effect": -0.04493984733935047,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Is the top cross-measure link linear or nonlinear?",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "linear(radius_mean ; fractal_dimension_mean)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "radius_mean"
+        ],
+        "y": "fractal_dimension_mean"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.4979732191455862,
+      "heldout_effect": -0.04451416370816203,
+      "threshold": 0.0025,
+      "n_null": 5,
+      "rationale": "Characterize radius_mean-to-fractal_dimension_mean link.",
+      "description": null
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "linear(smoothness_se ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "smoothness_se"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.2194629685296394,
+      "heldout_effect": 0.04951636023599902,
+      "threshold": 0.0025,
+      "n_null": 11,
+      "rationale": "Linear version of the smoothness_se-fractal_dimension_se screen hit.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "linear(concavity_mean ; area_worst)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "area_worst"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.3740515256191455,
+      "heldout_effect": -0.014179326068765442,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Check the concavity_mean-area_worst screen hit (D237) linearly.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These four are the cleanest, strongest single-predictor linear relationships found in the focused search, each with z>2.5 and no redundancy with each other: concavity_mean\u2192fractal_dimension_se (the strongest, p\u22484e-5), radius_mean\u2192fractal_dimension_mean, smoothness_se\u2192fractal_dimension_se, and concavity_mean\u2192area_worst. Kept to four independent links to maximize confirmation power.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Diagnosis (benign/malignant) is strongly associated with the tumor morphology features, most prominently size (radius, perimeter, area) and shape/complexity (concavity, compactness, concave points), with strong correlations among size-related columns and near-duplication between mean and worst variants.",
+    "survey": "The real structure is a strong association between diagnosis (benign/malignant) and the tumor size/shape features, best captured directly via linear/rank statistics of diagnosis against area, radius, concavity, and concave points (including joint tests of size+shape together), while the survey/screen hits (single-column sorts, weak cross-feature correlations) are mostly chance or nuisance texture structure.",
+    "focused": "The real structure is a set of linear relationships among morphometric features: fractal_dimension_se is linearly predictable from concavity_mean (and also from smoothness_se / concavity_mean+radius_mean jointly), fractal_dimension_mean from radius_mean/perimeter_mean/concavity_mean, and area_worst from concavity_mean. The diagnosis column carries little or no direct linear/rank dependence with the features.",
+    "nomination": "Four independent linear morphometric relationships are nominated for confirmation: fractal_dimension_se tracked by concavity_mean and by smoothness_se, fractal_dimension_mean tracked by radius_mean, and area_worst tracked by concavity_mean.",
+    "report": "The exploration part suggested apparent linear relationships among morphometric features (fractal dimension and area columns tracked by concavity, radius, and smoothness) and weak-to-absent dependence of diagnosis on the features. However, none of the nominated relationships replicated on the held-out data, so the dataset shows no confirmable structure: neither a stable diagnosis-to-feature association nor stable cross-feature linear relationships could be established."
+  },
+  "summary": "The exploration part suggested apparent linear relationships among morphometric features (fractal dimension and area columns tracked by concavity, radius, and smoothness) and weak-to-absent dependence of diagnosis on the features. However, none of the nominated relationships replicated on the held-out data, so the dataset shows no confirmable structure: neither a stable diagnosis-to-feature association nor stable cross-feature linear relationships could be established."
+}

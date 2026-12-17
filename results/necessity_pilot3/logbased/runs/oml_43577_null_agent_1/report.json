@@ -1,0 +1,147 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797387659.596
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['date']) | permute_column(col=date)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "date"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "date"
+          }
+        }
+      },
+      "explore_p": 0.008814230358458595,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Rows sorted by date compress somewhat better than rows with shuffled dates, which suggests the match log drifts over time. The effect is weak."
+    },
+    {
+      "id": "D691",
+      "origin": "screen",
+      "test": "dcor(round ; capscore)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "round"
+        ],
+        "y": "capscore"
+      },
+      "explore_p": 4.99464912072055e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The round number and the capture score are weakly linked, which fits the game's structure: the score depends on the round and map type. The effect is small."
+    }
+  ],
+  "nomination_reason": "Only candidates with plausible structure: date-order drift and round-capscore link. Others are likely artifacts.",
+  "confirmed": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['date']) | permute_column(col=date)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "date"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "date"
+          }
+        }
+      },
+      "explore_p": 0.008814230358458595,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Rows sorted by date compress somewhat better than rows with shuffled dates, which suggests the match log drifts over time. The effect is weak."
+    },
+    {
+      "id": "D691",
+      "origin": "screen",
+      "test": "dcor(round ; capscore)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "round"
+        ],
+        "y": "capscore"
+      },
+      "explore_p": 4.99464912072055e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The round number and the capture score are weakly linked, which fits the game's structure: the score depends on the round and map type. The effect is small."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Overwatch match log. Expect arithmetic links (sr_delta = finish - start; team_sr_delta = my - enemy), result tied to sr_delta and streak, time drift along row order/date/season, character tied to map and role, and block-wise missingness. I will check these with the survey, then joint dependence tests.",
+    "survey": "Likely real: time/row drift (date sorting), round-capscore-map game logic. Likely artifacts: high-cardinality name pairs and mostly-missing stat columns in dcor and the joint profile. Untested: result vs sr_delta/streak, result vs team SR, character vs map/role, match_length vs map/result, SR arithmetic. Focused search will test these with a few targeted tests.",
+    "focused": "Targeted joint tests (result/sr_delta/streak, map/round/capscore, character vs map/role, match_length) all null. Only weak candidates remain: date-order drift (S3) and round-capscore (D691).",
+    "nomination": "Weak date-order drift and round-capscore link; rest is noise or artifacts.",
+    "report": "The data shows at most weak signals: a slight drift along date order, and a small link between round and capture score. Both are modest and may not survive the strict multiple-testing threshold. The targeted checks found nothing for the expected relations: result versus rating change, streaks, character choice versus map and role, and match length. Most of the strong-looking pairwise and joint results came from columns with many unique names or mostly missing values, so I treat them as statistical artifacts, not real structure."
+  },
+  "summary": "The data shows at most weak signals: a slight drift along date order, and a small link between round and capture score. Both are modest and may not survive the strict multiple-testing threshold. The targeted checks found nothing for the expected relations: result versus rating change, streaks, character choice versus map and role, and match length. Most of the strong-looking pairwise and joint results came from columns with many unique names or mostly missing values, so I treat them as statistical artifacts, not real structure."
+}

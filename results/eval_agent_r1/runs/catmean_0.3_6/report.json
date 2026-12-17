@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9fa46c24d3038bc",
+    "explore_hash": "0857b9891b50e1b0",
+    "heldout_hash": "38adf884b3fa29de",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944419.642
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types (three Gaussian-like numerics g1, g2, g3; a heavy-tailed positive column logn that looks lognormal; a 4-level categorical cat; a 5-level integer int). The row order is probably arbitrary, so I expect little structure along it. I would look for dependence between columns: correlations among g1, g2 and g3 (g2 has a wide range and may be a scaled or mixed variable), links between cat and the numeric columns (for example, group-dependent means or variances), and links between logn and the others. I would also check for clusters in the rank-transformed numerics. Nulls: permute_all to detect any cross-column link, then permute_column or permute_columns to localize it. I would use permute_rows only to check for row-order structure.",
+    "survey": "Nothing in the survey is significant after correction. The best hits are weak: S26, where clusters on g2, logn and int may relate to g3, cat and g1, and S9, a possible link between g3 and cat. Both are only nominal at about 0.015. There is no sign of row-order structure (S1 is null). The focused search should run a few targeted follow-ups. First, cat vs g3 (and g1) with sort_by cat and permute_column on g3 or cat. Second, clustering on g2, logn and int with different k, keeping g3 and cat. Third, a check on whether g2's heavy tails (it has a wide range) relate to cat or logn. I will keep the number of tests small to limit the multiple-testing penalty. The default expectation is that the data is mostly independent noise.",
+    "focused": "Weak, unconfirmed hint that cat relates to clusters formed on g2, logn and int. The best result was nominal only and does not clear the corrected threshold. A direct sort on cat did not support it. Most likely the data is independent noise.",
+    "report": "No pattern was confirmed. The survey and focused tests found no row-order structure and no link between columns that survived the multiple-testing threshold. The strongest hint was a faint tie between the categorical column and clusters formed on g2, logn and int. It was not significant after correction, and a direct test of it did not support it. The data looks consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and focused tests found no row-order structure and no link between columns that survived the multiple-testing threshold. The strongest hint was a faint tie between the categorical column and clusters formed on g2, logn and int. It was not significant after correction, and a direct test of it did not support it. The data looks consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

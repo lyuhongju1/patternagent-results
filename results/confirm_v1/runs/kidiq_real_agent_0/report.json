@@ -1,0 +1,145 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0eecf8d938fa5bd3",
+    "explore_hash": "927a3df99e2c73a7",
+    "heldout_hash": "3a23e1f88b433c3e",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797128705.396
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 7.978197925369581e-51,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.412877718957846,
+      "heldout_effect": 0.23157931910489526,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence",
+      "description": "A child's test score is jointly related to the mother's IQ and whether the mother finished high school. Children of higher-IQ mothers tend to score higher. This test does not separate the two predictors or say which matters more."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 2.562469773800827e-58,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.7480668105299704,
+      "heldout_effect": 0.11995311035252132,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "row order",
+      "description": "Mother's IQ varies systematically with row position, so the rows are not in random order. This is likely a feature of how the table was sorted or assembled, not a real-world effect."
+    },
+    {
+      "id": "D11",
+      "origin": "screen",
+      "test": "dcor(mom_hs ; mom_work)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "mom_work"
+      },
+      "explore_p": 1.4146922615390088e-14,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.7621905332865166,
+      "heldout_effect": 0.1211476452797962,
+      "threshold": 0.0033333333333333335,
+      "n_null": 74,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint kid_score dependence on mom_iq and mom_hs; row-order trend in mom_iq; mom_hs\u2013mom_work link.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 7.978197925369581e-51,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 7.412877718957846,
+      "heldout_effect": 0.23157931910489526,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence",
+      "description": "A child's test score is jointly related to the mother's IQ and whether the mother finished high school. Children of higher-IQ mothers tend to score higher. This test does not separate the two predictors or say which matters more."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; mom_iq)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mom_iq"
+      },
+      "explore_p": 2.562469773800827e-58,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 3.7480668105299704,
+      "heldout_effect": 0.11995311035252132,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "row order",
+      "description": "Mother's IQ varies systematically with row position, so the rows are not in random order. This is likely a feature of how the table was sorted or assembled, not a real-world effect."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the child IQ dataset (kid_score with mother's high-school status, IQ, work status and age). I expect kid_score to depend positively on mom_iq, and perhaps on mom_hs, with a weaker link to mom_work or mom_age. mom_hs and mom_iq are probably correlated with each other. An interaction is possible: the mom_iq slope may differ by mom_hs. I'll check this with dependence tests of kid_score on mom_iq, then jointly on mom_iq and mom_hs, and with a few tests on the other columns. I'll nominate only a few of the strongest tests, preferring the joint one over its pairs.",
+    "survey": "Strong leads: kid_score depends on mom_iq (D7), and mom_hs is linked to mom_iq and mom_work (D10, D11). Row position is related to mom_iq and kid_score (D3, D1, S1, S15), which suggests the rows are ordered, perhaps sorted or in blocks. This is a row-order effect and may be a data artifact, but it is worth testing. Neither battery tests joint dependence. The focused search will test kid_score on (mom_iq, mom_hs) jointly and on (mom_iq, mom_hs, mom_age), and mom_iq on (mom_hs, mom_work). It will also run a row-order test with permute_rows. Weak or chance leads: mom_age, and mom_work against kid_score.",
+    "focused": "Nominate the kid_score dependence on mom_iq (the pair, D7) or the joint test with mom_hs (F1), and the row-order dependence of mom_iq (F4). Maybe also mom_hs with mom_work and mom_iq.",
+    "nomination": "Kid score depends on mom IQ and mom_hs jointly; mom_iq drifts with row order; mom_hs relates to mom_work.",
+    "report": "Two findings held up on the held-out data. Kid score is tied to mother's IQ and high-school status together, and mother's IQ is related to row order, which points to an ordering artifact. The link between mother's high-school status and work status did not meet the confirmation threshold. Mother's age and work status showed no clear link to kid score. The data cannot show causation."
+  },
+  "summary": "Two findings held up on the held-out data. Kid score is tied to mother's IQ and high-school status together, and mother's IQ is related to row order, which points to an ordering artifact. The link between mother's high-school status and work status did not meet the confirmation threshold. Mother's age and work status showed no clear link to kid score. The data cannot show causation."
+}

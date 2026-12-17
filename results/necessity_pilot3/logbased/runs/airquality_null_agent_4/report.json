@@ -1,0 +1,153 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797400752.971
+  },
+  "n_survey": 24,
+  "n_screen": 21,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind values line up more smoothly than chance, so Ozone and Wind are linked. Days with similar ozone tend to have similar wind."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and Wind are statistically dependent. The link is modest and not a simple straight line."
+    }
+  ],
+  "nomination_reason": "Strongest survey and screen results; both p-values are small enough to be plausible under the Bonferroni threshold.",
+  "confirmed": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['Ozone'],keep=['Wind']) | permute_column(col=Ozone)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Ozone"
+                ],
+                "keep": [
+                  "Wind"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Ozone"
+          }
+        }
+      },
+      "explore_p": 6.190480948175708e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by Ozone, the Wind values line up more smoothly than chance, so Ozone and Wind are linked. Days with similar ozone tend to have similar wind."
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(Solar_R ; Wind)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R"
+        ],
+        "y": "Wind"
+      },
+      "explore_p": 0.0002138080136966867,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Solar radiation and Wind are statistically dependent. The link is modest and not a simple straight line."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (positive), Wind (negative) and weakly Solar_R, jointly stronger than pairwise. Expect Temp to follow a seasonal pattern by Month, and row-order structure from the time ordering. Day should carry no signal.",
+    "survey": "The survey is weak and odd. Results that look real: S9 (sorting by Ozone makes Wind compress better) and D12 (Solar_R with Wind). S12 is borderline. The expected Ozone-Temp, Ozone-Wind and Temp-Month links are weak or absent in these tests; the missing values (Ozone, Solar_R) may be what weakens them. Neither battery can see joint dependence of Ozone on Wind, Temp and Solar_R together. For the focused search: (1) dcor of Ozone on [Wind, Temp, Solar_R] jointly; (2) dcor of Ozone on [Wind, Temp]; (3) dcor of Temp on [Month, Day]; (4) a linear or rank test of Ozone on Temp and Wind. I will keep the number of tests small and check that any survey hit that survives is not a chance result.",
+    "focused": "Joint dependence of Ozone on the other columns is weak. Leads to nominate: S9 (Wind structure when sorted by Ozone) and D12 (Solar_R with Wind).",
+    "nomination": "S9 and D12 are the candidate real structure.",
+    "report": "The data shows a link between Ozone and Wind, and a modest dependence between Solar_R and Wind. The joint dependence of Ozone on Wind, Temp and Solar_R was weak and was not carried forward. I found no clear evidence of seasonal or row-order structure, or of any signal in Day."
+  },
+  "summary": "The data shows a link between Ozone and Wind, and a modest dependence between Solar_R and Wind. The joint dependence of Ozone on Wind, Temp and Solar_R was weak and was not carried forward. I found no clear evidence of seasonal or row-order structure, or of any signal in Day."
+}

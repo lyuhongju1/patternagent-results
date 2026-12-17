@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "645f1b40f880d019",
+    "explore_hash": "9060e658fb8ae570",
+    "heldout_hash": "c2586838df64385f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944333.516
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous Gaussian-like columns (g1, g2, g3), one heavy-tailed positive column (logn), one small integer (int, 0-4) and one categorical (cat, 4 levels). I expect mostly independent columns, so permute_all should show little. Possible structure: dependence between g columns (g2 has heavy tails and may be tied to g1 or g3), dependence of int or cat with the continuous columns (group-wise shifts or scale differences), and possibly row-order structure (drift or blocks) in the current row order. I will look for cross-column links with permute_column and permute_columns nulls, group structure via sort_by or cluster on int/cat, and row-order structure with permute_rows. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only notable signal is S4: sorting by int and permuting int saves bits (p about 0.001). That is just under the survey threshold and not clearly past it, because the survey ran 26 tests. When int is sorted with a specific partner column kept (cat, g1, g3), the signal is weak or absent, so it is probably not carried by a single one of those columns. It may instead sit in g2 or logn, which the sorted-by-int tests with keep=g2 or keep=logn did not cover. Everything else looks like noise, and there is no row-order structure. Focused search: test int against g2 and against logn, for example sort_by int keeping g2, and sort_by int keeping logn, each with permute_column on int. Also test whether g2's scale or heavy tail varies by int. Keep the number of tests small.",
+    "focused": "No single-column link explains the int signal from the survey (S4). int with g2 and int with logn showed nothing. S4 is probably a weak or chance effect, possibly an int-linked structure across several columns. I found nothing that passes the threshold.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no pattern that passed the corrected threshold, so nothing went to held-out confirmation. The one weak lead was a possible link between the integer column and the rest of the table. It did not hold up when I tested it against specific partner columns, and it did not reach the corrected threshold. The data look consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no pattern that passed the corrected threshold, so nothing went to held-out confirmation. The one weak lead was a possible link between the integer column and the rest of the table. It did not hold up when I tested it against specific partner columns, and it did not reach the corrected threshold. The data look consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "938d9be89d86f564",
+    "explore_hash": "39fcc791983ea7f3",
+    "heldout_hash": "7eac7f74cc7c403e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951357.859
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: cat is heavily skewed (a, b dominate, with a long tail of rare levels). g1, g2 and g3 are continuous and roughly Gaussian. g2 has a much wider range, so it may be scaled or heavy-tailed. int is a count with a small mean, and logn is a heavy-tailed count. I would look for (1) dependence between cat and the numeric columns, such as level-specific means or variances; (2) correlations among g1, g2, g3, possibly nonlinear or only within particular cat levels; (3) links between the counts int and logn and the other columns; (4) any row-order structure, such as drift or blocks, tested with permute_rows. I'll prefer targeted tests, such as sorting by cat or clustering, and keep the test count low to protect the multiple-testing threshold.",
+    "survey": "The survey found nothing significant. The best result, g3 sorted against itself, has p of about 0.09, which does not survive correction for 26 tests. The data looks mostly like independent noise. The only weak leads are g3 (S3, which saved many bits but with a small z) and cat linked to logn (S12). The focused search should be minimal. I would run at most a few targeted tests: g3 against g1 and g2 with sort_by and permute_all, and cat against logn. If these are also null, I would conclude there is no reliable structure and avoid spending the multiple-testing budget.",
+    "focused": "No evidence of structure. The one test I ran in the focused search repeated a survey test and was not significant. I conclude the data is consistent with independent columns and no row-order structure.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out part. The data is consistent with independent columns and no row-order structure. The weak leads, g3 against its own sorted order and cat against logn, were not significant, and I do not treat them as findings. This does not rule out small effects that these tests were too weak to detect. I ran only one focused test, and it repeated a survey test, so the search was narrow."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold, so no candidates reached the held-out part. The data is consistent with independent columns and no row-order structure. The weak leads, g3 against its own sorted order and cat against logn, were not significant, and I do not treat them as findings. This does not rule out small effects that these tests were too weak to detect. I ran only one focused test, and it repeated a survey test, so the search was narrow."
+}

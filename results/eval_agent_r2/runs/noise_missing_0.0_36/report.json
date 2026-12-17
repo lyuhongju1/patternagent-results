@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4156c6ef51838e64",
+    "explore_hash": "be5da1a0add95fe7",
+    "heldout_hash": "1c299796a599aa20",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951199.911
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns with about 10% missing values in each. logn is positive and right-skewed, so it is probably lognormal. g1 and g3 look like standard normals. g2 has a wide range and heavy tails, so it may depend on another column, for example a scale that varies with cat or with g1 or g3. cat has 4 levels and int has 5 levels. I will look for (1) dependence between cat or int and the continuous columns, such as group-wise shifts or variances, (2) correlations among g1, g2, g3 and logn, including nonlinear ones, and (3) any row-order structure such as drift or blocks. Row order may be random, so I will check it with permute_rows. I will compare against permute_all as the baseline for column links, and use permute_column or permute_columns to separate the effects of single columns.",
+    "survey": "Nothing in the survey is significant after correction. The best result is S26 (clustering on g3, g2 and int, with logn, g1 and cat kept), and it is only nominal. The weaker hints are int against g2 and g3 (S21, S16) and g2 against logn (S10). A possible structure is that int, or a cluster built from g2 and g3, shifts the distribution of the other columns. g2 is heavy-tailed, so a scale effect is possible. I will run a few targeted follow-ups: sort by int and keep g2 and g3, sort by g2 and g3 with permute_columns, and cluster on g2 and g3 with k=4. If these are also null, the data is probably noise, and I will not run more tests.",
+    "focused": "No pattern found that survives correction. The re-run of the cluster test only reproduced the survey's nominal result, and the int-to-g2/g3 check was null. The data looks like noise, so I'm stopping to avoid raising the bar further.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no structure that passed the corrected threshold. The strongest hint was a link between a cluster built from g3, g2 and int and the other columns. It was only nominally significant and did not reach the corrected threshold, so nothing went to confirmation. The data is consistent with independent columns and no row-order structure. Small real effects cannot be ruled out, because the search was limited and the sample is modest."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no structure that passed the corrected threshold. The strongest hint was a link between a cluster built from g3, g2 and int and the other columns. It was only nominally significant and did not reach the corrected threshold, so nothing went to confirmation. The data is consistent with independent columns and no row-order structure. Small real effects cannot be ruled out, because the search was limited and the sample is modest."
+}

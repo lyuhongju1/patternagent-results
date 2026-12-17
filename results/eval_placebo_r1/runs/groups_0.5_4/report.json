@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f998529090f21583",
+    "explore_hash": "f7ef8f12c6346d6c",
+    "heldout_hash": "9fb191b4ac0753e8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949719.928
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.4405927880329333e-08,
+      "explore_bits_saved": 32.398001753394055,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8881913216970148,
+      "heldout_bits_saved": 29.139538195725436,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely mostly independent columns with possible dependence of g2 (heavy-tailed) and logn on cat/int or on g1/g3. Row order is probably exchangeable. I will test a few targeted dependencies and group-wise structure, keeping the number of tests low.",
+    "survey": "Mostly null: no row-order structure and no consistent cross-column dependence. Weak candidates to test directly: g3 depends on cat (group shift or scale), and g2 and logn depend on int. I will run a few targeted tests, using permute_column on the grouping column with the sort keeping only the target column, and avoid a broad search.",
+    "focused": "No supported structure: the targeted cat\u2192g3, int\u2192g2 and int\u2192logn tests were all non-significant. The data looks like independent columns with exchangeable rows.",
+    "report": "No pattern was confirmed. One survey candidate, a possible link between g1 and g3, did not hold on the held-out data. The follow-up tests on cat with g3, and on int with g2 and with logn, were not significant. I found no evidence of row-order structure or of dependence between columns. The data looks like independent columns with exchangeable rows. This does not rule out weak effects that the limited number of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. One survey candidate, a possible link between g1 and g3, did not hold on the held-out data. The follow-up tests on cat with g3, and on int with g2 and with logn, were not significant. I found no evidence of row-order structure or of dependence between columns. The data looks like independent columns with exchangeable rows. This does not rule out weak effects that the limited number of tests could not detect."
+}

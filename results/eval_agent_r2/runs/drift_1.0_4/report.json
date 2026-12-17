@@ -1,0 +1,61 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f17caaa5898ccf08",
+    "explore_hash": "5e326de6349c2977",
+    "heldout_hash": "9100fea8e8e75398",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953286.874
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.579269011217074e-15,
+      "explore_bits_saved": 45.293864374074474,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.064721055323858,
+      "heldout_bits_saved": 33.46100099850901,
+      "heldout_threshold": 0.01,
+      "rationale": "Check whether g3 alone has row-order structure."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "I haven't run any tests yet, so this is a prior based on the column summaries. The table has six columns: three Gaussian-like numeric columns (g1, g3, g2), one skewed positive column (logn, probably log-normal), one small integer column (int, 0 to 4) and one categorical column (cat, 4 levels). g2 has a much wider range than g1 and g3, so it may be a scaled copy or a combination of other columns. I expect the row order to be unstructured, so permuting rows should not change compression. The likeliest real patterns are links between columns. Examples are g2 depending on g1 or g3, logn or the numeric columns shifting with cat or int, and int being related to cat. I will check cross-column dependence with permute_all and permute_column nulls. I will also look at group-wise structure by sorting on cat or int, and at clusters. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Two leads came out of the survey. Neither is strong yet, and neither passes the multiple-testing bar so far.\n\n1. logn and g3 may be linked. S17 sorts by logn and keeps g3, and it saved bits (p about 0.0006). The same sort with g2 or cat kept showed nothing. The link may be nonlinear, for example g3's variance or mean depending on logn.\n\n2. Row order may carry structure. S1 (identity against permute_rows) saved bits, which suggests drift or autocorrelation along the row order in some column. The survey did not show which column. I will test single columns with select plus identity against permute_rows, mainly g3 and g2, since sorting by g3 gave weak hints in S5 and S20.\n\nPlan for the focused search:\n- Run a few targeted tests: sort_by logn keeping g3 against permute_columns, and the same with different bin settings.\n- Run select of one column against permute_rows, for g3, g2, g1 and logn.\n- Skip everything else. The remaining survey results look like noise, including cat, int, g1 and the clustering tests.\n- Keep the number of tests small so the threshold stays loose.",
+    "focused": "g3 has strong structure along the row order, such as autocorrelation or drift. The g3-only test against permute_rows gave p of about 7e-15. The other columns (g2, logn, g1) show no row-order structure. The logn-g3 link seen in the survey is weaker (p about 0.0025) and may be a side effect of the g3 row-order structure. I'm stopping here to keep the multiple-testing threshold loose.",
+    "report": "No finding was confirmed. The one candidate was row-order structure in g3 (neighbouring values resembling each other). It was strong in the exploration part. On the held-out part it saved bits in the same direction but did not reach significance, so it stays a suggestive lead and not an established pattern. A weaker possible link between logn and g3 did not reach the bar for confirmation. The other columns (g1, g2, logn, int, cat) showed no reliable row-order structure or cross-column links in these tests. Based on this data, I can't claim any real pattern. The g3 row-order effect is the one thing worth re-checking on more data."
+  },
+  "summary": "No finding was confirmed. The one candidate was row-order structure in g3 (neighbouring values resembling each other). It was strong in the exploration part. On the held-out part it saved bits in the same direction but did not reach significance, so it stays a suggestive lead and not an established pattern. A weaker possible link between logn and g3 did not reach the bar for confirmation. The other columns (g1, g2, logn, int, cat) showed no reliable row-order structure or cross-column links in these tests. Based on this data, I can't claim any real pattern. The g3 row-order effect is the one thing worth re-checking on more data."
+}

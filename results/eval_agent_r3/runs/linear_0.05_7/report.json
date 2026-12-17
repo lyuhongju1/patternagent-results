@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ecbfc086f1ec4f7c",
+    "explore_hash": "0e46b136cb4d3636",
+    "heldout_hash": "3e28f769521a7054",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956902.193
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: categorical cat (4 levels), small-integer int (0-4), Gaussian-like g1, g3, wide-scale g2 (maybe heavy tails or scaled), and skewed logn (lognormal). Likely mostly independent columns, so permute_all nulls are the baseline. I'd look for: dependence between cat and the numeric columns (e.g. g-column means/variance differing by cat), correlations among g1/g2/g3, int related to cat or to a g column, and any row-order structure (drift or autocorrelation) tested with permute_rows. Be conservative with the number of tests because each raises the bar.",
+    "survey": "Survey is weak: only cat->int (S11, p~0.009) approaches significance, and it does not clear the corrected threshold of 0.01/26. Other hits (g2->int, g3->logn) are marginal. Hypothesis: int depends on cat (distribution of int differs by category); possibly weak g3-logn or g2-int links. Focused search: a few targeted tests, such as sort by cat keeping int with permute_column cat again with different variants (e.g. select cat,int with permute_column on int), and sort by g3 keeping logn including a variance/scale link. Keep the test count small. Otherwise the data looks mostly independent noise with no row-order structure.",
+    "focused": "int is weakly dependent on cat; one more test was run and it's the only candidate.",
+    "report": "No pattern was confirmed. The only lead was a weak hint that the integer column varies with the category column. It did not pass the corrected threshold, so it did not reach confirmation. The other columns showed no reliable links to each other and no row-order structure. The data looks consistent with independent columns."
+  },
+  "summary": "No pattern was confirmed. The only lead was a weak hint that the integer column varies with the category column. It did not pass the corrected threshold, so it did not reach confirmation. The other columns showed no reliable links to each other and no row-order structure. The data looks consistent with independent columns."
+}

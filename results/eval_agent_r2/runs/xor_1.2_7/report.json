@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f8a71a0d2ab5acff",
+    "explore_hash": "804cb9b43e679b2e",
+    "heldout_hash": "1687de881514c5a3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953021.376
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels, unbalanced), Gaussian-like g1, g2, g3, small integer int (0-4), and heavy-tailed positive logn (likely lognormal). I expect possible dependence between columns, e.g. cat shifting the means or variances of the g columns, correlations among g1/g2/g3, and g2 having a larger scale. Row order is probably unstructured, so permute_rows is unlikely to show anything. I will look for column-column links using permute_all and permute_column nulls, sorting or clustering by cat or int, and checking whether logn relates to the others (e.g. through its scale).",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The only hint is that g2 may depend on logn (S22, p about 0.005), which is suggestive but not conclusive. It may be a scale link, where the spread of g2 grows with logn, rather than a mean shift. Sorting by value would capture that only weakly. Follow-up tests should be few. First, sort_by logn with keep g2 and the permute_column null on logn, to see whether the hint repeats with different binning. Second, the same test on g2's neighbours, for example sorting on logn and keeping g1 and g3. I'd also test whether int or cat shifts the variance of g2. Other pairs and row order look like noise.",
+    "focused": "No confirmed-level structure. A weak g2\u2013logn link remains suggestive but did not strengthen enough to clear the corrected threshold. Most likely the data is mostly noise.",
+    "report": "No pattern was confirmed. In exploration, one weak hint suggested the g2 column might be related to logn. It did not reach the corrected significance threshold, so nothing went to confirmation. The data shows no reliable links between columns and no reliable row-order structure. I can't rule out a small effect, such as a g2\u2013logn link. These tests had too little power to detect one if it exists."
+  },
+  "summary": "No pattern was confirmed. In exploration, one weak hint suggested the g2 column might be related to logn. It did not reach the corrected significance threshold, so nothing went to confirmation. The data shows no reliable links between columns and no reliable row-order structure. I can't rule out a small effect, such as a g2\u2013logn link. These tests had too little power to detect one if it exists."
+}

@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384574.278
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['pop2017']) | permute_column(col=pop2017)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "pop2017"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pop2017"
+          }
+        }
+      },
+      "explore_p": 0.004739600228194256,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.0042910292179723,
+      "heldout_effect": 27.726200274879375,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two leads with reasonable evidence; nominating few keeps the bar low.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong income/poverty/unemployment links, collinear population columns, metro linked to multi_unit/homeownership/income, state-ordered rows and state-dependent smoking_ban. Look for joint dependencies (e.g. poverty on income+unemployment+education) in the focused search, then nominate a few complete tests.",
+    "survey": "Mostly weak/chance. Candidate real leads: pop2017 sort structure (S5) and homeownership-unemployment dependence (D79). Focused search: joint dcor of unemployment on metro+smoking_ban, homeownership on unemployment+metro/multi_unit, poverty on income+unemployment, pop_change on poverty+smoking_ban, and row-order structure in pop2017 and multi_unit. Subgroup and transformed dependence are unseen by the batteries.",
+    "focused": "Only leads: homeownership~unemployment_rate (pairwise, F1/D79) and pop2017 sort structure (S5). Joint tests added nothing.",
+    "nomination": "homeownership depends weakly on unemployment_rate; pop2017 has some sort/distribution structure.",
+    "report": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and some structure in the latest population column. Both came close on the held-out rows but missed the corrected threshold, so I can't call either one real. The data shows no reliable joint dependence of any column on two or three others. Most of the links I expected in county data, such as income with poverty and the population columns with each other, were weak or absent in the exploration part. The data does not rule out small effects that this sample was too small to detect."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: a link between homeownership and unemployment rate, and some structure in the latest population column. Both came close on the held-out rows but missed the corrected threshold, so I can't call either one real. The data shows no reliable joint dependence of any column on two or three others. Most of the links I expected in county data, such as income with poverty and the population columns with each other, were weak or absent in the exploration part. The data does not rule out small effects that this sample was too small to detect."
+}

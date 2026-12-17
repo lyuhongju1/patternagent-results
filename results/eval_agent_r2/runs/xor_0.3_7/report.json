@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d90173fe53ac49c9",
+    "explore_hash": "5d2d6b4de19d67a0",
+    "heldout_hash": "c2f47b358eeb2724",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952812.437
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels), small integer int (0-4), and four continuous columns g1, g2, g3 (roughly Gaussian; g2 has wider spread) and logn (positive, skewed, likely log-normal). I expect mostly independent noise, but I would look for: (1) dependence between continuous columns (g1/g2/g3 correlations, possibly g2 being a combination of others); (2) group structure, where cat or int shifts the mean or variance of continuous columns; (3) row-order structure (drift or blocks) tested with permute_rows; (4) cluster structure in the continuous columns. Tests will use permute_all as a baseline for any column link, and permute_column or permute_columns to isolate specific links, while keeping the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows nothing significant. The strongest hint is g1: sorting by g1 saved many bits (S5, z about 3), but only when all columns were kept. When only g2 or logn was kept, the saving was small. So g1 may be linked to a column the survey did not isolate, either g3 or int or cat, or g1 may have a non-Gaussian or heavy-tailed marginal that sorting exploits. Weaker hints: cat's link with g3 and g2, int's link with g2, and a cluster effect (S25). Row order shows no structure. Focused search plan, using few tests: (1) sort_by g1 keeping g3, then keeping int and cat, each against permute_column g1. (2) A check of whether g1's link to the others is a variance (heteroscedastic) effect. (3) Possibly a sort by cat keeping g3 and g2. I will stop early if these show nothing, since the bar rises with every test.",
+    "focused": "No link found for g1 with g3, int or cat. The survey's g1 hint was likely noise or a marginal effect. I found no supported structure; I expect nothing to be confirmed.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no link between columns, no group structure and no row-order structure that survived correction for the number of tests. The data is consistent with independent columns. The weak hints around g1, cat and int did not hold up in follow-up. This does not rule out small effects that this amount of data could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no link between columns, no group structure and no row-order structure that survived correction for the number of tests. The data is consistent with independent columns. The weak hints around g1, cat and int did not hold up in follow-up. This does not rule out small effects that this amount of data could not detect."
+}

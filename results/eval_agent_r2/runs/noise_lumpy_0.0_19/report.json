@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aaefaf3db7714ecd",
+    "explore_hash": "a0737e4cf450f4da",
+    "heldout_hash": "b26e0c516d6fe746",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951342.921
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 look like continuous Gaussian-ish columns (g2 wider, possibly heavy-tailed or a mixture); logn is a skewed count-like column (mean about 2.7, max 92) and int is a count (0-49). cat is a skewed categorical with a dominant level a. I'd look for dependence between columns, for example whether cat level shifts logn, int or the g columns, and whether g1, g2 and g3 are correlated or have non-linear links. I'd also check for row-order structure such as drift or blocks, since the rows may be ordered. Row-order effects would show up under permute_rows and cross-column links under permute_columns. I'll be careful with the number of tests, because each one raises the significance bar.",
+    "survey": "The strongest lead is a link between g1 and cat (S9). Sorting by g1 makes cat compress better, so some cat levels may sit at particular g1 ranges, perhaps the rarer levels at the extremes (a scale or location shift). A weaker lead is logn with cat (S13). Nothing else is notable. Row order shows no clear structure (S1 is not significant). The focused search should run a small number of targeted tests: g1 sorted with cat kept, tested with permute_column on cat or g1 and with a finer bins setting. It should also try the same for logn against cat, and perhaps g2 against cat, since g2's spread may differ by level. I'll keep the number of tests low to keep the significance bar manageable.",
+    "focused": "Cat appears to be linked to g1 (and weakly to logn), but the evidence is modest and may not pass the corrected threshold.",
+    "report": "Nothing was confirmed. The exploration part gave hints of a link between the categorical column and g1, and a weaker one with logn. None cleared the corrected significance threshold, so none went to held-out confirmation. The data show no reliable structure in row order, in links between the numeric columns, or in links involving the categorical column. These hints may well be chance, and more data would be needed to say."
+  },
+  "summary": "Nothing was confirmed. The exploration part gave hints of a link between the categorical column and g1, and a weaker one with logn. None cleared the corrected significance threshold, so none went to held-out confirmation. The data show no reliable structure in row order, in links between the numeric columns, or in links involving the categorical column. These hints may well be chance, and more data would be needed to say."
+}

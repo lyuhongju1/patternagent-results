@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "29e225b315702192",
+    "explore_hash": "63b6f71d496e604c",
+    "heldout_hash": "e07d70f219296bbb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950451.776
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with an ordinal int (0-4), a categorical cat (p, q, r, s), and four continuous columns: g1, g3, g2 (roughly Gaussian, g2 with a wider spread and heavy tails) and logn (positive, skewed). I expect some dependence between columns: g1, g2 and g3 may be correlated with each other, and the continuous columns may shift or change spread with int or cat. Row order may carry structure, such as drift or blocks, if the rows are time-ordered. I would look at four things. First, cross-column links, using permute_all as the null. Second, sorting or clustering by int or cat to see whether the continuous columns group by those values. Third, whether the structure holds beyond the marginals, using permute_column. Fourth, row-order structure, using permute_rows. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows little. The p-values are odd: several tiny p-values go with negative or near-zero bits saved and small z, so they look like artifacts of the compressor or of how p is computed, not real structure. The only results with decent z and positive savings are these. S19: sorting by logn, keeping cat, with logn permuted (z 3.8). S15: sorting by g1, keeping g2 (z 2.5). S20: sorting by g3, keeping g2 (z 5.2, bits saved 78.7), but its p was 0.19, so it is inconsistent. S12: sorting by int, keeping cat (z 2.9). Row order shows no structure (S1 is negative). My hypothesis is that g2, which is heavy-tailed, depends on g3 and perhaps g1, for example through a variance link or a nonlinear one. cat may also be linked to logn and int. In the focused search I will run a few targeted tests. First, sort by g3 and keep g2, using permute_columns on g2 or permute_all as the null. Second, sort by g1 and keep g2, using permute_column on g2. Third, sort by logn and keep cat. Fourth, sort by int and keep cat, with cat permuted. I will keep the count small.",
+    "focused": "Nothing significant found; the data looks mostly like independent columns.",
+    "report": "No pattern was confirmed. The exploration tests did not show reliable links between columns or structure in the row order, and nothing went on to confirmation. The data looks like largely independent columns. This does not prove that no structure exists. Only a few targeted follow-ups were run, and weaker effects could be missed at this sample size."
+  },
+  "summary": "No pattern was confirmed. The exploration tests did not show reliable links between columns or structure in the row order, and nothing went on to confirmation. The data looks like largely independent columns. This does not prove that no structure exists. Only a few targeted follow-ups were run, and weaker effects could be missed at this sample size."
+}

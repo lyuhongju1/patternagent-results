@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1f25f881672712f7",
+    "explore_hash": "f1137228b4fff6d0",
+    "heldout_hash": "d21ead142b8901da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950122.532
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 1400 rows with columns int (0-4 ordinal), cat (4 levels), g1, g2, g3 (roughly Gaussian-like, g2 wider) and logn (positive, skewed). I expect the main structure to be links between columns rather than row-order effects, since rows are probably exchangeable. I would look for: dependence of the numeric columns on cat or int (group-wise shifts or scale differences, especially g2's spread and logn's skew), correlations among g1, g2, g3, and clusters of rows. I would test these with sort_by/cluster transforms against permute_columns and permute_column nulls, and check row-order structure with permute_rows only once, as I expect none.",
+    "survey": "The survey shows little convincing structure. The p-values and bits/z are inconsistent (e.g. negative bits with tiny p), so they look like noise or compression artifacts. The one mildly consistent signal is logn sorted with cat kept (z about 3.8), suggesting logn may differ by cat. The g3 to g2 link (z about 2.5) is weaker. Row order showed nothing. For the focused search I will run a few targeted tests: logn vs cat via sort_by cat keeping logn with permute_column cat; g2 spread vs cat or int; and g1/g2/g3 correlations via permute_all. I will keep the number of tests small to keep the correction low, and I expect that many of these may be null.",
+    "focused": "No evidence of structure found; the survey hints did not replicate. Data likely independent columns.",
+    "report": "Nothing was confirmed. The survey's apparent signals were inconsistent and did not replicate in follow-up tests. No candidates reached confirmation. The data are consistent with independent columns and no row-order structure, though weak effects below the power of these tests cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The survey's apparent signals were inconsistent and did not replicate in follow-up tests. No candidates reached confirmation. The data are consistent with independent columns and no row-order structure, though weak effects below the power of these tests cannot be ruled out."
+}

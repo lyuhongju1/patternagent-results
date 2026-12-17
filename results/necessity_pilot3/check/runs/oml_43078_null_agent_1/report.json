@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797386385.097
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint dependence",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top pairwise",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most complete leads: joint CountStmt dependence (subsumes the pair F6) and CountLine~CountLineComment.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect row-order/grouping structure by repository/commit/file, co-occurring missingness across metric columns, strong redundancy among size/complexity metrics, and possible joint dependence of severity on metrics (e.g., WMC, ATFD, TCC) or repository. Will test via survey, then joint dcor and grouped compression tests.",
+    "survey": "Survey is weak: only S37 (CountStmtDecl sorted) is nominally notable, and the rest look like chance after multiple testing. The strongest pairwise dcor hits are CountLine~CountLineComment, CountStmt~MaxCyclomaticModified, CountLineBlank~SumCyclomaticStrict and repository~CountLineCode. These probably reflect size/complexity redundancy and repository clustering. Many metric columns are missing together in about 550 rows, so most pair tests rest on a shared subset, and the extreme heavy-tailed values may inflate dcor. The joint profile suggests CountStmt depends on CountSemicolon and MaxCyclomaticModified, and TCC interacts with CountLineComment and CountDeclMethodPublic. Plan for the focused search: (1) joint dcor tests for these triples, (2) check whether missingness is tied to repository or file using compression tests, (3) check whether repository or commit structure explains the metric dependence, and (4) nominate only the few strongest, most complete tests.",
+    "focused": "Leads: CountStmt depends on MaxCyclomaticModified (pair and joint with CountSemicolon, F3/F6) and CountLine on CountLineComment (F4). Both look driven by a few extreme values, since the rank test shows nothing and CountSemicolon alone shows nothing. The TCC joint effects did not hold up, and repository/commit grouping showed nothing. I will nominate F3 as the more complete test, plus F4.",
+    "nomination": "Nominated F3 and F4.",
+    "report": "Nothing was confirmed. Both nominated dependence leads were suggestive on held-out data but missed the corrected threshold. These were the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between total lines and comment lines. In exploration they looked driven by a few extreme values, because a rank-based check showed nothing. The survey found no reliable row-order, grouping or clustering structure, and the joint effects involving cohesion did not hold up. The data gives no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Both nominated dependence leads were suggestive on held-out data but missed the corrected threshold. These were the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between total lines and comment lines. In exploration they looked driven by a few extreme values, because a rank-based check showed nothing. The survey found no reliable row-order, grouping or clustering structure, and the joint effects involving cohesion did not hold up. The data gives no confirmed structure."
+}

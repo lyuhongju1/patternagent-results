@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "13afe7cc2630b743",
+    "explore_hash": "3fa63da35f5a6e7d",
+    "heldout_hash": "d14330f04789a4be",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952574.84
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 3 Gaussian-like columns (g1, g2, g3; g2 has a much larger scale), an integer column with 5 levels, a log-normal positive column (logn), and a 4-level categorical (cat). I expect little row-order structure, since rows are probably i.i.d. The likely patterns are links between columns: correlation among g1, g2 and g3. Another likely link is that cat or int shifts the mean or variance of a numeric column. A third is that logn depends on other columns, perhaps through its log. In the survey and focused search I will mainly use column-permutation nulls, which test links between columns. I will also run sorts by cat or int to check group-dependent structure, and a permute_rows test for drift in row order. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only strong signal is the g1-g2 link (S14: sorting by g1 makes g2 compress better). It could be nonlinear, such as a variance or mean dependence, or a plain correlation. Most other results look null. S22 (logn with cat) and S25 (cluster on g3, int and logn) are weak and unconfirmed. Focused search plan: (1) Check g1-g2 with different sort granularity (bins) and with permute_columns, to see if it is linear or a variance/shape effect. (2) Check whether g2 depends on g1 within cat or int groups, for example sort_by cat then g1, keeping g2. (3) Maybe retest logn against cat. I will keep the number of tests small.",
+    "focused": "The g1-g2 link from S14 is the only candidate. Extending it to g2 and g3 together did not add signal beyond g2 alone, and splitting by cat weakened it, probably because the groups are smaller. I did no further tests, to keep the threshold low.",
+    "report": "No pattern was confirmed. The survey showed one suggestive link, between g1 and g2, but it did not pass the corrected threshold, so no candidate reached confirmation on held-out data. The other tests showed nothing distinguishable from chance: there was no row-order structure and no reliable dependence involving the categorical, integer or log-normal columns. The data is consistent with mostly independent columns. A weak g1-g2 link remains possible but is unsupported."
+  },
+  "summary": "No pattern was confirmed. The survey showed one suggestive link, between g1 and g2, but it did not pass the corrected threshold, so no candidate reached confirmation on held-out data. The other tests showed nothing distinguishable from chance: there was no row-order structure and no reliable dependence involving the categorical, integer or log-normal columns. The data is consistent with mostly independent columns. A weak g1-g2 link remains possible but is unsupported."
+}

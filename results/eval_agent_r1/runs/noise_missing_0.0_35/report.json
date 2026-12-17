@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a98a693c2f911deb",
+    "explore_hash": "f7c9a3800df8bb58",
+    "heldout_hash": "813250e1d46f0964",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942435.95
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of 6 columns with about 10% missing values per column. logn is positive and heavy-tailed (log-normal-like). g1, g2 and g3 look roughly Gaussian, and g2 has heavy tails. cat has 4 levels and int has 5 levels (0-4). I do not know the structure yet. Likely candidates are dependence between columns, such as cat shifting the numeric columns or g1, g2 and g3 correlating. Row-order structure is less likely, but sorted or drifting rows are possible. I will look first at column links using permute_all, then at cat-conditioned structure via sort_by or cluster. I will also check row order with permute_rows. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result is S16 (cat vs int, p about 0.06), which does not clear the multiple-testing bar. The cluster results S23 and S24 hint weakly at joint structure between {logn, g3, g1} and {cat, g2, int}. Row order shows nothing, and the single-column links are weak. The data may be mostly noise. Pairwise links I would still test are cat with int, and g2 (heavy-tailed) with logn, g1 or g3 through nonlinear or cluster dependence. I will run only a few targeted tests: sort_by cat keeping int, with permute_column on cat and a different bins setting; sort_by int keeping g2 and logn; and a cluster test with k=2 on the g-columns. If none are strong, I will report no confirmed pattern.",
+    "focused": "Weak leads only. cat-int (p about 0.06) and int with g2 and logn (p about 0.013) are suggestive, but neither clears the corrected threshold. I am stopping here to avoid raising the bar. Most likely there is no confirmed pattern.",
+    "report": "No pattern was confirmed. In exploration, the survey and the few follow-up tests found only weak leads. These were a link between cat and int, and a link between int and the g2 and logn columns. None cleared the corrected significance threshold, so none went to confirmation. The data is consistent with mostly independent columns and no row-order structure. The tests cannot rule out small effects. The leads are not findings, and I make no claim about them."
+  },
+  "summary": "No pattern was confirmed. In exploration, the survey and the few follow-up tests found only weak leads. These were a link between cat and int, and a link between int and the g2 and logn columns. None cleared the corrected significance threshold, so none went to confirmation. The data is consistent with mostly independent columns and no row-order structure. The tests cannot rule out small effects. The leads are not findings, and I make no claim about them."
+}

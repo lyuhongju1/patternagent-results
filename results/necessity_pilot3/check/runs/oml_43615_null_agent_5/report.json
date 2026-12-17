@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797411306.464
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(position ; wpm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "position"
+        ],
+        "y": "wpm"
+      },
+      "explore_p": 1.5042117467905348e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.22404194916185202,
+      "heldout_effect": -0.0047606605313652295,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "Role vs wards",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only plausible lead: position vs wpm (role-specific vision). Others look like chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Pro LoL match rows (player and team rows). Expect trivial derived-column links (per-minute stats, diffs), missingness tied to position/league, result depending jointly on early gold/xp/cs diffs and kills/deaths, role-specific stat profiles, and possible weak side/patch effects. Will use joint dependence tests and nominate few, non-trivial, complete tests.",
+    "survey": "The survey is weak: the best result (csdiffat10 sorted, p about 0.004) is unconvincing after correcting for 107 tests. The pairwise screen's top hits are mostly small dcor values with a high-cardinality or sparse-column flavour (z of 4 to 6 over 5000 tests), so they are likely chance or trivial. The joint-effect profile is dominated by sparse columns (dragons__type_unknown, opp_elders, which have about 90% missing) and by high-cardinality categoricals (bans, team, champion). That profile looks like small-sample overfitting, not real structure.\n\nPlausible real structure to test in focused search:\n1. goldat15 against opp_goldat15, which are probably linked through the same game (both teams in a match, with the game-level rows duplicated).\n2. Game-level structure: rows sharing a gameid should share team-level values.\n3. Result against golddiffat15 and xpdiffat15 jointly, and against teamkills and teamdeaths jointly.\n4. Role (position) against wpm, cspm and monsterkills.\n5. Playoffs against towers.\n\nPlan: use dependence tests on a few of these, such as result on golddiffat15, xpdiffat15 and csdiffat15, and position on wpm. Nominate only the strongest.",
+    "focused": "Early-game diffs and kill totals do not predict result in this part. The only lead is role (position) against wards per minute, which is plausible domain structure.",
+    "nomination": "Role affects ward placement rate.",
+    "report": "Nothing was confirmed. The one nominated lead, role against wards placed per minute, was strong in the exploration part. On the held-out part it did not clear the threshold set for a single nomination, so it stays unconfirmed. The other results from the survey, the pairwise screen and the focused tests looked like chance, or were trivial links between derived columns. Early-game gold, experience and creep-score differences, and kill totals, showed no joint dependence with the match result in the exploration part. The data gives no confirmed structure beyond the obvious derived-column relationships."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, role against wards placed per minute, was strong in the exploration part. On the held-out part it did not clear the threshold set for a single nomination, so it stays unconfirmed. The other results from the survey, the pairwise screen and the focused tests looked like chance, or were trivial links between derived columns. Early-game gold, experience and creep-score differences, and kill totals, showed no joint dependence with the match result in the exploration part. The data gives no confirmed structure beyond the obvious derived-column relationships."
+}

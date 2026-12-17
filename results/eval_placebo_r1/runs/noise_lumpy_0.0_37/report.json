@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ebddf246e01f2a41",
+    "explore_hash": "a54d1cd91e7d7260",
+    "heldout_hash": "dc18120d585c3e22",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947897.864
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I haven't seen the data beyond the description, so these are expectations, not findings. Columns: g1, g3 and g2 are continuous and look Gaussian-like. g2 has a much wider range, so it may be a scaled or mixed variable. \"logn\" is a count-like variable with a heavy tail (max 106, mean about 3). \"int\" is a small integer count. \"cat\" is categorical and dominated by one level (a, about 60%).\n\nI expect most structure to be between columns, not along the row order, so I'd test with permute_columns or permute_column rather than permute_rows. Candidates:\n- Dependence of g2 on g1 and g3, such as a product or variance link.\n- Dependence of the continuous columns on cat, such as shifted means or variances per level.\n- A link between logn and int.\n- Rows sorted or clustered by cat or by a count column that reveals structure in the other columns.\n\nI'll also run one permute_rows test on identity for row-order effects such as drift or blocks. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are oddly small for z-scores near zero or negative (for example S21 with z of -0.33 and p of 4.8e-07), so I distrust the p-values and the z-scores alike. Only a few results combine a positive saving with a moderate-to-large z: S19 (logn sorted, cat kept, z 3.8), S15 (g3 sorted, g2 kept, z 2.5), S12 (g1 with cat) and S20 (int sorted with g2 kept, z 5.2, p 0.19). None is clearly past the multiple-testing bar.\n\nWeak leads for the focused search:\n1. logn is linked to cat (S19), for example a count rate that differs by category.\n2. int is linked to g2 (S20), possibly through variance, since g2 has a wide range.\n3. g3 is linked to g2 (S15).\n4. g1 is linked to cat (S12).\n\nI'll run a small number of targeted tests with permute_column or permute_columns nulls on these pairs. These include sort_by cat with logn kept, sort_by int with g2 kept, and a g2 link to g1 or g3. Row order shows no sign of structure (S1 is negative), so I'll skip permute_rows tests. Overall I expect mostly noise.",
+    "focused": "The targeted follow-ups on logn with cat, and on g2 with int, showed nothing. I found no reliable structure, and the data looks like noise across these columns.",
+    "report": "Nothing was confirmed. The survey and the few focused follow-ups did not find reliable structure. The follow-ups looked at logn against cat and at g2 against int. No candidate reached confirmation, so the data is consistent with independent columns and no row-order structure. This covers only the tests I ran. It does not rule out weak effects or structure of kinds I did not test."
+  },
+  "summary": "Nothing was confirmed. The survey and the few focused follow-ups did not find reliable structure. The follow-ups looked at logn against cat and at g2 against int. No candidate reached confirmation, so the data is consistent with independent columns and no row-order structure. This covers only the tests I ran. It does not rule out weak effects or structure of kinds I did not test."
+}

@@ -1,0 +1,263 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08748e53f2245b7a",
+    "explore_hash": "a09dcde97c61c814",
+    "heldout_hash": "918d1c236dc90271",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797242831.662
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 2.4913491130102255e-110,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 11.702348010359284,
+      "heldout_effect": 0.3153055444687065,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Check Sales dependence on all three key predictors jointly.",
+      "description": "Sales depends jointly on the combination of Price, ShelveLoc (shelf location), and Advertising. This is the core finding: the three product-level and placement variables together explain Sales far better than any single one, and better than Price+ShelveLoc alone, indicating that Advertising and shelf placement carry genuine predictive signal on top of price."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "linear(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 1.8074410136244776e-48,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.762916941539673,
+      "heldout_effect": 0.6182114175214796,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Linear (canonical correlation) version of the main Sales model for robustness.",
+      "description": "A linear (canonical-correlation) model using Price, ShelveLoc, and Advertising reproduces the Sales dependence almost perfectly, showing the relationship is strongly linear and additive rather than relying on irregular or interaction-only structure. This makes it a robust, interpretable predictive combination."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 9.331118614469625e-109,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.926506677195151,
+      "heldout_effect": 0.6309900412456965,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Nail down the near-deterministic US->Advertising relationship in isolation.",
+      "description": "Advertising is essentially determined by the US indicator: the level of Advertising is sharply different between US and non-US stores. Advertising behaves as a near-binary, structured synthetic variable tied to geography rather than a smoothly varying market input."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(Price, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 2.443691673552403e-28,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.442571840496091,
+      "heldout_effect": 0.21232557405498964,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does CompPrice depend on Price and ShelveLoc jointly (competitor pricing strategy)?",
+      "description": "Competitor price (CompPrice) is itself explained by the store's own Price together with shelf location. CompPrice tracks Price and ShelveLoc but, on its own, has no direct link to Sales, so it acts as a proxy for pricing/placement conditions rather than an independent driver of Sales."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "dcor(Age ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Age"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -0.5713195712490039,
+      "heldout_effect": -0.023620910707743553,
+      "threshold": 0.0016666666666666668,
+      "n_null": 3,
+      "rationale": "Confirm the CompPrice-Age link seen in the screen.",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(Population ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Population"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 5.5557930385430806e-08,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": 1.9439511706950992,
+      "heldout_effect": 0.10656419770296191,
+      "threshold": 0.0016666666666666668,
+      "n_null": 16,
+      "rationale": "Re-check the Advertising-Population link in isolation.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The strongest, most complete structural findings: the full Sales model (Price+ShelveLoc+Advertising, both dcor and linear), the near-deterministic US\u2192Advertising link, the redundant CompPrice (tracking Price+ShelveLoc), and the two smaller real links (Age\u2192CompPrice, Population\u2192Advertising). These cover the main drivers and the inter-variable structure without redundant sub-tests.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 2.4913491130102255e-110,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 11.702348010359284,
+      "heldout_effect": 0.3153055444687065,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Check Sales dependence on all three key predictors jointly.",
+      "description": "Sales depends jointly on the combination of Price, ShelveLoc (shelf location), and Advertising. This is the core finding: the three product-level and placement variables together explain Sales far better than any single one, and better than Price+ShelveLoc alone, indicating that Advertising and shelf placement carry genuine predictive signal on top of price."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "linear(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 1.8074410136244776e-48,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 9.762916941539673,
+      "heldout_effect": 0.6182114175214796,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Linear (canonical correlation) version of the main Sales model for robustness.",
+      "description": "A linear (canonical-correlation) model using Price, ShelveLoc, and Advertising reproduces the Sales dependence almost perfectly, showing the relationship is strongly linear and additive rather than relying on irregular or interaction-only structure. This makes it a robust, interpretable predictive combination."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(US ; Advertising)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "US"
+        ],
+        "y": "Advertising"
+      },
+      "explore_p": 9.331118614469625e-109,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.926506677195151,
+      "heldout_effect": 0.6309900412456965,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Nail down the near-deterministic US->Advertising relationship in isolation.",
+      "description": "Advertising is essentially determined by the US indicator: the level of Advertising is sharply different between US and non-US stores. Advertising behaves as a near-binary, structured synthetic variable tied to geography rather than a smoothly varying market input."
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(Price, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 2.443691673552403e-28,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 7.442571840496091,
+      "heldout_effect": 0.21232557405498964,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does CompPrice depend on Price and ShelveLoc jointly (competitor pricing strategy)?",
+      "description": "Competitor price (CompPrice) is itself explained by the store's own Price together with shelf location. CompPrice tracks Price and ShelveLoc but, on its own, has no direct link to Sales, so it acts as a proxy for pricing/placement conditions rather than an independent driver of Sales."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Sales is the response, driven mainly by Price (negative) and Advertising (positive), with ShelveLoc acting as a strong level/interaction factor; demographic variables (Urban, US, Education, Age) are largely noise.",
+    "survey": "Sales depends jointly on Price, ShelveLoc, and Advertising (with a likely Price\u00d7ShelveLoc interaction and possibly Price\u00d7Advertising); Advertising is a grainy synthetic variable that is nearly a deterministic function of US (and linked to Population); CompPrice tracks Price strongly but adds nothing direct to Sales.",
+    "focused": "Sales is well explained by Price, ShelveLoc, and Advertising jointly (strongly linear); Advertising is nearly a deterministic function of US (and Population); CompPrice tracks Price+ShelveLoc but is redundant for Sales; Age contributes only marginally and other demographics are noise.",
+    "nomination": "The six nominated tests \u2014 the headline Sales dependence structure and the Advertising/CompPrice inter-relations \u2014 will reproduce on held-out data.",
+    "report": "Sales is driven mainly by Price, ShelveLoc, and Advertising working together, in a strongly linear, additive way; Advertising is essentially a US indicator; and competitor price merely mirrors own price and shelf placement without independently affecting Sales. The two marginal links (Age and Population) did not survive confirmation, and other demographics carry no real signal."
+  },
+  "summary": "Sales is driven mainly by Price, ShelveLoc, and Advertising working together, in a strongly linear, additive way; Advertising is essentially a US indicator; and competitor price merely mirrors own price and shelf placement without independently affecting Sales. The two marginal links (Age and Population) did not survive confirmation, and other demographics carry no real signal."
+}

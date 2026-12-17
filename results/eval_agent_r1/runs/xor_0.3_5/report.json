@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "97855f10e88aa2f7",
+    "explore_hash": "bb04f183262c59ef",
+    "heldout_hash": "d577ebea3f1a7cc7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945088.382
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed-type table with three roughly Gaussian columns (g1, g2, g3; g2 has a wider spread), one small-integer column (int, 0-4), one categorical column (cat, 4 levels, uneven), and one right-skewed positive column (logn, likely log-normal). I can't see any structure from the summary alone, so I expect that some columns are mostly independent noise. I will look for links between columns: for example cat or int shifting the mean or spread of the Gaussian columns or of logn, correlations among g1, g2 and g3, and a monotone or nonlinear link with logn. I will also check for row-order structure such as drift or blocks. Sorting by cat or int, or clustering, may expose these. Tests will use column-wise shuffles that keep the marginals, so only the links are tested. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The best result (cluster on g1, cat, g3 against a shuffle of those columns, p about 0.04) and the sort on logn (p about 0.06) would not survive a correction for 26 tests. Most of the table looks like independent columns with no row-order structure. The weak hints are a link between g1, cat and g3 on one side and int, g2 and logn on the other, and a possible dependence of g3 on int. The focused search will be small. I will run a few targeted tests: (1) whether cat or int shifts the scale or mean of g2 and logn, using a sort by cat or int that keeps g2 or logn; (2) pairwise links among g1, g3 and g2 with permute_columns; (3) a repeat of the k=2 cluster on g1, cat, g3. If none of these clears the corrected threshold, the conclusion is that there is no real pattern.",
+    "focused": "No pattern found. The repeated cluster test gave the same weak result (p about 0.04), which is not significant after correcting for 28 tests. The cat-versus-g2/logn test showed nothing. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance bar, so no candidates went to the held-out part. The strongest hint was a weak link between g1, cat and g3 on one side and int, g2 and logn on the other. It appeared in the survey, was repeated unchanged in the focused search, and stayed well short of the threshold. The data is consistent with mostly independent columns and no row-order structure. This does not prove there is no structure. Subtle effects may be too small for these tests to detect with this many rows, and I ran only a few targeted follow-ups."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance bar, so no candidates went to the held-out part. The strongest hint was a weak link between g1, cat and g3 on one side and int, g2 and logn on the other. It appeared in the survey, was repeated unchanged in the focused search, and stayed well short of the threshold. The data is consistent with mostly independent columns and no row-order structure. This does not prove there is no structure. Subtle effects may be too small for these tests to detect with this many rows, and I ran only a few targeted follow-ups."
+}

@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797390656.464
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 3.636433758889097e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 2.2245979809947496,
+      "heldout_effect": 0.03027315152185847,
+      "threshold": 0.005,
+      "n_null": 146,
+      "rationale": "Repeat labforce-ind1950 lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Repeat of screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest leads: labforce-ind1950 and row-position vs inctot.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Census microdata: expect strong definitional links among family pointer columns, income components, labor-force/missingness chains, housing tenure vs value/rent, age vs school/education; sentinel codes (999999, 99) matter. Plan: survey, pairwise screen, then joint dependence tests and block compression tests; nominate few complete ones.",
+    "survey": "Survey is null (permute_rows p=0.81). Screen leads: labforce-ind1950 (likely mechanical missingness link), row-position vs inctot/incbus (possible drift or sentinel artifact; check with rank statistic). The categorical joint profile is probably inflated by sparse high-cardinality missing columns. Focused search: row order vs inctot/incbus (dcor, rank); labforce-ind1950; numeric joint tests such as poverty on ftotinc+famsize, inctot on incwage+incss+incother, value/rent on ownershg and age.",
+    "focused": "Two leads survive: dcor(labforce; ind1950) and dcor(__row__; inctot), the latter only weakly under rank. The other focused checks (rank row-order for incbus, poverty on ftotinc and famsize, inctot on its components) are null. Nominate the two leads.",
+    "nomination": "Nominated labforce-ind1950 and row-order drift of inctot; everything else looks like chance.",
+    "report": "Nothing was confirmed. Both nominated leads, the link between labor-force status and industry and a drift of total income along row order, fell just short of the corrected threshold on held-out data. They may be weak real effects but are not established. The survey, the pairwise screen and the focused joint tests found no other reliable structure. The categorical joint-effect profile looks like an artifact of sparse, heavily missing columns. The data show no confirmed patterns."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, the link between labor-force status and industry and a drift of total income along row order, fell just short of the corrected threshold on held-out data. They may be weak real effects but are not established. The survey, the pairwise screen and the focused joint tests found no other reliable structure. The categorical joint-effect profile looks like an artifact of sparse, heavily missing columns. The data show no confirmed patterns."
+}

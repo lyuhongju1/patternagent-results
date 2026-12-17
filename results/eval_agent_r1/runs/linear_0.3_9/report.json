@@ -1,0 +1,138 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3d3dd589b486c78",
+    "explore_hash": "ba19f13585396613",
+    "heldout_hash": "f7ed14cb5310ad9e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943016.74
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.7028495821745323e-06,
+      "explore_bits_saved": 31.280033018396352,
+      "heldout_p": 2.460274265985801e-05,
+      "heldout_z": 4.2184134029149885,
+      "heldout_bits_saved": 23.58267846696799,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check g3-g1 link from the other direction.",
+      "description": "g1 and g3 are linked. When rows are ordered by g1, the g3 values compress better than when g1 is shuffled. This held on the held-out data. The test shows that a dependence exists. It does not show its shape or direction of cause."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.928422700652691e-16,
+      "explore_bits_saved": 51.58092029609725,
+      "heldout_p": 0.43118530517544207,
+      "heldout_z": 0.7871649620651796,
+      "heldout_bits_saved": 3.8959700638620234,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1', 'g2']) | permute_columns(cols=['g1', 'g2'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1",
+            "g2"
+          ]
+        }
+      },
+      "explore_p": 1.1028701776118318e-07,
+      "explore_bits_saved": 35.789583753914485,
+      "heldout_p": 0.3978754168889209,
+      "heldout_z": 0.8454217287612307,
+      "heldout_bits_saved": 14.157404848873739,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check whether g1 and g2 jointly depend on g3."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: three float columns that look Gaussian (g1, g2, g3), one skewed positive column (logn, probably lognormal), an integer column with 5 levels and a categorical column with 4 levels. I expect two kinds of structure. The first is dependence between columns. g2 has a wider range than g1 and g3, so it may be a combination of them (a linear relation). logn may depend on cat or int. int and cat may be linked. The second is row-order structure, which I expect to be weak unless the rows are sorted or clustered. My plan is to run column-link tests with permute_column and permute_columns nulls, for example sorting by cat or int and checking whether the other columns compress better. I will also run one permute_rows test for order effects, and I will keep the number of tests small because each test raises the bar for all the others.",
+    "survey": "The strongest result is a link between g3 and g1: sorting by g3 and keeping g1 saves many bits against a shuffle of g3. Sorting by g3 with the other columns kept gives weak or no signal, which fits the idea that only g1 is related to g3. The link could be linear or nonlinear, for example a quadratic relation, since sorting by g3 and compressing g1 would pick up either. Weaker hints: g1 may be linked to g2 (S20), and int may be linked to g2 (S18). Row order shows no structure (permute_rows gave nothing). The clusters are not convincing. For the focused search I would test the g3-g1 link in the other direction (sort by g1, keep g3) and with a different bin setting. I would also test g1 against g2 and int against g2 with a small number of targeted tests, to keep the multiple-testing bar low.",
+    "focused": "g1 and g3 are related, and this holds in both directions. Sorting by g3 and keeping g1 and g2 together also compresses, probably because of the g1 part. I did not test further.",
+    "report": "One finding was confirmed: g1 and g3 are related. Two other candidates did not hold on the held-out data: the g3-sorted view of g1, and the joint g1/g2 view sorted by g3. No evidence was found for row-order structure, or for links involving the other columns (logn, int, cat, g2). Weak hints in the survey were not confirmed."
+  },
+  "summary": "One finding was confirmed: g1 and g3 are related. Two other candidates did not hold on the held-out data: the g3-sorted view of g1, and the joint g1/g2 view sorted by g3. No evidence was found for row-order structure, or for links involving the other columns (logn, int, cat, g2). Weak hints in the survey were not confirmed."
+}

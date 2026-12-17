@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797412977.93
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Recheck top screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.005257311908772627,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.456045668102736,
+      "heldout_effect": -0.0023657520623387926,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "campaign-y lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads; F3 is weaker and row-order structure is less plausible, so I leave it out to keep the bar lower.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect y to depend on duration, poutcome, month and contact. Expect pdays, previous and poutcome to be strongly linked, and month, day and contact to be linked. Expect age to relate to job and marital, and education to relate to job. Row order probably carries no structure. I will test joint dependences in focused search.",
+    "survey": "The data looks mostly like weak or no structure, and my expected strong links did not show up. Only default-housing (D77) is clearly significant in the screen. Campaign-y, and row position against loan, are weaker leads that may be chance. The survey is null throughout; its best p-values are about 0.09. The joint profile is dominated by job, month and education combinations. Many of those gains are small and probably reflect the number of triples searched, though job+month recurs often. Focused search should test: (1) default-housing; (2) campaign-y and age-y; (3) a joint test of y on housing+loan; (4) job+month jointly against duration, marital and day; (5) contact+month against campaign; (6) row position against loan. I will nominate only the few that stay strong.",
+    "focused": "Only default-housing is strong. The campaign-y and row-loan results are weaker leads. The joint tests I ran (job+month on duration, contact+month on campaign, housing+loan on y) were null. I'll nominate F1, F2 and F3.",
+    "nomination": "default-housing and campaign-y dependence.",
+    "report": "Nothing was confirmed. The two nominated leads, a link between default and housing and a link between campaign and the outcome, were suggestive on held-out data. Both just missed the corrected threshold, so I can't call either one real. The survey, the screen and the joint tests found no other reliable structure. My expected links, such as outcome with call duration and previous-campaign result, did not appear in this sample. The data is consistent with little or no detectable structure at this sample size."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, a link between default and housing and a link between campaign and the outcome, were suggestive on held-out data. Both just missed the corrected threshold, so I can't call either one real. The survey, the screen and the joint tests found no other reliable structure. My expected links, such as outcome with call duration and previous-campaign result, did not appear in this sample. The data is consistent with little or no detectable structure at this sample size."
+}

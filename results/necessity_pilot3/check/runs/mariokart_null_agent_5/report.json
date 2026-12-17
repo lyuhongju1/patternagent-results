@@ -1,0 +1,114 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797406727.813
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Recheck top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "D50",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5508819034525472,
+      "heldout_effect": -0.013505442457963424,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S27",
+      "origin": "survey",
+      "test": "sort_by(by=['n_bids'],keep=['stock_photo']) | permute_column(col=n_bids)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "n_bids"
+                ],
+                "keep": [
+                  "stock_photo"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "n_bids"
+          }
+        }
+      },
+      "explore_p": 6.732693372267544e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.748198447743022,
+      "heldout_effect": -0.7684245128869804,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: start_pr-seller_rate, ship_sp-seller_rate, n_bids/stock_photo compression.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr to rise with wheels, cond and ship_pr (joint dependence likely), ship_pr to depend on ship_sp, and n_bids to relate weakly to duration and start_pr. No row-order structure expected. Will test via joint dcor tests and compression tests, then nominate few.",
+    "survey": "Most results look like chance. The leads worth checking are S27 (n_bids sorted, stock_photo kept) and the seller_rate links: start_pr, ship_sp and stock_photo against seller_rate (D38, D50, D53), plus ship_sp against wheels (D52). Expected total_pr effects of wheels, cond and ship_pr are not visible pairwise. Focused search plan: (1) re-run the seller_rate leads, and test seller_rate jointly against start_pr, ship_sp and stock_photo; (2) test total_pr jointly against wheels, cond and ship_pr; (3) test ship_sp jointly against wheels, n_bids and seller_rate; (4) re-run S27. Nominate only what stays strong, and prefer joint tests over their pairs.",
+    "focused": "Best leads: start_pr vs seller_rate (F3), ship_sp vs seller_rate, stock_photo vs seller_rate, and S27 (n_bids vs stock_photo). The joint test on total_pr found nothing.",
+    "nomination": "seller_rate relates to start_pr and ship_sp; n_bids ordering relates to stock_photo.",
+    "report": "No finding was confirmed. I nominated three tests: start price against seller rating, shipping speed against seller rating, and bid count ordering against stock photo. Each came close on the held-out part but missed the corrected threshold. They hint at a link between seller rating and the listing's start price and shipping speed, but this is suggestive only and not established. Joint tests found nothing for total price against wheels, condition and shipping price. The data gives no reliable evidence of structure beyond chance."
+  },
+  "summary": "No finding was confirmed. I nominated three tests: start price against seller rating, shipping speed against seller rating, and bid count ordering against stock photo. Each came close on the held-out part but missed the corrected threshold. They hint at a link between seller rating and the listing's start price and shipping speed, but this is suggestive only and not established. Joint tests found nothing for total price against wheels, condition and shipping price. The data gives no reliable evidence of structure beyond chance."
+}

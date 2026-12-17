@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2cd6cfa67a73a643",
+    "explore_hash": "2e7e195dc3770e65",
+    "heldout_hash": "0580792fde438582",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950293.507
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: three continuous columns (g1, g2, g3), likely Gaussian-like, one skewed positive column (logn, lognormal-like), one small integer (int) and one categorical (cat with 4 levels). I'd look for: (1) dependence between columns, such as correlation among g1/g2/g3 (g2 has heavy tails, so maybe a mixture or a scale tied to another column); (2) cat or int shifting the mean or variance of the continuous columns; (3) cluster structure in the continuous columns; (4) row-order structure (drift or autocorrelation) if rows are in time order. I'll use permute_all for cross-column links and permute_rows for order. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey p-values look inconsistent with the bits and z values (e.g. p=5e-7 with negative bits), so I don't trust them. The only results with solid positive savings and a large z are: cat sorted, keeping logn, vs permuting cat (z 3.8); g2 sorted, keeping g1 (z 5.2, but p 0.19); g3 sorted, keeping logn (z 2.9); int sorted, keeping g1 (z 2.5). Tentative hypothesis: logn depends on cat (and maybe g3), and g1 is linked to g2 (and perhaps int). The row order shows no structure (permute_rows is negative). Focused tests: (1) sort_by cat, keep logn, with permute_column on cat, to check the cat-logn link again; (2) sort_by g2, keep g1, with permute_columns, to check the g1-g2 link; (3) sort_by g3, keep logn; (4) sort_by int, keep g1. I'll try a few other pairings that the survey did not cover, such as g1 sorted keep g2, and cat with g2 spread. I'll keep the number of tests small.",
+    "focused": "Repeat tests of the survey's leading leads (cat-logn, g1-g2, g3-logn) showed no significant effect. The data look like independent columns with no row-order structure. I'm not proposing any findings.",
+    "report": "No pattern was confirmed. No test passed the corrected threshold, so nothing went to confirmation. The leads from the survey, a link between category and the skewed column, between two continuous columns, and between another continuous column and the skewed column, did not hold up when I tested them again. The data look consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a small number of simple tests were run, and a weak effect could be missed."
+  },
+  "summary": "No pattern was confirmed. No test passed the corrected threshold, so nothing went to confirmation. The leads from the survey, a link between category and the skewed column, between two continuous columns, and between another continuous column and the skewed column, did not hold up when I tested them again. The data look consistent with independent columns and no row-order structure. This does not prove that no structure exists. Only a small number of simple tests were run, and a weak effect could be missed."
+}

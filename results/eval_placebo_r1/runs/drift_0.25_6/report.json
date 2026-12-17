@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e2aa6ecd1a78b557",
+    "explore_hash": "2a24844d11d6b69b",
+    "heldout_hash": "918d87825e9bf80d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950310.214
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with an ordinal int (0-4), a categorical (4 levels, unbalanced), a skewed positive logn (likely lognormal), and three Gaussian-like columns g1, g2, g3. g2 has a wider spread and a heavy left tail, so it may depend on other columns. I expect possible links between the Gaussians (correlation among g1, g2, g3), and between cat or int and the continuous columns (group-dependent mean or scale). Row order may be random, so I will check it with permute_rows. I will look first at the column links using permute_all as the null, then use permute_column or permute_columns to isolate whether cat and int explain them. I will run few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are inconsistent with the bits saved and z: several of the smallest p-values go with negative or tiny bit savings. The largest z values (S20, S19, S15, S12) are not backed by small p-values, except S19, where cat sorted against g3 gives a modest saving with z of 3.8. That is a weak hint that g3 differs by cat. Row order shows nothing (S1 is negative). I will run only a few targeted tests: g3 and g1 against cat, using permute_column on cat after sorting by cat. I will also try int against g1 and g2, and a cluster-based test on the Gaussian columns. If none clears the corrected threshold, the conclusion is that the data is mostly noise.",
+    "focused": "No detectable structure: cat vs Gaussian columns and overall dependence tests were null. Likely noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey and the focused tests found no reliable link between the columns and no structure in the row order. The categorical and ordinal columns showed no dependable effect on the continuous columns. This does not prove the data is structureless. Weak effects could exist that these tests lacked the power to detect, and I ran only a few targeted tests. The data looks consistent with noise."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. The survey and the focused tests found no reliable link between the columns and no structure in the row order. The categorical and ordinal columns showed no dependable effect on the continuous columns. This does not prove the data is structureless. Weak effects could exist that these tests lacked the power to detect, and I ran only a few targeted tests. The data looks consistent with noise."
+}

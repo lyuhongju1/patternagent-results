@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797412914.484
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.005,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: Ozone-Temp dependence and Temp-Month structure.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (+) and Wind (-), and jointly on both, with a weaker link to Solar_R. Expect seasonality in Temp by Month/row order and possible serial dependence along the row order. Plan: joint dcor tests of Ozone on Wind, Temp and Solar_R, plus row-order tests, then nominate a few.",
+    "survey": "Real leads: Ozone-Temp dependence (dcor screen D9, strong) and S20 (Temp sorted, Month kept), which is probably the same Temp-Month seasonality. Everything else is weak and likely chance. The surprisingly weak Ozone-Wind result may be a small-sample or missing-value effect. Focused plan: joint dcor of Ozone on Temp and Wind, and on Temp, Wind and Solar_R; Temp on Month; rank and linear Ozone-Temp. Then nominate the joint Ozone test if it beats D9, plus S20 or D9.",
+    "focused": "Ozone depends on Temp (D9 strongest, dcor z about 4; rank also significant). The joint tests with Wind and Solar_R add nothing over Temp alone. Nominate D9, possibly with S20.",
+    "nomination": "Ozone rises with Temp; Temp varies with Month.",
+    "report": "Nothing was confirmed. The Ozone-Temp dependence and the Temp-Month structure were the strongest leads in exploration, and both were suggestive on the held-out part. Neither passed the corrected threshold, so I can't claim either as a finding. Joint tests with Wind and Solar_R added nothing beyond Temp alone. The other survey and screen results looked like chance. The held-out part may simply have too few rows to confirm modest effects."
+  },
+  "summary": "Nothing was confirmed. The Ozone-Temp dependence and the Temp-Month structure were the strongest leads in exploration, and both were suggestive on the held-out part. Neither passed the corrected threshold, so I can't claim either as a finding. Joint tests with Wind and Solar_R added nothing beyond Temp alone. The other survey and screen results looked like chance. The held-out part may simply have too few rows to confirm modest effects."
+}

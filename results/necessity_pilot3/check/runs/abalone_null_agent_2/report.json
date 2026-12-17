@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389269.98
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.003339108644234312,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.22945036442589697,
+      "heldout_effect": 3.6837664524719003,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.7108965757728712,
+      "heldout_effect": -0.005976884137921329,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "D35 lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only two weak leads above noise.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong nonlinear positive dependence among size/weight columns, rings increasing with size (weaker, heteroscedastic), sex I differing from M/F, height outliers, no row-order structure. Plan: dcor joint tests for rings and for weights on size columns, plus sex-related compression tests; nominate few.",
+    "survey": "Columns look nearly independent (scrambled abalone); leads are weak: sex->shucked_weight (S15), shucked_weight->rings (S43), height->rings (D35). Focused search: joint dcor of rings on (height, whole_weight, shucked_weight), shucked_weight on sex, and 3-column interaction tests; nominate few or none unless clearly above noise.",
+    "focused": "Data are mostly noise. Only weak leads: sex-sorted shucked_weight compression (S15/F6) and height-rings dcor (F7). Nominate those two at most.",
+    "nomination": "Likely mostly noise; two weak leads nominated.",
+    "report": "Nothing was confirmed. I nominated two weak leads: shucked weight grouped by sex, and height against rings. Both fell just short of the held-out threshold, so I can't call either one real. The columns that should be tightly linked in abalone-like data (length, diameter, weights, rings) showed almost no dependence. The joint tests of two and three columns found nothing above noise, and neither did the row-order tests. Overall the table looks like independent noise, or at best contains effects too small to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. I nominated two weak leads: shucked weight grouped by sex, and height against rings. Both fell just short of the held-out threshold, so I can't call either one real. The columns that should be tightly linked in abalone-like data (length, diameter, weights, rings) showed almost no dependence. The joint tests of two and three columns found nothing above noise, and neither did the row-order tests. Overall the table looks like independent noise, or at best contains effects too small to detect at this sample size."
+}

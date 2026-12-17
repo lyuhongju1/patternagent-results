@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "54f139084968ee34",
+    "explore_hash": "224044dee0186483",
+    "heldout_hash": "31b1b85eb022f343",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944571.163
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with a categorical column (cat), an integer column (int, 0-4), three Gaussian-like columns (g1, g2, g3), and a heavy-tailed positive column (logn, probably lognormal). I don't know the structure yet. I expect the following:\n- Column-to-column dependence: g2 has a wide right-skewed range, so it may depend on g1 or g3. cat may shift the means or variances of the numeric columns. int may be linked to cat or to logn.\n- Row-order structure (drift or blocks) is less likely, but I will check it with permute_rows.\nPlan: run the fixed survey first. Then follow up with sort_by or cluster on cat, tested against permute_columns or permute_column nulls. I will keep the number of tests small because each one raises the multiple-testing bar.",
+    "survey": "Nothing in the survey passes the multiple-testing bar. The best results are weak: S6 (sort by logn), S4 (sort by g3) and S26 (cluster on g1/int/g2, keep cat/g3/logn). The sort_by(g3) and sort_by(g2) hits, which keep all other columns, are probably driven by the marginals or by a shared structure among the columns. The data may be mostly noise, with at most a weak latent-cluster structure linking g1, int and g2 to g3 or logn.\n\nFocused search, kept small:\n1. Retest the cluster idea with k=3 to k=5 on g1, int and g2, using permute_columns as the null. Also try the cluster on g2 and g3 with logn kept.\n2. Check whether g2 or logn heteroscedasticity depends on cat, using sort_by cat with keep g2 or logn and permute_column.\n3. Check g2 against g3 with a coarse sort.\nI expect mostly null results and will not over-interpret them.",
+    "focused": "No evidence of real structure. The repeat of the cluster test reproduced the survey result exactly, p=0.0923, which is not significant. The alternative cluster test was null. I stop here to avoid raising the multiple-testing bar further.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to the held-out part. The strongest hints were weak: sorting by the heavy-tailed column, sorting by one of the Gaussian columns, and a cluster grouping on three columns. Repeating the cluster test gave the same result and it stayed non-significant. A different clustering test showed nothing. The data show no detectable link between columns, no category effect and no row-order structure beyond chance. This does not rule out weak effects that this sample size and the small number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold, so no candidates went to the held-out part. The strongest hints were weak: sorting by the heavy-tailed column, sorting by one of the Gaussian columns, and a cluster grouping on three columns. Repeating the cluster test gave the same result and it stayed non-significant. A different clustering test showed nothing. The data show no detectable link between columns, no category effect and no row-order structure beyond chance. This does not rule out weak effects that this sample size and the small number of tests could not detect."
+}

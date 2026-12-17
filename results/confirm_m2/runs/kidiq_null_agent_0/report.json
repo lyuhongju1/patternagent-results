@@ -1,0 +1,143 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "483ffd98b78dc76c",
+    "explore_hash": "366953663b04453b",
+    "heldout_hash": "9ec6719a6402d314",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797244697.781
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 7.329685503851693e-06,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.6573003997072725,
+      "heldout_effect": 0.03310727774070167,
+      "threshold": 0.002,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "linear(mom_hs ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.11379960404106823,
+      "heldout_effect": 0.007970134385214378,
+      "threshold": 0.002,
+      "n_null": 5,
+      "rationale": "Is the mom_hs-kid_score effect a simple linear/mean shift?",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "rank(mom_hs ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.00013149949244388098,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.04148838772275219,
+      "heldout_effect": 0.001772810706496139,
+      "threshold": 0.002,
+      "n_null": 5,
+      "rationale": "Check the mom_hs-kid_score effect on ranks for robustness.",
+      "description": null
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(mom_iq ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_iq"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -3.704805835353498,
+      "heldout_effect": -0.023744255711286272,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "Re-check the mom_iq-mom_hs link in focused space.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(mom_hs, mom_iq ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mom_hs",
+          "mom_iq"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.06153846153846154,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.5123232890076228,
+      "heldout_effect": -0.008672910382753557,
+      "threshold": 0.002,
+      "n_null": 3,
+      "rationale": "Joint dependence of kid_score on mom_hs and mom_iq together.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The core, most complete finding is that kid_score depends on mom_hs. D6 is the strongest and original pairwise signal; F1 (linear) and F2 (rank) establish the effect is a simple monotone mean shift; F13 documents that mother's IQ predicts her high-school completion (the channel); F5 shows the joint mom_hs+mom_iq dependence is no larger than mom_hs alone, i.e. IQ adds nothing beyond education. Fewer, higher-quality nominations keep the confirmation bar reachable.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "This looks like a child-outcomes dataset (kid_score) with maternal predictors. I expect the strongest structure to be a positive association between the child's score and the mother's IQ, and between the child's score and whether the mother completed high school (a binary variable). I also expect mother's IQ to relate to her education (high school) and possibly her age. Mother work status is a coarse categorical variable that may carry little or no signal. I will first survey compression tests (sorting and clustering rows on the likely driver columns, and selecting subsets) to confirm which variables predict structure, then use the pairwise screen to measure dependence of kid_score on each maternal variable, and finally use focused dependence tests to check joint/conditional structure (e.g. whether mom_hs adds anything beyond mom_iq, and whether any pair interacts).",
+    "survey": "The clearest real signal is the strong dependence of kid_score on whether the mother finished high school (mom_hs): D6 has z=4.33 and a raw p near 1e-5, far stronger than anything else. Surprisingly, kid_score is not directly tied to mom_iq in these marginals (D7, z=0.67; S4 p=0.12), and mother's IQ is only mildly related to her education (D10, z=2.56). Nothing else in the survey or screen rises above chance, and no row-order structure exists (all __row__ tests are null). The gap is that pairwise tests miss joint and conditional structure: in particular (1) does mom_hs carry independent information about kid_score beyond mom_iq, or is it a proxy? (2) do mom_hs and mom_iq jointly predict kid_score (additively or interactively) better than either alone? (3) is the mom_hs\u2192kid_score link linear or a simple mean shift between the two levels? The focused search should compare single-predictor versus joint-predictor dependence of kid_score on mom_hs and mom_iq, and quantify how much each adds.",
+    "focused": "The focused search confirms and sharpens a single clear story: a child's score depends strongly on whether the mother finished high school, and this effect is robust across all three statistics (linear z=2.47, rank z=3.65, dcor z=4.33). Mother's IQ is linked to her high-school completion (F13, z=2.51), but IQ adds essentially nothing to predicting kid_score beyond mom_hs: the joint mom_hs+mom_iq dependence (dcor 0.154, z=2.23) is no larger than mom_hs alone (0.157), and adding mom_age or mom_work leaves the statistic flat or slightly lower. In other words mom_hs is the operative predictor; mom_iq's marginal association with kid_score flows through education. The effect of mom_hs looks like a simple mean shift (linear and rank tests both strong), and no row-order or interaction structure is present. The strongest, most complete single test to nominate is the original pairwise dcor(kid_score; mom_hs). I will also nominate the joint dcor(mom_hs, mom_iq; kid_score) to establish that IQ does not materially add to the effect, and the mom_iq\u2013mom_hs link to document the education route.",
+    "nomination": "I nominated five tests capturing the complete, parsimonious story: kid_score depends on mom_hs (the operative predictor), the effect is a simple monotone mean shift (linear and rank), and mother's IQ predicts her education but adds nothing to child score beyond education (joint test no larger than single).",
+    "report": "No findings were confirmed on the held-out data. In the exploration part, a child's test score showed an apparent dependence on whether the mother finished high school, with the effect looking like a simple monotone shift, and mother's IQ appeared to modestly track her education while adding little to the child's score beyond it. None of these leads survived confirmation, so the exploratory signals are best treated as not established: there is no evidence strong enough to claim any reliable association between the child's score and any maternal variable in this dataset."
+  },
+  "summary": "No findings were confirmed on the held-out data. In the exploration part, a child's test score showed an apparent dependence on whether the mother finished high school, with the effect looking like a simple monotone shift, and mother's IQ appeared to modestly track her education while adding little to the child's score beyond it. None of these leads survived confirmation, so the exploratory signals are best treated as not established: there is no evidence strong enough to claim any reliable association between the child's score and any maternal variable in this dataset."
+}

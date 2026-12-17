@@ -1,0 +1,241 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0a1dceceaf10dbb0",
+    "explore_hash": "e5aaf98e0c0b8a97",
+    "heldout_hash": "d80a96181da7a9dd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243149.081
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.2431712012873625e-65,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 17.783435854512714,
+      "heldout_effect": 0.3446316598038364,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Baseline: strength of default's dependence on balance alone.",
+      "description": "Whether a cardholder defaults is associated with their credit-card balance: the two columns are not independent, with balance carrying real information about the default outcome."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 47.43335439440745,
+      "heldout_effect": 206.32261490363908,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Replicate strong student-to-income association with a clean keep test.",
+      "description": "Student status and income are strongly linked: grouping rows by student status produces a strong ordering of income, meaning students and non-students have very different income distributions."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "dcor(balance ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "student"
+      },
+      "explore_p": 7.99848588690733e-24,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 7.231598265506777,
+      "heldout_effect": 0.13462163095081997,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Examine how strongly student is related to balance.",
+      "description": "Balance and student status are associated: cardholders who are students tend to differ in balance from those who are not, though this relationship is weaker than the student-income link."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(balance ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "income"
+      },
+      "explore_p": 9.924942602805001e-32,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 5.905524254776937,
+      "heldout_effect": 0.08713545912514631,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Examine how strongly income is related to balance.",
+      "description": "Balance and income are associated, though more modestly: cardholders with different income levels tend to have somewhat different balances."
+    }
+  ],
+  "nomination_reason": "These confirm the distinct structural findings: default's dependence on balance (F1), the strong student-income association (F14), and the moderate balance-student and balance-income links (F27, F28). I avoid redundant tests of the same relationships to keep the confirmation bar as low as possible.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 1.2431712012873625e-65,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 17.783435854512714,
+      "heldout_effect": 0.3446316598038364,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Baseline: strength of default's dependence on balance alone.",
+      "description": "Whether a cardholder defaults is associated with their credit-card balance: the two columns are not independent, with balance carrying real information about the default outcome."
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "sort_by(by=['student'],keep=['income']) | permute_column(col=student)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "student"
+                ],
+                "keep": [
+                  "income"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "student"
+          }
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 47.43335439440745,
+      "heldout_effect": 206.32261490363908,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Replicate strong student-to-income association with a clean keep test.",
+      "description": "Student status and income are strongly linked: grouping rows by student status produces a strong ordering of income, meaning students and non-students have very different income distributions."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "dcor(balance ; student)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "student"
+      },
+      "explore_p": 7.99848588690733e-24,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 7.231598265506777,
+      "heldout_effect": 0.13462163095081997,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Examine how strongly student is related to balance.",
+      "description": "Balance and student status are associated: cardholders who are students tend to differ in balance from those who are not, though this relationship is weaker than the student-income link."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(balance ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance"
+        ],
+        "y": "income"
+      },
+      "explore_p": 9.924942602805001e-32,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 5.905524254776937,
+      "heldout_effect": 0.08713545912514631,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Examine how strongly income is related to balance.",
+      "description": "Balance and income are associated, though more modestly: cardholders with different income levels tend to have somewhat different balances."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "The table resembles credit-card default data; default is rare and likely depends most on balance, with student having a possible secondary or confounded role and income being weak.",
+    "survey": "Default depends mainly on balance; student and income are strongly related to each other and moderately to balance but appear only weakly, if at all, related to default marginally. Focused search should test joint dependence of default on balance with student/inome and whether student or income adds structure beyond balance.",
+    "focused": "Default depends mostly on balance alone, without meaningful additional contribution from student or income; student and income are strongly associated with each other and are themselves moderately tied to balance, explaining the covariate cloud around default risk.",
+    "nomination": "Four independent findings will hold up: default depends on balance; student and income are strongly associated; balance is moderately associated with student; and balance is moderately associated with income.",
+    "report": "The data show a real predictive structure around credit-card default: default is associated with balance, and this relationship was confirmed on held-out data. The data also show strong relatedness among the other variables \u2014 student status and income are very strongly associated, and balance is moderately associated with both of them. However, there was no confirmed evidence that student status or income predicts default directly or adds meaningful information about default once balance is present; their connection to default appears indirect through balance."
+  },
+  "summary": "The data show a real predictive structure around credit-card default: default is associated with balance, and this relationship was confirmed on held-out data. The data also show strong relatedness among the other variables \u2014 student status and income are very strongly associated, and balance is moderately associated with both of them. However, there was no confirmed evidence that student status or income predicts default directly or adds meaningful information about default once balance is present; their connection to default appears indirect through balance."
+}

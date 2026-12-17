@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126075.691
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "Recheck row trend",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only result with strong evidence; dcor of row position vs bike count (same as D1).",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect: strong nonlinear Hour->bike count cycle; temperature/season/dew point links; solar vs hour; zero bikes when non-functioning; rain/snow reduce demand; possible row-order structure. Plan: survey/screen, then joint dcor tests (e.g. bikes ~ Hour+Temperature, dew ~ Temp+Humidity), then nominate few strongest.",
+    "survey": "Only real-looking lead: Rented_Bike_Count vs row position (D1). Pairwise relations otherwise absent, so test joint dependence: bikes ~ Hour+Temp+Season/Humidity; bikes ~ Rain+Snow+Temp; dew ~ Temp+Humidity; solar ~ Hour+Season; bikes ~ Functioning+Hour. Sharpen row-trend shape (rank/dcor, sorted-by-row compression). S5 Humidity weak lead, likely chance.",
+    "focused": "Only the bike count vs row position dependence holds up (dcor strong, rank weaker, suggesting nonmonotone drift). Joint tests found nothing.",
+    "nomination": "Bike count varies with row position.",
+    "report": "Nothing was confirmed. The one lead, a link between bike count and row position, was strong on the exploration part but did not pass the held-out threshold. It may be a weak real drift or chance. The other tests, including joint dependence of bike count, dew point and solar radiation on other columns, showed no evidence of structure. The data gives no confirmed findings."
+  },
+  "summary": "Nothing was confirmed. The one lead, a link between bike count and row position, was strong on the exploration part but did not pass the held-out threshold. It may be a weak real drift or chance. The other tests, including joint dependence of bike count, dew point and solar radiation on other columns, showed no evidence of structure. The data gives no confirmed findings."
+}

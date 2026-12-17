@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dcb7be6c26bfe057",
+    "explore_hash": "b6c51de6b20592c8",
+    "heldout_hash": "1fe368f48cc14788",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945316.581
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is a positive, right-skewed (log-normal-like) column. cat has 4 levels and int has 5 levels, both probably categorical. g1, g2 and g3 look roughly Gaussian, and g2 has a wider spread. I will look for three things: (1) dependence between columns, such as g values or logn shifting by cat or int, or correlations among g1-g3 and logn. (2) Row-order structure, such as drift or autocorrelation, tested with permute_rows. (3) Cluster structure across the numeric columns. The null models I plan to use are permute_all for any link between columns and permute_column or permute_columns for specific links. I expect many tests to be null, so I will keep the number of tests small.",
+    "survey": "The survey shows nothing that clears the multiple-testing bar. The best result is cat with g1 (p about 0.012), which is weak and would not survive correction over 26 tests. The other results look null. The row-order test was also not significant. My hypothesis is that the data is mostly independent noise, with at most a weak link between cat and g1, such as a mean shift in g1 by category. In the focused search I will run only a few targeted tests. The main one is a direct test of g1 by cat with sort_by cat, keep g1, and permute_column cat, to see whether it replicates. I might add one test of the cat-g1 link with a different binning. I will not fish further, to keep the correction bar low.",
+    "focused": "The follow-up test of cat against the g columns was not significant, so the weak cat-g1 signal from the survey did not hold up. I am treating the data as mostly noise and stopping here to avoid raising the bar.",
+    "report": "Nothing was confirmed. The survey and the one focused test found no pattern that survived the multiple-testing correction, so no candidates went to the held-out confirmation. A weak hint of a link between the category column and the first Gaussian column appeared in the survey. It did not hold up in the follow-up, and it is most likely chance. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the one focused test found no pattern that survived the multiple-testing correction, so no candidates went to the held-out confirmation. A weak hint of a link between the category column and the first Gaussian column appeared in the survey. It did not hold up in the follow-up, and it is most likely chance. The data is consistent with independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

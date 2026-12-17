@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "64d1f274d3e98050",
+    "explore_hash": "c2851dcfe6629dd1",
+    "heldout_hash": "f216252b7e41c48f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945068.092
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types: logn (positive, heavy right-skew, likely lognormal), int (5 levels), cat (4 levels, uneven), and three Gaussian-like columns g1, g2, g3 (g2 has a heavy left tail). Most likely the columns are mostly independent noise, with possible planted links: cat or int may shift the mean or variance of g1/g2/g3 or logn, and g's may be correlated with each other. There may also be row-order structure (drift or blocks) if the rows are ordered in time. I'll look for: (1) column-to-column dependence using permute_all as the null, sorting by cat/int and testing group-wise structure; (2) clusters in the g columns; (3) row-order structure with permute_rows. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.09, and the multiple-testing bar is far lower. The data looks like mostly independent columns with no row-order structure. The only weak hints are in g2 (sorting by g2 saves bits, possibly from its heavy left tail or a link to another column) and in int (sorting by int saves bits, possibly a link to the other columns). In the focused search I will run only a few targeted tests: g2 against the other columns with permute_columns, and int against logn or g2. I expect to find nothing, and I will not report anything that fails confirmation.",
+    "focused": "Nothing significant. The two targeted tests (int against g2 and logn, and cat against int and g2) did not clear the bar; the best had p of about 0.09. The data looks like independent columns with no confirmed structure.",
+    "report": "No pattern was confirmed. Across the survey and the focused tests, no transform compressed the data better than its shuffles by enough to pass the multiple-testing threshold, so nothing went to confirmation. The columns look mostly independent, with no detectable row-order structure. A few weak hints appeared around g2, int and cat, but they were consistent with chance. This does not rule out small effects that these tests were too few or too weak to detect."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the focused tests, no transform compressed the data better than its shuffles by enough to pass the multiple-testing threshold, so nothing went to confirmation. The columns look mostly independent, with no detectable row-order structure. A few weak hints appeared around g2, int and cat, but they were consistent with chance. This does not rule out small effects that these tests were too few or too weak to detect."
+}

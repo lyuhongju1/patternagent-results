@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "483ffd98b78dc76c",
+    "explore_hash": "366953663b04453b",
+    "heldout_hash": "9ec6719a6402d314",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797244735.134
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 19,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(kid_score ; mom_hs)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "kid_score"
+        ],
+        "y": "mom_hs"
+      },
+      "explore_p": 7.329685503851693e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.6573003997072725,
+      "heldout_effect": 0.03310727774070167,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "rank(mom_hs ; kid_score)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "mom_hs"
+        ],
+        "y": "kid_score"
+      },
+      "explore_p": 0.00013149949244388098,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.04148838772275219,
+      "heldout_effect": 0.001772810706496139,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "Confirm the mom_hs effect robustly with a rank statistic.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "D6 (distance correlation of kid_score with mom_hs) is the single strongest and most robust signal seen anywhere, and F13 (rank correlation) independently confirms the same dependence with a different statistic. Together they test the one clear structure: kid_score depends on mother's high-school status. Nominating only these two keeps the confirmation bar low.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "kid_score depends most strongly on mom_iq (positive association), with mom_hs adding a secondary signal; mom_work and mom_age likely contribute little beyond these.",
+    "survey": "The clearest structure is that kid_score differs by mom_hs (D6). kid_score's link to mom_iq \u2014 likely linear and partly expressed through mom_hs \u2014 is understated by pairwise dcor, so the focused search should test linear/rank dependence of kid_score on mom_iq, joint dependence on (mom_iq, mom_hs), and a possible interaction between them.",
+    "focused": "The dominant, robust structure is that kid_score depends on mom_hs: the distance correlation (F16, p\u22481e-5) and rank correlation (F13, p\u22481e-4) are both strong, and a linear test (F8, p\u22480.03) agrees. mom_iq alone is weak (dcor p\u22480.17, linear p\u22480.09), and joint tests with mom_iq/mom_work/mom_age do not clearly beat mom_hs alone. mom_work and mom_age show no signal. The finding to confirm is kid_score's dependence on mom_hs.",
+    "nomination": "Confirm that kid_score depends on mom_hs (both distance correlation and rank correlation), the one reliable structure found. Held-out threshold 0.005.",
+    "report": "No finding was confirmed on the held-out data. The exploration part suggested that a child's test score is associated with whether the mother completed high school, and that mother's IQ carries only a weak additional signal, while mother's work status and age show no reliable association. However, none of these leads held up at the confirmation threshold, so the data provide no confirmed structure: with this sample, the apparent link between the child's score and the mother's education cannot be distinguished from chance. The honest conclusion is that no relationship was established."
+  },
+  "summary": "No finding was confirmed on the held-out data. The exploration part suggested that a child's test score is associated with whether the mother completed high school, and that mother's IQ carries only a weak additional signal, while mother's work status and age show no reliable association. However, none of these leads held up at the confirmation threshold, so the data provide no confirmed structure: with this sample, the apparent link between the child's score and the mother's education cannot be distinguished from chance. The honest conclusion is that no relationship was established."
+}

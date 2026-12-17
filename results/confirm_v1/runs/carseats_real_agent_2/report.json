@@ -1,0 +1,169 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08748e53f2245b7a",
+    "explore_hash": "a09dcde97c61c814",
+    "heldout_hash": "918d1c236dc90271",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797127603.7
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 2.4913491130102255e-110,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 11.38387866106238,
+      "heldout_effect": 0.3160618501015845,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint Sales with shelf",
+      "description": "Sales depend jointly on advertising spend, price and shelf location. Stores with lower prices, more advertising and better shelf placement tend to sell more. The three together explain Sales better than any one alone."
+    },
+    {
+      "id": "D45",
+      "origin": "screen",
+      "test": "dcor(Advertising ; US)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising"
+        ],
+        "y": "US"
+      },
+      "explore_p": 6.676526476327616e-83,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 15.34810331526531,
+      "heldout_effect": 0.6329264004177347,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Advertising spend differs strongly between US and non-US stores. Knowing the country tells you a lot about how much a store advertises."
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 5.162284330577544e-78,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.990913289155555,
+      "heldout_effect": 0.4170889507387385,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "A store's own price is closely linked to the competitor price. Stores appear to set prices in line with their competitors."
+    }
+  ],
+  "nomination_reason": "Strongest and most complete tests: joint Sales dependence, Advertising-US, CompPrice-Price.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Advertising, Price, ShelveLoc ; Sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising",
+          "Price",
+          "ShelveLoc"
+        ],
+        "y": "Sales"
+      },
+      "explore_p": 2.4913491130102255e-110,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 11.38387866106238,
+      "heldout_effect": 0.3160618501015845,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint Sales with shelf",
+      "description": "Sales depend jointly on advertising spend, price and shelf location. Stores with lower prices, more advertising and better shelf placement tend to sell more. The three together explain Sales better than any one alone."
+    },
+    {
+      "id": "D45",
+      "origin": "screen",
+      "test": "dcor(Advertising ; US)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Advertising"
+        ],
+        "y": "US"
+      },
+      "explore_p": 6.676526476327616e-83,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 15.34810331526531,
+      "heldout_effect": 0.6329264004177347,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Advertising spend differs strongly between US and non-US stores. Knowing the country tells you a lot about how much a store advertises."
+    },
+    {
+      "id": "D25",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; Price)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Price"
+      },
+      "explore_p": 5.162284330577544e-78,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 12.990913289155555,
+      "heldout_effect": 0.4170889507387385,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "A store's own price is closely linked to the competitor price. Stores appear to set prices in line with their competitors."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Carseats-like data. Expect Sales to depend negatively on Price, positively on Advertising and ShelveLoc, and negatively on Age. Expect CompPrice to be linked with Price, and Advertising with US. Expect Population, Education and Urban to be noise, and no structure in row order. Plan: use joint dcor tests on Sales with Price, CompPrice, Advertising and Age, then nominate a few complete tests.",
+    "survey": "Likely real, from the screen and survey: Advertising depends on US, CompPrice on Price, and Sales on ShelveLoc, Price, Advertising and Age, with weaker links to Income and US. Possibly real: Advertising with Population. Likely noise: Education, Urban, and row order. The pairwise tests cannot see joint structure. Focused search: (1) Sales jointly on Price, ShelveLoc and Advertising, and on Price, Age and Advertising; (2) Sales on Price and CompPrice, since the price gap relative to competitors may matter more than Price alone; (3) Advertising jointly on US and Population. Then nominate the most complete joint tests, plus the Advertising-US and CompPrice-Price links.",
+    "focused": "Strongest: Sales depends jointly on Advertising, Price and ShelveLoc (F4). Advertising depends on US (D45). CompPrice is linked with Price (D25). Nominate F4, D45 and D25.",
+    "nomination": "Nominated F4, D45 and D25.",
+    "report": "Three findings were confirmed. Sales depend jointly on price, advertising and shelf location. Advertising differs by country. Own price tracks competitor price. The data does not show that Education, Urban or row order carry structure. Other leads, such as the effects of age and income on Sales, were not tested on the held-out part, so they are unconfirmed. Dependence does not establish causation."
+  },
+  "summary": "Three findings were confirmed. Sales depend jointly on price, advertising and shelf location. Advertising differs by country. Own price tracks competitor price. The data does not show that Education, Urban or row order carry structure. Other leads, such as the effects of age and income on Sales, were not tested on the held-out part, so they are unconfirmed. Dependence does not establish causation."
+}

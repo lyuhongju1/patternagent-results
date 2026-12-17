@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797240853.253
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 26,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.0007057406584961975,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Linear dependence of sales on row order.",
+      "description": "Sales follows a clear linear trend along the row order of the table: later rows tend to have higher (or lower) sales, and this ordering carries real, non-random information about sales that a random shuffling of rows does not."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Reconfirm the row-order vs sales dcor from the screen with fresh shuffle.",
+      "description": "Sales depends on row position in a general (not necessarily linear) sense, confirming that the row order encodes real structure in sales beyond what row shuffling would produce."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Rank (monotone) dependence of sales on row order, testing for a trend.",
+      "description": "The dependence of sales on row order is monotone: the ordering of sales is correlated with the ranking of rows, consistent with a drift in sales across the sequence of observations."
+    }
+  ],
+  "nomination_reason": "Sales depends on row position (a trend/order effect): strongest as a linear trend (F8), robustly confirmed by general distance correlation (F25) and monotone rank correlation (F7). All other candidate structures (predictor-sales links, joint effects) showed no signal.",
+  "confirmed": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.0007057406584961975,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Linear dependence of sales on row order.",
+      "description": "Sales follows a clear linear trend along the row order of the table: later rows tend to have higher (or lower) sales, and this ordering carries real, non-random information about sales that a random shuffling of rows does not."
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Reconfirm the row-order vs sales dcor from the screen with fresh shuffle.",
+      "description": "Sales depends on row position in a general (not necessarily linear) sense, confirming that the row order encodes real structure in sales beyond what row shuffling would produce."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "rank(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Rank (monotone) dependence of sales on row order, testing for a trend.",
+      "description": "The dependence of sales on row order is monotone: the ordering of sales is correlated with the ranking of rows, consistent with a drift in sales across the sequence of observations."
+    }
+  ],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "Sales is driven mainly by TV and radio spend, with little or no genuine contribution from newspaper; predictors are largely independent of one another.",
+    "survey": "Predictors and sales are nearly pairwise-independent; any real structure is either a joint/interaction dependence of sales on multiple predictors, or a trend along row order (especially in sales), both invisible to the pairwise screen and compression survey.",
+    "focused": "The only real structure is a trend of sales along row order; TV, radio, and newspaper are essentially independent noise with no dependence on sales, individually or jointly.",
+    "nomination": "Nominated the three tests capturing the sales row-order trend (linear, distance-correlation, and rank variants), which is the only credible structure in the data.",
+    "report": "The data shows one real structure: sales drifts in a monotone, near-linear way along the row order of the table. The row position genuinely predicts sales, and this holds across linear, rank, and general-dependence measures. The three spending columns (TV, radio, newspaper) show no dependence on sales \u2014 not individually, not jointly \u2014 and no dependence on row order either; they appear to be uninformative noise with respect to sales."
+  },
+  "summary": "The data shows one real structure: sales drifts in a monotone, near-linear way along the row order of the table. The row position genuinely predicts sales, and this holds across linear, rank, and general-dependence measures. The three spending columns (TV, radio, newspaper) show no dependence on sales \u2014 not individually, not jointly \u2014 and no dependence on row order either; they appear to be uninformative noise with respect to sales."
+}

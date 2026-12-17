@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5315f849771f329",
+    "explore_hash": "49177c015df28e98",
+    "heldout_hash": "ce7214c015892ada",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947402.756
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a 6-column table with about 10% missing per column. logn is positive and heavy-tailed (log-normal-like), so rank-based or log-scale transforms should matter. g1, g2 and g3 look roughly Gaussian, and g2 has a wider spread and outliers. cat has 4 levels and int has 5 levels. I expect that some columns are linked, for example cat or int shifting the mean of the g columns or of logn, and that g columns may be correlated with each other. Row order may carry structure such as drift or blocks, so I'll check it with permute_rows. Plan: use sort_by and cluster on cat/int to look for group-dependent structure. Test column links with permute_columns and permute_column nulls, and use permute_all to test for any dependence at all. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits saved is negative or the z is near zero, which suggests the compressor's noise is not Gaussian. I don't trust those, and they don't count as findings. The only results with sensible positive bits and z are weak. These are S19 (g3 sorted, keep int, z 3.8), S15 (cat sorted, keep g1, z 2.5) and S12 (logn sorted, keep int, z 2.9). Together they hint that int may be linked to g3 or logn, and that cat may be linked to g1. The row order looks random, since S1 is negative. For the focused search I'd run a few targeted tests: sort by int or cat with keep on a single g column under permute_column of the sorting column, and a check of g1/g3 correlation with a permute_columns null. I will keep the number of tests small, since none of the survey results is strong.",
+    "focused": "Follow-up tests found nothing. The int-g3 and cat-g1 links did not replicate. I think the data is essentially independent noise, with no real pattern found.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no structure that beat the shuffled copies after the multiple-testing correction. The few weak hints, such as int with g3 and cat with g1, did not hold up when retested. The data look like independent columns with no row-order structure, but this only means no pattern was detected. Weak effects that these tests could not see may still exist."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no structure that beat the shuffled copies after the multiple-testing correction. The few weak hints, such as int with g3 and cat with g1, did not hold up when retested. The data look like independent columns with no row-order structure, but this only means no pattern was detected. Weak effects that these tests could not see may still exist."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9ec835cd00275906",
+    "explore_hash": "8a43635bc6304adb",
+    "heldout_hash": "9aaea3217e978441",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942286.369
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly noise with a few possible structures. Columns g1, g2 and g3 look Gaussian-like, though g2 has a heavy tail (range about -14 to 10). logn looks log-normal or heavy-tailed. int is a 5-level count and cat has 4 levels. Missingness is about 10% per column, so it may be random. I will look for: (1) dependence between columns, such as correlations among g1, g2, g3 and logn, or a link between g2 and logn, since the n_unique counts of g2 and logn match exactly and the missing counts match too, which suggests a deterministic relation between them; (2) cat or int shifting the means or variances of the numeric columns, tested with sort_by or cluster on cat/int; (3) row-order structure such as drift or blocks, tested with permute_rows. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey found nothing significant. The best p-value was 0.12, and the rest are consistent with noise. The data looks like independent columns with no row-order structure. The only loose lead is g3 sorted against itself (S3), which is probably a marginal-distribution effect, since sorting by g3 and keeping the other columns gives nothing. In the focused search I will run only a few targeted tests that the survey did not cover: (1) the g2 vs logn relation, because they share missingness and n_unique, e.g. sort_by g2 keep logn under permute_all or permute_columns; (2) pairwise g1-g3 dependence; (3) cat vs the numeric columns for variance differences. I expect to confirm nothing, and I will keep the test count low so the bar stays high.",
+    "focused": "Nothing found. The g2-logn and g1-g3 links are absent, and the data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and the two focused tests found nothing beyond chance. The data is consistent with independent columns and no row-order structure. The tests found no link between g2 and logn, none between g1 and g3, and no effect of the category or integer columns on the numeric ones. This does not rule out weak effects, because only a limited set of tests was run on a modest number of rows."
+  },
+  "summary": "No pattern was confirmed. The survey and the two focused tests found nothing beyond chance. The data is consistent with independent columns and no row-order structure. The tests found no link between g2 and logn, none between g1 and g3, and no effect of the category or integer columns on the numeric ones. This does not rule out weak effects, because only a limited set of tests was run on a modest number of rows."
+}

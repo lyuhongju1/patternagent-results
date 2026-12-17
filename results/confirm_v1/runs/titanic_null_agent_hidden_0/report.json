@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b05dab5657581889",
+    "explore_hash": "27f640535974ddbb",
+    "heldout_hash": "cb35d3c949b2dfdd",
+    "n_explore": 624,
+    "n_heldout": 267,
+    "created": 1797124450.191
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D45",
+      "origin": "screen",
+      "test": "dcor(c08 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 0.00015188617344801528,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.27645846760394144,
+      "heldout_effect": 0.006910246993618294,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(c04 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 0.0027385200434958067,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.09438511049364098,
+      "heldout_effect": 0.00374684785427315,
+      "threshold": 0.005,
+      "n_null": 8,
+      "rationale": "repeat age-cabin",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two leads that held up: port vs fare, and cabin vs age. Nominating only two keeps the threshold low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Titanic-like data. Expect survival (c05) to depend on sex (c07) and class (c02), with an interaction, and possibly on age (c04). Expect fare (c09) to depend on class and family size (c01, c06). Expect cabin missingness (c03) to depend on class. Plan: run joint dependence tests for these, check row-order structure, and nominate a few complete tests.",
+    "survey": "Real leads: c08-c09 (port vs fare) and c03-c04 (cabin vs age). Everything else in the survey is weak or chance. To test jointly: c09 on (c08, c02); c05 on (c07, c02, c04); c09 on (c02, c01, c06); c04 on (c02, c01, c06); c03 on (c04, c02); c08 on (c02, c09, c07). Sharpen c08-c09 and c03-c04 with rank and linear variants. Check for interactions that pairwise tests miss.",
+    "focused": "Leads: c08-c09 (dcor only, probably driven by a few extreme fares at one port; the rank version is weak) and c03-c04 (cabin vs age, repeated p about 0.003). Joint tests found nothing new.",
+    "nomination": "Port is linked to fare, and cabin presence or deck is linked to age.",
+    "report": "Nothing was confirmed. Two leads, port against fare and cabin against age, were suggestive on held-out data. Both just missed the corrected threshold, so I treat them as unconfirmed. I found no evidence of survival depending on sex, class or age. I also found no evidence of joint dependence among the other columns, or of structure in the row order. The data may contain weak real effects, but this sample is too small to establish them."
+  },
+  "summary": "Nothing was confirmed. Two leads, port against fare and cabin against age, were suggestive on held-out data. Both just missed the corrected threshold, so I treat them as unconfirmed. I found no evidence of survival depending on sex, class or age. I also found no evidence of joint dependence among the other columns, or of structure in the row order. The data may contain weak real effects, but this sample is too small to establish them."
+}

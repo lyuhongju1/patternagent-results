@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75f7dde02f197ce0",
+    "explore_hash": "3b537f6013f863b2",
+    "heldout_hash": "f929f53fae90ae46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947312.16
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with ~10% missing each. Possible structure: dependence between the Gaussian columns (g1, g2, g3), e.g. g2 looks heavy-tailed/skewed (min -28), possibly a nonlinear or outlier link to g1/g3. The categorical 'cat' and the integer 'int' may shift the continuous columns' distributions. logn is log-normal-like and positive, perhaps related to int or cat. Row order may carry drift or blocks, so I'll check permute_rows structure too. I'll look at column-link tests using permute_all as the baseline, then sorting/clustering by cat or int against permute_columns nulls. I'll keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows no convincing structure. The tiny p-values pair with negative or near-zero bits saved and small z, so they look like artifacts of the null's compression variance, not real patterns. The only results with decent z and positive savings are weak: sort by cat, keep logn (z 3.8, p 5e-4, bits 68) and sort by g2, keep g1 (z 5.2 but p 0.19, so it is unstable). The best candidate to follow up is a link between cat and logn, and possibly g2 with g1. I will run a few targeted tests: sort_by cat keeping logn and g1/g2 against permute_column(cat), and sort_by g2 keeping g1 against permute_columns. I will keep the number of tests small. The default expectation is that the columns are independent and no pattern exists.",
+    "focused": "Follow-ups did not replicate the survey leads: the cat-logn link and the g1-g2 link both show no significant effect. Data looks consistent with independent columns; no pattern found.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The leads, such as cat with logn and g1 with g2, did not hold up on follow-up. The data is consistent with independent columns, but with only a small number of tests this does not rule out weak structure."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The leads, such as cat with logn and g1 with g2, did not hold up on follow-up. The data is consistent with independent columns, but with only a small number of tests this does not rule out weak structure."
+}

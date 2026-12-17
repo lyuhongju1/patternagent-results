@@ -1,0 +1,81 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797310331.748
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.059582966003155e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of y on duration, campaign, age.",
+      "description": "Whether a customer subscribed (y) depends jointly on age, number of contacts in the campaign, and call duration. Each pair of these columns shows at most a weak link on its own, so the pairwise screen missed it. Only the three together show it clearly. The test shows dependence, not its direction or shape."
+    }
+  ],
+  "nomination_reason": "Only result with p well below the Bonferroni bar of 0.01/181 (about 5.5e-5).",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 4.059582966003155e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of y on duration, campaign, age.",
+      "description": "Whether a customer subscribed (y) depends jointly on age, number of contacts in the campaign, and call duration. Each pair of these columns shows at most a weak link on its own, so the pairwise screen missed it. Only the three together show it clearly. The test shows dependence, not its direction or shape."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "This looks like the bank-marketing data. I expect these structures: (1) pdays, previous and poutcome are strongly linked (pdays=-1 goes with previous=0 and poutcome unknown). (2) y (subscription) depends on duration, poutcome, month and contact. (3) Month and day are linked, as are contact and month, and housing and age/month. (4) Job, education, age and marital are linked. (5) Balance is weakly related to job, education and loan. I will check these with the survey and the pairwise screen. In the focused search I will test joint dependence, for example y on duration, poutcome and month, and I will use a few dependence tests to avoid wasting the budget. I will also check whether row order carries structure, using permute_rows.",
+    "survey": "The data looks mostly like noise, with the usual real-world links (pdays/previous/poutcome, y/duration) missing, so the columns seem to have been shuffled independently. The one pairwise hit is default with housing (p 0.00019). With m near 175 or more, the Bonferroni bar is about 6e-5, so it probably fails. Nothing else is credible: the survey p-values are all above 0.1, and the row-order hits are marginal. Focused search plan: use a small number of joint dependence tests (dcor with 2-3 x columns) for a hidden interaction. Candidates are y on [duration, poutcome, month], y on [age, balance, campaign], balance on [job, education, age], and housing on [default, age, month]. I will also run one or two tests on the row order. I will nominate only what clearly clears the bar.",
+    "focused": "y depends jointly on age, campaign and duration (F3). Pairwise tests miss this. The related set that includes balance (F5) is weaker. I'll nominate F3.",
+    "nomination": "y depends jointly on age, campaign and duration.",
+    "report": "One real structure was found: the subscription outcome depends jointly on age, campaign contacts and call duration. Nothing else held up. The default-housing link and the row-order hints were weak and would not survive the multiple-testing correction. Most columns look independent of one another. I tested only a few joint combinations, so other interactions may exist that I did not examine."
+  },
+  "summary": "One real structure was found: the subscription outcome depends jointly on age, campaign contacts and call duration. Nothing else held up. The default-housing link and the row-order hints were weak and would not survive the multiple-testing correction. Most columns look independent of one another. I tested only a few joint combinations, so other interactions may exist that I did not examine."
+}

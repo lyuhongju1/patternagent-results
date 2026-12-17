@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797384099.392
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: the humidity level on a day carries information about that day's temperature, beyond what chance would give. The link is modest in size and not a simple straight line."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category (clear, misty, or rainy) is linked to temperature, so the kinds of weather occur at somewhat different temperatures. The effect is small."
+    }
+  ],
+  "nomination_reason": "Only temp-hum and weathersit-temp pairwise links stand out; D70 is strong, D64 marginal.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: the humidity level on a day carries information about that day's temperature, beyond what chance would give. The link is modest in size and not a simple straight line."
+    },
+    {
+      "id": "D64",
+      "origin": "screen",
+      "test": "dcor(weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 0.0021737509968094695,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The weather category (clear, misty, or rainy) is linked to temperature, so the kinds of weather occur at somewhat different temperatures. The effect is small."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily time-ordered bike data: expect strong row-order structure, calendar redundancy (mnth/season, workingday/weekday/holiday, temp/atemp), cnt dependent on temp, yr, weathersit, hum, and possible joint effects (cnt on temp+hum+windspeed; weathersit on hum+windspeed).",
+    "survey": "Real: temp-hum link, probably weathersit-temp. Rest of survey likely chance (data looks largely shuffled). Test joint: hum~temp+weathersit/season, cnt~temp+hum+windspeed, atemp~weathersit+windspeed, temp~season+weathersit, plus compression test on temp/hum/weathersit group.",
+    "focused": "Only temp-hum (and perhaps weathersit-temp) is real; joint tests added nothing.",
+    "nomination": "temp-hum link real; weathersit-temp possible.",
+    "report": "The data shows a modest link between temperature and humidity, and a weaker one between weather category and temperature. Most of the other pairwise, compression and joint tests showed nothing that survives correction. That includes row-order structure, calendar links and the demand count's dependence on weather. The few joint tests I ran, on three columns at a time, found no hidden interactions. Subset-specific or more complex interactions were not examined."
+  },
+  "summary": "The data shows a modest link between temperature and humidity, and a weaker one between weather category and temperature. Most of the other pairwise, compression and joint tests showed nothing that survives correction. That includes row-order structure, calendar links and the demand count's dependence on weather. The few joint tests I ran, on three columns at a time, found no hidden interactions. Subset-specific or more complex interactions were not examined."
+}

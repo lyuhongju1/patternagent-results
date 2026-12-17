@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e6de5a7b87f762b9",
+    "explore_hash": "3e90c685a3dbcd32",
+    "heldout_hash": "4d22968f52624915",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945200.004
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect: logn is right-skewed (log-normal-like), so rank-based or sorted transforms may matter. g1, g3 look roughly Gaussian; g2 has a wider spread (possibly scale linked to cat or logn). cat has 4 uneven levels and int has 5 levels. I would look for: links between cat and the numeric columns (shifts or scale differences by group), correlations among g1/g2/g3 and logn, dependence of int on other columns, and any row-order structure (drift or blocks). The survey comes first. In the focused search I'll use column-specific permutation nulls to test cat/int-linked structure beyond the marginals. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only notable lead is S10: sorting by logn makes g1 compress better, so g1 may depend on logn (a trend or a scale/variance link). Its p of 0.00116 is above the threshold of 0.01 divided by the 26 survey tests, so it has not been confirmed. The weaker hints, all with p near 0.1 or above, are g2 vs logn, cat vs g1 and g2's own marginal. Most likely these are noise or a heavy-tailed logn. In the focused search I will run a few targeted tests: sort by logn keeping g1 with permute_columns of g1 as a check, and the same for g2 against logn. Because logn is skewed, I may also try a coarser binning in sort_by. I will keep the number of tests small to protect the threshold.",
+    "focused": "g1 appears linked to logn (sorting by logn makes g1 more compressible). Evidence is modest. Nothing else stands out.",
+    "report": "Nothing was confirmed. The one lead was a possible link between logn and g1, seen when rows were sorted by logn. It did not pass the corrected significance threshold, so no candidate went to confirmation. The other survey results were consistent with chance. The data show no reliable structure among the columns or along the row order that these tests could detect. This does not rule out weak effects that these tests lacked the power to see."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible link between logn and g1, seen when rows were sorted by logn. It did not pass the corrected significance threshold, so no candidate went to confirmation. The other survey results were consistent with chance. The data show no reliable structure among the columns or along the row order that these tests could detect. This does not rule out weak effects that these tests lacked the power to see."
+}

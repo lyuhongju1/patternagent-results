@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797410806.299
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. Certain players tend to appear together across these two positions. This could reflect repeated matchups or shared placeholder entries. The link is statistical and does not show cause."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The names in the fourth and sixth teammate slots are linked. Certain players tend to be grouped together on the same team, which fits recurring squad partners or repeated lineups."
+    }
+  ],
+  "nomination_reason": "Only two results clear the Bonferroni threshold. They are the teammate-name pairs my_team_2~enemy_team_4 and my_team_4~my_team_6. F5 and F6 are identical re-runs of D538 and D488, so I nominated the originals.",
+  "confirmed": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. Certain players tend to appear together across these two positions. This could reflect repeated matchups or shared placeholder entries. The link is statistical and does not show cause."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The names in the fourth and sixth teammate slots are linked. Certain players tend to be grouped together on the same team, which fits recurring squad partners or repeated lineups."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Overwatch ranked match log ordered in time. Expect strong links: sr_start/finish/delta, result vs sr_delta/streak, map vs role/round/match_length, team SR columns, character columns, missingness of stat columns by season. Possible joint effects on result from team SR and role. Many noisy text columns.",
+    "survey": "Only teammate-name pairs (my_team_2~enemy_team_4, my_team_4~my_team_6) clear Bonferroni in the screen; date/row order drift is weak. Joint profile is likely sparse-column artifact. Focused tests: sr_delta ~ result+team_sr_delta; result ~ my_team_sr+enemy_team_sr; team_role ~ map+round; streak_number ~ result+sr_delta; sr_finish vs row; date-sorted compression.",
+    "focused": "Joint-effect leads found nothing. Only the two teammate-name pairs (D488/F6, D538/F5) show strong dependence; nominate those.",
+    "nomination": "Teammate-name columns show real dependence; other leads are noise.",
+    "report": "Summary: The only structure that held up after correction is in the player-name columns. Some teammates tend to appear together in the same team slots, and one odd link connects a teammate slot to an enemy slot. The data does not show that win or loss, rating change, streak, role or map depend on each other jointly in ways the tests could detect. Apart from the name links, the date and row-order drift hints were weak. The many joint-effect leads in the exploratory profile mostly came from sparse columns and were not confirmed."
+  },
+  "summary": "Summary: The only structure that held up after correction is in the player-name columns. Some teammates tend to appear together in the same team slots, and one odd link connects a teammate slot to an enemy slot. The data does not show that win or loss, rating change, streak, role or map depend on each other jointly in ways the tests could detect. Apart from the name links, the date and row-order drift hints were weak. The many joint-effect leads in the exploratory profile mostly came from sparse columns and were not confirmed."
+}

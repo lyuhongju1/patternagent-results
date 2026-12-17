@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "83bb20e9d9b1b2c5",
+    "explore_hash": "95f3c45e77adb3a6",
+    "heldout_hash": "ec1cd393d7fef573",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942726.97
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian; g2 is heavy-tailed (max 35, so maybe a scale mixture or a product of other columns). logn and int are count-like and skewed, and cat is dominated by 'a'. I would look for dependence between columns: g2 versus g1 and g3 (nonlinear or variance links), cat-dependent shifts in the numeric columns, and logn versus int. I would also check row-order structure (drift or blocks) with permute_rows. I would use permute_all to find any cross-column link, then permute_column or permute_columns to localize it. I would keep the number of tests small to protect the significance threshold.",
+    "survey": "The only notable signal is g2 sorted with g3 kept (S8). Its p is 0.0025, which is above the 0.01/26 threshold, so it is not yet significant. A link between g2 and g3 is plausible, perhaps nonlinear or in the tails, given that g2 is heavy-tailed. Weaker hints involve logn with g1, and g3 with cat and logn. The focused search should test a few targeted follow-ups. First, sort_by g2 keeping g3 with permute_column g3, and with permute_columns on g2 and g3 together. Second, sort_by g3 keeping g2. Third, logn sorted with g1 kept, and g3 with cat. I will keep the test count small. Most of the rest looks like noise.",
+    "focused": "The g2-g3 link from the survey did not hold up in follow-ups, so it is likely noise. No confirmed structure expected.",
+    "report": "No pattern was confirmed. The survey's strongest hint, a link between g2 and g3, did not hold up in follow-up tests, and nothing reached the corrected significance threshold. The data are consistent with mostly independent columns and no row-order structure. This does not rule out weak effects that this small set of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey's strongest hint, a link between g2 and g3, did not hold up in follow-up tests, and nothing reached the corrected significance threshold. The data are consistent with mostly independent columns and no row-order structure. This does not rule out weak effects that this small set of tests could not detect."
+}

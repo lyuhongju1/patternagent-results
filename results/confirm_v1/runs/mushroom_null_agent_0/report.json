@@ -1,0 +1,113 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797122854.478
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "D144",
+      "origin": "screen",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.0,
+      "heldout_effect": -0.05257496779236341,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(population, ring_type, stalk_shape ; class)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population",
+          "ring_type",
+          "stalk_shape"
+        ],
+        "y": "class"
+      },
+      "explore_p": 0.005185901571776269,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3501185289995022,
+      "heldout_effect": -0.003200669817065946,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "joint class dependence",
+      "description": null
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: gill_attachment-ring_number pair, joint class dependence on population/ring_type/stalk_shape, and spore_print_color sort.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Mushroom data: class is strongly determined by odor, with further dependence on spore_print_color, gill_size and ring_type. Stalk color and surface columns above and below the ring should be strongly tied. Stalk_root missingness is probably structured. I expect no row-order structure. I will also test joint dependence of class on several columns.",
+    "survey": "Marginal and pairwise structure is weak, so any real structure is probably joint. Focused tests: (1) class vs joint triples from odor, spore_print_color, gill_size, population, ring_type, stalk_shape; (2) bruises and gill_color vs joint predictors; (3) spore_print_color sort lead, which looks like local structure; (4) stalk_root missingness vs other columns; (5) gill_attachment vs ring_number as a weak lead, likely chance from rare categories.",
+    "focused": "Weak leads only. Best: gill_attachment with ring_number (pairwise, driven by rare categories, likely a small effect), class with population, ring_type and stalk_shape jointly (modest), and the spore_print_color sort (compression). Most else looks like noise.",
+    "nomination": "Three weak leads nominated; may well be chance.",
+    "report": "No finding was confirmed. Three leads were nominated: gill_attachment with ring_number, class with population, ring_type and stalk_shape jointly, and the spore_print_color sort. Each had a small held-out p-value, but none cleared the multiple-testing threshold. They are suggestive and worth a larger sample, but they are not established. The survey, the pairwise screen and the focused joint tests found no other reliable structure. That includes row-order structure and the strong class-odor link I expected from a mushroom-style table. This data does not show it."
+  },
+  "summary": "No finding was confirmed. Three leads were nominated: gill_attachment with ring_number, class with population, ring_type and stalk_shape jointly, and the spore_print_color sort. Each had a small held-out p-value, but none cleared the multiple-testing threshold. They are suggestive and worth a larger sample, but they are not established. The survey, the pairwise screen and the focused joint tests found no other reliable structure. That includes row-order structure and the strong class-odor link I expected from a mushroom-style table. This data does not show it."
+}

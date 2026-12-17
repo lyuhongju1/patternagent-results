@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797424069.814
+  },
+  "n_survey": 58,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S35",
+      "origin": "survey",
+      "test": "sort_by(by=['cond'],keep=['wheels']) | permute_column(col=cond)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "cond"
+                ],
+                "keep": [
+                  "wheels"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "cond"
+          }
+        }
+      },
+      "explore_p": 0.005756911340576353,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by item condition (new vs used) made the wheels column compress slightly better than it did in shuffled copies. This hints that the number of wheels differs by condition. The direct dependence test between the two columns did not support it, so treat it as a weak lead, not an established pattern."
+    }
+  ],
+  "nomination_reason": "Strongest lead (cond sorted vs wheels), but weak. Everything else looks like chance.",
+  "confirmed": [
+    {
+      "id": "S35",
+      "origin": "survey",
+      "test": "sort_by(by=['cond'],keep=['wheels']) | permute_column(col=cond)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "cond"
+                ],
+                "keep": [
+                  "wheels"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "cond"
+          }
+        }
+      },
+      "explore_p": 0.005756911340576353,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by item condition (new vs used) made the wheels column compress slightly better than it did in shuffled copies. This hints that the number of wheels differs by condition. The direct dependence test between the two columns did not support it, so treat it as a weak lead, not an established pattern."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend jointly on cond, wheels, ship_pr and start_pr; ship_sp to relate to ship_pr; n_bids to relate to start_pr and duration. Other columns are likely weakly related or noise. I'll check these with the survey, the pairwise screen and a few focused joint tests.",
+    "survey": "Survey and screen show little. The best result is S35 (cond vs wheels, p about 0.006), which could be real: new items may come with more wheels. It does not clear the Bonferroni bar for a survey this size. The duration-start_pr dcor (D13) is marginal. The joint-effect profile is a ranked list of many near-equal gains, so it is probably noise. This is surprising, because total_pr should depend on cond, wheels and ship_pr, but the pairwise tests show nothing. The dependence may be joint, or it may be hidden by outliers. The focused search will be small: (1) dcor of total_pr on (cond, wheels, ship_pr) or (cond, wheels, start_pr); (2) cond vs wheels, via a direct dependence test; (3) duration vs start_pr; (4) ship_sp on (n_bids, total_pr). I will nominate only what holds up.",
+    "focused": "No strong structure found. Joint tests on total_pr, cond/wheels and start_pr were null. Shipping speed on bids/price/wheels is weak (p about 0.03) and would not survive correction. I'm not confident in any finding, and I'll nominate little or nothing.",
+    "nomination": "Only one weak lead was nominated: condition versus wheels. It probably won't survive correction. I found no solid structure in this table.",
+    "report": "The data shows no solid structure. The one nominated lead, a link between condition and wheels, is weak. A direct dependence test did not back it up, and it is unlikely to survive the multiple-testing correction. Joint tests of total price on condition, wheels and shipping price found nothing. Joint tests of start price and shipping speed found nothing that would survive correction. I can't rule out small effects in a table of this size, but I found no reliable pattern."
+  },
+  "summary": "The data shows no solid structure. The one nominated lead, a link between condition and wheels, is weak. A direct dependence test did not back it up, and it is unlikely to survive the multiple-testing correction. Joint tests of total price on condition, wheels and shipping price found nothing. Joint tests of start price and shipping speed found nothing that would survive correction. I can't rule out small effects in a table of this size, but I found no reliable pattern."
+}

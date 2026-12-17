@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "257eb8a41b77d66c",
+    "explore_hash": "ac3d00bb6c425733",
+    "heldout_hash": "a5a93a4609a1158a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947205.338
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expectations: six columns with about 10% missing values in each. g1 and g3 look roughly standard normal. g2 has a wider spread, so it may be a scaled or heavy-tailed variable or a mix of the others. logn is positive and skewed, probably log-normal or a variance-like variable. cat has 4 levels and int has 5 levels (0-4, mean about 2). I expect little row-order structure, since the rows are probably i.i.d. The links I would look for are between columns. First, whether g2 or logn depends on g1 and g3, for example a correlation or a variance that changes with the level of cat or int. Second, whether cat is associated with int or with the shifts in the numeric columns. Third, whether missingness depends on other columns. Tests would sort or cluster by cat, int or the g columns, and compare against permute_columns or permute_all nulls. I will use few tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: some are tiny while bits saved is negative or z is small, so they look like artifacts of the compressor's noise and not real effects. The largest z values are S20 (g1 sorted, cat kept, z 5.2, p 0.19), S19 (logn sorted, int kept, z 3.8) and S11 (negative). None are consistent. The most plausible candidate is a weak link between logn and int, or between g2 and cat. I will run only a few targeted tests: sort by logn keeping int and cat, with permute_columns nulls, and sort by int or cat keeping the numeric columns. I expect mostly null results, so I will keep the test count low to keep the bar from rising.",
+    "focused": "No evidence of structure. Both targeted tests were null, so the data looks like independent columns with random missingness. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold. The data look like independent columns with no detectable row-order structure and no detectable links between columns, including between the category and integer columns and the numeric ones. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search passed the corrected threshold. The data look like independent columns with no detectable row-order structure and no detectable links between columns, including between the category and integer columns and the numeric ones. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

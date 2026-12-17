@@ -1,0 +1,114 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "18221f6fea2be57c",
+    "explore_hash": "7d717f2cde4811a6",
+    "heldout_hash": "076f674cb19e82a3",
+    "n_explore": 279,
+    "n_heldout": 119,
+    "created": 1797049221.794
+  },
+  "n_survey": 39,
+  "n_screen": 36,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "D33",
+      "origin": "screen",
+      "test": "dcor(weight ; origin)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "weight"
+        ],
+        "y": "origin"
+      },
+      "explore_p": 0.0007448347928687307,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.4928284309365286,
+      "heldout_effect": 0.030492614584922417,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S31",
+      "origin": "survey",
+      "test": "sort_by(by=['horsepower'],keep=['origin']) | permute_column(col=horsepower)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "horsepower"
+                ],
+                "keep": [
+                  "origin"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "horsepower"
+          }
+        }
+      },
+      "explore_p": 0.0005252768260024834,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.5282214738644352,
+      "heldout_effect": 2.4968054686005416,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(mpg ; cylinders)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "mpg"
+        ],
+        "y": "cylinders"
+      },
+      "explore_p": 0.0012012260836909282,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.367643937515497,
+      "heldout_effect": 0.08539712646837694,
+      "threshold": 0.0033333333333333335,
+      "n_null": 47,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only three leads with exploration p below 0.002; others look like chance.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect a strongly correlated block (mpg, weight, displacement, horsepower, cylinders), mpg rising with model_year, origin tied to size, and acceleration tied to horsepower and weight. I'll test joint dependence of mpg on weight with model_year and origin, and look for cluster structure. I expect no row-order structure.",
+    "survey": "Leads: weight~origin, mpg~cylinders, horsepower-sorted origin structure (S31), displacement~weight. Pairwise tests are missing expected strong links, so look for joint dependence: mpg on (weight, model_year), (weight, cylinders), (horsepower, displacement, weight); acceleration on (horsepower, weight, displacement); weight on (origin, cylinders, displacement); model_year on row position.",
+    "focused": "Joint tests found nothing beyond pairs. Best leads: weight~origin (D33), horsepower-sorted origin structure (S31), mpg~cylinders (D9). Others look like chance.",
+    "nomination": "Weight differs by origin, mpg depends on cylinders, and origin clusters along horsepower.",
+    "report": "Nothing was confirmed. The three nominated leads (weight by origin, mpg by cylinders, origin structure along horsepower) were suggestive on held-out data but missed the corrected threshold, so I treat them as unconfirmed. The joint dependence tests found nothing beyond the pairwise leads. The data show no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads (weight by origin, mpg by cylinders, origin structure along horsepower) were suggestive on held-out data but missed the corrected threshold, so I treat them as unconfirmed. The joint dependence tests found nothing beyond the pairwise leads. The data show no confirmed structure."
+}

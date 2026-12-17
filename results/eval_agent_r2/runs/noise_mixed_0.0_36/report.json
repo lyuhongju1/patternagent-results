@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cb9664e25e3ba4bb",
+    "explore_hash": "03ae052b41725bf8",
+    "heldout_hash": "e3b03ac4f737c62d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950892.079
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a small-integer column (int, 0-4), a categorical column (cat, 4 levels), three roughly Gaussian columns (g1, g2, g3; g2 has a much wider spread) and a skewed positive column (logn, likely log-normal). I can't see the row order or the links between columns yet. My expectations: (1) the columns may be independent, in which case there is nothing to find. (2) There may be dependence between columns, such as correlated Gaussians (g1, g2, g3), or int or cat shifting the mean or scale of the numeric columns, or logn tied to the group columns. (3) The row order may carry structure, such as drift or blocks, and permute_rows would test that. I'll start with the survey and then run a few targeted tests: sort by int or cat and see if the numeric columns compress better, and cluster on the Gaussian columns. I'll use column-wise permutation nulls so only cross-column structure is tested. I'll keep the number of tests small, because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant. The best result was S24, a 2-cluster split on g3, logn and g2 that carried int, g1 and cat along. It had p of about 0.06, which is weak and not close to the corrected threshold. Row order shows nothing (permute_rows is null), and the sorts of single columns show nothing consistent. My working view is that the columns are mostly independent noise. The one possible lead is a joint structure among g3, logn and g2, such as a scale or variance link, or heavy tails in g2 that make it a mixture. I'll run a small number of focused tests. First, cluster on g2, g3 and logn with k=2 and keep all columns, tested against permute_all, to look for a mixture. Second, a repeat of S24 with a different k, or with the cluster fitted on g2 and logn only. If neither gives a clear signal, I'll report no finding. I'll keep the test count low to protect the threshold.",
+    "focused": "Both focused tests were null. The data look like independent columns with no row-order structure, so I expect no confirmed findings.",
+    "report": "No pattern was confirmed. The survey and the focused tests found nothing that beat the shuffles by enough to pass the corrected threshold. The columns look independent of each other, and the row order shows no structure. The best lead was a weak joint grouping of the three numeric columns g3, logn and g2. It did not hold up under follow-up tests. This does not rule out weak or unusual structure that my tests didn't cover. The data are consistent with noise for the transforms I tried."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused tests found nothing that beat the shuffles by enough to pass the corrected threshold. The columns look independent of each other, and the row order shows no structure. The best lead was a weak joint grouping of the three numeric columns g3, logn and g2. It did not hold up under follow-up tests. This does not rule out weak or unusual structure that my tests didn't cover. The data are consistent with noise for the transforms I tried."
+}

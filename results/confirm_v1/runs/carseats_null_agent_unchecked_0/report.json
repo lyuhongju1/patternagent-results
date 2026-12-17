@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797127775.452
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Income, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.00029920752044270614,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint CompPrice dependence",
+      "description": "The competitor's price level depends jointly on store income level and shelf-location quality. Taken together, these two columns predict competitor price better than shuffled data would, and most of the effect comes from shelf location."
+    },
+    {
+      "id": "D26",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Competitor price differs across shelf-location categories (Bad, Medium, Good). This is a modest, general dependence rather than a simple linear trend."
+    }
+  ],
+  "nomination_reason": "Strongest leads: CompPrice depends on ShelveLoc, and jointly with Income. Nominating just two keeps the confirmation threshold low.",
+  "confirmed": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(Income, ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Income",
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.00029920752044270614,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "joint CompPrice dependence",
+      "description": "The competitor's price level depends jointly on store income level and shelf-location quality. Taken together, these two columns predict competitor price better than shuffled data would, and most of the effect comes from shelf location."
+    },
+    {
+      "id": "D26",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Competitor price differs across shelf-location categories (Bad, Medium, Good). This is a modest, general dependence rather than a simple linear trend."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Sales to depend on Price (negative), ShelveLoc, Advertising and Age; CompPrice to track Price; possible joint effects (Advertising with US/Income). Little structure expected in Population, Education, Urban, or row order.",
+    "survey": "Focused search should test: (1) CompPrice~ShelveLoc replication/sharpening; (2) joint dcor of Sales on [Price, ShelveLoc, Advertising], [Price, CompPrice, ShelveLoc], [Advertising, US, Income], [Age, Income, Price]; (3) Price on [CompPrice, Income, ShelveLoc]; (4) CompPrice on [Income, ShelveLoc]; Income-sorted leads are probably chance.",
+    "focused": "Only candidate: CompPrice depends jointly on Income and ShelveLoc (F5), driven mostly by ShelveLoc. Joint Sales tests show nothing.",
+    "nomination": "CompPrice varies with ShelveLoc, and jointly with Income.",
+    "report": "The only structure that held up is a modest link between competitor price and shelf location, slightly stronger when store income is included. Sales showed no clear dependence on price, advertising, shelf location or other columns, either singly or jointly. There was no row-order structure. The other weak leads look like chance."
+  },
+  "summary": "The only structure that held up is a modest link between competitor price and shelf location, slightly stronger when store income is included. Sales showed no clear dependence on price, advertising, shelf location or other columns, either singly or jointly. There was no row-order structure. The other weak leads look like chance."
+}

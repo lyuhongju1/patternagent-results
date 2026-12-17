@@ -1,0 +1,107 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797304122.536
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "sharpen lead",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "dcor(credit_history, personal_status_sex, present_residence ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "credit_history",
+          "personal_status_sex",
+          "present_residence"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.3413674447527125e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.1539325825631863,
+      "heldout_effect": -0.003209289793629444,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "age three-way",
+      "description": null
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "row order structure replicate",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: amount~people_liable, joint age dependence, row-order structure.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "German-credit-like data: expect credit_risk to depend on status, duration, credit_history, savings, amount; amount~duration positive; weaker links among demographic/housing/property/job columns; no row-order structure. Plan: use screen results, then joint dependence tests (e.g. credit_risk on duration+amount+installment_rate), and nominate few, comprehensive tests.",
+    "survey": "Likely real: row-order structure (S1), amount~people_liable (D108), personal_status_sex~age (D157). Rest looks like chance. Test next: joint dependence of credit_risk on (status,duration,amount), (credit_history,savings,status); amount on (people_liable,duration,job); age on (personal_status_sex,credit_history); and localise the row-order signal (which columns drift along __row__).",
+    "focused": "Real candidates: amount~people_liable (F7), age jointly on personal_status_sex+credit_history+present_residence (F9, most complete), weak row-order (F12). Joint risk tests found nothing.",
+    "nomination": "Nominated F7, F9, F12.",
+    "report": "Nothing was confirmed. The three nominated leads were: amount with people_liable, age with credit_history, personal_status_sex and present_residence, and row-order structure. Each held-out p-value fell just short of the corrected threshold, so they are suggestive but not established. In the exploration part, the expected links to credit_risk were weak and no joint dependence of credit_risk on other columns showed up. These leads are worth re-testing with more data, but no claim should be made beyond that."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were: amount with people_liable, age with credit_history, personal_status_sex and present_residence, and row-order structure. Each held-out p-value fell just short of the corrected threshold, so they are suggestive but not established. In the exploration part, the expected links to credit_risk were weak and no joint dependence of credit_risk on other columns showed up. These leads are worth re-testing with more data, but no claim should be made beyond that."
+}

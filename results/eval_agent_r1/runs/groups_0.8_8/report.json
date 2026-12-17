@@ -1,0 +1,231 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "090dc591f9f10234",
+    "explore_hash": "a8cf31c89dd7d291",
+    "heldout_hash": "cabf063c2e7ca629",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944951.342
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 6.983372400433986e-15,
+      "explore_bits_saved": 209.43516455797726,
+      "heldout_p": 0.0003463251040330954,
+      "heldout_z": 3.577930803022936,
+      "heldout_bits_saved": 67.66978900841059,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "",
+      "description": "Ordering rows by g3 makes the table more compressible than when g3 is shuffled. g3 is therefore tied to the other columns, most plausibly g1."
+    },
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.061388076288899e-78,
+      "explore_bits_saved": 105.02643761260151,
+      "heldout_p": 0.0004263285260442113,
+      "heldout_z": 3.5232254602679673,
+      "heldout_bits_saved": 19.377017220280777,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "",
+      "description": "When rows are sorted by g1, g3 becomes much more predictable. g1 and g3 move together, and the link holds on held-out data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.1317947542482734e-76,
+      "explore_bits_saved": 96.6302938296758,
+      "heldout_p": 7.098522539223005e-05,
+      "heldout_z": 3.972959154207012,
+      "heldout_bits_saved": 18.51212283199129,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "Check g1-g3 link from the g3 side.",
+      "description": "The g1-g3 link also shows when sorting by g3 and looking at g1. It is a two-way dependence between the two columns, not an artefact of one direction."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3', 'g2']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 4.122557520585399e-70,
+      "explore_bits_saved": 126.29644457802169,
+      "heldout_p": 1.6882608079263617e-05,
+      "heldout_z": 4.302572920235572,
+      "heldout_bits_saved": 17.698655848187627,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "Does g1 explain g3 and g2 jointly.",
+      "description": "Sorting by g1 makes g3 and g2 together more compressible. This is consistent with the g1-g3 link, and g2 may add a weaker dependence on g1. This test alone does not show that g2 contributes."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.5835814281258174e-08,
+      "explore_bits_saved": 118.98798547232218,
+      "heldout_p": 0.0032290309339960107,
+      "heldout_z": 2.945049409181851,
+      "heldout_bits_saved": 91.02593974463525,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": ""
+    },
+    {
+      "id": "S12",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g2']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.4468485802725474e-05,
+      "explore_bits_saved": 27.71228706519105,
+      "heldout_p": 0.047548242188820554,
+      "heldout_z": 1.9813838616153294,
+      "heldout_bits_saved": 34.25613238585038,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns: three roughly Gaussian columns (g1, g3, g2), an integer column with 5 levels, a skewed positive column (logn, lognormal-like), and a 4-level categorical (cat). I expect the main structure to be links between columns, not row order. Candidates are correlation among g1, g2, g3, since g2 has a heavy negative tail that may depend on another column. I will also check whether cat or int shifts the means or spreads of the numeric columns, and whether logn relates to int or cat. Row-order structure is less likely, but I will check it once with permute_rows. I'll use column-permuting nulls to test links, and sort_by or cluster on cat or int to expose group structure. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The strongest signal is a link between g1 and g3: sorting by g1 makes g3 compress much better (S9). g1 also links to g2, more weakly (S12). The link may be nonlinear, because g1-g3 is far stronger than g3-g1 sorted by g3 with g2 kept (S19 is null, though that kept g2 rather than g1). g3 and g2 sorted alone show gains (S4, S2, S7), probably because they carry the g1 link. Nothing is seen for cat, int or logn, except a marginal cluster result (S24). Row order is weak (S1).\n\nFocused tests:\n1. sort_by g3 keeping g1, with permute_column g3, to confirm the link from the other side.\n2. sort_by g1 keeping g3 and g2 together, to see whether g2 adds beyond g3.\n3. A check on whether g2's heavy tail depends on g1 (for example, a variance link), by sorting on g1 and keeping g2.\n4. Possibly a three-column cluster on g1, g2, g3.\nI will keep the test count low.",
+    "focused": "g1 and g3 are strongly linked, confirmed from both sides. g2 adds a weaker link to g1. Cat, int and logn showed nothing.",
+    "report": "The data shows a robust dependence between g1 and g3, confirmed on held-out data from both directions. A link between g1 and g2 is suggestive but was not confirmed on its own. No link was found for cat, int or logn, and there was no clear row-order structure."
+  },
+  "summary": "The data shows a robust dependence between g1 and g3, confirmed on held-out data from both directions. A link between g1 and g2 is suggestive but was not confirmed on its own. No link was found for cat, int or logn, and there was no clear row-order structure."
+}

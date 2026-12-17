@@ -1,0 +1,105 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797384065.811
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D108",
+      "origin": "screen",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.43314747541921705,
+      "heldout_effect": -0.013016968131175505,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.009504052009529295,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.6530147112599488,
+      "heldout_effect": -7.477801484721567,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D157",
+      "origin": "screen",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.2532917335280362,
+      "heldout_effect": 0.024706519116356587,
+      "threshold": 0.0033333333333333335,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads; keep few for a lower bar.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect German Credit structure: amount~duration strongly; credit_risk depends on status, duration, amount, credit_history, savings (possibly jointly); weaker links among age/employment/housing/property/job. No row-order structure expected. Plan: use survey/screen for pairwise leads, joint dcor tests for credit_risk on multiple columns, nominate few non-redundant tests.",
+    "survey": "Most of the survey and screen looks like chance. The known German Credit links (duration~amount, status~risk) are weak or absent here, so this version may be partly scrambled.\n\nLeads for the focused search:\n(1) Row-order structure. S1 (identity vs permute_rows) is the strongest survey result. Row position also shows weak links with credit_risk, present_residence and number_credits. I'll test row position against these with dependence tests, and run sort/permute_rows compression variants.\n(2) amount~people_liable and personal_status_sex~age. These are the strongest pairwise results and the only ones likely to survive correction. I'll re-test them, and check amount~duration directly.\n(3) Joint dependence of credit_risk on status+savings, and on purpose+property. Also duration on purpose+property and on status+savings.\n\nEverything else, including the cluster tests and the many weak pairs, I treat as probable noise.",
+    "focused": "Candidates: amount~people_liable (D108/F3), row-order structure (S1), personal_status_sex~age (D157), row~credit_risk (F2). Others look like noise.",
+    "nomination": "amount~people_liable, row-order structure, and age~personal_status_sex may be real.",
+    "report": "No finding was confirmed. Three leads were nominated: amount with people_liable, age with personal_status_sex, and row-order structure. Each came close on the held-out part but missed the corrected threshold, so I can't call any of them real. They are suggestive at best. The rest of the survey, the screen and the focused search looked like chance. The data shows no structure I can support, and larger samples would be needed to settle these leads."
+  },
+  "summary": "No finding was confirmed. Three leads were nominated: amount with people_liable, age with personal_status_sex, and row-order structure. Each came close on the held-out part but missed the corrected threshold, so I can't call any of them real. They are suggestive at best. The rest of the survey, the screen and the focused search looked like chance. The data shows no structure I can support, and larger samples would be needed to settle these leads."
+}

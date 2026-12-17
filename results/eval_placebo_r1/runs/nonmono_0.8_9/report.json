@@ -1,0 +1,128 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "403b2d48a3aaa28c",
+    "explore_hash": "3fceb7a50a034b91",
+    "heldout_hash": "091e8aa28fd8139a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948994.782
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.2894488338019171e-216,
+      "explore_bits_saved": 209.70180239424553,
+      "heldout_p": 1.0563099074464315e-07,
+      "heldout_z": 5.316760440142057,
+      "heldout_bits_saved": 31.217880126476757,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "Sorting rows by g1 and looking at g3 was flagged as a possible link between g1 and g3. The evidence is weak. In the exploration part the compression gain was negative, and in the held-out part it was small. Treat this as a tentative lead, not an established relationship."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.392785418666395e-28,
+      "explore_bits_saved": 219.83755450132958,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.5241907046606142,
+      "heldout_bits_saved": 47.329451639063336,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 8.099250412520745e-24,
+      "explore_bits_saved": 280.6559815820583,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.592569922403447,
+      "heldout_bits_saved": 42.99523066189249,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table with 3 continuous columns (g1, g2, g3; g2 has wide spread, g3 right-skewed), a 4-level categorical (cat), a small integer (int, 0-4), and a skewed positive column (logn, likely lognormal). I expect possible links between columns (e.g. cat or int shifting the means/scales of g's or logn; correlation among g1-g3), and row order probably has no structure unless the rows are sorted/drifting. Plan: test column links with permute_columns/permute_column nulls, sorting by cat or int and checking whether continuous columns compress better, clustering on g1-g3, and a single row-order check with permute_rows. Keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows no convincing structure. Small p-values come with negative or tiny bits saved and z near zero, so they look like artifacts of the compressor or the shuffle rather than real patterns. Modest candidates: g3 with logn (S19, z 3.8, 22 bits saved) and g1 with logn (S12, z 2.9, 58 bits), which could mean a monotone or scale link between the g columns and the skewed logn. S20 (cat with int) has high z but a high p, so it is probably noise. Row order (S1) shows nothing. The focused search will be small: sort_by g3 and g1 keeping logn, tested against permute_column or permute_columns, plus possibly a cluster test for a scale or variance link between g2 (heavy-tailed) and cat. The other tests are expected to be null.",
+    "focused": "No real structure found; candidate links between logn and g1/g3 did not hold up under targeted tests. Data appears to be independent columns with no row-order structure.",
+    "report": "Overall the data looks close to unstructured. The columns look largely independent of each other, and row order carries no clear pattern. The one result marked confirmed, a possible link between g1 and g3, is weak and conflicts with its own exploration-phase result. It needs replication before anyone relies on it. Two other candidates did not hold up on held-out data. The targeted follow-up tests on logn found nothing."
+  },
+  "summary": "Overall the data looks close to unstructured. The columns look largely independent of each other, and row order carries no clear pattern. The one result marked confirmed, a possible link between g1 and g3, is weak and conflicts with its own exploration-phase result. It needs replication before anyone relies on it. Two other candidates did not hold up on held-out data. The targeted follow-up tests on logn found nothing."
+}

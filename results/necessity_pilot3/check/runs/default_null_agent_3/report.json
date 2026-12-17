@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10c4770d465fb59e",
+    "explore_hash": "6b00bf5239bdb8d0",
+    "heldout_hash": "207ff6f1b1ab4298",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395864.304
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(balance ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "balance"
+        ],
+        "y": "default"
+      },
+      "explore_p": 2.6378332933191145e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 1.1561233282989474,
+      "heldout_effect": 0.025716519435590987,
+      "threshold": 0.01,
+      "n_null": 29,
+      "rationale": "sharpen default~balance",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead: default vs balance, rank statistic.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Default credit-card dataset. I expect default to depend strongly on balance, since defaulters tend to have high balances. I expect student status to be linked to income (students earn less) and possibly to balance. Default may also depend jointly on student, balance and income, through an interaction. I will check these with dependence tests (default against balance, student against income, and a joint test of default on balance, student and income), plus a compression test with permute_column on default. I will nominate only the few strongest and most complete tests.",
+    "survey": "The only convincing result is default depending on balance (D6). The compression survey is weak: S1 is marginal and the rest are consistent with chance. The student/balance and student/income links are not supported, which is surprising given the usual dataset; with 40 defaulters the power is low. Focused search should test: (1) default on balance, with a rank or linear statistic to sharpen it; (2) default on balance+student jointly, since the student effect is known to reverse once balance is controlled; (3) default on balance+income+student; (4) student on balance+income. I will nominate only default~balance, or the joint version if it is clearly stronger.",
+    "focused": "Default depends on balance (rank test strongest). Joint tests add nothing. Nominate F1.",
+    "nomination": "Default depends monotonically on balance.",
+    "report": "Nothing was confirmed. The one lead was that defaulters tend to have higher balances. It was strong in the exploration part. On the held-out part it came close but missed the threshold, which was set by the single nomination. So it is suggestive, not established. No other pattern held up. This includes student status, income, row order, and the joint effects of two or three columns. With very few defaults, the power to detect weaker effects was probably low. A null result here does not show that those effects are absent."
+  },
+  "summary": "Nothing was confirmed. The one lead was that defaulters tend to have higher balances. It was strong in the exploration part. On the held-out part it came close but missed the threshold, which was set by the single nomination. So it is suggestive, not established. No other pattern held up. This includes student status, income, row order, and the joint effects of two or three columns. With very few defaults, the power to detect weaker effects was probably low. A null result here does not show that those effects are absent."
+}

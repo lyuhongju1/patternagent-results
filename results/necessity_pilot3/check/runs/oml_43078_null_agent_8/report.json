@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797425874.18
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top pair",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F3 is the joint test, which covers F5 and describes the CountStmt structure more completely. F4 is the strongest separate pair.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect co-missing metric blocks, strongly redundant size/complexity metrics, nested repository/package/file hierarchy with row-order grouping, and possibly weak joint dependence of severity on size/complexity metrics.",
+    "survey": "Survey is mostly weak: the best compression result (CountStmtDecl sort) has p about 0.002 before correction across 62 tests, so it is probably chance. Pairwise dcor leads are strongest for CountLine-CountLineComment, CountStmt-MaxCyclomaticModified, CountDeclClassMethod-CountStmtExe and CountLineBlank-SumCyclomaticStrict. They are plausible real size/complexity couplings but could be driven by outliers and by the many missing values. Joint-effect profile entries involving TCC, CountLineComment, CountDeclClassMethod and CountLineCode (and CountStmt from CountSemicolon with MaxCyclomaticModified) are candidates for joint tests; some are only definitional redundancy among metrics. Focused search should: (1) run joint dcor tests on triples such as CountDeclClassMethod ~ CountLineCode+TCC, CountLineComment ~ CountDeclMethodPublic+TCC, CountStmt ~ CountSemicolon+MaxCyclomaticModified; (2) re-check the top pairwise leads with dcor and rank; (3) check severity against size and complexity metrics jointly; (4) repeat the CountStmtDecl sort test and the repository/commit grouping tests. Nominate only the few most complete and strongest.",
+    "focused": "Real: CountStmt depends on CountSemicolon+MaxCyclomaticModified jointly (F3), CountLine~CountLineComment (F4), CountStmt~MaxCyclomaticModified (F5). Joint leads F1, F6 failed.",
+    "nomination": "Nominated F3 and F4.",
+    "report": "Nothing was confirmed. Both nominated tests, the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between total lines and comment lines, were strong on the exploration part. On the held-out part each came in just above the corrected threshold, so neither passes. Their direction and plausibility (size and complexity metrics that overlap by construction) suggest a genuine but possibly modest relationship. The data does not establish it at the required level. No evidence was found for row-order structure, for dependence of severity on the other columns, or for the other joint effects I tried."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests, the joint dependence of statement count on semicolon count and maximum modified cyclomatic complexity, and the link between total lines and comment lines, were strong on the exploration part. On the held-out part each came in just above the corrected threshold, so neither passes. Their direction and plausibility (size and complexity metrics that overlap by construction) suggest a genuine but possibly modest relationship. The data does not establish it at the required level. No evidence was found for row-order structure, for dependence of severity on the other columns, or for the other joint effects I tried."
+}

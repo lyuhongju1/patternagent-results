@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb441c401ea6556a",
+    "explore_hash": "3a9c1b237ce2333d",
+    "heldout_hash": "cc25f816d3a79cd5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953202.712
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table of 1400 rows with 6 columns: a small-integer column (int, 0-4), three continuous columns (g1 and g3 look roughly standard normal; g2 is wide with heavy right tail), a heavy-tailed positive column (logn, probably lognormal), and a 4-level categorical (cat). I have not seen the data beyond the summary, so these are guesses. Row order may be arbitrary (iid), so I'd test row-order structure with permute_rows. I'd look for column dependencies: cat or int driving the means or scale of g1/g2/g3/logn, correlations among g1-g3 (g2 may be a mix or a function of g1/g3), and clusters. Sorting by cat or int and testing against permute_all or permute_column would show these links. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Mostly null. The only hint is S26 (clustering on g2, g3, cat, then looking at int, g1, logn), and it is weak. It would not pass a corrected threshold, since there were 26 tests. The k=2 version, S24, points the same way. This suggests a latent group structure in (g2, g3, cat) that may shift int, g1 or logn. Row order shows nothing (S1). Planned focused tests, few in number: (1) cluster on g2 and g3 only, with k=2 or 3, keeping the others, against permute_columns of g2 and g3; (2) cluster on g2, g3 and logn, keeping int, g1 and cat; (3) a check of whether g2 relates to g3 or g1 through a sort_by with a permute_columns null. I expect most of these to be null too.",
+    "focused": "Nothing strong. Clustering on g2, g3 and cat gives a weak hint (p about 0.003). That is well above the corrected threshold. Clustering on g2 and g3 alone shows nothing. The data looks mostly like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The exploration tests found no structure that survived the multiple-testing correction. The one weak hint came from clustering on g2, g3 and the category column and then looking at the other columns. It was far from the corrected threshold, so I treat it as noise. The tests found no row-order structure and no clear links between columns. The data look like independent columns. These tests cannot rule out weak or unusual structure."
+  },
+  "summary": "No pattern was confirmed. The exploration tests found no structure that survived the multiple-testing correction. The one weak hint came from clustering on g2, g3 and the category column and then looking at the other columns. It was far from the corrected threshold, so I treat it as noise. The tests found no row-order structure and no clear links between columns. The data look like independent columns. These tests cannot rule out weak or unusual structure."
+}

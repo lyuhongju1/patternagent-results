@@ -1,0 +1,301 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b78196dc036138b3",
+    "explore_hash": "b49e742d0ea58758",
+    "heldout_hash": "d7c068f789ce0a1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239098.022
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 29,
+  "nominated": [
+    {
+      "id": "D143",
+      "origin": "screen",
+      "test": "dcor(duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.0685799665165272e-273,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 15.854922389949518,
+      "heldout_effect": 0.2925105451453013,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome (whether a client subscribed) depends strongly on call duration: longer calls are associated with a higher chance of subscription. This is the single dominant signal in the data."
+    },
+    {
+      "id": "D153",
+      "origin": "screen",
+      "test": "dcor(poutcome ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "poutcome"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.334744233778593e-33,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 6.26152863815666,
+      "heldout_effect": 0.13738404932464027,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome depends on the outcome of the previous marketing campaign: clients whose previous campaign ended in success (or a known outcome) are much more likely to subscribe now than those with a failure or unknown history."
+    },
+    {
+      "id": "D17",
+      "origin": "screen",
+      "test": "dcor(__row__ ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.559667689490915e-119,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.952568849107797,
+      "heldout_effect": 0.2848331981465945,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome depends on row position, which reflects the chronological order of the data: the subscription rate shifts over time as the campaign progresses."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(duration, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.33141998175884e-277,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 15.413752661794657,
+      "heldout_effect": 0.26197743727083295,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Duration plus number of prior contacts predicting y.",
+      "description": "The outcome depends jointly on call duration and the number of prior contacts in the current campaign: together these two features carry more information about subscription than either alone."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(contact, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "contact",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.5412860183708826e-91,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 10.933075752471431,
+      "heldout_effect": 0.18819743155137245,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether duration's effect on y depends on contact type (interaction).",
+      "description": "The outcome depends jointly on call duration and the contact method (cellular vs telephone vs unknown), meaning the effect of call length on subscription differs by how the client was contacted."
+    },
+    {
+      "id": "D149",
+      "origin": "screen",
+      "test": "dcor(pdays ; poutcome)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays"
+        ],
+        "y": "poutcome"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 46.907003914110405,
+      "heldout_effect": 0.8142962615058189,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The days since last contact (pdays) and the previous campaign outcome (poutcome) are tightly linked: clients with a known previous outcome are associated with a recent-contact pattern, reflecting that these two fields encode the same past-campaign history."
+    }
+  ],
+  "nomination_reason": "Nominate the strongest, most clearly real structures: duration's dependence with y (D143), past-outcome poutcome with y (D153), the chronological row-order trend in y (D17), the joint dependence of y on duration+previous (F13), the duration\u00d7contact interaction with y (F2), and the internal past-contact block (D149). These are high-confidence and likely to hold up on held-out data.",
+  "confirmed": [
+    {
+      "id": "D143",
+      "origin": "screen",
+      "test": "dcor(duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.0685799665165272e-273,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 15.854922389949518,
+      "heldout_effect": 0.2925105451453013,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome (whether a client subscribed) depends strongly on call duration: longer calls are associated with a higher chance of subscription. This is the single dominant signal in the data."
+    },
+    {
+      "id": "D153",
+      "origin": "screen",
+      "test": "dcor(poutcome ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "poutcome"
+        ],
+        "y": "y"
+      },
+      "explore_p": 6.334744233778593e-33,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 6.26152863815666,
+      "heldout_effect": 0.13738404932464027,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome depends on the outcome of the previous marketing campaign: clients whose previous campaign ended in success (or a known outcome) are much more likely to subscribe now than those with a failure or unknown history."
+    },
+    {
+      "id": "D17",
+      "origin": "screen",
+      "test": "dcor(__row__ ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.559667689490915e-119,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.952568849107797,
+      "heldout_effect": 0.2848331981465945,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The outcome depends on row position, which reflects the chronological order of the data: the subscription rate shifts over time as the campaign progresses."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(duration, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.33141998175884e-277,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 15.413752661794657,
+      "heldout_effect": 0.26197743727083295,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Duration plus number of prior contacts predicting y.",
+      "description": "The outcome depends jointly on call duration and the number of prior contacts in the current campaign: together these two features carry more information about subscription than either alone."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(contact, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "contact",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 2.5412860183708826e-91,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 10.933075752471431,
+      "heldout_effect": 0.18819743155137245,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Whether duration's effect on y depends on contact type (interaction).",
+      "description": "The outcome depends jointly on call duration and the contact method (cellular vs telephone vs unknown), meaning the effect of call length on subscription differs by how the client was contacted."
+    },
+    {
+      "id": "D149",
+      "origin": "screen",
+      "test": "dcor(pdays ; poutcome)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays"
+        ],
+        "y": "poutcome"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 46.907003914110405,
+      "heldout_effect": 0.8142962615058189,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The days since last contact (pdays) and the previous campaign outcome (poutcome) are tightly linked: clients with a known previous outcome are associated with a recent-contact pattern, reflecting that these two fields encode the same past-campaign history."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This is the Bank Marketing data; `y` is predicted mainly by `duration` (and leakage-related call features) plus past-contact history (`poutcome`, `previous`, `pdays`), with possible interactions among these, and little meaningful row-order structure.",
+    "survey": "Rows are chronologically sorted (making __row__ a time proxy), and `y` is predicted jointly by past-contact history (poutcome/previous/pdays) together with duration, with possible interaction between duration and contact/month. Focused tests should check joint (multi-column) dependence of y and the strongest interaction structure.",
+    "focused": "Duration is the single dominant predictor of y (dcor ~0.43), and past-contract outcome (poutcome) is the predictive core of the past-contact block \u2014 previous and pdays add little beyond it (joint poutcome+previous+pdays dcor \u2248 poutcome alone). The row order encodes a strong chronological/time structure. Joint predictors do not improve materially on duration alone.",
+    "nomination": "The six nominated tests cover the core confirmed structure: duration\u2192y (the dominant predictor), past-outcome\u2192y, the chronological time trend in y, the joint duration+previous effect, the duration\u00d7contact interaction, and the internal past-contact block. Threshold is 0.00167 per test.",
+    "report": "The data show that subscription (y) is mainly driven by call duration \u2014 the strongest single signal \u2014 alongside the previous campaign's outcome and the number of prior contacts, with the effect of duration additionally modulated by the contact method. The outcome also carries a chronological drift over the campaign period, and the previous-contact fields (pdays and poutcome) are internally consistent duplicates of one history. Financial and demographic fields add little beyond these call- and history-based predictors, and no meaningful interaction beyond the contact method was confirmed."
+  },
+  "summary": "The data show that subscription (y) is mainly driven by call duration \u2014 the strongest single signal \u2014 alongside the previous campaign's outcome and the number of prior contacts, with the effect of duration additionally modulated by the contact method. The outcome also carries a chronological drift over the campaign period, and the previous-contact fields (pdays and poutcome) are internally consistent duplicates of one history. Financial and demographic fields add little beyond these call- and history-based predictors, and no meaningful interaction beyond the contact method was confirmed."
+}

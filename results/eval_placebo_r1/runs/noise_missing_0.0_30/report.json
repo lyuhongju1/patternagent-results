@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "14fa41fa060f5945",
+    "explore_hash": "b24a83b88bccf3a4",
+    "heldout_hash": "4971ce40de31a7e4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947330.16
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table (3 Gaussian-like columns g1, g2, g3; an integer 0-4 column; a 4-level categorical; a skewed log-normal column) with about 10% of values missing in each column. Likely structure: dependence between columns (e.g. g2 related to g1/g3 given its wider spread, cat or int shifting the means of numeric columns, logn tied to something), rather than row-order structure, since rows are probably i.i.d. I would look for column-column links using permute_column/permute_columns nulls, sorting or clustering by cat/int to expose group-dependent means, and check row-order structure with permute_rows. Missingness may also be patterned. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little convincing structure. The p-values are odd: some are tiny while bits saved is negative or z is small, so they look like artifacts of the compression comparison and not real effects. The only results with both positive bits saved and a sizeable z are S19 (cat vs logn, z 3.8, p about 5e-4), S15 (int vs g2, z 2.5) and S12 (g1 vs logn). S19 is the best lead: logn's distribution may depend on cat. The next tests are cat->logn and int->g2, using different parameters from the survey (cluster, or sort_by with the other columns kept), with permute_column nulls. Row order looks i.i.d. (S1 is negative). I will run only a few tests to keep the multiple-testing bar low.",
+    "focused": "No convincing structure found. Multi-column follow-ups for cat and int gave nothing significant. The data is most likely independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the multiple-testing threshold and went on to held-out confirmation. The columns look largely independent of each other, and I found no row-order structure. A few survey results looked interesting, such as cat with logn, but they were weak and did not hold up in follow-up. The data shows no reliable pattern. This does not rule out small effects that these tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the multiple-testing threshold and went on to held-out confirmation. The columns look largely independent of each other, and I found no row-order structure. A few survey results looked interesting, such as cat with logn, but they were weak and did not hold up in follow-up. The data shows no reliable pattern. This does not rule out small effects that these tests could not detect."
+}

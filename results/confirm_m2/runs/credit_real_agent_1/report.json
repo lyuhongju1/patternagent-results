@@ -1,0 +1,311 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bab9b3cac3f684d9",
+    "explore_hash": "c3358dc9c21c9c3c",
+    "heldout_hash": "ebe172080ff89ba2",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797240966.261
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 24,
+  "nominated": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9099627978266804e-103,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.649259971624263,
+      "heldout_effect": 0.8298756997419807,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Re-confirm the Income+Limit+Student canonical correlation.",
+      "description": "Balance is explained jointly by Income, Limit, and Student together; the three together capture essentially the whole linear relationship to Balance, far more than any single predictor alone."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "rank(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 5.7563995243459035e-124,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.173170881770226,
+      "heldout_effect": 0.8362581792126853,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Rank-based version to check nonlinearity/monotone transformation of the full model.",
+      "description": "The same joint relationship holds when the variables are rank-transformed, so the dependence is monotone and not merely an artifact of linear scaling."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(Income, Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 3.900924513290574e-118,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.447637212192612,
+      "heldout_effect": 0.8206775049011206,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Canonical correlation of Income+Limit with Balance; if much larger than Limit alone, Income adds linear signal.",
+      "description": "Income and Limit together explain Balance substantially better than Limit alone, meaning Income carries signal about Balance beyond what the credit line captures."
+    },
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Rating ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Rating"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 5.735781130156359e-125,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.041837040272576,
+      "heldout_effect": 0.7923235057417413,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does Rating add anything to Balance beyond Income+Limit (redundancy check)?",
+      "description": "Adding Rating to Income and Limit does not improve the explanation of Balance, confirming that Rating is redundant with the credit-line information already in Limit."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(Limit ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.662115693708714,
+      "heldout_effect": 0.8413728241356946,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Limit and Rating are almost perfectly associated with each other, effectively carrying the same credit-line information."
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.330009753629534e-205,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 20.69664998602141,
+      "heldout_effect": 0.7252081326909574,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Balance is strongly associated with Limit alone, reflecting that the credit line is a dominant driver of the debt balance."
+    }
+  ],
+  "nomination_reason": "Core model is Balance ~ Income + Limit + Student (F16 linear, F18 rank). F8 shows Income adds over Limit; F20 shows Rating adds nothing over Income+Limit (confirming Rating's redundancy against Limit). D22 confirms Limit~Rating near-identity and D30 confirms the strong Limit-Balance link. These six capture the full story with minimal redundancy.",
+  "confirmed": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 2.9099627978266804e-103,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.649259971624263,
+      "heldout_effect": 0.8298756997419807,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Re-confirm the Income+Limit+Student canonical correlation.",
+      "description": "Balance is explained jointly by Income, Limit, and Student together; the three together capture essentially the whole linear relationship to Balance, far more than any single predictor alone."
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "rank(Income, Limit, Student ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Income",
+          "Limit",
+          "Student"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 5.7563995243459035e-124,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 14.173170881770226,
+      "heldout_effect": 0.8362581792126853,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Rank-based version to check nonlinearity/monotone transformation of the full model.",
+      "description": "The same joint relationship holds when the variables are rank-transformed, so the dependence is monotone and not merely an artifact of linear scaling."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "linear(Income, Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 3.900924513290574e-118,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.447637212192612,
+      "heldout_effect": 0.8206775049011206,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Canonical correlation of Income+Limit with Balance; if much larger than Limit alone, Income adds linear signal.",
+      "description": "Income and Limit together explain Balance substantially better than Limit alone, meaning Income carries signal about Balance beyond what the credit line captures."
+    },
+    {
+      "id": "F20",
+      "origin": "focused",
+      "test": "linear(Income, Limit, Rating ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Income",
+          "Limit",
+          "Rating"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 5.735781130156359e-125,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 13.041837040272576,
+      "heldout_effect": 0.7923235057417413,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "Does Rating add anything to Balance beyond Income+Limit (redundancy check)?",
+      "description": "Adding Rating to Income and Limit does not improve the explanation of Balance, confirming that Rating is redundant with the credit-line information already in Limit."
+    },
+    {
+      "id": "D22",
+      "origin": "screen",
+      "test": "dcor(Limit ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.662115693708714,
+      "heldout_effect": 0.8413728241356946,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Limit and Rating are almost perfectly associated with each other, effectively carrying the same credit-line information."
+    },
+    {
+      "id": "D30",
+      "origin": "screen",
+      "test": "dcor(Limit ; Balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Limit"
+        ],
+        "y": "Balance"
+      },
+      "explore_p": 4.330009753629534e-205,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 20.69664998602141,
+      "heldout_effect": 0.7252081326909574,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Balance is strongly associated with Limit alone, reflecting that the credit line is a dominant driver of the debt balance."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This is the Credit dataset: Balance is the response, driven mainly by Income, Limit and Rating (with Rating/Limit nearly redundant), plus smaller effects from Cards, Age and Student; categorical predictors likely weak.",
+    "survey": "Confirmed real structure: Balance depends strongly on Limit/Rating (which are nearly identical, dcor\u22480.99) and on Income; Income is also tied to Limit/Rating. Student shows a moderate link to Balance. Nearly everything else (Age, Cards, Education, Own, Married, Region) looks like chance. The survey/screen are pairwise and cannot see collinearity or joint effects: the key open question is whether Balance depends on Income and on the credit-line variable separately, and whether Student adds anything beyond Income.",
+    "focused": "Balance is explained almost entirely by Income + Limit + Student jointly (linear canonical correlation ~0.97), with Income adding materially over Limit alone and Student adding a further increment. Limit and Rating are near-redundant (dcor\u22480.99, and Rating adds nothing beyond Income+Limit). Age, Cards, Education, Own, Married, Region contribute nothing detectable.",
+    "nomination": "Nominate the core joint model (Income+Limit+Student ~ Balance, linear and rank), the Income-over-Limit increment, Rating's redundancy over Income+Limit, and the Limit-Rating and Limit-Balance links for confirmation.",
+    "report": "Credit-card Balance is driven almost entirely by three predictors acting together: Income, Limit, and Student, with each contributing real increments and the joint model capturing essentially the whole dependence (both linearly and monotonically). Limit and Rating are near-duplicates of each other, and Rating adds nothing over Limit. No other column (Age, Cards, Education, Own, Married, Region) shows any recovered effect on Balance."
+  },
+  "summary": "Credit-card Balance is driven almost entirely by three predictors acting together: Income, Limit, and Student, with each contributing real increments and the joint model capturing essentially the whole dependence (both linearly and monotonically). Limit and Rating are near-duplicates of each other, and Rating adds nothing over Limit. No other column (Age, Cards, Education, Own, Married, Region) shows any recovered effect on Balance."
+}

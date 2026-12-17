@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5bed4bd06ac4a8b",
+    "explore_hash": "f42662854d4e4b3d",
+    "heldout_hash": "a72540bd9058af66",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797414491.808
+  },
+  "n_survey": 49,
+  "n_screen": 990,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D674",
+      "origin": "screen",
+      "test": "dcor(percent_asian ; percent_pell_grant)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "percent_asian"
+        ],
+        "y": "percent_pell_grant"
+      },
+      "explore_p": 1.2820063486014138e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Institutions' share of Asian students and their share of students receiving Pell grants are statistically dependent. The link is weak and is not a simple straight-line relationship. It is detected by distance correlation against shuffles."
+    }
+  ],
+  "nomination_reason": "Only result near the corrected threshold; others are weak or likely artefacts.",
+  "confirmed": [
+    {
+      "id": "D674",
+      "origin": "screen",
+      "test": "dcor(percent_asian ; percent_pell_grant)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "percent_asian"
+        ],
+        "y": "percent_pell_grant"
+      },
+      "explore_p": 1.2820063486014138e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Institutions' share of Asian students and their share of students receiving Pell grants are statistically dependent. The link is weak and is not a simple straight-line relationship. It is detected by distance correlation against shuffles."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong redundancy within column families (test scores, tuition/cost, earnings, race percentages, geography, Carnegie/degree/ownership), structured missingness, and possible joint dependence of completion rate and earnings on admission rate, cost, spend and ownership. Will check with the survey and then joint dcor tests.",
+    "survey": "Survey/screen mostly noise after multiple-testing; only percent_asian~percent_pell_grant stands out, and it is weak. Joint-effect profile is likely inflated by sparse/high-cardinality columns. Focused search: joint dcor of completion_rate, earnings and pell share on demographic/cost/selectivity columns, plus a few sanity checks.",
+    "focused": "Joint tests found nothing; only the pairwise percent_asian~percent_pell_grant lead (D674) is worth nominating.",
+    "nomination": "Only percent_asian vs percent_pell_grant dependence is plausibly real.",
+    "report": "The data shows one weak but statistically solid dependence: Asian enrollment share and Pell grant share. The compression survey and the joint-dependence tests found nothing that holds up after correction. Many apparent links involving sparse test-score columns, high-cardinality categorical columns and row position look like chance or small-sample artefacts, and the tests could not rule them in or out. The expected redundancy among related columns was not isolated as a separate finding."
+  },
+  "summary": "The data shows one weak but statistically solid dependence: Asian enrollment share and Pell grant share. The compression survey and the joint-dependence tests found nothing that holds up after correction. Many apparent links involving sparse test-score columns, high-cardinality categorical columns and row position look like chance or small-sample artefacts, and the tests could not rule them in or out. The expected redundancy among related columns was not isolated as a separate finding."
+}

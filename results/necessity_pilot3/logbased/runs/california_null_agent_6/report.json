@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413055.061
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering rows by latitude gives a slightly more compressible ocean_proximity column than shuffling does. This hints that nearby latitudes share a proximity category, which is plausible for a coastline. The effect is weak and only marginal after correction for the number of tests."
+    }
+  ],
+  "nomination_reason": "Only nominal lead (latitude ordering vs ocean_proximity); likely marginal.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Ordering rows by latitude gives a slightly more compressible ocean_proximity column than shuffling does. This hints that nearby latitudes share a proximity category, which is plausible for a coastline. The effect is weak and only marginal after correction for the number of tests."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "California housing: strong geography links (lon/lat/ocean_proximity/value), near-linear size columns (rooms/bedrooms/population/households), income-value link, and likely joint dependence of value on location plus income. Little row-order structure expected.",
+    "survey": "Data looks largely column-shuffled; survey/screen mostly chance (S28 latitude->ocean_proximity is the only notable, likely marginal after correction). Focused tests: joint dcor of ocean_proximity on lon+lat; median_house_value on lon+lat+income; total_bedrooms on rooms+households; households on rooms+population; plus re-test of S28. Keep test count small.",
+    "focused": "No real structure found; data appears column-shuffled. Nominate nothing strong (maybe S28).",
+    "nomination": "At most a weak latitude/ocean_proximity link; otherwise no real structure.",
+    "report": "Summary: little reliable structure. The only lead was a weak link between latitude and ocean proximity. Columns that should be strongly related in real housing data showed almost no dependence, which suggests the columns were largely shuffled independently. Joint tests on location, income and the size columns found nothing. Subtle structure that these tests were too weak to detect cannot be ruled out."
+  },
+  "summary": "Summary: little reliable structure. The only lead was a weak link between latitude and ocean proximity. Columns that should be strongly related in real housing data showed almost no dependence, which suggests the columns were largely shuffled independently. Joint tests on location, income and the size columns found nothing. Subtle structure that these tests were too weak to detect cannot be ruled out."
+}

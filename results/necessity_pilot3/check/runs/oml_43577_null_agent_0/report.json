@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797382399.109
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(time ; sr_start)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "time"
+        ],
+        "y": "sr_start"
+      },
+      "explore_p": 0.0007017651929692813,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.0661147072297705,
+      "heldout_effect": -0.005724963870430255,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "time of day vs SR",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "map determines role",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; others weak.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Overwatch match log: expect arithmetic links (sr_delta = finish - start; team_sr_delta = my - enemy), result tied to sr_delta and streak sign, map determining role/round, hero choice depending on map/season, row-order drift in SR, and missingness of stats columns clustered by block or hero. Test with row-order permutation and joint dependence tests.",
+    "survey": "Likely real: result~psychological_condition, map~team_role, time~sr_start, sr_finish drift with row order. Test arithmetic identities as joint dependences (sr_delta on sr_start+sr_finish; team_sr_delta on my_team_sr+enemy_team_sr), result vs sr_delta/streak. Sparse stat columns and high-cardinality name columns are likely artefacts.",
+    "focused": "Best leads: time of day vs sr_start, map vs team_role, mood vs result. Arithmetic identities not detected (string-coded columns). Others likely chance.",
+    "nomination": "Time of day relates to starting SR; map relates to team role.",
+    "report": "Nothing was confirmed. The two nominated leads, time of day against starting rating and map against team role, were suggestive on the held-out part but did not clear the corrected threshold. The other exploration results were weak and are probably chance. The expected arithmetic links between rating columns were not detected. The columns are string-coded and messy, so the tests may have missed them. The sparse stat columns and the many-valued name columns gave no reliable signal. I can't claim any real structure from this data."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, time of day against starting rating and map against team role, were suggestive on the held-out part but did not clear the corrected threshold. The other exploration results were weak and are probably chance. The expected arithmetic links between rating columns were not detected. The columns are string-coded and messy, so the tests may have missed them. The sparse stat columns and the many-valued name columns gave no reliable signal. I can't claim any real structure from this data."
+}

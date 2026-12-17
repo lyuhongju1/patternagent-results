@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797416427.951
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. The same players probably recur in matches across the log, so certain names tend to appear together in these two slots. This is a bookkeeping pattern in who shows up, not evidence that the player's own play changes."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the fourth teammate slot is linked to the name in the sixth teammate slot. This probably reflects recurring groups of teammates, or repeated placeholder entries, in the roster columns. It is not a sign of any effect on how the matches go."
+    }
+  ],
+  "nomination_reason": "Only these two screen results have p-values below the Bonferroni threshold of about 1.1e-5 (0.01/911). The rest are weak or null.",
+  "confirmed": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the second teammate slot is linked to the name in the fourth enemy slot. The same players probably recur in matches across the log, so certain names tend to appear together in these two slots. This is a bookkeeping pattern in who shows up, not evidence that the player's own play changes."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The name in the fourth teammate slot is linked to the name in the sixth teammate slot. This probably reflects recurring groups of teammates, or repeated placeholder entries, in the roster columns. It is not a sign of any effect on how the matches go."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Time-ordered Overwatch match log. Expect row-order drift (season, SR, streaks), derived links (sr_delta = finish - start, team_sr_delta = my team - enemy), result linked to sr_delta and streak sign, map linked to role/round, hero choice linked to map/role, and block-structured missingness. Look for joint dependencies with the focused tests.",
+    "survey": "Most of the joint-effect profile is probably artifact. Columns with many missing values and few distinct values (deaths, weapon_accuracy, objective_kills, offensive_assists) give inflated dcor gains because the sample is small. The best survey hit, date grouping (S3), looks like real time-ordered structure: matches on the same day are similar, and the row order is by date. The pairwise hits among player-name columns (my_team_2 with enemy_team_4, my_team_4 with my_team_6) are likely repeated names, such as a recurring teammate or \"-\" placeholders, and may be partly artifact. Round with capscore, and round with row position, are plausible real links, since capscore depends on round and map. Streak_number with communication is plausible. Focused tests: (1) date and row-order structure, using permute_rows and sort_by date; (2) result on team_sr_delta, team_role and map jointly; (3) streak_number on result and sr_delta; (4) charcter_1 on map and team_role; (5) round on map and team_role; (6) psychological_condition on streak_number and result. Few tests will be run, to keep the Bonferroni cost low.",
+    "focused": "The joint tests found nothing. The only candidates left are the pairwise screen hits and the date grouping from the survey (S3). Those are weak, and the name-column hits may be artifacts.",
+    "nomination": "Two player-name column pairs are linked: my_team_2 with enemy_team_4, and my_team_4 with my_team_6. This is probably because the same players recur across matches. Everything else is consistent with chance.",
+    "report": "Two links between player-name columns passed the correction. They most likely come from recurring players and the way the roster columns were filled in. I found nothing reliable linking results, maps, roles, heroes or skill-rating changes. That includes the joint tests of three columns. Weak hints, such as grouping by date, did not survive the correction. The data cannot rule out small effects, because many columns are sparse and the correction is strict."
+  },
+  "summary": "Two links between player-name columns passed the correction. They most likely come from recurring players and the way the roster columns were filled in. I found nothing reliable linking results, maps, roles, heroes or skill-rating changes. That includes the joint tests of three columns. Weak hints, such as grouping by date, did not survive the correction. The data cannot rule out small effects, because many columns are sparse and the correction is strict."
+}

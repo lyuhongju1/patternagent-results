@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395065.963
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by length made the shucked weight column slightly more compressible than in shuffles, which hints at a weak link between length and shucked weight. A direct distance-correlation test of the same pair did not show it, so this is a faint lead and not established structure."
+    }
+  ],
+  "nomination_reason": "Only nominal lead (p=0.0007); likely fails Bonferroni, nominated as the sole candidate.",
+  "confirmed": [
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['length'],keep=['shucked_weight']) | permute_column(col=length)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "length"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "length"
+          }
+        }
+      },
+      "explore_p": 0.0006996883882118291,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Sorting rows by length made the shucked weight column slightly more compressible than in shuffles, which hints at a weak link between length and shucked weight. A direct distance-correlation test of the same pair did not show it, so this is a faint lead and not established structure."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong correlations within size columns and within weight columns, nonlinear size-weight link, rings depending on shell weight/size, infants smaller than M/F, no row-order structure expected.",
+    "survey": "Columns look nearly independent (dependence broken). Only weak candidate: length -> shucked_weight (S22). Test a handful of joint dcor tests: rings~sex+diameter, viscera~length+shucked, sex~whole+viscera, shucked~sex+height; plus row vs viscera. Expect mostly null.",
+    "focused": "No real structure found; columns appear independent. Nothing to nominate beyond possibly S22 (unlikely to survive).",
+    "nomination": "No convincing structure; S22 is the only weak candidate and probably does not survive correction.",
+    "report": "The columns behave as nearly independent: pairwise, joint and row-order tests found no reliable structure. The one faint lead, length with shucked weight, was not backed up by a direct dependence test. Expected relationships such as size with weight were not seen, so the data looks decoupled or shuffled. Subgroup-specific or higher-order effects were not tested exhaustively."
+  },
+  "summary": "The columns behave as nearly independent: pairwise, joint and row-order tests found no reliable structure. The one faint lead, length with shucked weight, was not backed up by a direct dependence test. Expected relationships such as size with weight were not seen, so the data looks decoupled or shuffled. Subgroup-specific or higher-order effects were not tested exhaustively."
+}

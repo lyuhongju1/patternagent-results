@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3e50f4e6257d4a6d",
+    "explore_hash": "4e01eb75daab5f02",
+    "heldout_hash": "5fdd1a935cb918ec",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942335.062
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table with ~10% missing per column. logn looks log-normal/heavy-tailed, g2 heavy-tailed or scaled, g1 and g3 roughly Gaussian, int is a small discrete 0-4 variable, cat has 4 levels. Likely structure: dependence between columns (e.g. g1/g2/g3 correlated, or cat/int shifting the numeric columns' distributions), possibly row-order structure (drift or blocks). I'll look for column links via permute_all vs. identity, sorting by cat or int to expose group-dependent numerics, clustering, and row-order structure with permute_rows. Missingness may also be informative. Keep the number of tests small to preserve the multiple-testing threshold.",
+    "survey": "Survey shows nothing significant; the best result is a weak hint in clustering on cat/g2/g1 with k=4 (p about 0.12), and it disappears at k=2. Most likely the data is close to independent noise. If I search further I'll do a few targeted tests: cluster with k=4 on g1/g2/g3 with permute_all, and a g1-g3 or g2-g1 link via sort_by. I'll keep the test count small and accept a null result.",
+    "focused": "No evidence of structure; the data looks like independent noise. Stopping to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. The survey and the one focused test found no pattern that beat the shuffled copies after correcting for the number of tests. The data is consistent with independent columns and no row-order structure. This does not rule out weak structure that these tests were too coarse or underpowered to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the one focused test found no pattern that beat the shuffled copies after correcting for the number of tests. The data is consistent with independent columns and no row-order structure. This does not rule out weak structure that these tests were too coarse or underpowered to detect."
+}

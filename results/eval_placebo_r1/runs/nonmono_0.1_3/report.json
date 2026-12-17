@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "736c512f42347b76",
+    "explore_hash": "1f3737639a511100",
+    "heldout_hash": "c7c21004d7b93280",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948465.267
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 are roughly Gaussian-like continuous columns (g2 has a much larger scale), possibly with dependence among them (correlation or nonlinear links, e.g. g2 depending on g1*g3 or on variance). logn is positive and skewed (log-normal-like), may relate to the others through scale. int (5 levels) and cat (4 levels) may be linked to continuous columns via group-dependent means or variances, and to each other. Row order is probably arbitrary, so I expect little structure under permute_rows. I'll look for column-to-column links (using permute_all and permute_column nulls), cluster structure, and group-dependent shifts via sort_by int/cat; I'll keep the test count small to limit the multiple-testing penalty.",
+    "survey": "The survey shows nothing convincing. The p-values are odd and inconsistent with the bits saved and z, and the bits saved are small or negative. Some of the largest z values are S19 (g2 sorted, with cat kept) and S20 (logn sorted, with int kept). Neither is clearly significant, and S20 has a high p. The weak leads are g2 linked to cat, g1 linked to int, and logn linked to int. I suspect variance or scale effects, such as g2 spread differing by cat or logn. These would show up as heteroscedastic structure that sorting and compressing may miss. The focused search should run a few targeted tests: sort_by cat then keep g2 and logn, sort_by int then keep g2, and a cluster on g1, g3 and g2 with permute_all as the null. I will keep the number of tests small. The data may be mostly noise.",
+    "focused": "No evidence of structure found; the data looks like independent noise columns. The targeted tests of cat-g2, cat-logn and g1-g3 links were all non-significant.",
+    "report": "Nothing was confirmed. No test passed the multiple-testing threshold, so no candidates reached the held-out check. The targeted tests covered links between the categorical column and g2 or logn, and between g1 and g3. They showed no reliable structure. The data looks like largely independent columns with no detectable row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the multiple-testing threshold, so no candidates reached the held-out check. The targeted tests covered links between the categorical column and g2 or logn, and between g1 and g3. They showed no reliable structure. The data looks like largely independent columns with no detectable row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

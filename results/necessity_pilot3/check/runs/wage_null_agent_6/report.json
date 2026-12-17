@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d16c29a695ebc64f",
+    "explore_hash": "c6527583e09fa595",
+    "heldout_hash": "7438d4aa8933f6d0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413152.033
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "age"
+      },
+      "explore_p": 6.366313716301293e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.2860547689145403,
+      "heldout_effect": 0.003368912588680689,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "Confirm age drift along row order",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(maritl ; race)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "maritl"
+        ],
+        "y": "race"
+      },
+      "explore_p": 0.00015202816765369083,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -17.33306147348669,
+      "heldout_effect": -0.004548316940892666,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Confirm maritl-race",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads: age vs row position and maritl vs race.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Wage data: expect wage to depend on education (strongest), nonlinearly on age, and on jobclass, health, insurance, marital status and year, with possible age x education interaction. Little or no row-order structure. Plan: dcor tests of wage on single columns, then joint tests on 2-3 columns, then nominate a few complete tests.",
+    "survey": "Most of the expected wage structure (education, jobclass, health, year) is absent or very weak in this part, so the data may be partly scrambled. Two leads stand out. (1) Age varies with row position (D2, p~6e-5), so the rows may be ordered or drifting in age. S20, age sorting against race, is a weak echo of this. I'll check it with a row-position dependence test on age and a permute_rows compression test on age-related columns. (2) Maritl and race are associated (D25, p~1.5e-4), which is plausible given the demographics. Weaker leads are S18 (year against wage, ordering) and the joint dependence of wage on age plus health_ins or education. I'll test the joint wage-on-(age, health_ins) and wage-on-(age, education, maritl) dependence, and treat the rest as likely chance. Nomination should be few: row-position/age, maritl-race, and possibly one joint test.",
+    "focused": "Best leads: dcor(row; age) and dcor(maritl; race). The rest is weak or chance.",
+    "nomination": "Age drifts with row order; marital status associated with race.",
+    "report": "Nothing was confirmed. Two leads, age drifting with row position and marital status being associated with race, were nominated. Both came close on the held-out part but missed the corrected threshold, so they remain suggestive rather than established. The expected wage relationships (education, age, job class, health, year) were not detectable in the exploration part, and no joint dependence of wage on several columns held up."
+  },
+  "summary": "Nothing was confirmed. Two leads, age drifting with row position and marital status being associated with race, were nominated. Both came close on the held-out part but missed the corrected threshold, so they remain suggestive rather than established. The expected wage relationships (education, age, job class, health, year) were not detectable in the exploration part, and no joint dependence of wage on several columns held up."
+}

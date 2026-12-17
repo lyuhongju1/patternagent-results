@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4acc16420f195108",
+    "explore_hash": "b34595cc797852f7",
+    "heldout_hash": "724ad0b260f5b7f3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959135.591
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns, with possible links between columns: cat and int may shift the means or spread of the Gaussian-like columns g1, g2 and g3. g2 has a wide range, so it may be heavy-tailed or a mixture. logn is skewed and positive, probably log-normal, and may scale with cat. Row order is probably random, but I will check for drift or blocks. Plan: use permute_all to test any cross-column structure. Then sort or cluster by cat and int to check for group effects, and use permute_rows to check for order structure.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. Weak hints suggest int is linked to g1 and logn (S14, S16), possibly as a shift in mean or spread across the int levels. Row order looks random. The focused search should run a few targeted tests: sort by int and keep both g1 and logn, with permute_column on int. It should also check whether int links to g1 and logn together, using sort_by int with permute_columns, and try sort by int then cat. I will keep the number of tests small to protect the threshold. The most likely truth is that the columns are independent noise, with at most a weak int effect.",
+    "focused": "Only a weak, unconfirmed hint that int is linked to g1 and logn. It does not reach the corrected threshold. The data is probably mostly independent columns.",
+    "report": "No pattern was confirmed. The survey and the focused search found only a weak hint that the int column is linked to g1 and logn. It did not reach the corrected significance threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out a small real effect of int. The tests were limited in number and may lack the power to detect one."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused search found only a weak hint that the int column is linked to g1 and logn. It did not reach the corrected significance threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. This does not rule out a small real effect of int. The tests were limited in number and may lack the power to detect one."
+}

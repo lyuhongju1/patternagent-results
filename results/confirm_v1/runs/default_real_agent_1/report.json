@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0a1dceceaf10dbb0",
+    "explore_hash": "e5aaf98e0c0b8a97",
+    "heldout_hash": "d80a96181da7a9dd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127814.197
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 38.26990674371203,
+      "heldout_effect": 0.7066891267777977,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status and income are strongly linked: students have clearly different, lower incomes than non-students."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 19.056484483739723,
+      "heldout_effect": 0.3451464583610546,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Default is tied to card balance: people who default tend to carry higher balances than those who do not."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(income, student ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "income",
+          "student"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 7.65456494180303e-34,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.270950068825778,
+      "heldout_effect": 0.11937332184164384,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "balance on student and income",
+      "description": "Balance depends jointly on student status and income. This is a modest link, and it covers the separate student-balance and income-balance associations."
+    }
+  ],
+  "nomination_reason": "Strongest, most complete: student-income, default-balance, balance on student+income (covers student-balance and balance-income).",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(student ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "student"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 38.26990674371203,
+      "heldout_effect": 0.7066891267777977,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Student status and income are strongly linked: students have clearly different, lower incomes than non-students."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(default ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 5.727792374854579e-87,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 19.056484483739723,
+      "heldout_effect": 0.3451464583610546,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "Default is tied to card balance: people who default tend to carry higher balances than those who do not."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(income, student ; balance)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "income",
+          "student"
+        ],
+        "y": "balance"
+      },
+      "explore_p": 7.65456494180303e-34,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 8.270950068825778,
+      "heldout_effect": 0.11937332184164384,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "balance on student and income",
+      "description": "Balance depends jointly on student status and income. This is a modest link, and it covers the separate student-balance and income-balance associations."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect default strongly dependent on balance (nonlinear), student dependent on income (lower) and weakly on balance, default-student link confounded by balance; no row-order structure. Plan: pairwise and joint dcor tests, then nominate few.",
+    "survey": "Real: student-income (very strong), default-balance, student-balance, balance-income (the last may be mediated by student). Default-student marginal is null, but may appear jointly given balance (the confounding). No row-order structure. Focused search: joint dcor of default on balance+student, balance+income+student, balance on student+income, and dcor of default on all three. Then nominate the most complete tests: student-income, default~balance (or joint), balance~student+income.",
+    "focused": "Nominate D9 (student-income), D6 (default-balance), F3 (balance on student+income) possibly; default-balance is the key driver, student-income strongest.",
+    "nomination": "Three strong dependence findings.",
+    "report": "Confirmed: student status relates strongly to income, default relates to balance, and balance relates to student status and income together. Not found: any row-order structure, or a direct link between default and student or income on their own. The joint default-on-student-and-balance signal was only a re-expression of the balance effect and was not nominated."
+  },
+  "summary": "Confirmed: student status relates strongly to income, default relates to balance, and balance relates to student status and income together. Not found: any row-order structure, or a direct link between default and student or income on their own. The joint default-on-student-and-balance signal was only a re-expression of the balance effect and was not nominated."
+}

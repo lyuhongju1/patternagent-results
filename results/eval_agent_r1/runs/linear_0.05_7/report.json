@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ecbfc086f1ec4f7c",
+    "explore_hash": "0e46b136cb4d3636",
+    "heldout_hash": "3e28f769521a7054",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942764.555
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns, a categorical (cat, 4 levels), three roughly Gaussian columns (g1, g2, g3; g2 has a much wider spread and may have heavy tails or different scale), a small integer column (int, 0-4), and a skewed positive column (logn, probably log-normal). I'd look for (1) dependence between cat and the numeric columns (e.g., group-specific means or variances), (2) correlations among g1, g2, g3 (possibly nonlinear or variance coupling, such as g2's scale depending on g1 or cat), (3) links between int and logn or the g columns, and (4) row-order structure (drift, runs, clusters) via permute_rows. Row-order effects are unknown; the survey should show them. I will use column-preserving nulls (permute_all for general links, permute_column or permute_columns for specific ones) and keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Survey is mostly null. Nothing clears the corrected threshold (0.01/26 is about 0.0004). The best hit is cat vs int (p about 0.009), which is weak and could be chance. Weaker hints are g2 vs int and g3 vs logn. I suspect the data is mostly independent columns with possibly one weak link between cat and int. In the focused search I would run a small number of targeted tests: first, cat vs int with a different keep or sort (e.g. sort_by cat, keep int, with permute_columns on cat and int together, or permute_column on int). Second, check whether cat affects the scale (variance) of g2, which a sort-by-cat test on the mean might miss. Third, test nonlinear g3-logn dependence. I will keep the test count low, since every test raises the bar, and expect that the data may simply be noise.",
+    "focused": "The only candidate is a weak link between cat and int. It is consistent across two nulls but does not clear the corrected threshold. I'm stopping here to avoid raising the bar further. The rest looks like noise.",
+    "report": "No pattern was confirmed. The exploration tests showed one weak hint, a possible link between the category column and the small integer column. It did not pass the corrected significance threshold, so it was not tested on the held-out part. The other tests found nothing distinguishable from chance. They covered links among the numeric columns, row-order structure and clustering. The data looks mostly like independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The exploration tests showed one weak hint, a possible link between the category column and the small integer column. It did not pass the corrected significance threshold, so it was not tested on the held-out part. The other tests found nothing distinguishable from chance. They covered links among the numeric columns, row-order structure and clustering. The data looks mostly like independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

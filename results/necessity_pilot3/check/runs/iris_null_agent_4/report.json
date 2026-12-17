@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7722a99ba61b76ba",
+    "explore_hash": "a8c7620ab67a058c",
+    "heldout_hash": "6ca7b61e5da809d1",
+    "n_explore": 105,
+    "n_heldout": 45,
+    "created": 1797400715.429
+  },
+  "n_survey": 16,
+  "n_screen": 15,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(petal_length, sepal_length ; sepal_width)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "petal_length",
+          "sepal_length"
+        ],
+        "y": "sepal_width"
+      },
+      "explore_p": 0.21129681421662871,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.116269460673303,
+      "heldout_effect": -0.04494177605669247,
+      "threshold": 0.01,
+      "n_null": 6,
+      "rationale": "Joint dependence of sepal_width on sepal_length and petal_length",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead: joint dependence of sepal_width on sepal_length and petal_length. Nominating a single test keeps the bar as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the Iris data. I expect strong dependence between the petal measurements and species, and between petal_length and petal_width. I expect sepal_length to correlate with the petal measurements. I expect sepal_width to relate weakly to the others, mostly through species. Species clusters should be separable, with setosa the most distinct. I will check these with a few dependence tests (petal_length against petal_width, and petal_length against species-related columns). I will also try a cluster transform with a permute_columns null. I will nominate only a few of the strongest and most complete tests.",
+    "survey": "Nothing in the survey or screen looks real. The smallest p-value is 0.07 and would not survive correction. The dcor values are all small and mostly below the shuffle baseline. Real Iris data would show strong petal_length\u2013species and petal_length\u2013petal_width links, and these are absent. That suggests the columns have been decoupled, so the table looks like noise. The joint-effect gains are small and are the best of 30 triples, so they are probably chance. In the focused search I will check a few things. The first is whether petal_length and petal_width depend jointly on species or on sepal_width. The second is whether sepal_width depends jointly on petal_length and sepal_length. The third is a cluster transform with a permute_columns null. I expect to nominate few or no tests.",
+    "focused": "The focused tests found no real structure. The best joint lead, sepal_width on sepal_length and petal_length, is not significant. I will nominate nothing, or at most one weak lead.",
+    "nomination": "Likely no real structure. One weak lead nominated.",
+    "report": "Nothing was confirmed. The one nominated lead was a possible joint dependence of sepal_width on sepal_length and petal_length. It did not pass the held-out threshold, although it came close. The survey and screen showed no reliable structure on the exploration part. That means no confirmed links between columns, with species, or with row order. The data does not rule out a weak joint effect on sepal_width, which a larger sample might settle."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead was a possible joint dependence of sepal_width on sepal_length and petal_length. It did not pass the held-out threshold, although it came close. The survey and screen showed no reliable structure on the exploration part. That means no confirmed links between columns, with species, or with row order. The data does not rule out a weak joint effect on sepal_width, which a larger sample might settle."
+}

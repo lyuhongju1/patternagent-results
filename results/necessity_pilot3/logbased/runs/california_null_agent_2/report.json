@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389750.559
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean proximity labels compress slightly better than in shuffles, which hints that proximity category is tied to north-south position, as expected for a coastline."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value (latitude vs ocean_proximity); the rest looks like chance. It may not clear the correction.",
+  "confirmed": [
+    {
+      "id": "S28",
+      "origin": "survey",
+      "test": "sort_by(by=['latitude'],keep=['ocean_proximity']) | permute_column(col=latitude)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "latitude"
+                ],
+                "keep": [
+                  "ocean_proximity"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "latitude"
+          }
+        }
+      },
+      "explore_p": 0.0003686721668767025,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When rows are ordered by latitude, the ocean proximity labels compress slightly better than in shuffles, which hints that proximity category is tied to north-south position, as expected for a coastline."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect California housing structure: lon/lat strongly linked and jointly determining ocean_proximity; rooms/bedrooms/population/households tightly correlated; house value driven by income and location (with a cap at 500001); weaker age effects; no row-order structure. Plan: survey and pairwise screen, then joint dependence tests (value ~ lon+lat, value ~ income+location, ocean_proximity ~ lon+lat) and one compression test on the size cluster.",
+    "survey": "Data mostly look null/decoupled; only S28 (latitude vs ocean_proximity) stands out. Test few joint hypotheses: ocean_proximity ~ lon+lat, value ~ lon+lat, value ~ income+lat, bedrooms ~ rooms+households, and repeat latitude/ocean_proximity.",
+    "focused": "Joint tests show nothing; data appear null apart from the isolated S28 lead.",
+    "nomination": "Only latitude vs ocean_proximity is a candidate; most else null.",
+    "report": "Summary: the table looks largely free of detectable structure. The expected links, such as income with house value, location with coast proximity, and the size columns with each other, were not found. The one candidate is a link between latitude and ocean proximity. The joint-dependence tests I ran found nothing. That means I can't say the table has no structure, only that none of these tests detected any beyond that single lead."
+  },
+  "summary": "Summary: the table looks largely free of detectable structure. The expected links, such as income with house value, location with coast proximity, and the size columns with each other, were not found. The one candidate is a link between latitude and ocean proximity. The joint-dependence tests I ran found nothing. That means I can't say the table has no structure, only that none of these tests detected any beyond that single lead."
+}

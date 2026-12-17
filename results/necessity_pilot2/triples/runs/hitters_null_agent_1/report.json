@@ -1,0 +1,167 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797310275.037
+  },
+  "n_survey": 25,
+  "n_screen": 210,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CRBI, Hits ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CRBI",
+          "Hits"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 3.897364487162404e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of PutOuts on Hits and CRBI",
+      "description": "A player's PutOuts depend jointly on his season Hits and his career RBI. The dependence is stronger when the two are taken together than in any single pairwise link."
+    },
+    {
+      "id": "D78",
+      "origin": "screen",
+      "test": "dcor(Runs ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Runs"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0001320466408348761,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Season Runs are related to career at-bats in a non-linear way."
+    },
+    {
+      "id": "D53",
+      "origin": "screen",
+      "test": "dcor(Hits ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 0.000167203982277145,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Season Hits are related to PutOuts. This is probably part of the joint pattern with career RBI described in the first finding."
+    }
+  ],
+  "nomination_reason": "F3 is the strongest and most complete joint result. D78 and D53 were the top pairwise results in the screen.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(CRBI, Hits ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CRBI",
+          "Hits"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 3.897364487162404e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of PutOuts on Hits and CRBI",
+      "description": "A player's PutOuts depend jointly on his season Hits and his career RBI. The dependence is stronger when the two are taken together than in any single pairwise link."
+    },
+    {
+      "id": "D78",
+      "origin": "screen",
+      "test": "dcor(Runs ; CAtBat)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Runs"
+        ],
+        "y": "CAtBat"
+      },
+      "explore_p": 0.0001320466408348761,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Season Runs are related to career at-bats in a non-linear way."
+    },
+    {
+      "id": "D53",
+      "origin": "screen",
+      "test": "dcor(Hits ; PutOuts)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits"
+        ],
+        "y": "PutOuts"
+      },
+      "explore_p": 0.000167203982277145,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Season Hits are related to PutOuts. This is probably part of the joint pattern with career RBI described in the first finding."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Hitters data: expect strong correlated blocks (season stats, career totals with Years), League~NewLeague, Salary depending on career stats/Years (possibly jointly/nonlinearly), fielding stats clustered by position. Plan: survey, then few focused joint dependence tests on Salary and fielding columns.",
+    "survey": "Data appears largely decoupled (expected strong links like AtBat-Hits are absent). Candidates to test: Hits ~ (CRBI, PutOuts) jointly; Salary ~ (CHmRun, CRBI); PutOuts ~ (Hits, CRBI); Hits ~ (Division, PutOuts); pairwise Runs-CAtBat, Hits-PutOuts, Hits-Division. Most likely mostly chance; use few tests.",
+    "focused": "PutOuts depends jointly on Hits and CRBI (strongest); Hits on CRBI+PutOuts also. Salary joint lead not supported.",
+    "nomination": "PutOuts depends jointly on Hits and CRBI; pairwise Runs-CAtBat and Hits-PutOuts may also be real.",
+    "report": "The table has little structure beyond a link between PutOuts and the pair of Hits and career RBI. The pairwise Runs\u2013career at-bats and Hits\u2013PutOuts links are weaker and may be chance or part of that joint pattern. The expected baseball links, such as career totals tracking Years, did not show up in the screen. The Salary leads were not supported. Interactions beyond three columns were not examined."
+  },
+  "summary": "The table has little structure beyond a link between PutOuts and the pair of Hits and career RBI. The pairwise Runs\u2013career at-bats and Hits\u2013PutOuts links are weaker and may be chance or part of that joint pattern. The expected baseball links, such as career totals tracking Years, did not show up in the screen. The Salary leads were not supported. Interactions beyond three columns were not examined."
+}

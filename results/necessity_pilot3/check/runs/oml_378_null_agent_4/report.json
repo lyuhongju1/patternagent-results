@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a4e494d8ded9a74d",
+    "explore_hash": "9ed95c419d8ba177",
+    "heldout_hash": "d5d8358562ffba1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797401841.489
+  },
+  "n_survey": 65,
+  "n_screen": 1830,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; inctot)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "inctot"
+      },
+      "explore_p": 4.799769016093317e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.8212918438919456,
+      "heldout_effect": -0.007849868642303824,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Confirm row drift in inctot",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(labforce ; ind1950)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "labforce"
+        ],
+        "y": "ind1950"
+      },
+      "explore_p": 3.636433758889097e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.2245979809947496,
+      "heldout_effect": 0.03027315152185847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 146,
+      "rationale": "Recheck top screen lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; incbus)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "incbus"
+      },
+      "explore_p": 0.00012664806366330126,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.1931139434804554,
+      "heldout_effect": -0.0018160689499485336,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Row drift in incbus",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: row drift in inctot/incbus and labforce~ind1950; rest looks like chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong structural dependencies among family-pointer variables, income variables, housing tenure (value/rent), age/role-driven missingness in employment variables, and birthplace/migration. Little row-order structure. Look for joint dependences (e.g. poverty on ftotinc, famsize and nchild) with dcor, and use rank statistics because of sentinel codes.",
+    "survey": "Survey is null. Candidate real leads: row-position drift in inctot/incbus (dcor vs __row__), labforce~ind1950 (structural missingness). Other pairwise hits are likely chance or high-cardinality/missingness artifacts; the joint profile is dominated by heavily-missing columns and is likely artifact. Focused search: row drift in income columns with rank/linear stats, and joint dependences among well-populated columns (poverty on ftotinc+famsize+nchild, age+relateg on family pointers, value/rent on ownershg+ftotinc).",
+    "focused": "Columns look largely independent (even age/relateg vs momloc null). Surviving leads: dcor row~inctot (F1), row~incbus (F3), labforce~ind1950 (F6). Rank trend weak, so row effect is non-monotone/localized.",
+    "nomination": "Nominated three strongest leads.",
+    "report": "No finding was confirmed. The three nominated leads were row-position dependence of total income, row-position dependence of business income, and the link between labor-force status and industry. Each was suggestive on held-out data but missed the corrected threshold, so I treat none as established. Other survey and screen hits were most likely chance or artifacts of heavily missing, many-category columns. Joint-dependence tests on well-populated columns (poverty, family pointers, housing value) showed nothing. The data shows no demonstrated structure; weak row-order drift in income and the labor-force/industry link may merit follow-up with more data."
+  },
+  "summary": "No finding was confirmed. The three nominated leads were row-position dependence of total income, row-position dependence of business income, and the link between labor-force status and industry. Each was suggestive on held-out data but missed the corrected threshold, so I treat none as established. Other survey and screen hits were most likely chance or artifacts of heavily missing, many-category columns. Joint-dependence tests on well-populated columns (poverty, family pointers, housing value) showed nothing. The data shows no demonstrated structure; weak row-order drift in income and the labor-force/industry link may merit follow-up with more data."
+}

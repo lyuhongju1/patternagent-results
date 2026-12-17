@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797424039.78
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D79",
+      "origin": "screen",
+      "test": "dcor(homeownership ; unemployment_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "unemployment_rate"
+      },
+      "explore_p": 0.00032951340406920564,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3982556577276816,
+      "heldout_effect": -0.004517419879724108,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['pop2017']) | permute_column(col=pop2017)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "pop2017"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "pop2017"
+          }
+        }
+      },
+      "explore_p": 0.004739600228194256,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.0042910292179723,
+      "heldout_effect": 27.726200274879375,
+      "threshold": 0.005,
+      "n_null": 20,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads: homeownership-unemployment dcor and pop2017 sorted compression. Others weak.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "US county data. Expect strong links among income, poverty and unemployment, and among the population columns. Expect metro to relate to multi_unit, homeownership and population. Expect smoking_ban to depend on state, and possible state-ordered row structure. I will test joint dependences and nominate a few complete tests.",
+    "survey": "Weak data overall. Real leads: homeownership with unemployment_rate (strongest pairwise); pop2017 sorted-order compression structure; smoking_ban linked to metro and to economic columns, possibly jointly. Most joint results with state as target are likely dcor bias from a many-level categorical. Focused search: sharpen homeownership-unemployment with rank/linear tests, test joint dependence of unemployment, poverty, income on triples including homeownership, metro, smoking_ban, and probe pop2017 structure.",
+    "focused": "Weak leads only: homeownership-unemployment (dcor), pop2017 sorted compression, multi_unit vs row position. Joint tests found nothing.",
+    "nomination": "Possible weak homeownership-unemployment link and pop2017 structure.",
+    "report": "Nothing was confirmed. Both nominated leads, a link between homeownership and unemployment rate and a sorted-order structure in the latest population column, missed the held-out threshold. Their held-out p-values were small but not small enough. They may be weak real effects, but this data cannot establish that. The expected strong links, such as poverty with income, did not show up as strong dependence in this table. The joint tests of two or three columns found nothing beyond what the single-column tests showed. Most of the joint results that targeted state looked like bias from a column with many levels. I can't report any reliable structure."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, a link between homeownership and unemployment rate and a sorted-order structure in the latest population column, missed the held-out threshold. Their held-out p-values were small but not small enough. They may be weak real effects, but this data cannot establish that. The expected strong links, such as poverty with income, did not show up as strong dependence in this table. The joint tests of two or three columns found nothing beyond what the single-column tests showed. Most of the joint results that targeted state looked like bias from a column with many levels. I can't report any reliable structure."
+}

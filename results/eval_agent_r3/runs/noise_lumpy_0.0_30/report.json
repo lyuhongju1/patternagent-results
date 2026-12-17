@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6347586a991baa6f",
+    "explore_hash": "ef3a92a1b58a95a8",
+    "heldout_hash": "478cf6b56a0c0cf1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956662.429
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 and g2 to be roughly Gaussian. g2 has a wider range, so it may be a combination of g1 and g3 or have a heavier tail. logn and int are skewed count-like columns, and cat is dominated by level 'a'. I will look for links between columns first: g2 against g1 and g3, and cat or the counts against the Gaussians. I will test these with permute_column or permute_columns nulls. Row-order structure, such as drift or blocks, is a second priority and I would test it with permute_rows. I expect most pairs to be independent, so I will keep the number of tests small to keep the correction mild.",
+    "survey": "The only signal is a link between g1 and g3: sorting by g1 makes g3 compress better (S11, p about 0.004). The overall g1 sort (S2) is consistent with this. Neither result clears the survey threshold of 0.01 divided by 26, so it is weak. The focused search will test it with a small number of tests. I will try sort_by g1 keeping g3 under permute_columns, and I will check whether the link is nonlinear, for example a variance relationship, by using a coarser bin or a different sort. The g1-g2 link is weaker. I treat int, cat, logn and row order as noise.",
+    "focused": "The g1-g3 link reproduced in the focused search but stays weak (p about 0.0045). That is far above the corrected threshold of roughly 0.01 divided by 27. I expect no confirmed finding and ran no further tests, to avoid raising the bar.",
+    "report": "No pattern was confirmed. The only hint was a weak link between g1 and g3, seen when rows were sorted by g1. It did not pass the corrected threshold, so it went to no confirmation. The other columns (g2, the count columns, the category column) and the row order showed no detectable structure. The data are consistent with independent columns and no ordering, though a small effect cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The only hint was a weak link between g1 and g3, seen when rows were sorted by g1. It did not pass the corrected threshold, so it went to no confirmation. The other columns (g2, the count columns, the category column) and the row order showed no detectable structure. The data are consistent with independent columns and no ordering, though a small effect cannot be ruled out."
+}

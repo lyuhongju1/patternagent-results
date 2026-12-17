@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a7c59d7f1dd8709",
+    "explore_hash": "e67038522505ef5e",
+    "heldout_hash": "1c31ce7456d7b72a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947221.614
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table with about 10% missing per column. Expect: logn is heavy-tailed (log-normal-like), g2 has wide spread (possibly heavy tails or a link to other columns), int is a 0-4 ordinal, cat has 4 levels. Likely structure: dependence between the Gaussian-like columns g1, g2, g3 (correlation or a nonlinear link), and possible cat-dependent shifts in the numeric columns. Row order is probably unstructured, but I will check for drift. I will look at cross-column links by permuting columns and at cat/int-grouped structure via sort_by and cluster, with permute_all as the baseline.",
+    "survey": "The survey shows no convincing structure. The p-values look inconsistent with the z-scores and bits saved: tiny p-values come with negative or near-zero savings, and the largest z-scores have unremarkable p. That suggests noisy compression estimates, not real effects. The weak hints are g2 sorted against g3 (z 3.8) and logn against g1 (z 2.5), both small in bits. Focused search: a few targeted tests, such as g2 and g3 together, g1 and g3, and cat against g1, using permute_columns or permute_all as the null. I expect mostly nulls and will keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "No supported structure. Targeted follow-ups on g2 to g3 and logn to g1 gave nothing significant. The survey hints were likely noise.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no structure in row order that survived the multiple-testing threshold. The survey's small p-values came with negative or negligible savings, so they were not credible. The data is consistent with independent columns in no particular order. This does not rule out weak effects that these few tests could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no structure in row order that survived the multiple-testing threshold. The survey's small p-values came with negative or negligible savings, so they were not credible. The data is consistent with independent columns in no particular order. This does not rule out weak effects that these few tests could not detect."
+}

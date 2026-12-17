@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac7077c4338aacc6",
+    "explore_hash": "63b812fa89ed83c3",
+    "heldout_hash": "5fb8c12e1a9177da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944365.526
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed table: categorical cat (4 levels), small-integer int (0-4), and four continuous columns. g1 and g3 look roughly standard normal. g2 and logn are heavy-tailed or skewed, with g2 reaching 47 and logn reaching 39. I expect possible links between cat and the continuous columns, such as shifts in mean or variance by category, and possible dependence between g1, g3 and g2 (e.g. g2 scaling with g1 or g3). Row order may carry structure, such as drift or blocks, though I have no evidence yet. I will test column links with permute_columns and permute_column nulls, and row-order structure with permute_rows. I will sort by cat and by int and check for cluster structure. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The only notable lead is that g3 varies by cat (S9, p about 0.004). It does not clear the multiple-testing bar for 26 tests, and the neighbouring cat tests with g1, g2 and int show nothing. Row order shows no structure. g2 and logn are heavy-tailed, so their sorted-column results may only reflect marginal skew. Focused search plan: (1) check whether g3 differs by cat in mean or in spread, using sort_by cat keeping g3 with permute_column on cat, and possibly select to g3 and cat only; (2) check whether the heavy tails of g2 and logn are linked to each other or to cat, with sort_by logn keeping g2 and a null that permutes one column; (3) a few tests at most, to keep the bar low.",
+    "focused": "Nothing further supports the survey lead. The g3-by-cat link (S9) stays unconfirmed at the multiple-testing bar. Follow-ups found no link between logn and g2, and no extra g3 structure within cat. I expect the data is mostly noise, with at most a weak g3 dependence on cat.",
+    "report": "No pattern was confirmed. The one lead was a possible dependence of g3 on cat. It did not pass the multiple-testing threshold, and a follow-up test did not support it. The tests showed no row-order structure and no link between logn and g2. The data looks consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The one lead was a possible dependence of g3 on cat. It did not pass the multiple-testing threshold, and a follow-up test did not support it. The tests showed no row-order structure and no link between logn and g2. The data looks consistent with independent columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

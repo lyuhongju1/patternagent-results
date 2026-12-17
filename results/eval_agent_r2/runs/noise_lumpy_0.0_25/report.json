@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "209b79018baa7582",
+    "explore_hash": "2569c5d591fd371b",
+    "heldout_hash": "45bd659cfc7f5cc8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951385.827
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a skewed categorical (a and b dominate), three continuous columns (g1, g2, g3; g2 looks wider/heavier-tailed), a heavy-tailed count-like column (logn) and a bounded integer (int). Likely structure: dependence between columns (e.g. cat shifting the continuous or count columns, correlation among g1-g3, logn vs int), and possibly row-order structure if rows are time-ordered. I will check column-to-column links with column-level shuffles, and row-order structure with row permutation. I will keep the test count small because each test raises the bar.",
+    "survey": "Only the link between int and g1 stands out in the survey (sorting by int improves compression of g1 over shuffling int), with a p-value that may or may not survive correction. Everything else looks like noise, and there is no sign of row-order structure. For the focused search I would run a few targeted follow-ups on int and g1: sort by int with a finer or coarser bin setting, keeping g1 and perhaps g2 and g3, and a check of whether cat explains the link. I would keep the number of tests small.",
+    "focused": "The int-g1 link is weak. It was not strong enough to clear the corrected threshold, and it disappears when rows are grouped by cat. No other structure was found, so I stopped testing to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The only hint was a weak link between the integer column and g1. It did not clear the corrected threshold, and it vanished when rows were grouped by category. The data shows no reliable row-order structure and no reliable links between columns. This does not prove the columns are independent. Any real effect would have to be small for the available data to miss it."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between the integer column and g1. It did not clear the corrected threshold, and it vanished when rows were grouped by category. The data shows no reliable row-order structure and no reliable links between columns. This does not prove the columns are independent. Any real effect would have to be small for the available data to miss it."
+}

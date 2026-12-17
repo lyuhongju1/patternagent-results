@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797242881.07
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.7529780810262798,
+      "heldout_effect": 0.0222501653784708,
+      "threshold": 0.005,
+      "n_null": 8,
+      "rationale": "Clean focused version of the strongest lead for possible nomination.",
+      "description": null
+    },
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(CompPrice ; Income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "Income"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -13.631137771494284,
+      "heldout_effect": -0.05337802715900572,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Check the secondary screen lead Income-vs-CompPrice.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F23 is the strongest, most general representation of the one robust finding (competitor price predicts shelf location), reproduced across dcor/linear/rank on exploration. F24 is the only secondary lead (CompPrice-Income) worth a confirmation attempt; keeping the list short keeps the bar achievable for the primary finding.",
+  "confirmed": [],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "Sales depends on Price, ShelveLoc, CompPrice, and Advertising (including interactions such as Price by ShelveLoc); Urban/US carry weak marginal signal; row order is meaningless.",
+    "survey": "ShelveLoc is a function of Price relative to CompPrice (joint rule); Sales may depend on Price jointly with ShelveLoc and Advertising; all marginal single-column effects are weak or chance.",
+    "focused": "The only real structure is an association between competitor price and shelf location (CompPrice predicts ShelveLoc), with a weaker secondary CompPrice\u2013Income link; Sales depends on nothing detectable in this data.",
+    "nomination": "Competitor price predicts shelf location, and possibly income, on held-out data; Sales shows no detectable dependence.",
+    "report": "No structure survived confirmation. The exploration passes found an association between competitor price and shelf location, and a weaker competitor-price\u2013income link, but neither reproduced on held-out data. Sales showed no detectable dependence on any predictor (price, shelf location, advertising, income, or any joint combination), and row order carried no information. This dataset appears to contain no reliable signal."
+  },
+  "summary": "No structure survived confirmation. The exploration passes found an association between competitor price and shelf location, and a weaker competitor-price\u2013income link, but neither reproduced on held-out data. Sales showed no detectable dependence on any predictor (price, shelf location, advertising, income, or any joint combination), and row order carried no information. This dataset appears to contain no reliable signal."
+}

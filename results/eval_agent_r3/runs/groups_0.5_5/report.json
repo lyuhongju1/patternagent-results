@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "13afe7cc2630b743",
+    "explore_hash": "3fa63da35f5a6e7d",
+    "heldout_hash": "d14330f04789a4be",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958626.193
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a table of mixed columns: three continuous Gaussian-like columns (g1, g2, g3; g2 has a wider scale), a lognormal-like skewed column (logn), a small-integer column (int, 0-4) and a categorical column (cat, 4 levels). Row order is probably arbitrary, so I expect little structure along rows. I will look for dependence between columns: correlations among g1/g2/g3, links between cat or int and the continuous columns (group-dependent means or scales), and possible nonlinear or heteroscedastic relations with logn. Cluster structure may exist if cat/int drive shifts in the continuous columns. Tests will use column-permutation nulls to isolate cross-column links, and I will keep the number of tests small because of the multiple-testing penalty.",
+    "survey": "Only S14 stands out: g2 sorted by g1 compresses better than with g1 shuffled, which suggests a g1-g2 link. It may be nonlinear or about scale (heteroscedasticity), because a plain linear link would probably also have shown up elsewhere. Nothing else is convincing. Row order looks arbitrary. Focused tests: (1) sort_by g1 keep g2 against permute_column g1, as a replication with finer or coarser bins. (2) sort_by g1 keep g2 against permute_all. (3) A check of whether the g1-g2 link depends on cat or int, e.g. sort_by cat then g1, keep g2. I will keep the number of tests small.",
+    "focused": "A g1-g2 link is the only candidate (F27, S14). It is not clearly present within cat groups.",
+    "report": "Nothing was confirmed. The only lead was a possible link between g1 and g2, seen when g2 was ordered by g1. It did not reach the corrected threshold, so no candidates went to confirmation. It was also weak within category groups. The data show no reliable structure in row order, in the category or integer columns, or in the skewed column. They are consistent with mostly independent columns. A weak g1-g2 link is not ruled out, but this data does not support it."
+  },
+  "summary": "Nothing was confirmed. The only lead was a possible link between g1 and g2, seen when g2 was ordered by g1. It did not reach the corrected threshold, so no candidates went to confirmation. It was also weak within category groups. The data show no reliable structure in row order, in the category or integer columns, or in the skewed column. They are consistent with mostly independent columns. A weak g1-g2 link is not ruled out, but this data does not support it."
+}

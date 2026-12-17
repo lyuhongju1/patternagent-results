@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6347586a991baa6f",
+    "explore_hash": "ef3a92a1b58a95a8",
+    "heldout_hash": "478cf6b56a0c0cf1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951428.715
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3, g2 are roughly Gaussian columns; g2 has a wider range (possibly a linear or nonlinear combination of g1 and g3 plus noise). logn and int are skewed count-like columns, and cat is a skewed categorical (mostly 'a'). I'll look for dependence between columns: g2 vs g1/g3, cat vs the count columns or the Gaussians, and logn vs int. Row order is probably random, but I'll check for drift or blocks with a row-permutation null. Shuffles that keep the column marginals will separate real links from the skew.",
+    "survey": "The only hint is a link between g1 and g3 (sorting by g1 makes g3 compress better), at p about 0.004. That is not below the survey threshold of 0.01/26. Nothing else stands out. Row order looks random. g1 vs g2 is weak. The focused search will run a few targeted tests: g1 and g3 with a coarser or finer sort (sort_by g1 keep g3, permute_columns), possibly a nonlinear or variance link, which sorting by g3 and keeping g1 would also show. I'll keep the number of tests small to keep the correction low.",
+    "focused": "The g1-g3 link did not get stronger and doesn't pass the corrected threshold (p about 0.0045 vs 0.01/28). The reverse direction shows nothing. Likely a chance result; no confirmed structure expected.",
+    "report": "No pattern was confirmed. The only hint was a weak link between g1 and g3, and it did not pass the corrected threshold. It also did not appear when tested in the reverse direction. The data show no reliable row-order structure and no reliable links between columns. This is consistent with independent columns, but weak effects cannot be ruled out with this amount of data."
+  },
+  "summary": "No pattern was confirmed. The only hint was a weak link between g1 and g3, and it did not pass the corrected threshold. It also did not appear when tested in the reverse direction. The data show no reliable row-order structure and no reliable links between columns. This is consistent with independent columns, but weak effects cannot be ruled out with this amount of data."
+}

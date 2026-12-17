@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5797dcc8697f9ef",
+    "explore_hash": "866d76c875cc08d6",
+    "heldout_hash": "2aed6ceb8ad6c9b3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796960008.847
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.966370578154804e-33,
+      "explore_bits_saved": 273.2814361736091,
+      "heldout_p": 4.610859133461212e-19,
+      "heldout_z": 8.921242464064443,
+      "heldout_bits_saved": 173.82141148027767,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table as a whole is not in random row order. Shuffling whole rows makes it compress noticeably worse, so neighbouring rows are related. This held on the held-out part. The follow-up tests show that this comes almost entirely from one column, g3."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.1247766759481191e-197,
+      "explore_bits_saved": 194.70613313222202,
+      "heldout_p": 8.945649017691005e-41,
+      "heldout_z": 13.370896190679977,
+      "heldout_bits_saved": 84.0943199590738,
+      "heldout_threshold": 0.005,
+      "rationale": "Row-order structure in g3 alone",
+      "description": "The g3 column on its own has strong order structure. Its values change gradually from row to row, as with a slow drift or serial correlation, rather than being independent draws. This held on the held-out part. The data does not say which form of order dependence it is."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Likely mostly independent noise columns, with possible group-dependent mean or scale shifts by cat/int, correlations among g1-g3 and logn, and possible row-order drift. I will test a few targeted links and keep the test count low.",
+    "survey": "Row order carries strong structure (S1); the column-link tests are weak. Hypothesis: one or a few columns show serial dependence (autocorrelation, drift, or regime blocks) along row order. Next, run select(single column) | permute_rows for each column (g1, g2, g3, logn, int, cat) to localise it, then possibly a pair of columns. Skip the weak cluster and sort_by links.",
+    "focused": "g3 has strong serial dependence along row order (smooth drift or autocorrelation). The other columns show no row-order structure on their own.",
+    "report": "The one confirmed pattern is row-order dependence in g3, where nearby rows have similar values. No other column showed order structure on its own. The links between columns that the survey looked at were weak and did not pass the multiple-testing bar. The tests did not determine the exact form of the g3 dependence (drift, autocorrelation or regimes), and they do not rule out weak cross-column links."
+  },
+  "summary": "The one confirmed pattern is row-order dependence in g3, where nearby rows have similar values. No other column showed order structure on its own. The links between columns that the survey looked at were weak and did not pass the multiple-testing bar. The tests did not determine the exact form of the g3 dependence (drift, autocorrelation or regimes), and they do not rule out weak cross-column links."
+}

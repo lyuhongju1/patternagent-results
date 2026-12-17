@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b620d703815d5bee",
+    "explore_hash": "67e39aac91e05e8a",
+    "heldout_hash": "6ad58d17506ae542",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959632.149
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types (g1, g2, g3 continuous, probably Gaussian-like, g2 with a heavy left tail; cat with 4 levels; int with 5 levels 0-4; logn is a skewed lognormal-like column). Likely patterns: dependence between columns (e.g. g2 related to g1 or g3, or cat/int shifting the means of continuous columns, logn tied to cat or int), tested with permute_all and permute_column nulls. Row-order structure is less likely, but I will check it with permute_rows. I will look for sorting or clustering by cat/int that makes the continuous columns compress better, and for non-linear links such as g2 versus g1 and g3. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The only signal is cat linked to g3 (sorting by cat compresses g3 better than a shuffled cat). Sorting by cat with all columns kept is also nominally significant, which is probably the same effect. Likely cause: g3's mean or variance differs by cat level. Other pairs look null. Focused search: (1) sort_by cat keeping g3, with permute_column null on cat, with different bins and on g3 alone via select. (2) Check whether int shares the effect, e.g. sort_by cat then int keeping g3. (3) Check whether g3 relates to g2 or g1 within cat. I will run few tests to keep the correction small.",
+    "focused": "No additional structure beyond cat-g3 link found; extensions with int and g1 not significant. The cat-g3 survey result is the candidate.",
+    "report": "Nothing was confirmed. The one lead was a possible link between the category column and g3, but it did not clear the corrected threshold, so no candidate went to the held-out part. Follow-ups that added the integer column or g1 were also not significant. The data show no reliable row-order structure and no reliable links between columns. This does not rule out a weak cat\u2013g3 effect. It only means this sample is not enough to support one."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible link between the category column and g3, but it did not clear the corrected threshold, so no candidate went to the held-out part. Follow-ups that added the integer column or g1 were also not significant. The data show no reliable row-order structure and no reliable links between columns. This does not rule out a weak cat\u2013g3 effect. It only means this sample is not enough to support one."
+}

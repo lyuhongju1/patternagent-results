@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2556637114706d0f",
+    "explore_hash": "7e5a67fcaa76b9e7",
+    "heldout_hash": "d3fe8b6694df2627",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948571.586
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.1053883977390736e-08,
+      "explore_bits_saved": 27.950209194696072,
+      "heldout_p": 0.0796011408847035,
+      "heldout_z": 1.7530050463062399,
+      "heldout_bits_saved": 9.7351146964902,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 6 columns, 1400 rows: three continuous Gaussian-like columns (g1, g2, g3), one skewed positive column (logn, likely log-normal), a 5-level integer and a 4-level categorical (p, q, r, s). I expect most columns to be independent noise. Possible structure: correlations among g1, g2, g3 (g2 has a wider spread, so perhaps a linear mix), dependence of the continuous columns on cat or int (group-wise shifts or scale differences), and logn varying with cat or int. Row order is probably arbitrary, so I expect no row-order structure, but I will check it. In the survey and focused search I will test column links with permute_columns/permute_column nulls, sort or cluster by cat/int to see group-specific structure, and check row-order structure with permute_rows. I will keep the number of tests small because each one raises the bar for all the others.",
+    "survey": "The survey shows little robust structure. Several p-values are small, but the z-scores are small or the bits saved are negative, so they look like artifacts of the compressor and null model. Two candidates stand out. First, cat with logn (S19: z 3.8, 64.7 bits saved): logn may differ by category, for example in scale or location. Second, int with g2 (S15: z 2.5, 15 bits): g2 may differ by int level, perhaps in variance. S20 has the largest z (5.2) but p of 0.19, which is probably a null-model quirk with g1 and g2. I will test a few targeted follow-ups: sort by cat keeping logn with permute_column(cat), sort by int keeping g2, and a linear or scale link between g1, g2 and g3 using permute_columns. I'll run few tests because each one raises the significance bar. Row-order structure looks absent.",
+    "focused": "Neither follow-up supports a real pattern. The cat-to-logn link and the g1-to-g2 link both failed to reproduce, and the earlier survey hits look like noise. I found no evidence of structure and expect nothing to be confirmed.",
+    "report": "Nothing was confirmed. The one candidate that reached confirmation, a link between g3 and g1, did not hold on the held-out part. The survey and my two follow-ups showed no reliable dependence between columns and no row-order structure. The apparent signals, such as logn varying with cat and the g1-g2 link, did not replicate. The data looks like independent columns. This does not rule out weak effects that this sample size could not detect."
+  },
+  "summary": "Nothing was confirmed. The one candidate that reached confirmation, a link between g3 and g1, did not hold on the held-out part. The survey and my two follow-ups showed no reliable dependence between columns and no row-order structure. The apparent signals, such as logn varying with cat and the g1-g2 link, did not replicate. The data looks like independent columns. This does not rule out weak effects that this sample size could not detect."
+}

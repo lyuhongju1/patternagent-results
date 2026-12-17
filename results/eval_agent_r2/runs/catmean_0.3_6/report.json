@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9fa46c24d3038bc",
+    "explore_hash": "0857b9891b50e1b0",
+    "heldout_hash": "38adf884b3fa29de",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952333.524
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types (three continuous Gaussian-like g1, g2, g3; a heavy-tailed positive logn, likely lognormal; a 4-level categorical cat; a 5-level integer int). Rows are probably i.i.d., so I expect little row-order structure. I would look for dependence between columns: correlations among g1/g2/g3 (g2 has a wide range and possibly outliers or heavy tails), links between cat or int and the continuous columns (mean or variance shifts by group), and possible cluster structure. I would also check for row-order effects (drift or autocorrelation) using permute_rows. Tests should be few and targeted, because every test raises the significance bar.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The two nominal hits are weak: S26 (clusters on g2/logn/int predicting g3, cat, g1) and S9 (g3 linked to cat). The row order shows no structure (S1 is negative). Weak hypotheses for the focused search: (1) cat is related to g3, for example through a group mean shift, tested with sort_by g3 keeping cat against permute_column g3 or permute_columns. (2) g2, logn and int jointly carry some structure linked to g3/g1/cat, perhaps a cluster or a variance effect. I will run only a few targeted tests, such as cat sorted against g3 and g2 or logn sorted by cat. Most likely the data is mostly independent noise, so I will not over-test.",
+    "focused": "No evidence of structure. Targeted checks of g3 and g2 against cat were not significant. The data looks like independent columns with no row-order effects.",
+    "report": "No pattern was confirmed. The survey and the focused follow-ups found nothing that cleared the multiple-testing threshold, so no candidates went to confirmation. There was no sign of row-order structure, and no reliable links between the columns. The data is consistent with independent columns. Small effects could still exist that this sample was too small to detect, but nothing here supports one."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused follow-ups found nothing that cleared the multiple-testing threshold, so no candidates went to confirmation. There was no sign of row-order structure, and no reliable links between the columns. The data is consistent with independent columns. Small effects could still exist that this sample was too small to detect, but nothing here supports one."
+}

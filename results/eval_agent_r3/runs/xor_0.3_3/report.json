@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "64d1f274d3e98050",
+    "explore_hash": "c2851dcfe6629dd1",
+    "heldout_hash": "f216252b7e41c48f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958946.812
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed table with a heavy-tailed positive column (logn, likely lognormal or skewed), a small-integer column (int), a categorical column (cat, 4 levels, unbalanced), and three roughly Gaussian columns (g1, g2, g3). g2 has a heavy left tail, so it may be a mixture or scaled by another variable. I would look for: (1) dependence of the numeric columns on cat or int, for example group-specific means or variances; (2) correlations among g1, g2, g3 and logn; (3) row-order structure, such as drift or clustering, using permute_rows. Most likely the columns are mostly independent apart from a few planted links. I will use column-specific shuffles to test each link beyond the marginals, and keep the number of tests small to keep the correction mild.",
+    "survey": "The survey found nothing significant. The best result, g2 sorted against its own shuffle, has p of about 0.09, which is far above the corrected threshold. The columns look mostly independent, with no row-order structure. The weak hints are g2 (heavy tail, possibly outliers or a scale link) and int (a possible link to other columns). I will run only a few targeted follow-ups. They are: g2 sorted by int or cat with the other columns kept; and a heavy-tail or variance dependence of g2 on cat. If these show nothing, I will conclude the data is null.",
+    "focused": "No evidence of structure. Targeted follow-ups on g2 versus cat and int found nothing. The data appears to be independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and the few focused follow-ups found no link between columns and no row-order structure that beat shuffled copies. Nothing reached the corrected significance threshold, so there were no candidates for the held-out check. The data is consistent with independent columns. This does not prove that no structure exists. A weak effect, or one outside the tested transforms, could have been missed."
+  },
+  "summary": "No pattern was confirmed. The survey and the few focused follow-ups found no link between columns and no row-order structure that beat shuffled copies. Nothing reached the corrected significance threshold, so there were no candidates for the held-out check. The data is consistent with independent columns. This does not prove that no structure exists. A weak effect, or one outside the tested transforms, could have been missed."
+}

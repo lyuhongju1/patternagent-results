@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126086.778
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only result that stands out: bike count depends on row position. Nominating one test keeps the threshold as low as possible.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong Hour-driven nonlinear daily cycle in bike counts, modulated by temperature, season, rain/snow; zero counts on non-functioning days; redundancy among temperature/dew point/humidity; solar radiation tied to hour. Will test joint dependence (Hour+Temp+Season) and row-order structure.",
+    "survey": "Only D1 (Rented_Bike_Count drifts with row position) looks real; everything else looks like chance. Focused search: joint dcor of bike count on (Hour,Temp,Solar), (Hour,Seasons,Temp), (Rain,Humidity,Temp), (row,Hour); rank test of row vs bike count for monotone trend; check whether Temperature/Seasons drift with row.",
+    "focused": "Only lead: Rented_Bike_Count varies with row position (D1, dcor, and a weaker rank version). Joint tests with Hour, Temperature_C, Seasons, rain and humidity showed nothing, and no other column drifts with row position.",
+    "nomination": "Bike count drifts with row position; nothing else holds up.",
+    "report": "Nothing was confirmed. The one lead, that bike rentals drift with row position, was clear in the exploration part. On the held-out part it came close but did not meet the corrected threshold. Joint tests of rentals against hour, temperature, season, rain, humidity and solar radiation found nothing. No other column showed a link to row position. The data gives no confirmed structure. The row-position trend in rentals may be real but weak, and would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. The one lead, that bike rentals drift with row position, was clear in the exploration part. On the held-out part it came close but did not meet the corrected threshold. Joint tests of rentals against hour, temperature, season, rain, humidity and solar radiation found nothing. No other column showed a link to row position. The data gives no confirmed structure. The row-position trend in rentals may be real but weak, and would need more data to settle."
+}

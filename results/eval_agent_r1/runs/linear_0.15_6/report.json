@@ -1,0 +1,132 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0913c53d01cea2b3",
+    "explore_hash": "587fd410e3abaac7",
+    "heldout_hash": "553627396c76cf03",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942869.635
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.2923838718494692e-07,
+      "explore_bits_saved": 30.79455486232473,
+      "heldout_p": 0.24615384615384617,
+      "heldout_z": 1.4474054560799277,
+      "heldout_bits_saved": 6.98386801032575,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.1076755702319086e-07,
+      "explore_bits_saved": 32.76119928663684,
+      "heldout_p": 0.20877264944505625,
+      "heldout_z": 1.2569474927547373,
+      "heldout_bits_saved": 6.236717244472857,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check g1-g3 link by permuting g3 instead of g1."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00015169766037429687,
+      "explore_bits_saved": 22.101887483657265,
+      "heldout_p": 0.025574926584767035,
+      "heldout_z": 2.232606174303575,
+      "heldout_bits_saved": 12.116443109248394,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Reverse direction of g1-g3 link."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian; g2 heavy-tailed/skewed (min -27) and possibly linked to other columns (e.g., g1 or cat); logn is log-normal, so rank-based structure is likely. int (0-4) and cat (4 levels) are categorical, and they may shift the means or variances of the continuous columns. I will look for dependence between columns, using permute_column and permute_columns nulls to isolate each link. Examples are g2 vs g1/g3, and logn or g2 by cat or int. I will also check row-order structure with permute_rows, e.g. drift or autocorrelation, and cluster structure. I expect row order to be mostly unstructured unless the data was sorted.",
+    "survey": "The clearest signal is a link between g1 and g3: sorting by g1 makes g3 compress better than it does when g1 is permuted. It is probably a smooth or nonlinear relation, possibly not linear. The g1 sort alone also helps a little, which is probably the same link. Nothing else stands out. Row order shows no structure, and the g2, logn, int and cat links look null. In the focused search I will test the g1-g3 link with different bin settings, with the reverse direction (sort by g3, keep g1), and with a permute_columns null. I will also check whether g1 and g3 together relate to g2 or logn, for example through variance or interactions. I will keep the number of tests small.",
+    "focused": "g1 and g3 are linked, and the link shows up in both directions. Nothing else was tested beyond the survey.",
+    "report": "Nothing was confirmed. A link between g1 and g3 looked promising in the exploration part. It did not hold up on the held-out part, so it may be chance or too weak to detect. The data shows no confirmed structure in row order, in the categorical columns, or in g2 and logn."
+  },
+  "summary": "Nothing was confirmed. A link between g1 and g3 looked promising in the exploration part. It did not hold up on the held-out part, so it may be chance or too weak to detect. The data shows no confirmed structure in row order, in the categorical columns, or in g2 and logn."
+}

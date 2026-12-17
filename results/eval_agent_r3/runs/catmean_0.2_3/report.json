@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "645f1b40f880d019",
+    "explore_hash": "9060e658fb8ae570",
+    "heldout_hash": "c2586838df64385f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958051.188
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns, with possible structure: g2 looks heavy-tailed (min -18.6), possibly dependent on g1/g3 or on cat/int groups. logn is skewed positive (log-normal-like) and may relate to g2 scale or to cat. Row order may carry drift or blocks. I'll look for cross-column links (g1, g3, g2 vs cat/int, logn), group-wise differences by cat, and row-order structure, using permute_all and permute_rows nulls, with few targeted tests to keep the correction low.",
+    "survey": "The only notable signal is S4: sorting by int makes the rest of the table compress better than when int is permuted. It is p=0.00137, which would not pass a 0.01/N threshold if N is large. The int effect disappears when only g1, g3 or cat are kept (S17-S19). So it likely lives in g2 or logn, or in several columns jointly, for example a shift in g2's scale or tail by int level. The focused search should test int against g2 and logn separately (select cols plus sort_by int, with permute_column int), and maybe cat against g2 as well. I'll keep the number of tests small. Everything else looks like noise, and row order shows no structure.",
+    "focused": "The S4 signal did not replicate with int excluded or with int paired with single columns. It is probably noise, or a weak diffuse link. No pairwise link of int to g2 or logn was found.",
+    "report": "No pattern was confirmed. The one early hint, a link between the integer column and the rest of the table, did not hold up when I followed it up. It did not show with individual columns, and nothing passed the corrected threshold, so nothing went to confirmation. The data look like mostly independent columns with no row-order structure. This does not rule out weak effects that this sample size and a small number of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. The one early hint, a link between the integer column and the rest of the table, did not hold up when I followed it up. It did not show with individual columns, and nothing passed the corrected threshold, so nothing went to confirmation. The data look like mostly independent columns with no row-order structure. This does not rule out weak effects that this sample size and a small number of tests could not detect."
+}

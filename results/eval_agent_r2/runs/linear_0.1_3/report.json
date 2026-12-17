@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6b30f98715174765",
+    "explore_hash": "d6a1c34af03c6fd3",
+    "heldout_hash": "b51d6fcc06474d46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951567.995
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like standard normals, possibly correlated with each other or with g2 (g2 has a wider spread, so it may be a mix or a combination of g1 and g3). logn is positive and right-skewed (lognormal-like), so its relation to other columns may be monotone and show up only after rank transforms. cat (4 levels) and int (5 levels) may shift the means or variances of the numeric columns. Row order may be random, so I expect little structure from permute_rows. I will look for: cross-column links using permute_columns or permute_column nulls, group effects of cat and int on the numeric columns through sort_by and cluster, and any variance or heteroscedastic dependence of g2 on the other columns. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant; the best results (S7, S12) have p of about 0.06 and would not survive correction. The hint is that g2 is linked to g1: sorting by g1 makes g2 compress better (S12), and sorting g2 by its own values saves bits (S7), which suggests g2 has heavy tails or a mixture, or depends on g1 nonlinearly (variance or a quadratic effect). A weak link between g1/cat/int and the other columns appeared in S23. Focused search, few tests: (1) sort_by g1 with keep g2 against permute_column g2 or permute_columns, to test the g1-g2 link directly; (2) a check of whether g2 depends on g1 and g3 together, by sorting on g1 and g3 with keep g2; (3) maybe a cluster on g1 and g3 with keep g2. Everything else looks like independent noise.",
+    "focused": "A weak g1-g2 link remains (p about 0.06, not significant after correction). No joint g1/g3 effect on g2. Nothing else found; stopping to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. Across the survey and the focused tests, no transform compressed the data better than its shuffles once the number of tests was taken into account. The closest hint was a weak link between g1 and g2. It did not reach the corrected threshold, so it should be treated as noise. The data look like independent columns, with no evidence of row-order structure or of cat and int shifting the numeric columns. This does not rule out small effects that this sample size could not detect."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the focused tests, no transform compressed the data better than its shuffles once the number of tests was taken into account. The closest hint was a weak link between g1 and g2. It did not reach the corrected threshold, so it should be treated as noise. The data look like independent columns, with no evidence of row-order structure or of cat and int shifting the numeric columns. This does not rule out small effects that this sample size could not detect."
+}

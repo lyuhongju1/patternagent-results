@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6b30f98715174765",
+    "explore_hash": "d6a1c34af03c6fd3",
+    "heldout_hash": "b51d6fcc06474d46",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948035.931
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with three Gaussian-like columns (g1, g2, g3), a skewed positive column (logn, likely lognormal), a 4-level categorical (cat) and a small integer (int, 5 levels). I expect possible dependence between the Gaussians (g2 has a wider spread, so it may be a mix or a sum of g1 and g3), and possible links of cat or int with the continuous columns (group-dependent means or variances). Row order may be random, but I'll check for drift or blocks. Plan: test column links with permute_columns/permute_column nulls, sort_by or cluster on cat/int to see group structure, and test row-order structure with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are inconsistent with the bits saved and z: several negative bit savings have tiny p, which suggests the compressor's null distribution is odd and I can't trust p alone. The few positive signals are weak. Sorting by cat with g2 kept (z 3.8, 49 bits) hints that g2's spread or mean differs by cat. Sorting by g1 with g2 kept (z 2.9) hints at a g1-g2 link. Sorting by g3 with int kept has z 5.2 but p 0.19, so it is unreliable. Row order looks random. For the focused search I will run a small number of targeted tests: g2 by cat (sort_by cat, keep g2, permute_column g2 or cat), g2 against g1 and g3 (a linear or variance relation), and logn against cat. If these show nothing, I'll conclude the data is mostly noise.",
+    "focused": "Targeted tests of g2 against cat and g1 show nothing significant. The data looks like noise with no confirmed structure.",
+    "report": "No pattern was confirmed. The survey and the few targeted follow-ups found no structure that survived correction, so no candidates reached the held-out part. The data is consistent with independent columns in random row order. Weak hints, such as g2 varying with cat or with g1, did not hold up. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the few targeted follow-ups found no structure that survived correction, so no candidates reached the held-out part. The data is consistent with independent columns in random row order. Weak hints, such as g2 varying with cat or with g1, did not hold up. This does not rule out small effects that these tests were too weak to detect."
+}

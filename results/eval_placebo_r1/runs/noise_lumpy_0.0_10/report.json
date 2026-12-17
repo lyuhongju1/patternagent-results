@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6ff7240b0f6f20b6",
+    "explore_hash": "b027ca01440779f0",
+    "heldout_hash": "d676fdf115344852",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947538.285
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a skewed categorical \"cat\" (a and b dominate, with many rare levels), a count column \"int\" and a heavy-tailed count \"logn\" (likely related to each other or to cat). Three continuous columns g1, g2, g3 may be Gaussian-like; g2 has a wider spread and could depend on cat or on g1/g3. I'll look for links between cat and the numeric columns (group shifts or scale differences), correlations among g1, g2, g3 and the counts, and any row-order structure (drift or blocks). Tests will use permute_columns/permute_column to test links and permute_rows for order. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The small p-values (S21, S13) come with negative or near-zero bits saved, so they are artifacts of the compressor and not real patterns. Positive savings with modest z are S19 (g2 vs logn, z 3.8, bits 20) and S15 (int vs g1, z 2.5). Both are weak, and S20 (g3 vs g1, z 5.2) has a large p, so it is unreliable. The data looks mostly like independent columns with no row-order structure (S1 is negative). In the focused search I will run a few targeted tests: g2 against logn, and cat against logn with permute_columns. I'll also try a sort on cat, then g2, with logn kept. I expect most of these to be null, and I'll keep the number of tests small.",
+    "focused": "No real pattern found. The follow-up tests on g2 vs logn and cat/g2 vs logn were null. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. In the survey and the two follow-up tests, no link between columns and no row-order structure compressed better than the shuffles once the multiple-testing bar was applied. The few small p-values came with no bits saved, so they were compressor artifacts. The data is consistent with largely independent columns in no particular row order. This does not rule out weak effects that this sample size could not detect, and I did not test every combination."
+  },
+  "summary": "Nothing was confirmed. In the survey and the two follow-up tests, no link between columns and no row-order structure compressed better than the shuffles once the multiple-testing bar was applied. The few small p-values came with no bits saved, so they were compressor artifacts. The data is consistent with largely independent columns in no particular row order. This does not rule out weak effects that this sample size could not detect, and I did not test every combination."
+}

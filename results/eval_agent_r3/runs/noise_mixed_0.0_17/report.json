@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "eb8254de54d89406",
+    "explore_hash": "f4715b2b55d5478c",
+    "heldout_hash": "0bc597d7e3f4b428",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953591.989
+  },
+  "n_tests": 26,
+  "n_survey": 26,
+  "n_focused": 0,
+  "explore_threshold": 0.0003846153846153846,
+  "alpha": 0.01,
+  "api_calls": 4,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: a categorical (cat, 4 levels), a small-range integer (int, 5 levels), a heavy-tailed positive column (logn, likely log-normal), and three Gaussian-like columns (g1, g2, g3) with g2 having a much larger scale. Likely structure: dependence between columns, e.g. cat shifting the mean or variance of a g column, or correlations among g1/g2/g3, or logn tied to cat or int. Row order may carry no structure (permute_rows is probably null), though I will check for drift or blocks. Plan: use permute_columns / permute_column nulls to test links of cat and int with the numeric columns, sort_by cat or cluster to expose group structure, and check for g-column correlations with permute_all. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing significant: the best result has p of about 0.1, far above the corrected threshold. The data look close to independent columns with no row-order structure. Weak hints (g3 sorted against g1/logn, int vs g1) are most likely noise. I would run only a few targeted tests, such as variance (not mean) dependence of g columns on cat, or g2 vs g1/g3 relationships, and otherwise accept a null result rather than spend the multiple-testing budget.",
+    "focused": "No focused tests run. The survey showed no signal near the corrected threshold, and extra tests would only raise the bar. Best estimate: the columns are independent, with no row-order structure.",
+    "report": "Nothing was confirmed. The survey found no link between columns and no structure along the row order that was strong enough to pass the corrected threshold. The data are consistent with independent columns in random row order. I ran no follow-up tests, so subtle effects, such as variance-type dependence or weak nonlinear links, are not ruled out. This is an absence of evidence, not proof that no structure exists."
+  },
+  "summary": "Nothing was confirmed. The survey found no link between columns and no structure along the row order that was strong enough to pass the corrected threshold. The data are consistent with independent columns in random row order. I ran no follow-up tests, so subtle effects, such as variance-type dependence or weak nonlinear links, are not ruled out. This is an absence of evidence, not proof that no structure exists."
+}

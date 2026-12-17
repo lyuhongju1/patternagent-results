@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128633.562
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(ship_sp, start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp",
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007401016942663841,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -60.44298894975368,
+      "heldout_effect": -0.10380130668600976,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "seller_rate pair",
+      "description": null
+    },
+    {
+      "id": "D38",
+      "origin": "screen",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.1247204850733297,
+      "heldout_effect": -0.06284882965327233,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: seller_rate jointly on start_pr and ship_sp, and pairwise with start_pr.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond and shipping; n_bids to depend on start_pr and duration; ship_pr to link to ship_sp. Row order likely irrelevant. Plan: survey, then joint dependence tests on total_pr, then nominate few.",
+    "survey": "Survey is mostly null. Weak leads: seller_rate linked to start_pr, ship_sp and stock_photo (dcor); ship_sp with wheels; n_bids sorted compresses stock_photo (S27, odd, maybe chance); cond with stock_photo. Expected total_pr effects (wheels, cond) are not visible pairwise, so test joint dependence: total_pr on wheels+cond+ship_pr, total_pr on wheels+ship_sp, n_bids on start_pr+duration, seller_rate on start_pr+ship_sp+stock_photo. Treat the single small p-values as likely chance unless they replicate in joint tests.",
+    "focused": "Only seller_rate dependence on start_pr (and ship_sp) looks like a lead; joint test F4 and pairwise D38 are the candidates. Others are null.",
+    "nomination": "seller_rate depends on start_pr and ship_sp.",
+    "report": "No finding was confirmed. The one lead was a link between seller reputation and starting price (and shipping speed). On held-out data it was suggestive but narrowly missed the corrected threshold, so it is not established. The other expected patterns (total price vs wheels, condition and shipping; bids vs starting price and duration) showed no support here. Row order showed no structure. The sample is small, so weak real effects cannot be ruled out."
+  },
+  "summary": "No finding was confirmed. The one lead was a link between seller reputation and starting price (and shipping speed). On held-out data it was suggestive but narrowly missed the corrected threshold, so it is not established. The other expected patterns (total price vs wheels, condition and shipping; bids vs starting price and duration) showed no support here. Row order showed no structure. The sample is small, so weak real effects cannot be ruled out."
+}

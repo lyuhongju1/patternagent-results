@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "67650a93ac866805",
+    "explore_hash": "e29e213c166d8267",
+    "heldout_hash": "cdec3b164f2cd701",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957371.4
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g3 look like roughly Gaussian noise; g2 has a wider range (possibly heavy-tailed or a mixture, or a function of g1/g3, e.g. a product or sum). logn is positive and skewed (lognormal-like), and int (0-4) and cat (4 levels) are discrete and may be linked to each other or to the continuous columns (e.g. group-dependent means or variances). I'll look for dependence between columns (cat/int vs continuous values, g2 vs g1 and g3, logn vs int/cat) using column-permutation nulls, and for row-order structure (drift or clustering) using row permutation. I have no evidence yet for any of these. I'll keep the number of tests small to hold the multiple-testing bar low.",
+    "survey": "Nothing in the survey passes the multiple-testing bar. The best result is logn sorted against its own permutation (p about 0.03), and it is not significant after correction. It could mean logn is heavy-tailed or skewed, which compresses better when sorted. It could also be chance. Links between columns, such as cat or int with the continuous columns, show nothing. The row-order test is weak. The data may be mostly noise. For the focused search I would run a few targeted tests: logn sorted with the other columns kept, under permute_column(logn); the wide g2 against g1 and g3 using permute_columns; and a cat-grouped sort for variance differences. I'll keep the number of tests small and accept a null result if none holds.",
+    "focused": "Nothing significant. The two targeted tests found no link between logn and the continuous columns, and none between the cat and int groups and g2 or logn. The data looks like independent noise, and the survey's logn result is probably chance.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no row-order structure that survived the multiple-testing correction. The one mildly interesting survey result, about the logn column, did not hold up in the targeted follow-up. The data is consistent with independent columns. This does not rule out weak structure that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no row-order structure that survived the multiple-testing correction. The one mildly interesting survey result, about the logn column, did not hold up in the targeted follow-up. The data is consistent with independent columns. This does not rule out weak structure that these tests were too few or too coarse to detect."
+}

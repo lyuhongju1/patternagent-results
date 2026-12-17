@@ -1,0 +1,145 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12c137c836232a7d",
+    "explore_hash": "c3f23115e34bd49c",
+    "heldout_hash": "5bc7667e14cf0a93",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797124960.829
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c13, c21 ; c22)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c13",
+          "c21"
+        ],
+        "y": "c22"
+      },
+      "explore_p": 9.001718309021696e-11,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.8545139400717442,
+      "heldout_effect": -0.015300293818169969,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "joint c22 on c13,c21",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c08, c18 ; c14)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08",
+          "c18"
+        ],
+        "y": "c14"
+      },
+      "explore_p": 8.732890309223691e-07,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.578612367559661,
+      "heldout_effect": -0.011932089367657106,
+      "threshold": 0.002,
+      "n_null": 4,
+      "rationale": "joint c14 on c08,c18",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c10, c12 ; c24)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c10",
+          "c12"
+        ],
+        "y": "c24"
+      },
+      "explore_p": 2.0790282120321092e-05,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": 0.4554582491598076,
+      "heldout_effect": 0.010477982922935919,
+      "threshold": 0.002,
+      "n_null": 9,
+      "rationale": "joint c24 on c10,c12",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "rank(c15 ; c25)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "c15"
+        ],
+        "y": "c25"
+      },
+      "explore_p": 1.5296799147862746e-05,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.20968498168284666,
+      "heldout_effect": -0.007807946905966659,
+      "threshold": 0.002,
+      "n_null": 6,
+      "rationale": "monotone?",
+      "description": null
+    },
+    {
+      "id": "D370",
+      "origin": "screen",
+      "test": "dcor(c15 ; c25)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c15"
+        ],
+        "y": "c25"
+      },
+      "explore_p": 1.770896326239801e-08,
+      "confirmed": false,
+      "heldout_p": 0.002997002997002997,
+      "heldout_z": -0.9373870751637076,
+      "heldout_effect": -0.018561984105640042,
+      "threshold": 0.002,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint and pairwise leads. D370 is the pairwise c15-c25 screen test, which F6 sharpens as a rank test.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely breast-cancer-like data: c09 is a binary diagnosis; the other columns fall into groups of mean, SE and worst values, with strong correlations (size columns near-deterministic, concavity and compactness linked). Expect c09 to depend strongly on size and concavity columns, and no row-order structure. Will check joint dependences and cluster structure.",
+    "survey": "The columns are not strongly correlated, so this is not the intact breast-cancer table. The columns look independently scrambled, perhaps with a few planted links. Pairwise leads that survive the screen's correction: c15-c25, c08-c14, c13-c22, c10-c24 and c02-c04. All have small dcor of about 0.13-0.17, and the first two are the strongest. The rest of the screen is probably chance. This includes the compression survey, whose best p is 0.06, the row-order test, and the weak c09 links. Neither battery can see joint dependence, such as one column depending on an interaction of two or three others, or c09 depending on a combination. Focused search plan: (1) re-test the top pairs with dcor, linear and rank to see whether each link is monotone or non-linear. (2) Test joint dependence of each lead column on its partner plus a third column: c25 on c15 and c13, c14 on c08 and c18, c22 on c13 and c21, c24 on c10 and c12. (3) Test c09 on pairs and triples of columns. (4) Check c28 and row-position effects with a few compression tests. Nominate only the strongest and most complete tests.",
+    "focused": "Best leads: c22 on (c13,c21) F3; c14 on (c08,c18) F2; c24 on (c10,c12) F4; c25 on c15 (rank F6); c02-c04 F5. Triples add nothing beyond pairs. c09 has no joint dependence.",
+    "nomination": "Nominated the strongest dependences.",
+    "report": "Nothing was confirmed. All five nominated dependence tests missed the held-out threshold, though their held-out p-values were all small and sat just above it. The exploration leads were c22 on c13 and c21, c14 on c08 and c18, c24 on c10 and c12, and c25 on c15. They are suggestive but not established. The held-out p-values being uniformly small could mean real but weak links that the tightened threshold could not confirm. The data does not show c09 depending jointly on other columns, nor any row-order structure. I report no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. All five nominated dependence tests missed the held-out threshold, though their held-out p-values were all small and sat just above it. The exploration leads were c22 on c13 and c21, c14 on c08 and c18, c24 on c10 and c12, and c25 on c15. They are suggestive but not established. The held-out p-values being uniformly small could mean real but weak links that the tightened threshold could not confirm. The data does not show c09 depending jointly on other columns, nor any row-order structure. I report no confirmed structure."
+}

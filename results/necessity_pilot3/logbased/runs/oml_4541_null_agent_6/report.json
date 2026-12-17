@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797414252.755
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code varies with whether the patient is on rosiglitazone. The link is statistical and weak. It shows up as a general dependence, not a simple trend, and it does not show cause."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits varies with pioglitazone status. The link is weak and is a general dependence, not a simple trend. The data do not show why it exists."
+    }
+  ],
+  "nomination_reason": "Only screen hits that plausibly survive Bonferroni at m=998 (cutoff ~1e-5). D555 and D467 are the strongest; D138 is borderline, so I leave it out.",
+  "confirmed": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code varies with whether the patient is on rosiglitazone. The link is statistical and weak. It shows up as a general dependence, not a simple trend, and it does not show cause."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits varies with pioglitazone status. The link is weak and is a general dependence, not a simple trend. The data do not show why it exists."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect readmitted to depend on prior inpatient/emergency visits and diagnoses count; time_in_hospital linked to medications/lab procedures; insulin/change/diabetesMed linked; age linked to diagnoses; diag codes linked. Will test joint dependence in focused phase with few tests.",
+    "survey": "Only diag_2~rosiglitazone and number_emergency~pioglitazone are likely real among screen hits; the rest is chance or high-cardinality artifact. Focused search: few joint dcor tests with low-cardinality targets (readmitted, insulin, change, age) on triples of utilization/stay/medication columns, plus confirm the top pairwise hits.",
+    "focused": "Joint tests found nothing. Nominate the screen hits D555 (diag_2~rosiglitazone) and possibly D467 (number_emergency~pioglitazone).",
+    "nomination": "diag_2 depends on rosiglitazone use; number_emergency depends on pioglitazone use.",
+    "report": "Two weak pairwise links stood out: the secondary diagnosis code with rosiglitazone use, and prior emergency visits with pioglitazone use. Row order, clustering, and joint effects of clinical columns on readmission, insulin and age showed nothing. Many other screen hits are probably chance, or inflated by columns with many sparse categories. The expected links, such as readmission with prior inpatient stays, were not detected in this sample."
+  },
+  "summary": "Two weak pairwise links stood out: the secondary diagnosis code with rosiglitazone use, and prior emergency visits with pioglitazone use. Row order, clustering, and joint effects of clinical columns on readmission, insulin and age showed nothing. Many other screen hits are probably chance, or inflated by columns with many sparse categories. The expected links, such as readmission with prior inpatient stays, were not detected in this sample."
+}

@@ -1,0 +1,114 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797238334.145
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 22,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.502025139807859,
+      "heldout_effect": -0.06818314907761633,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Is the Ozone-Temp relationship monotonic (rank) or nonlinear (dcor much larger)?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The three core findings that most fully describe the structure, each non-redundant: (1) D9 \u2014 the dominant Ozone\u2194Temperature dependence; (2) F10 \u2014 that this dependence is monotonic (Ozone rises with Temperature), giving the direction/shape; (3) S20 \u2014 Temperature tracks Month seasonally (the strongest compression hit). Wind and Solar_R add nothing (null, not confirmable), so they are not nominated.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Ozone depends jointly on Temperature, Wind, and Solar radiation (positively on Temp/Solar, negatively on Wind), and Temp/Solar/Ozone share a seasonal trend with Month.",
+    "survey": "The only strong relationship is Ozone vs Temperature (with Temperature itself tracking Month seasonally). Ozone vs Solar_R and vs Wind show no independent pairwise signal. Focused search should test whether Ozone depends on (Temp, Wind, Solar_R) jointly and whether the Ozone-Temp link survives beyond seasonality.",
+    "focused": "Ozone depends on Temperature (monotonically, near-linearly) and this alone explains the Ozone signal \u2014 Wind and Solar_R add nothing. Separately, Temperature tracks Month (seasonal trend), which the top survey compression test (S20) supports but needs confirmation.",
+    "nomination": "Confirming three findings: Ozone depends on Temperature, the dependence is monotonic (Ozone rises with Temperature), and Temperature tracks Month seasonally.",
+    "report": "None of the nominated findings survived confirmation on the held-out data. On the exploration split, Ozone appeared to track Temperature (monotonically), and Temperature appeared to track Month seasonally, but these effects did not replicate at the confirmation threshold \u2014 so we have no reliable findings to report from this dataset. The data does not support a confirmable relationship of Ozone to Temperature, Wind, Solar radiation, or Month, nor any confirmable seasonal ordering."
+  },
+  "summary": "None of the nominated findings survived confirmation on the held-out data. On the exploration split, Ozone appeared to track Temperature (monotonically), and Temperature appeared to track Month seasonally, but these effects did not replicate at the confirmation threshold \u2014 so we have no reliable findings to report from this dataset. The data does not support a confirmable relationship of Ozone to Temperature, Wind, Solar radiation, or Month, nor any confirmable seasonal ordering."
+}

@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c3d3dd589b486c78",
+    "explore_hash": "ba19f13585396613",
+    "heldout_hash": "f7ed14cb5310ad9e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948457.304
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.928422700652691e-16,
+      "explore_bits_saved": 51.58092029609725,
+      "heldout_p": 0.43118530517544207,
+      "heldout_z": 0.7871649620651796,
+      "heldout_bits_saved": 3.8959700638620234,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "I haven't seen any values yet, so these are expectations from the column descriptions. g1, g2 and g3 look like roughly Gaussian columns. g2 has a wider range, so it may be a linear combination of g1 and g3 plus noise. logn is positive and right-skewed, probably log-normal, and may depend on cat or int. int has 5 levels and cat has 4 unbalanced levels, so they may be linked to each other or to the continuous columns, for example through shifted means by group. I expect little row-order structure unless the rows are sorted. I'll check for dependence between columns using permute_columns and permute_column nulls, and for group-dependent structure by sorting or clustering on cat and int. I'll also run a row-order check with permute_rows.",
+    "survey": "The survey shows no convincing structure. The p-values look odd: some tests with negative bits saved have tiny p, so the p-values seem unreliable or two-sided. The z-scores are more informative. The largest is S20 (z about 5, sorting by g1 and keeping g2), which suggests a g1-g2 link. Its p is 0.19, so it is not significant, but it is worth a targeted test. Other weak signals: int with cat (S19, z about 3.8), g3 with cat (S12), and logn with g2 (S15). Row order shows nothing (S1 is negative). In the focused search I will test g1-g2 dependence more directly, for example with a sort on g1 keeping only g2 and a permute_columns null. I will also test whether g2 depends on g1 and g3 together, and whether int and cat are associated. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "Nothing significant. The g1-g2 link and the int-cat association do not hold up under direct tests. The data look like independent columns without row-order structure.",
+    "report": "No pattern was confirmed. The one candidate that went to confirmation, a link between g3 and g1, did not hold on the held-out part. The direct tests of g1 with g2 and of int with cat also showed nothing. The data look like largely independent columns with no row-order structure. I can't rule out weak effects, because I ran only a small number of follow-up tests."
+  },
+  "summary": "No pattern was confirmed. The one candidate that went to confirmation, a link between g3 and g1, did not hold on the held-out part. The direct tests of g1 with g2 and of int with cat also showed nothing. The data look like largely independent columns with no row-order structure. I can't rule out weak effects, because I ran only a small number of follow-up tests."
+}

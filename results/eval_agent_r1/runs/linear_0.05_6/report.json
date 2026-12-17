@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b6b7d62dbab49c9f",
+    "explore_hash": "b98acac6f2140d3d",
+    "heldout_hash": "2d3318a2dd235c17",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942756.817
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like standard normals, possibly correlated with each other or with g2. g2 has a wide range (min -22.8, max 10.8) and may be a function of g1 and g3, or heavy-tailed. logn is positive and skewed, so it is probably log-normal and may depend on cat. int has 5 levels and cat has 4 unbalanced levels, so either could be a group label that shifts the means or variances of the numeric columns. I will look for column-to-column links, using permute_columns or permute_column nulls on cat and int against the numeric columns. I will also check sorting by cat or int and clustering for group structure. Row-order structure is less likely, but permute_rows can check it. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey gives one weak lead. Sorting by g2 and keeping cat compresses better than the shuffle (S11, p 0.00126), so g2 may depend on cat, for example through different mean or variance by category. That p-value is about the size of the correction threshold but not clearly below it. The cluster result S25 is weaker and probably follows from the same g2-cat link. Everything else looks like noise. The sort of g2 with keep=g1 (S12) is a minor secondary lead. In the focused search I will test the g2-cat link directly, for example with sort_by cat keeping g2 against permute_column on g2 or cat, and check whether the effect is in scale rather than location. I will run only a few tests to keep the correction small.",
+    "focused": "The g2-cat link is the only lead. It shows up when rows are sorted by g2 and cat is kept (p about 0.0007 against the shuffle of cat), but it does not show up when rows are sorted by cat. It is probably a small effect in the g2 tails, and it does not clear the corrected threshold. I expect no confirmed finding.",
+    "report": "No pattern was confirmed. The only lead was a possible link between g2 and cat, seen when rows were ordered by g2. It did not pass the corrected threshold, so nothing went to confirmation. The data are consistent with mostly independent columns and no row-order structure. A small g2-cat effect cannot be ruled out, but this data does not support it."
+  },
+  "summary": "No pattern was confirmed. The only lead was a possible link between g2 and cat, seen when rows were ordered by g2. It did not pass the corrected threshold, so nothing went to confirmation. The data are consistent with mostly independent columns and no row-order structure. A small g2-cat effect cannot be ruled out, but this data does not support it."
+}

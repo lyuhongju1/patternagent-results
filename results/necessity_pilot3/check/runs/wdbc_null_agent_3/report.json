@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797395529.73
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Top screen lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 1.0865651815289411e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.0049473388016197,
+      "heldout_effect": -0.0394038187606955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Second screen lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.309533068202346e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.24537551571061128,
+      "heldout_effect": -0.0019324729246917027,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Third screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only results surviving correction for the 496-test screen; reproduced in focused search.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong collinearity (radius/perimeter/area within each group, mean vs worst), a concavity/compactness/concave-points cluster, and diagnosis (M) tied to size and concavity features. Likely no row-order structure. Will test diagnosis dependence jointly on a few columns and the sort-by-diagnosis compression, plus a row-order check.",
+    "survey": "The data look largely like independent columns. The expected collinearity (radius/perimeter/area) and the diagnosis links are absent from the top results, so the columns may have been shuffled independently of each other. Most results are probably chance. That includes the joint-gain profile, the weak compression leads, and the row-position links. The only pairwise dcor results that survive a correction for 496 tests are concavity_mean with fractal_dimension_se, concave_points_mean with smoothness_se, and symmetry_mean with texture_se. Their dcor values are small, so they could still be artifacts. Focused search plan: (1) re-test those three pairs directly, and look for a joint dependence of one column on those partners, for example fractal_dimension_se on concavity_mean plus another column. (2) Check sanity pairs such as radius_mean with perimeter_mean and diagnosis with concave_points_worst, to see whether real structure exists at all. (3) Retest the concavity sort-by compression leads (S19, S29). (4) Nominate only the few strongest and most replicable tests.",
+    "focused": "Columns appear independently shuffled, since radius and perimeter show no link. The only candidates are three pairwise dcor leads, which all reproduced: concavity_mean with fractal_dimension_se, concave_points_mean with smoothness_se, and symmetry_mean with texture_se. The joint test did not beat the pairs. I will nominate the three pairs.",
+    "nomination": "Three weak pairwise dependences may be real; everything else is likely chance.",
+    "report": "Nothing was confirmed. I nominated three weak pairwise dependences, and none passed the held-out threshold. Their held-out p-values were small but did not clear the corrected bar, so they are suggestive at most. The exploration part also showed no link between columns that should be tightly related, such as radius and perimeter, and no clear link between diagnosis and the size or shape columns. That suggests the columns are unrelated to one another. The data show no reliable structure beyond chance, and I can't rule out weak dependences."
+  },
+  "summary": "Nothing was confirmed. I nominated three weak pairwise dependences, and none passed the held-out threshold. Their held-out p-values were small but did not clear the corrected bar, so they are suggestive at most. The exploration part also showed no link between columns that should be tightly related, such as radius and perimeter, and no clear link between diagnosis and the size or shape columns. That suggests the columns are unrelated to one another. The data show no reliable structure beyond chance, and I can't rule out weak dependences."
+}

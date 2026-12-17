@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "caec4d0e658c8331",
+    "explore_hash": "89bd81a3825d48ed",
+    "heldout_hash": "e2f4ee1817fb6e12",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951239.805
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mixed-type table: int (counts, skewed), logn (heavy-tailed counts), cat (dominated by 'a' and 'b'), and three continuous columns g1, g2, g3 (g2 has wider spread/outliers). I'd look for (1) dependence between columns, e.g. cat or int shifting the means/variance of g columns, and g-column correlations; (2) row-order structure (drift, runs, autocorrelation) if rows are ordered in time; (3) cluster structure in the g columns. Use permute_all as the baseline for column links and permute_rows for order effects. Keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey found nothing significant: the best result, logn sorted against g2, has p of about 0.09, which doesn't survive correction for 26 tests. There is no evidence of row-order structure, since permute_rows was null. The data may be mostly independent noise. The only weak lead is a link between logn and the g columns, mainly g2, possibly through heavy-tailed or outlier rows. In the focused search I will run only a few targeted tests. First, sort by logn and keep g2, using permute_columns or permute_all as the null. Second, sort by logn and keep g1 and g2 together. If these also come back null, I will conclude there is no real pattern.",
+    "focused": "No pattern survives correction. The best lead is a weak link between logn and g2/g1, with p of about 0.06, which is not significant. I expect the data is essentially independent noise.",
+    "report": "No pattern was confirmed. The survey and the one focused test found no link between columns and no row-order structure that passed the corrected threshold. The strongest lead was a weak association between the count column logn and the continuous columns g2 and g1. It was not significant, and nothing reached confirmation. The data looks like independent noise at this sample size. This does not rule out small effects that this test budget could not detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the one focused test found no link between columns and no row-order structure that passed the corrected threshold. The strongest lead was a weak association between the count column logn and the continuous columns g2 and g1. It was not significant, and nothing reached confirmation. The data looks like independent noise at this sample size. This does not rule out small effects that this test budget could not detect."
+}

@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea80961669b905bf",
+    "explore_hash": "1543041331324a4e",
+    "heldout_hash": "03c4dc7ccefe7204",
+    "n_explore": 241,
+    "n_heldout": 103,
+    "created": 1797048862.848
+  },
+  "n_survey": 31,
+  "n_screen": 28,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "rank(__row__ ; bill_depth_mm)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "__row__"
+        ],
+        "y": "bill_depth_mm"
+      },
+      "explore_p": 1.4403494881858511e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.4832557501911758,
+      "heldout_effect": -0.05079331253939866,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "Is the row effect monotonic?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong lead: monotone row-order trend in bill depth; rank test is the more specific description than dcor.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect penguin-like structure: species drives size and bill measurements, island is tied to species, flipper and mass are strongly correlated, sex shifts size, and bill depth versus length may show a Simpson's-paradox reversal within species. Row order is probably unstructured. Plan: survey, then joint dcor tests and cluster-based compression tests, then nominate a few complete tests.",
+    "survey": "Main lead: bill_depth_mm varies with row position (D4, S1 row-order structure). Everything else is weak and probably chance. Species/island links are surprisingly absent, so test joint dependence (e.g. bill_depth on species+island, body_mass on flipper+bill_depth, bill_depth on row+species) and characterise the row-order effect (trend vs blocks) with dcor/rank and permute_rows compression tests.",
+    "focused": "Bill depth shows a monotone trend along row order (rank and dcor both significant). Joint tests of other columns found nothing. Nominate the row vs bill_depth test (dcor D4 or rank F1).",
+    "nomination": "Bill depth trends monotonically with row position.",
+    "report": "Nothing was confirmed. The one strong lead in exploration was a trend of bill depth along row order. On the held-out rows it came out only just short of the confirmation threshold, so it is suggestive but not established. The joint dependence tests and the compression tests found no other reliable structure. The expected links between species, island and the body measurements did not show up in this data."
+  },
+  "summary": "Nothing was confirmed. The one strong lead in exploration was a trend of bill depth along row order. On the held-out rows it came out only just short of the confirmation threshold, so it is suggestive but not established. The joint dependence tests and the compression tests found no other reliable structure. The expected links between species, island and the body measurements did not show up in this data."
+}

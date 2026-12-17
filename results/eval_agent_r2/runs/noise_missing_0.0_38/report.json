@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9526dfe9aba231e9",
+    "explore_hash": "732f5fb20970277a",
+    "heldout_hash": "20f642e0caf4ed5a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951219.732
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Likely i.i.d. rows with mixed column types and about 10% missing values per column. Expect some cross-column dependence (g1/g2/g3 correlation, logn or the g columns depending on cat or int), and possibly cluster structure. Row-order structure is unlikely. Plan: a few targeted tests, with permute_all first, then group-sorted and clustered transforms against column-permutation nulls.",
+    "survey": "The only notable signal is that logn depends on int (sorting by int and keeping logn saved bits, p about 0.0004, which is below the survey-corrected bar of 0.01/26 but will tighten as I add tests). Everything else in the survey looks null: no row-order structure, and no clear links among g1, g2, g3 and cat. Focused search plan: a few tests of the int->logn link. Options are a different bin count, sorting by int then logn, and a permute_columns null. A trend check could use select of int and logn with permute_column. I will also run one or two quick checks of whether the g columns or cat relate to int or logn. Total test count stays small.",
+    "focused": "logn depends on int. The link reappeared with a different null (joint permutation of int and logn). Adding cat dilutes it, which suggests cat is not involved. No other structure was found.",
+    "report": "No pattern was confirmed. The only lead was a possible dependence of logn on int. It looked suggestive in exploration, but it did not pass the multiple-testing threshold and so was never confirmed on held-out data. The data is consistent with independent columns and no row-order structure. This does not show that no link exists. Any effect is too weak to detect with this amount of data."
+  },
+  "summary": "No pattern was confirmed. The only lead was a possible dependence of logn on int. It looked suggestive in exploration, but it did not pass the multiple-testing threshold and so was never confirmed on held-out data. The data is consistent with independent columns and no row-order structure. This does not show that no link exists. Any effect is too weak to detect with this amount of data."
+}

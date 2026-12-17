@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0721bc4f79f8d40f",
+    "explore_hash": "fd656c31668d73ee",
+    "heldout_hash": "72153a69ed4b925b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942041.825
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: logn is positive and right-skewed (likely lognormal or heavy-tailed); g1 and g3 look like roughly standard Gaussians; g2 has a much wider spread (about \u00b115), possibly heavy-tailed or scaled by another column. cat (4 levels, imbalanced) and int (5 levels) are discrete. I would look for: dependence between columns (e.g. g2's variance or mean depending on cat or int, correlation between g1, g3 and g2, logn related to cat/int), and possibly a cluster structure. Row-order structure is unlikely, since the rows are probably i.i.d., but I will check it with a permute_rows null. I'll use column-wise nulls (permute_column, permute_columns) to isolate which links matter, and keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The best result is g1 linked to cat (p about 0.01, weak). The row-order test is borderline (p about 0.06), so there may be some drift or serial structure in the row order. Most likely the data is mostly independent columns. The focused search should be small: (1) g1 vs cat, tested with a different sort and bin setting; (2) row-order structure, tested with identity under permute_rows or with select on single columns, to find which column carries it (g2 and logn are the candidates, since the heavy-tailed columns are the most likely to show drift); (3) possibly g2 spread vs cat or int. I'll run few tests to keep the correction mild.",
+    "focused": "No pattern found. Follow-up tests on row order for g2 and logn, and on g1 versus cat, showed nothing. The data looks like independent columns.",
+    "report": "Nothing was confirmed. No test passed the corrected significance threshold, so there were no candidates for the held-out part. The one weak lead was a possible link between g1 and cat. A follow-up from the other direction did not support it. A borderline hint of row-order structure was not traced to any single column. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected significance threshold, so there were no candidates for the held-out part. The one weak lead was a possible link between g1 and cat. A follow-up from the other direction did not support it. A borderline hint of row-order structure was not traced to any single column. The data is consistent with mostly independent columns and no row-order structure. This does not rule out small effects that these tests were too weak to detect."
+}

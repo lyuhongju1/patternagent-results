@@ -1,0 +1,163 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5562b05717f6dfb",
+    "explore_hash": "4f6d1061a125c23f",
+    "heldout_hash": "99cc13a5f4115f12",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957183.412
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 1.772692119038e-05,
+      "explore_bits_saved": 78.95731357227487,
+      "heldout_p": 1.0,
+      "heldout_z": -0.18504363471965685,
+      "heldout_bits_saved": -2.5316114334200392,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "S17",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.687122610870985e-10,
+      "explore_bits_saved": 40.31994648646105,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.7254102827246294,
+      "heldout_bits_saved": 9.412302040866962,
+      "heldout_threshold": 0.0025,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 9.090075792208998e-14,
+      "explore_bits_saved": 33.976920314946256,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.8127686891971104,
+      "heldout_bits_saved": 25.808281900726797,
+      "heldout_threshold": 0.0025,
+      "rationale": "Check the g1-g3 link from the g3 side."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.3136003501648285e-11,
+      "explore_bits_saved": 41.133680071163326,
+      "heldout_p": 0.1398514009194089,
+      "heldout_z": 1.4763446220844054,
+      "heldout_bits_saved": 7.5878916276246855,
+      "heldout_threshold": 0.0025,
+      "rationale": "Coarser g1 binning to see if g3 variance or level shifts with g1."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns, a 4-level categorical (cat), a heavy-tailed positive column (logn, likely log-normal), three roughly Gaussian columns (g1, g3, g2; g2 has a much wider scale and may be a scaled or mixed variable), and a small-range integer (int, 5 levels). I expect rows to be exchangeable, so row-order structure is unlikely. I'd look for dependence between columns: cat shifting the mean or scale of the numeric columns, g1/g3/g2 correlations (possibly nonlinear or via a shared latent), int related to cat or logn, and cluster structure across the Gaussians. I'd test column links with permute_column/permute_columns, and row-order structure with permute_rows only sparingly, to keep the multiple-testing bar low.",
+    "survey": "The clear signal is a g1\u2013g3 link: sorting by g1 makes g3 compress better than when g1 is shuffled (S17, S4). It may be linear or nonlinear, such as a g3 that depends on g1 through a curve or a changing variance. Nothing else stands out: cat, int, logn and g2 look independent of the other columns, and there is no row-order structure. Focused search plan: a few targeted tests of g1 vs g3, for example sort_by g1 with keep g3 under permute_column g3 or permute_columns, and a sort by g3 keeping g1. I would also try a coarser-bin sort, or a cluster on g1 and g3. I'd avoid further tests on the other columns to keep the multiple-testing bar low.",
+    "focused": "g1 and g3 are strongly linked, confirmed from both directions. Other columns seem independent. Stopping to keep the threshold low.",
+    "report": "No pattern was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold up on the held-out part. The held-out savings pointed the same way but were not significant. The other columns and the row order showed nothing. The g1\u2013g3 link is a lead that would need more data to settle. It is not a finding."
+  },
+  "summary": "No pattern was confirmed. The exploration part suggested a link between g1 and g3, but it did not hold up on the held-out part. The held-out savings pointed the same way but were not significant. The other columns and the row order showed nothing. The g1\u2013g3 link is a lead that would need more data to settle. It is not a finding."
+}

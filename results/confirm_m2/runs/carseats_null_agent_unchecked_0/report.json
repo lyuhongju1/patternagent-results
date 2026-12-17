@@ -1,0 +1,197 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797243027.008
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D26",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "CompPrice and shelving location are associated: the distance correlation between them is well above what shuffled copies show, the strongest dependence anywhere in the pairwise screen. This is a general (not necessarily linear) dependence."
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "linear(ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.004544546649433145,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is ShelveLoc\u2013CompPrice linear (mean shift)?",
+      "description": "The CompPrice\u2013ShelveLoc association is linear in form (largest canonical correlation), i.e. CompPrice shifts in level across shelf locations rather than changing in spread or shape."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "sort_by(by=['ShelveLoc'],keep=['CompPrice']) | permute_column(col=ShelveLoc)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "ShelveLoc"
+                ],
+                "keep": [
+                  "CompPrice"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "ShelveLoc"
+          }
+        }
+      },
+      "explore_p": 0.02113937402325055,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether grouping by ShelveLoc makes CompPrice more compressible (dependence).",
+      "description": "Grouping rows by shelving location makes the CompPrice column more compressible than when shelf location is scrambled, confirming that shelf location carries real information about CompPrice's distribution."
+    }
+  ],
+  "nomination_reason": "The single reproducible structure is the association between CompPrice and shelving location: D26 (general distance correlation, strongest overall), F22 (linear/canonical form showing it is a location shift), and F15 (compression test showing grouping by ShelveLoc makes CompPrice compressible). Sales showed no dependence on any predictor and Price contributed nothing, so no Sales-related test is nominated.",
+  "confirmed": [
+    {
+      "id": "D26",
+      "origin": "screen",
+      "test": "dcor(CompPrice ; ShelveLoc)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CompPrice"
+        ],
+        "y": "ShelveLoc"
+      },
+      "explore_p": 0.0012814744708209843,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "CompPrice and shelving location are associated: the distance correlation between them is well above what shuffled copies show, the strongest dependence anywhere in the pairwise screen. This is a general (not necessarily linear) dependence."
+    },
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "linear(ShelveLoc ; CompPrice)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "ShelveLoc"
+        ],
+        "y": "CompPrice"
+      },
+      "explore_p": 0.004544546649433145,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Is ShelveLoc\u2013CompPrice linear (mean shift)?",
+      "description": "The CompPrice\u2013ShelveLoc association is linear in form (largest canonical correlation), i.e. CompPrice shifts in level across shelf locations rather than changing in spread or shape."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "sort_by(by=['ShelveLoc'],keep=['CompPrice']) | permute_column(col=ShelveLoc)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "ShelveLoc"
+                ],
+                "keep": [
+                  "CompPrice"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "ShelveLoc"
+          }
+        }
+      },
+      "explore_p": 0.02113937402325055,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether grouping by ShelveLoc makes CompPrice more compressible (dependence).",
+      "description": "Grouping rows by shelving location makes the CompPrice column more compressible than when shelf location is scrambled, confirming that shelf location carries real information about CompPrice's distribution."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Sales depends on several predictors \u2014 most strongly Price and ShelveLoc, and to a lesser degree Advertising, CompPrice, Age, Income \u2014 possibly jointly and additively; predictors are mostly independent of each other, and row order carries little structure.",
+    "survey": "The strongest real structure is an association between CompPrice and ShelveLoc; Sales may depend on predictors only jointly (interactions) rather than marginally; most pairwise leads are chance.",
+    "focused": "The one real structure is that CompPrice is associated with shelving location (a mean shift, with a possible small additional contribution from Income); Sales is essentially unrelated to all predictors, contrary to expectation.",
+    "nomination": "Three tests capture the findings: CompPrice is associated with shelving location, as a general dependence (D26), as a linear/location shift (F22), and as a compression effect when grouping by ShelveLoc (F15). All other apparent leads, including any Sales dependence, were judged null or chance.",
+    "report": "The data contains one clear structure: CompPrice is associated with shelving location, as a general dependence, linear in form (a level shift across shelf locations), and detectable as increased compressibility when rows are grouped by shelf location. Nothing else survived scrutiny \u2014 Sales shows no dependence on any predictor, Price and the other variables add nothing meaningful to CompPrice beyond shelf location, and there is no structure along row order."
+  },
+  "summary": "The data contains one clear structure: CompPrice is associated with shelving location, as a general dependence, linear in form (a level shift across shelf locations), and detectable as increased compressibility when rows are grouped by shelf location. Nothing else survived scrutiny \u2014 Sales shows no dependence on any predictor, Price and the other variables add nothing meaningful to CompPrice beyond shelf location, and there is no structure along row order."
+}

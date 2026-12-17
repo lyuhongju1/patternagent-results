@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797378606.403
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D144",
+      "origin": "screen",
+      "test": "dcor(gill_attachment ; ring_number)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gill_attachment"
+        ],
+        "y": "ring_number"
+      },
+      "explore_p": 0.00038212914042163416,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.0,
+      "heldout_effect": -0.05257496779236341,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D105",
+      "origin": "screen",
+      "test": "dcor(bruises ; gill_color)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "bruises"
+        ],
+        "y": "gill_color"
+      },
+      "explore_p": 0.004476718547607907,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -3.735658041487413,
+      "heldout_effect": -0.016679871137503285,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S21",
+      "origin": "survey",
+      "test": "sort_by(by=['spore_print_color']) | permute_column(col=spore_print_color)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "spore_print_color"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "spore_print_color"
+          }
+        }
+      },
+      "explore_p": 0.002647618930710349,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 0.40456624932161855,
+      "heldout_effect": 15.829204792178643,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads with p<0.005 in exploration; others look like chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Mushroom-like data: class strongly determined by odor (plus spore_print_color, gill_size, ring_type, bruises); redundancy between above/below ring stalk columns, ring_number/ring_type, veil_color/gill_attachment; stalk_root missingness may relate to other columns; no row-order structure expected. Plan: survey with permute_all, then joint dependence tests for class on 2-3 columns, then nominate a few strong non-redundant tests.",
+    "survey": "Data mostly weakly dependent (mushroom-like but decoupled). Candidate real leads: spore_print_color structure (S21), gill_attachment~ring_number (D144), bruises~gill_color (D105), veil_color~ring_type. stalk_root joint effects likely artifact of the missing-value category. Test joint class ~ (odor, spore_print_color, gill_size), class ~ (stalk_shape, ring_type), class ~ (bruises, stalk_color_above_ring), and spore_print_color against its partners; confirm top pairs.",
+    "focused": "Candidates: spore_print_color sort structure (S21/F6), gill_attachment~ring_number (D144), bruises~gill_color (D105). Joint class tests found nothing.",
+    "nomination": "Weak dependencies: gill_attachment~ring_number, bruises~gill_color, spore_print_color structure.",
+    "report": "Nothing was confirmed. I nominated three leads: gill attachment with ring number, bruises with gill color, and spore print color structure. None passed the held-out threshold, so I can't call any of them real. The data show no reliable structure beyond chance. That includes the joint tests of class on other columns, which found nothing even in exploration. I can't rule out weak effects, because the held-out p-values were small but just missed the corrected threshold."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: gill attachment with ring number, bruises with gill color, and spore print color structure. None passed the held-out threshold, so I can't call any of them real. The data show no reliable structure beyond chance. That includes the joint tests of class on other columns, which found nothing even in exploration. I can't rule out weak effects, because the held-out p-values were small but just missed the corrected threshold."
+}

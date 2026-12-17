@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1e393b347c5ebcf1",
+    "explore_hash": "1376a8ff96867980",
+    "heldout_hash": "618cb14c229f4cc6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957481.044
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: columns g1, g2, g3 look roughly Gaussian (g2 has a heavy left tail, possibly a nonlinear function of the others); logn is right-skewed (log-normal); cat is a 4-level categorical and int is a 5-level integer. I would look for (1) dependence between columns, e.g. g1/g2/g3 correlations or g2 being a function of g1/g3, (2) group differences by cat or int in the numeric columns, (3) row-order structure (drift or autocorrelation) if rows are time-ordered. Tests: permute_columns/permute_column nulls after sort_by cat/int, cluster on the numeric columns, and permute_rows on identity to check row order. I'll keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The only notable signal is a possible g1-g3 relationship (sorting by g3 and keeping g1 saved bits, p about 0.004), which is borderline given the survey ran 26 tests. Everything else looks like noise. The focused search should test g1-g3 dependence more directly, for example sort_by g3 keep g1 with permute_columns, or sort_by g1 keep g3. It should also test whether the dependence is nonlinear by using more bins, and whether it varies by cat. I will run only a few tests to keep the correction small.",
+    "focused": "No robust structure found. The g1-g3 hint from the survey did not replicate in the reverse direction or within cat groups, so it is probably noise.",
+    "report": "Nothing was confirmed. The survey showed one weak hint of a link between g3 and g1. It did not hold up when tested in the reverse direction or within cat groups, and it did not reach the corrected threshold. The data looks consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "Nothing was confirmed. The survey showed one weak hint of a link between g3 and g1. It did not hold up when tested in the reverse direction or within cat groups, and it did not reach the corrected threshold. The data looks consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

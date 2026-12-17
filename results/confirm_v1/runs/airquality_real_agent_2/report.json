@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fd23ef1d483e6751",
+    "explore_hash": "d108e9f81b047cab",
+    "heldout_hash": "8747baf649db01ce",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124568.436
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.783686363843946,
+      "heldout_effect": 0.48933809586946797,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "joint Ozone on Temp, Wind",
+      "description": "Ozone depends jointly on Temp and Wind. Ozone tends to be higher on hotter, less windy days, and this holds on held-out data, not only the exploration rows."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.8040080720514626e-17,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 4.8233482853964516,
+      "heldout_effect": 0.5278564416394166,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "rank joint",
+      "description": "Ozone's rank ordering is strongly tied to the ranks of Solar_R, Temp and Wind taken together. This confirms the monotone Ozone relationship with the weather variables. It does not show that Solar_R adds anything beyond Temp and Wind."
+    }
+  ],
+  "nomination_reason": "Joint Ozone dependence on Temp/Wind (dcor) and rank-joint with Solar_R; most complete descriptions.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.783686363843946,
+      "heldout_effect": 0.48933809586946797,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "joint Ozone on Temp, Wind",
+      "description": "Ozone depends jointly on Temp and Wind. Ozone tends to be higher on hotter, less windy days, and this holds on held-out data, not only the exploration rows."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.8040080720514626e-17,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 4.8233482853964516,
+      "heldout_effect": 0.5278564416394166,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "rank joint",
+      "description": "Ozone's rank ordering is strongly tied to the ranks of Solar_R, Temp and Wind taken together. This confirms the monotone Ozone relationship with the weather variables. It does not show that Solar_R adds anything beyond Temp and Wind."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend positively on Temp and negatively on Wind (non-linear, possibly jointly with Solar_R), seasonal Temp by Month, and serial structure along row order (dates). Plan: survey, then joint dependence tests of Ozone on Temp/Wind/Solar_R, row-order tests, and nominate a few non-redundant ones.",
+    "survey": "Real: Ozone depends on Temp and Wind (strong dcor); Temp and Month/row order seasonal; Ozone-Solar_R moderate. Row order/Month structure (S1, D5) is trivial calendar ordering, not interesting. Month-Day structure is an artifact of ordering. Focused search: joint dcor of Ozone on (Temp,Wind), (Temp,Wind,Solar_R), (Temp,Solar_R); linear/rank versions; check whether joint beats pairwise; Ozone vs row for seasonal trend; Solar_R vs Day (possible chance). Nominate the joint Ozone test(s) plus perhaps Ozone-Temp.",
+    "focused": "Ozone depends jointly on Temp and Wind (strongest dcor excess, F1); adding Solar_R doesn't improve dcor. Nominate F1, possibly F4 (rank, three columns) and D9.",
+    "nomination": "Ozone depends jointly on Temp and Wind.",
+    "report": "Summary: Ozone is reliably predicted by weather, mainly higher temperature and lower wind, and this was confirmed on held-out data. Not established: any separate contribution from Solar_R, interaction details, or the causal direction. Calendar and row-order structure was seen in exploration but is a trivial result of date ordering and was not nominated."
+  },
+  "summary": "Summary: Ozone is reliably predicted by weather, mainly higher temperature and lower wind, and this was confirmed on held-out data. Not established: any separate contribution from Solar_R, interaction details, or the causal direction. Calendar and row-order structure was seen in exploration but is a trivial result of date ordering and was not nominated."
+}

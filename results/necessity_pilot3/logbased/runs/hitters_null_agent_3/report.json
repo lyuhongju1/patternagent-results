@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797395781.126
+  },
+  "n_survey": 25,
+  "n_screen": 210,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 3.5914535374924707e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division joint dependence on batting stats",
+      "description": "A player's Division (East or West) is jointly tied to his Hits, home runs and RBI in the season. The three batting figures together tell you more about the Division than any one does alone. The link is statistical and says nothing about cause."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 3.572880459472192e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits joint on PutOuts and Division",
+      "description": "Hits depends jointly on PutOuts and Division. Hitting totals differ with fielding activity and with the division a player is in. This fits the Division effect in the first finding."
+    }
+  ],
+  "nomination_reason": "F1 is the most complete description of Division's dependence on batting stats, and it subsumes F3. F2 is a separate Hits~PutOuts+Division link. Both are well below the Bonferroni threshold.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Hits, HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hits",
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 3.5914535374924707e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division joint dependence on batting stats",
+      "description": "A player's Division (East or West) is jointly tied to his Hits, home runs and RBI in the season. The three batting figures together tell you more about the Division than any one does alone. The link is statistical and says nothing about cause."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 3.572880459472192e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits joint on PutOuts and Division",
+      "description": "Hits depends jointly on PutOuts and Division. Hitting totals differ with fielding activity and with the division a player is in. This fits the Division effect in the first finding."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Hitters data: expect strong blocks among career stats and Years, among season stats, League~NewLeague redundancy, Salary depending nonlinearly on career stats/Years/Hits, fielding stats tied to position. Will test joint dependences in focused search.",
+    "survey": "Data seems largely decoupled with weak planted effects. Test: Division ~ (HmRun,RBI,Hits); Hits ~ (PutOuts,Division); Runs ~ CAtBat plus a partner; AtBat ~ CRBI plus a partner; Salary ~ joint career stats/Years; and whether Hits sort structure (S3) is explained by Division/PutOuts. Treat Salary-based triples skeptically (multiplicity, missing values).",
+    "focused": "Division depends jointly on Hits, HmRun, RBI (strongest, F1); Hits depends on PutOuts and Division (F2). Likely one structure: Division shifts batting stats.",
+    "nomination": "Division relates jointly to Hits, HmRun, RBI; Hits relates to PutOuts and Division.",
+    "report": "Two findings held up on the full data. Division is tied to season batting (Hits, home runs, RBI) taken together. Hits depends jointly on PutOuts and Division. Both effects are modest and probably come from one source: Division shifts the batting and fielding numbers. The data does not show the strong career-total, Years or Salary relationships you would expect in baseball data. Those columns look largely decoupled here. Salary-related joint effects from the exploratory profile were not confirmed and are likely chance. The data shows no row-order structure."
+  },
+  "summary": "Two findings held up on the full data. Division is tied to season batting (Hits, home runs, RBI) taken together. Hits depends jointly on PutOuts and Division. Both effects are modest and probably come from one source: Division shifts the batting and fielding numbers. The data does not show the strong career-total, Years or Salary relationships you would expect in baseball data. Those columns look largely decoupled here. Salary-related joint effects from the exploratory profile were not confirmed and are likely chance. The data shows no row-order structure."
+}

@@ -1,0 +1,63 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "de7ebf8bd6eb5065",
+    "explore_hash": "8b6ee95f14272488",
+    "heldout_hash": "5e867903b6d6273a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943083.981
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00033195235400692625,
+      "explore_bits_saved": 106.47172993307686,
+      "heldout_p": 1.0,
+      "heldout_z": -0.16798234448451718,
+      "heldout_bits_saved": -3.806197899610197,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table with 3 Gaussian-like columns (g1,g2,g3), a skewed positive column (logn, likely lognormal), a 4-level category (cat) and a 5-level integer (int). I expect mostly independent columns, with possible dependence among g1/g2/g3 (e.g. correlation or g2 scaling with g1), and possible links between cat/int and the numeric columns (group mean or variance shifts). Row order is probably unstructured, but I'll check for drift. Plan: use permute_all and permute_column/permute_columns nulls on sorted-by-cat and cluster transforms, keeping the number of tests small.",
+    "survey": "The only notable signal is cat linked to the other columns as a whole (sorted by cat, permuting cat saves bits). With keep restricted to a single column (int, logn, g2, g1) the signal is weak, so it likely comes from a column not yet isolated, probably g3, or from a joint effect. Focused tests: sort_by cat keeping g3 alone, with permute_column cat. Also test cat against g2 variance or logn, and g1/g2/g3 correlations via permute_all. Keep the number of tests small. Row order looks unstructured.",
+    "focused": "Nothing further reached significance; the cat link to the other columns (S3) is the only candidate, with no single column isolated.",
+    "report": "No pattern was confirmed. One candidate in the exploration part, a link between the category column and the other columns, did not hold on the held-out part. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited number of tests could not detect."
+  },
+  "summary": "No pattern was confirmed. One candidate in the exploration part, a link between the category column and the other columns, did not hold on the held-out part. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that the limited number of tests could not detect."
+}

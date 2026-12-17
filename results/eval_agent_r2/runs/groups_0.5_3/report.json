@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d3bfc6cde99467dd",
+    "explore_hash": "23ed497f66297a06",
+    "heldout_hash": "660594851c38c207",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952554.726
+  },
+  "n_tests": 33,
+  "n_survey": 26,
+  "n_focused": 7,
+  "explore_threshold": 0.00030303030303030303,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has six columns: three continuous ones (g1, g2, g3), a 4-level category (cat), a small integer (int, 0-4) and a skewed positive column (logn, probably log-normal). I expect most columns to be independent noise. The possible structure is dependence between columns, such as g2 or logn varying with cat or int, or correlations among g1, g2 and g3. Row order may also carry drift or blocks. I will look at row-order structure with permute_rows, and at cross-column links by sorting or clustering on cat/int and testing against column-wise shuffles. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strongest signal is row-order structure (S1, identity vs permute_rows): some column drifts or has autocorrelation or blocks along the row order. S4 and S9 point to g2 and g1 being linked, since sorting by g2 or g1 helps the other columns. g2 is probably the column with order structure or a link to g1. Cat, int, logn and g3 look mostly null. Focused tests: (1) per-column row-order checks, using select on single columns (g1, g2, g3, logn) with permute_rows, to find which column carries the order structure; (2) the g1-g2 link, using select of g1 and g2 with permute_column on one of them, and sort_by g1 keeping g2. I will keep the test count small.",
+    "focused": "No single column carries row-order structure, and the g1-g2 link is only suggestive. The survey's identity vs permute_rows signal (S1) is not explained by any one column. It may come from cross-column structure that follows row order. Nothing further is confirmed beyond the survey.",
+    "report": "Nothing was confirmed. The survey showed a hint of row-order structure, and a weaker hint of a link between two of the continuous columns. Follow-up tests on single columns did not reproduce either, and no candidate went to confirmation. The data is consistent with mostly independent columns and no row-order structure. A weak effect cannot be ruled out, because the tests were few and the correction is strict."
+  },
+  "summary": "Nothing was confirmed. The survey showed a hint of row-order structure, and a weaker hint of a link between two of the continuous columns. Follow-up tests on single columns did not reproduce either, and no candidate went to confirmation. The data is consistent with mostly independent columns and no row-order structure. A weak effect cannot be ruled out, because the tests were few and the correction is strict."
+}

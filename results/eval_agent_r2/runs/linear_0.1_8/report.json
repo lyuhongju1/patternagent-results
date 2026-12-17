@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9cb99c8cf1845969",
+    "explore_hash": "6edf8dcdc7e172c3",
+    "heldout_hash": "c50b8579ffa219b3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951603.938
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns: three Gaussian-like numeric columns (g1, g2, g3; g2 has a heavy left tail), a skewed positive column (logn, likely log-normal), a 4-level categorical (cat), and a small integer (int, 0-4). I expect possible correlations among g1-g3, possibly g2 depending on cat or int, and logn varying by cat. Row order is probably random, so I expect no row-order structure. I will look for column-to-column links using permute_all and permute_columns nulls, and for cat- or int-grouped shifts via sort_by or cluster. I'll test row-order structure only sparingly.",
+    "survey": "The survey shows nothing significant: the smallest p is 0.12, and the multiple-testing bar is far lower. The data look like independent columns with no row-order structure. The weak hints are S26, where cat, g3 and int cluster with g2, logn and g1, and S7, an int-related effect. I will run only a few targeted tests, and I expect them to be null. They are: logn and g2 by cat, via sort_by on cat keeping logn and g2, with permute_column on cat; and a cluster test on the numeric columns. If these also fail, I will conclude there is no real structure.",
+    "focused": "No structure found. The one targeted test, logn and g2 by cat, was null. The survey was null as well, so I stop here to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The fixed survey and the one targeted follow-up found no compressible structure beyond what shuffling produces. This covers links between columns and row-order structure. The columns look independent and the row order looks random. The search was limited: I ran few follow-up tests, so weak or complex structure could have been missed. The data give no evidence for any pattern."
+  },
+  "summary": "No pattern was confirmed. The fixed survey and the one targeted follow-up found no compressible structure beyond what shuffling produces. This covers links between columns and row-order structure. The columns look independent and the row order looks random. The search was limited: I ran few follow-up tests, so weak or complex structure could have been missed. The data give no evidence for any pattern."
+}

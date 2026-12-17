@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bf49309584c98716",
+    "explore_hash": "1c761473e31250b7",
+    "heldout_hash": "834d3e4b336978e3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951181.662
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed table with about 10% missing values in every column. logn looks lognormal or heavy-tailed (min near 0, max near 30, mean 1.7). g2 has a heavy left tail (min -44). g1 and g3 look roughly standard normal. int is a small count from 0 to 4, and cat has 4 levels. Rows may be independent, so I expect little structure along the row order. I will look for links between columns: g1 with g3 or g2 (correlation), cat or int shifting the means or scales of the continuous columns, and logn relating to int or cat. I will also check whether the missing values depend on other columns. Row-order structure is a lower-priority check. I will use permute_all as the baseline for column links and permute_rows for order effects, and I will keep the number of tests small because each one raises the bar.",
+    "survey": "The strongest lead is a link between g3 and g1. Sorting by g3 makes g1 compress better than it does after permuting g3 (S22). It could be a nonlinear or variance relationship, because a plain sort on g1 gave only a weak signal. The cluster result S26 is weaker, and it may be partly the same g1 effect. Next I will run a small number of focused tests. First, sort_by g3 keeping g1, with permute_all as the null, to confirm the g1\u2013g3 link. Second, sort_by g1 keeping g3, to check that the link holds in the other direction. Third, I may check whether g2 relates to g1 or g3 through sorts. Row order looks independent, so I will skip further row-order tests.",
+    "focused": "The g3 to g1 link (sorting by g3 helps compress g1) is the only lead. It was not seen in the reverse direction, so it may be a non-monotonic or variance-type dependence. I will leave it to confirmation.",
+    "report": "Nothing was confirmed. The one lead was a possible link between g3 and g1, but it did not pass the corrected threshold, so no candidate reached the held-out check. The data show no reliable structure beyond what shuffling produces. That covers links between columns and order along the rows. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible link between g3 and g1, but it did not pass the corrected threshold, so no candidate reached the held-out check. The data show no reliable structure beyond what shuffling produces. That covers links between columns and order along the rows. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

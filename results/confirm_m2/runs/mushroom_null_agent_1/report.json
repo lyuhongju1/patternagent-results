@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a8f011abee0956f4",
+    "explore_hash": "c56ae0a54ed3a6ac",
+    "heldout_hash": "819551b8e8ea3899",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797235593.682
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "sort_by(by=['population', 'habitat'],keep=['class']) | permute_column(col=class)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "population",
+                  "habitat"
+                ],
+                "keep": [
+                  "class"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "class"
+          }
+        }
+      },
+      "explore_p": 1.6690969293498286e-07,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.30969366688702016,
+      "heldout_effect": -0.6763667206995478,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Grouping by population then habitat to predict class.",
+      "description": null
+    },
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "sort_by(by=['population'],keep=['class']) | permute_column(col=class)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "population"
+                ],
+                "keep": [
+                  "class"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "class"
+          }
+        }
+      },
+      "explore_p": 0.0016382205791606436,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.24341753491735824,
+      "heldout_effect": -0.7073915854854249,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Grouping rows by population: does it predict class?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F18 (sort by population then habitat, keep class, permute class) is the most complete description of the dependence found, with the strongest signal; F14 (population alone) checks the primary driver independently. Keeping the list to two keeps the confirmation bar low while covering the finding.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "The column 'class' (edible/poisonous) is strongly and nearly deterministically tied to a small subset of categorical features, led by odor; I expect joint tests of a few features against class to capture the structure, with many other columns redundant.",
+    "survey": "class is not determined by any single feature but may depend jointly on a small combination (notably odor + spore_print_color, possibly with gill_color/population), which only joint or grouping-and-compression tests can reveal; separately, several near-constant features have modest but real pairwise dependencies.",
+    "focused": "class depends on population, strengthened by habitat: grouping rows by population (then habitat) aligns class non-randomly, a structure only the grouping-and-compression tests reveal; no single feature alone and no simple joint interaction captures it.",
+    "nomination": "The class label is ordered by population (and refined by habitat); I nominate the population+habitat grouping test and the population-only test to confirm this on the held-out part.",
+    "report": "Nothing was confirmed: the held-out data gave no evidence that class is tied to population, habitat, or any other feature or feature combination. The exploration-phase lead did not reproduce and was likely chance. The only persistent structure is weak redundancy among near-constant descriptive features, unrelated to class."
+  },
+  "summary": "Nothing was confirmed: the held-out data gave no evidence that class is tied to population, habitat, or any other feature or feature combination. The exploration-phase lead did not reproduce and was likely chance. The only persistent structure is weak redundancy among near-constant descriptive features, unrelated to class."
+}

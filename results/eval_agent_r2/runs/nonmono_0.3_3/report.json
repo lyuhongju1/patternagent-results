@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7b60c811d2df6131",
+    "explore_hash": "9ef43436bd36af0e",
+    "heldout_hash": "68400b617e13504d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951932.23
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S3",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 7.557436659132639e-06,
+      "explore_bits_saved": 102.46779882772171,
+      "heldout_p": 0.09230769230769231,
+      "heldout_z": 1.9156266454423938,
+      "heldout_bits_saved": 55.79874926114644,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.558442341790643e-11,
+      "explore_bits_saved": 42.15345680178871,
+      "heldout_p": 0.7004815435043719,
+      "heldout_z": 0.38467051427995835,
+      "heldout_bits_saved": 5.500698715681665,
+      "heldout_threshold": 0.005,
+      "rationale": "Reverse direction: sort by g3, keep g1."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1, g3 roughly Gaussian; g2 heavier-tailed (range -8 to 17), possibly a function of g1/g3 (nonlinear or interaction). logn is lognormal-like and skewed. int (0-4) and cat (4 levels) are discrete and may relate to the continuous columns (group mean/variance shifts). Row order is probably unstructured, but I'll check it. I'll look for cross-column dependence: g2 vs g1/g3, and continuous columns vs cat/int, using column-wise permutation nulls that preserve marginals. I'll keep the number of tests small.",
+    "survey": "The strongest signal is a link between g3 and g1. Sorting by g3 and keeping all other columns compresses better than shuffled (S3), and sorting by g1 and keeping g3 does too (S8). The other columns show no clear dependence on g3 (S13-S16 are null). So the structure is probably a g1-g3 relationship, linear or nonlinear. Focused tests: sort by g1 with keep g3 under permute_column g1, and the reverse. Also a permute_columns test of [g1,g3] against the rest, and a binned sort to separate a monotone trend from a variance or nonlinear dependence. The weaker hints, row-order structure (S1) and cat (S6), may be noise, so I'll test them sparingly.",
+    "focused": "g1 and g3 are dependent; the reverse-direction test (sort by g3, keep g1) is very strong. The other columns look independent of this pair.",
+    "report": "Nothing was confirmed. The exploration part hinted at a link between g1 and g3, but it did not hold on the held-out part. The data gives no reliable evidence of structure beyond what shuffling produces. The g1-g3 link is not established and may be chance. The other columns (g2, logn, int, cat) and the row order showed no convincing patterns."
+  },
+  "summary": "Nothing was confirmed. The exploration part hinted at a link between g1 and g3, but it did not hold on the held-out part. The data gives no reliable evidence of structure beyond what shuffling produces. The g1-g3 link is not established and may be chance. The other columns (g2, logn, int, cat) and the row order showed no convincing patterns."
+}

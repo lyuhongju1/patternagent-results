@@ -1,0 +1,187 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5f81f6a8f0ed8c4",
+    "explore_hash": "6aaa17e9cc32c621",
+    "heldout_hash": "7f9b8ca8ac9cc0ea",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125849.255
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 45.763004921339316,
+      "heldout_effect": 0.5560949414122015,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint with rain",
+      "description": "Bike rentals depend jointly on the time of day, the temperature and the rainfall. Taken together, these three columns predict rental counts much better than any one alone. This fits a daily rhythm of use that is modulated by warm versus cold and wet versus dry conditions."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Temperature_C ; Solar_Radiation_MJm2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Temperature_C"
+        ],
+        "y": "Solar_Radiation_MJm2"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 34.21472713174622,
+      "heldout_effect": 0.45474832824804484,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "solar from hour, temp, humidity",
+      "description": "Solar radiation is tied jointly to the hour, the temperature and the humidity. Radiation follows the daily sun cycle, and it is further shaped by how warm and how humid the air is, which reflects cloudiness and season."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 63.900599399930535,
+      "heldout_effect": 3928.181391774382,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, as in a time series. Seasons and temperature drift smoothly along the table, and other columns follow."
+    }
+  ],
+  "nomination_reason": "Joint tests are the most complete descriptions of bike count and solar radiation; S1 captures row-order structure.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Hour, Rainfall_mm, Temperature_C ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Rainfall_mm",
+          "Temperature_C"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 45.763004921339316,
+      "heldout_effect": 0.5560949414122015,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint with rain",
+      "description": "Bike rentals depend jointly on the time of day, the temperature and the rainfall. Taken together, these three columns predict rental counts much better than any one alone. This fits a daily rhythm of use that is modulated by warm versus cold and wet versus dry conditions."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Hour, Humidity_pct, Temperature_C ; Solar_Radiation_MJm2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Hour",
+          "Humidity_pct",
+          "Temperature_C"
+        ],
+        "y": "Solar_Radiation_MJm2"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 34.21472713174622,
+      "heldout_effect": 0.45474832824804484,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "solar from hour, temp, humidity",
+      "description": "Solar radiation is tied jointly to the hour, the temperature and the humidity. Radiation follows the daily sun cycle, and it is further shaped by how warm and how humid the air is, which reflects cloudiness and season."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 63.900599399930535,
+      "heldout_effect": 3928.181391774382,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, as in a time series. Seasons and temperature drift smoothly along the table, and other columns follow."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Seoul bike-share structure: bike count depends nonlinearly on Hour (rush-hour peaks), on Temperature and Season, is zero on non-functioning days, and falls with rain and snow. Weather columns should be redundant: Temperature with Dew point, Humidity with Dew point and Visibility, and Solar radiation with Hour. There may also be row-order structure. I'll test these with joint dcor tests (for example bikes on Hour, Temperature and Humidity) and then nominate a few of the most complete tests.",
+    "survey": "Row order carries strong structure: the rows are time-ordered, since Seasons and Temperature drift along the row position. That is the likely source of the large row-permutation result and of the many __row__ links. The other strong pairs are expected physical relations: Temperature with Dew point, Humidity with Dew point, Solar radiation and Visibility, and Solar radiation with Hour. Rentals depend on Temperature, Season, Hour and Functioning_Day. Neither battery sees joint effects. I will test Rented_Bike_Count against (Hour, Temperature_C, Humidity_pct) and against (Hour, Temperature_C, Solar_Radiation_MJm2). I will also test Rented_Bike_Count against (Hour, Rainfall_mm, Temperature_C) to see whether the rain effect depends on the hour. I will test Humidity_pct against (Temperature_C, Dew_point_temperature_C, Hour) and Solar_Radiation_MJm2 against (Hour, Humidity_pct, Seasons-linked Temperature_C). Finally, I will run a row-position test of Rented_Bike_Count and compression tests that sort by Hour within Seasons. I will nominate the most complete tests.",
+    "focused": "Joint dependence is strong. Bike count depends jointly on Hour, Temperature and Rainfall, which is the strongest of the joint tests. Solar radiation depends jointly on Hour, Temperature and Humidity. I will nominate F2, F4, and the row-order survey test S1, which is robust.",
+    "nomination": "Nominated F2, F4 and S1.",
+    "report": "The table is an ordered time series of hourly bike-share and weather records. Row order carries strong structure. Rentals depend jointly on hour, temperature and rain. Solar radiation depends jointly on hour, temperature and humidity. This does not establish causation. It also does not show which extra variables matter beyond those tested, or whether other interactions exist."
+  },
+  "summary": "The table is an ordered time series of hourly bike-share and weather records. Row order carries strong structure. Rentals depend jointly on hour, temperature and rain. Solar radiation depends jointly on hour, temperature and humidity. This does not establish causation. It also does not show which extra variables matter beyond those tested, or whether other interactions exist."
+}

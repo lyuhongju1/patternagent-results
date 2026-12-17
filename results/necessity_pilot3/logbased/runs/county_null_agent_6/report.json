@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47c43ae9c3a4996f",
+    "explore_hash": "0e2cc51615465201",
+    "heldout_hash": "a60ed07eb9400add",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797413278.876
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rates differ across counties with different median education levels. The link is weak but goes beyond what shuffling would produce. It is a statistical association, not evidence of cause."
+    }
+  ],
+  "nomination_reason": "Strongest result, p about 0.0001. It is the only one near the Bonferroni threshold. F1 is weaker and mostly repeats D81.",
+  "confirmed": [
+    {
+      "id": "D81",
+      "origin": "screen",
+      "test": "dcor(homeownership ; median_edu)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "homeownership"
+        ],
+        "y": "median_edu"
+      },
+      "explore_p": 0.00010194594561121707,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Homeownership rates differ across counties with different median education levels. The link is weak but goes beyond what shuffling would produce. It is a statistical association, not evidence of cause."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "US county data: expect strong links among income, poverty and unemployment, near-collinear population columns, metro tied to multi_unit and homeownership, state tied to smoking_ban, and possible row-order structure by state. I'll test joint dependences with a few focused tests.",
+    "survey": "Mostly weak and consistent with noise. The survey has nothing below p of about 0.02. The pairwise screen has one standout, homeownership with median_edu (p about 0.0001), and a weaker homeownership with unemployment_rate. The strong dependencies I expected (income with poverty, population columns with each other) do not show up, so this table looks scrambled or synthetic. The joint-effect profile is dominated by state and smoking_ban combinations, which probably reflects noise from state having many levels. The focused search will test: (1) homeownership with median_edu, as dcor and as a linear/rank test; (2) homeownership with unemployment_rate; (3) a few joint dependence tests of homeownership on median_edu, unemployment_rate and multi_unit; (4) joint tests of poverty and median_hh_income on median_edu and smoking_ban. I will keep the number of tests small and nominate only results that clear Bonferroni.",
+    "focused": "The only credible lead is homeownership with median_edu. The joint test with unemployment adds nothing beyond it. The income, education and smoking-ban combination looks like noise.",
+    "nomination": "Homeownership depends on median education level.",
+    "report": "Summary: the table showed one modest association, between homeownership and the county's median education level. The other pairwise, joint and row-order patterns looked like chance. The expected strong links, such as income with poverty or the population columns with each other, did not appear in these tests. No claim is made about them."
+  },
+  "summary": "Summary: the table showed one modest association, between homeownership and the county's median education level. The other pairwise, joint and row-order patterns looked like chance. The expected strong links, such as income with poverty or the population columns with each other, did not appear in these tests. No claim is made about them."
+}

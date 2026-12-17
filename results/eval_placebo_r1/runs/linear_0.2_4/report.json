@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "42c7432b9542f959",
+    "explore_hash": "d014db7c985e3547",
+    "heldout_hash": "d1b50671fed7b2bf",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948258.138
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.931560136554738e-05,
+      "explore_bits_saved": 23.90415269242385,
+      "heldout_p": 0.378410684497567,
+      "heldout_z": 0.8808284391863677,
+      "heldout_bits_saved": 13.306048102391287,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect 6 columns: three Gaussian-like numerics (g1, g2, g3), a 4-level categorical (cat), a small integer (int, 0-4), and a heavy-tailed positive column (logn, probably lognormal). Likely structure is dependence between columns rather than row-order structure, since rows look like independent draws. Candidates: g2 is wider and skewed (range -9 to 16), so it may depend on g1 or g3 (nonlinear or product-like), or on cat. logn may differ by cat or int. I'll look for cat-conditioned differences in the numeric columns, correlations among g1, g2 and g3, and any dependence of logn on int or cat. I'll test row-order structure once with permute_rows, in case of drift or blocks. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows little. The p-values are odd: several are tiny while bits_saved is negative or z is near zero, so I don't trust them. The most credible signals are cat with logn (S19: z 3.8, 53 bits saved) and g2 sorted with g1 kept (S15: z 2.5). Both are weak, and S20 (int with g1) has a large z but a large p. Overall the data looks mostly independent, with no row-order structure (S1 is negative). For the focused search I'll run a few targeted tests: logn grouped by cat against permute_column(cat), g1 against g2 under permute_column(g2), and perhaps a linear or nonlinear g1\u2013g3 relation. I'll keep the test count small and expect that nothing may survive.",
+    "focused": "No pattern found. The survey's candidate signals (cat with logn, g2 with g1) did not replicate when I re-ran them. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The one candidate that reached confirmation, a link between g3 and g1, did not hold on the held-out part. The survey's other leads, cat with logn and g2 with g1, did not replicate when I re-ran them. The data looks like largely independent columns with no row-order structure. This does not rule out weak effects that these tests were too few or too insensitive to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate that reached confirmation, a link between g3 and g1, did not hold on the held-out part. The survey's other leads, cat with logn and g2 with g1, did not replicate when I re-ran them. The data looks like largely independent columns with no row-order structure. This does not rule out weak effects that these tests were too few or too insensitive to detect."
+}

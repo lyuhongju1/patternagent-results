@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37ab448f1c000eab",
+    "explore_hash": "50aae509f2763f66",
+    "heldout_hash": "98824ac6432c0a47",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946813.632
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns (int 0-4, heavy-tailed positive logn, Gaussian-like g1/g2/g3, categorical cat with 4 levels). The row order is probably arbitrary, so I don't expect row-order structure. I'd look for dependence between columns: g2 looks heavy-tailed (max 67), so it may be a function of g1 or g3 (e.g. a product or square). I'd also check whether cat or int shifts the mean or spread of the numeric columns, and whether logn relates to int or cat. Tests should use permute_all or permute_column nulls, with few, targeted follow-ups to keep the multiple-testing bar low.",
+    "survey": "The survey shows little. The p-values are odd: some are tiny while bits saved are negative or z is near zero. That points to a mismatch between the p-value and the bits, not to real signal. Nothing is convincing. The most plausible weak leads are g3 sorted with g1 kept (z 3.8), logn sorted with cat kept (z 2.5), and int with g1 kept (z 2.9). All have small bit savings. Row order shows nothing (permute_rows saves negative bits). I will run only a few targeted follow-ups. These are tests of whether cat or int affects the spread of g2 or logn, and of g1/g3 against g2, using permute_column or permute_columns nulls. If none clears the corrected threshold, I'll report no confirmed structure.",
+    "focused": "Follow-up tests of cat against g2 and logn found nothing. No structure is supported, and I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no row-order structure that survived correction. Some survey results had small p-values alongside negative or negligible bit savings. I read those as artifacts of the test, not as signal. The data is consistent with independent columns in arbitrary row order. The search was limited: I ran few follow-ups, so weak or unusual dependencies, such as spread changes in the heavy-tailed columns, cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between the columns and no row-order structure that survived correction. Some survey results had small p-values alongside negative or negligible bit savings. I read those as artifacts of the test, not as signal. The data is consistent with independent columns in arbitrary row order. The search was limited: I ran few follow-ups, so weak or unusual dependencies, such as spread changes in the heavy-tailed columns, cannot be ruled out."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fa5e2a01818e0067",
+    "explore_hash": "c8199f27ea7c1307",
+    "heldout_hash": "f909456322fa15ed",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947453.951
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns (int 0-4 ordinal, cat with 4 levels, g1/g2/g3 roughly Gaussian, logn skewed positive) with about 10% missing per column. I expect some dependence between columns, for example g2 or g3 depending on g1, or on cat or int, and logn varying with cat. Row order is probably arbitrary, so I expect little structure along rows. I will use column-link tests (permute_column or permute_columns) to look for cross-column structure. I will also check sort_by or cluster on g1 and cat for grouped structure. I will keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows nothing convincing. The p-values look odd: some are tiny while bits_saved is negative or z is small, so they are unreliable. The one clearly large z is S20 (sorting by cat, keeping logn, shuffling cat; z 5.2, bits saved 87.9), yet its p is 0.19, so it is also doubtful. It hints that logn differs by cat level. The next test is a direct one: cat vs logn, using permute_column on cat with sort_by cat and keep logn. I would also try g1 vs g3 (S19 had z 3.8) and logn vs g2 (S15 had z 2.5). The row-order shuffle (S1) shows no row-order structure. I will run only a few tests to keep the correction small.",
+    "focused": "No evidence of structure beyond noise. The cat-logn and g1-g3 follow-ups were not significant. I report no findings.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns, such as logn varying with cat or g1 with g3, that held up beyond shuffled data. Row order showed no structure either. The data looks like independent columns with no detectable patterns. This covers only the tests I ran, so weak structure could still be present."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns, such as logn varying with cat or g1 with g3, that held up beyond shuffled data. Row order showed no structure either. The data looks like independent columns with no detectable patterns. This covers only the tests I ran, so weak structure could still be present."
+}

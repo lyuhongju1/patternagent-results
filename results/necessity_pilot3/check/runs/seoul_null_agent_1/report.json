@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384323.501
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only result that is strong and survives correction; the linear and rank versions agree with it.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect: bike count driven by Hour (bimodal), temperature/season, zero when Functioning_Day=No, reduced by rain/snow/humidity; dew point ~ f(temperature, humidity) jointly; solar radiation ~ hour+season; row-order structure (time-ordered). Plan: joint dcor tests with 2-3 x columns, row-order tests, compression tests with permute_rows/permute_column nulls.",
+    "survey": "Only credible lead: Rented_Bike_Count varies with row position (D1). Other results look like chance (S5 marginal). Focused search: characterize the row trend (rank/linear/dcor vs __row__), check joint dependences of bike count on Hour/Temperature/Seasons, dew point on temperature+humidity, and re-test humidity sort S5.",
+    "focused": "Rented_Bike_Count has a roughly monotonic/linear trend with row position; the rest is noise. Nominate dcor(__row__; Rented_Bike_Count) (D1).",
+    "nomination": "Bike count drifts with row position.",
+    "report": "Nothing was confirmed. The one lead was a possible drift of bike rentals along the row order. It was strong in the exploration part but narrowly missed the held-out threshold. It remains suggestive and unproven. The expected links, such as bikes with hour, temperature, season and weather, and dew point with temperature and humidity, did not show up. No other result looked distinguishable from chance."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible drift of bike rentals along the row order. It was strong in the exploration part but narrowly missed the held-out threshold. It remains suggestive and unproven. The expected links, such as bikes with hour, temperature, season and weather, and dew point with temperature and humidity, did not show up. No other result looked distinguishable from chance."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9cb99c8cf1845969",
+    "explore_hash": "6edf8dcdc7e172c3",
+    "heldout_hash": "c50b8579ffa219b3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948111.646
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three Gaussian-like numerics (g1, g2, g3; g2 is wider and may be heavy-tailed), a skewed positive column (logn, likely lognormal), a 4-level categorical (cat) and a 5-level integer (int). I expect possible dependence between columns, such as g-columns correlated with each other or with cat/int, and cat-dependent shifts in means or variance. Row order may carry structure, but I have no evidence for it. I will look at column-link tests with permute_columns or permute_column, and sorting or clustering by cat or int, rather than assuming row-order structure. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The small p-values are paired with negative or tiny bit savings and low z, which looks like an artifact of the compressor and the null variance, not real signal. The one candidate worth a few tests is g3 linked to g1 (S20: z 5.2, 76.7 bits saved, but p 0.19), and possibly logn linked to int (S19: z 3.8). Row order (S1) shows nothing. In the focused search I will run a small number of targeted tests: sort by g3 keeping g1 under permute_columns or permute_all, and sort by logn keeping int. If these are not significant I will conclude the data is probably independent noise.",
+    "focused": "No evidence of structure. The targeted tests on g3 with g1 and on logn with int were not significant. The data looks like independent columns.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The columns look independent of each other and unordered. The small p-values in the survey came with negative or tiny savings, so I read them as noise. Weak structure that these few tests could not detect is not ruled out."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. The columns look independent of each other and unordered. The small p-values in the survey came with negative or tiny savings, so I read them as noise. Weak structure that these few tests could not detect is not ruled out."
+}

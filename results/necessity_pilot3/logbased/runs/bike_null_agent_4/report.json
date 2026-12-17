@@ -1,0 +1,125 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797400661.444
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: knowing one tells you something about the other, in a way that goes beyond what a simple straight-line trend would capture."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(hum, season, weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "season",
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 9.607334109685913e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "temp jointly on season, weathersit, hum",
+      "description": "Temperature depends jointly on season, weather situation and humidity. This is probably the temperature-humidity link again, with season and weather adding a little; it is not clearly a separate effect."
+    }
+  ],
+  "nomination_reason": "Both have p around 1e-6, below 0.01/164 (about 6e-5). F3 is the more complete description, but D70 is the pairwise core.",
+  "confirmed": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 1.2707187363907286e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Temperature and humidity are linked: knowing one tells you something about the other, in a way that goes beyond what a simple straight-line trend would capture."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(hum, season, weathersit ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "season",
+          "weathersit"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 9.607334109685913e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "temp jointly on season, weathersit, hum",
+      "description": "Temperature depends jointly on season, weather situation and humidity. This is probably the temperature-humidity link again, with season and weather adding a little; it is not clearly a separate effect."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Daily bike-rental data in time order. Expect strong row-order autocorrelation, near-duplicate temp/atemp, deterministic calendar links (holiday/weekday/workingday, season/month), and cnt depending on temp, season, year and weather, with possible joint effects of temp, humidity and windspeed.",
+    "survey": "Rows look shuffled (no row-order structure). Only temp-hum dependence is clearly real; weathersit-temp is borderline. Most other hits look like chance. Test joint dependence: hum on (temp, windspeed/weathersit), cnt on (temp, hum, windspeed), temp on (season, weathersit, hum), and calendar-column joint structure; keep tests few.",
+    "focused": "temp-hum dependence is real (D70); temp jointly on season, weathersit, hum (F3) is also strong but likely driven largely by hum. Other joint tests are not significant.",
+    "nomination": "temp-hum dependence, and temp's joint dependence on season, weathersit and hum.",
+    "report": "The data shows a real dependence between temperature and humidity. Temperature also depends jointly on season, weather situation and humidity, though that is probably mostly the same link. It does not show reliable structure in row order, in rental counts, or in the calendar columns. Those columns look unexpectedly weakly related, and the rows appear shuffled. The weaker hits were consistent with chance after correction for the number of tests."
+  },
+  "summary": "The data shows a real dependence between temperature and humidity. Temperature also depends jointly on season, weather situation and humidity, though that is probably mostly the same link. It does not show reliable structure in row order, in rental counts, or in the calendar columns. Those columns look unexpectedly weakly related, and the rows appear shuffled. The weaker hits were consistent with chance after correction for the number of tests."
+}

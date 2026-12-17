@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797418522.892
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8644212542274499,
+      "heldout_effect": -0.017100232293375553,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "combine the two screen leads",
+      "description": null
+    },
+    {
+      "id": "D39",
+      "origin": "screen",
+      "test": "dcor(total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00026437483813276713,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -8.468125751386122,
+      "heldout_effect": -0.025480012375210026,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F4 is the strongest, most complete lead (value on longitude and rooms jointly); D39 is the rooms-only lead behind it.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect strong geography (lon/lat) to ocean_proximity and house value links, near-linear coupling among rooms/bedrooms/population/households, income to value dependence, value cap at 500001, joint lon-lat interaction on value, and no row-order structure.",
+    "survey": "Data looks largely scrambled; expected strong links (income-value, rooms-households, geography-ocean) are absent. Weak leads: total_rooms and longitude vs median_house_value (D39, D18), S53 households/ocean_proximity. Test joint dependence of value on lon+lat, lon+lat+rooms, rooms+bedrooms+households, and income-based interactions; expect most to be chance.",
+    "focused": "Best lead: median_house_value depends jointly on longitude and total_rooms (F4), with the single-column D39 and D18 weaker. Everything else looks like noise.",
+    "nomination": "Value depends weakly on longitude and total_rooms jointly.",
+    "report": "Nothing was confirmed. The two nominated leads, house value against longitude and total rooms jointly, and against total rooms alone, were suggestive on held-out data but missed the corrected threshold. The expected links, such as income to value and the coupling among rooms, bedrooms and households, did not show up. No row-order structure was found. The data shows no reliable structure at this sample size. The held-out p-values were near the threshold, so a weak rooms-to-value dependence can't be ruled out, but it is not established."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, house value against longitude and total rooms jointly, and against total rooms alone, were suggestive on held-out data but missed the corrected threshold. The expected links, such as income to value and the coupling among rooms, bedrooms and households, did not show up. No row-order structure was found. The data shows no reliable structure at this sample size. The held-out p-values were near the threshold, so a weak rooms-to-value dependence can't be ruled out, but it is not established."
+}

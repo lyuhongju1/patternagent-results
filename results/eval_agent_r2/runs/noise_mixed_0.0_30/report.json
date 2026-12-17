@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "37ab448f1c000eab",
+    "explore_hash": "50aae509f2763f66",
+    "heldout_hash": "98824ac6432c0a47",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796950845.144
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect 6 columns: a small-integer column (int, 0-4), a heavy-tailed positive column (logn, likely lognormal), three continuous columns (g1, g2, g3; g2 is wide-range with possible skew or outliers and may depend on others, e.g. a product or squared term of g1/g3), and a categorical column (cat, 4 levels, imbalanced). Rows may be i.i.d., so I do not expect row-order structure. I will look for dependence between columns: cat or int shifting the distribution of the continuous columns, g2 relating nonlinearly to g1 or g3, and logn relating to cat or int. I will test these with column-permutation nulls, and use row permutation only to check for order or drift. I will keep the number of tests small because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant after correction. The best signals are weak: g3 sorted against cat (z 3.6 but p 0.06), int against logn, and a cluster on logn/g2/g1 against int/g3/cat. Row order shows nothing, so rows look i.i.d. The most plausible structure is that g3 is linked to cat, perhaps through cat-dependent location or scale. Other candidates are int linked to logn and a joint link between (logn, g2, g1) and (int, g3, cat). In the focused search I will run a few targeted tests: sort by cat keeping g3, sort by int keeping logn with more bins, and sort by g3 keeping cat, each with permute_column. I will also try g1 and g2 nonlinear relations, such as sorting by g1 and keeping g2. I will keep the number of tests small, and may well conclude there is no real pattern.",
+    "focused": "Targeted follow-ups (g3 by cat, g2 by g1) found nothing. No supported structure; the data look like independent columns.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. A few weak hints, such as g3 with cat and int with logn, did not hold up. The data are consistent with independent columns and rows in arbitrary order. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing correction. A few weak hints, such as g3 with cat and int with logn, did not hold up. The data are consistent with independent columns and rows in arbitrary order. This does not rule out small effects that these tests were too weak to detect."
+}

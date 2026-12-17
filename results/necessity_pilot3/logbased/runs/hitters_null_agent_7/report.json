@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797418653.69
+  },
+  "n_survey": 25,
+  "n_screen": 210,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 1.352059708730808e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of Division on HmRun and RBI",
+      "description": "A player's Division (East or West) is linked to his home runs and runs batted in taken together. Players in the two divisions differ in their joint home-run and RBI profile. The link is weak, and it is stronger than what either column shows alone."
+    }
+  ],
+  "nomination_reason": "F1 is the only result clearly below the corrected threshold. It also covers the narrower Division links with HmRun, RBI and Hits.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 1.352059708730808e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Joint dependence of Division on HmRun and RBI",
+      "description": "A player's Division (East or West) is linked to his home runs and runs batted in taken together. Players in the two divisions differ in their joint home-run and RBI profile. The link is weak, and it is stronger than what either column shows alone."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong collinearity among batting stats and career totals (tied to Years), Salary rising nonlinearly with career totals/Years (possibly joint effects), League ~ NewLeague near-identical, fielding stats weakly tied to batting, little row-order structure. Plan: survey/screen, then joint dcor tests for Salary on 2-3 columns, plus a few cluster compression tests.",
+    "survey": "Columns look mostly decoupled (weak dcor ~0.15 max), unlike the real Hitters data. Candidates: Hits has own structure (S3); Hits/RBI/HmRun differ by Division; Runs~CAtBat; Hits~PutOuts; AtBat~CRBI. Profile triples are likely selection noise. Focused tests: joint dcor Division~(HmRun,RBI), Hits~(Division,RBI), Salary~(Years,CRBI), Salary~(Years,Hits), plus pair repeats, and a sanity rank test Hits~AtBat.",
+    "focused": "Division is jointly predicted by HmRun and RBI (F1 strongest); Hits also depends on Division+RBI. Hits~AtBat shows no dependence, so the data is decoupled. Salary~(Years,CRBI) nothing.",
+    "nomination": "Division is jointly associated with HmRun and RBI.",
+    "report": "Summary: The only structure that held up is a weak link between Division and the combination of home runs and RBI. Most columns look nearly independent of each other. Hits and AtBat showed no dependence, and the career totals showed no clear tie to Years. Salary showed no reliable joint dependence on experience and career performance. Other leads were weaker, probably chance after correcting for the number of tests, and I did not report them. They were Hits with PutOuts, Runs with CAtBat, and Hits with Division plus RBI."
+  },
+  "summary": "Summary: The only structure that held up is a weak link between Division and the combination of home runs and RBI. Most columns look nearly independent of each other. Hits and AtBat showed no dependence, and the career totals showed no clear tie to Years. Salary showed no reliable joint dependence on experience and career performance. Other leads were weaker, probably chance after correcting for the number of tests, and I did not report them. They were Hits with PutOuts, Runs with CAtBat, and Hits with Division plus RBI."
+}

@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400448.729
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "S15",
+      "origin": "survey",
+      "test": "sort_by(by=['sex'],keep=['shucked_weight']) | permute_column(col=sex)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "sex"
+                ],
+                "keep": [
+                  "shucked_weight"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "sex"
+          }
+        }
+      },
+      "explore_p": 0.003339108644234312,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.22945036442589697,
+      "heldout_effect": 3.6837664524719003,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "rank(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.997398968255357,
+      "heldout_effect": -0.029084976096314257,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "monotone version of height-rings",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two best weak leads: sex vs shucked_weight and monotone height vs rings.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Abalone-like data: strong monotone/nonlinear dependence among size and weight columns, rings increasing with size and shell weight, infants smaller than M/F, with M and F similar. Weights should roughly add up (whole \u2248 shucked + viscera + shell). Probably no row-order structure. A few height outliers are likely.",
+    "survey": "The screen shows almost no dependence. Real abalone data would have length-diameter and weight-size dependence near 1, but here they are near zero. So the columns look independently shuffled, and most of the table is probably noise. The few weak leads (S15 sex vs shucked_weight, S43 shucked_weight vs rings, D35 height vs rings) are probably chance after multiple-testing correction. The joint-gain profile is flat at about 0.02, which is what chance gives. Focused search plan: (1) re-test sex vs shucked_weight and viscera_weight, (2) re-test shucked_weight vs rings and height vs rings, (3) run a few joint dcor tests, for example rings on height with whole_weight, and height on shucked_weight with rings, (4) run a permute_all check for any overall structure. I expect to nominate few or no tests.",
+    "focused": "Weak leads only: sex vs shucked_weight (compression), and height vs rings (rank/dcor). Most likely chance, but these are the best candidates.",
+    "nomination": "Nominated the two best weak leads; expect they may not replicate.",
+    "report": "Nothing was confirmed. The two nominated leads were sex vs shucked weight and height vs rings. Both had small held-out p-values, but neither met the stricter confirmation threshold. They are suggestive at most and not established. The table shows almost no dependence between columns, which is unusual for body measurements that should be strongly related. The columns look close to independently shuffled. I found no row-order structure."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads were sex vs shucked weight and height vs rings. Both had small held-out p-values, but neither met the stricter confirmation threshold. They are suggestive at most and not established. The table shows almost no dependence between columns, which is unusual for body measurements that should be strongly related. The columns look close to independently shuffled. I found no row-order structure."
+}

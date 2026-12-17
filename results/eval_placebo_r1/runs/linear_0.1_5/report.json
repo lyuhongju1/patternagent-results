@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "27139eb2f51bed17",
+    "explore_hash": "ad45cad4f05fdb63",
+    "heldout_hash": "569c2c559f9bcc95",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948063.937
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect g1, g2, g3 to be roughly Gaussian, with g2 having a wider spread (possibly a scale or linear link to g1 or g3). logn looks log-normal and skewed. int (0-4) and cat (p, q, r, s) are discrete. I would look for: (1) dependence between columns, such as g2 tied to g1 or g3, or logn tied to cat or int, using permute_column and permute_columns nulls; (2) cluster structure driven by cat; (3) row-order structure, which I expect to be absent unless the survey shows otherwise. I will favour a few targeted tests, such as sorting by cat or int, to keep the multiple-testing bar low.",
+    "survey": "The survey shows little that is convincing. Several p-values are tiny, but the bits saved are negative or the z-scores are near zero, so those look like artifacts of the compressor and the null rather than real structure. The best candidates by z-score are these. (a) int sorted with cat kept, z 3.8: int and cat may be linked. (b) g3 sorted with g2 kept, z 2.5: g2 may depend on g3. (c) g1 sorted with g2 kept, z 5.2 but p 0.19, a possible g1-g2 link, perhaps non-monotonic or a scale (variance) relation. (d) logn with cat, z 2.9. Row order (permute_rows) shows no structure. For the focused search I will run a few targeted tests: int against cat with permute_column on int; g2 against g1 and g3 with finer bins, or select on just those columns; and logn against cat. I will keep the number of tests small to hold down the multiple-testing penalty.",
+    "focused": "No supported structure found. The follow-up tests of int-cat and g1-g2 were not significant, so the data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. Some survey p-values were small, but they came with negative or negligible savings, so they look like artifacts of the test rather than real patterns. The data is consistent with independent columns in random row order. The search was limited: only a few follow-up tests were run, and weak or nonlinear structure could remain undetected."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. Some survey p-values were small, but they came with negative or negligible savings, so they look like artifacts of the test rather than real patterns. The data is consistent with independent columns in random row order. The search was limited: only a few follow-up tests were run, and weak or nonlinear structure could remain undetected."
+}

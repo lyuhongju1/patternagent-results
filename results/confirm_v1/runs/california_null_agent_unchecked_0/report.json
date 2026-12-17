@@ -1,0 +1,79 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126604.145
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "two leads combined",
+      "description": "Median house value shows a weak joint dependence on total rooms and longitude together. Knowing a block's room count and its east-west position tells you slightly more about its house value than chance would. The effect is small, and each of the two columns shows a weaker link to value on its own."
+    }
+  ],
+  "nomination_reason": "Joint rooms+longitude vs value is the most complete and strongest lead; it subsumes D39 and D18.",
+  "confirmed": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "two leads combined",
+      "description": "Median house value shows a weak joint dependence on total rooms and longitude together. Knowing a block's room count and its east-west position tells you slightly more about its house value than chance would. The effect is small, and each of the two columns shows a weaker link to value on its own."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect geography (lon/lat/ocean_proximity) to drive house value, income to drive value, size columns (rooms, bedrooms, population, households) to be strongly correlated; joint location+income dependence of value; no row-order structure; caps are artifacts.",
+    "survey": "The data look mostly like independent columns: the expected strong links (income-value, size columns, lat-lon) are absent, so the columns seem to have been shuffled independently. Weak leads are dcor(total_rooms; value) and dcor(longitude; value), plus the compression leads S53 (households vs ocean_proximity) and S23. These are small and may be chance. Pairwise tests would miss joint or interaction structure. The focused search should test value against (longitude, latitude), (longitude, latitude, income), and (rooms, households, population). It should also test income, ocean_proximity and age against joint triples, and recheck the two weak leads.",
+    "focused": "Data look largely independent columns. The only candidate structure is median_house_value depending weakly on total_rooms and longitude, best captured jointly. It is modest and could be chance.",
+    "nomination": "Only one weak joint dependence: median_house_value on total_rooms and longitude.",
+    "report": "The table behaves mostly like independent columns. The relationships one would expect in housing data (income with value, the size columns with each other, location with ocean proximity) were not detected. The one modest finding is a weak joint dependence of house value on total rooms and longitude. Nothing was found along row order, and the other leads were weak and probably chance."
+  },
+  "summary": "The table behaves mostly like independent columns. The relationships one would expect in housing data (income with value, the size columns with each other, location with ocean proximity) were not detected. The one modest finding is a weak joint dependence of house value on total rooms and longitude. Nothing was found along row order, and the other leads were weak and probably chance."
+}

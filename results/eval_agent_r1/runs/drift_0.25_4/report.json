@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c30a607aab2ca006",
+    "explore_hash": "2ddc32a9f81cb69f",
+    "heldout_hash": "a7bb3201f2087cc1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945641.906
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table of 6 columns with mixed types: a small-integer column (int, 0-4), a categorical (cat: p, q, r, s), three roughly Gaussian columns (g1, g2, g3) and a skewed positive column (logn, likely log-normal). I expect possible dependence between columns: e.g. correlation among g1, g2, g3 (g2 has a wider range, may be a mix or a linear combination of the others), and the category or int may shift the mean or scale of the Gaussian columns or logn. Row order may carry no structure, but I will check for drift or sorted blocks. Plan: use column-permutation nulls to test links between cat/int and the numeric columns, and permute_all to test any between-column dependence. Use permute_rows to check row-order structure. Keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best results (int vs g3, g3 vs g2, and the cluster on int/cat/logn) are weak, with p around 0.06 and no correction applied. Row order shows no structure. The data may be close to independent columns. The focused search should be small. Candidate tests: g3 sorted against g2, since the g2 spread may depend on g3 (a scale or nonlinear link that the sort_by with a value-based last key can pick up), and int sorted against g3. A cluster test on g1, g2, g3 with permute_all as the null could also check for nonlinear joint structure. I do not expect much, and I will stop after a few tests to keep the multiple-testing bar low.",
+    "focused": "No evidence of structure. The two rechecks only reproduced survey results, which were weak (p around 0.06 to 0.09, uncorrected). The columns look independent and the row order looks random.",
+    "report": "No pattern was confirmed. The survey and the focused search found no link between columns and no row-order structure that survived the multiple-testing threshold. A few weak hints, such as the integer column against g3 and g3 against g2, did not reach significance. Two of my focused tests only repeated survey tests and added no new information. The data is consistent with independent columns in random row order. Small effects cannot be ruled out with this sample size."
+  },
+  "summary": "No pattern was confirmed. The survey and the focused search found no link between columns and no row-order structure that survived the multiple-testing threshold. A few weak hints, such as the integer column against g3 and g3 against g2, did not reach significance. Two of my focused tests only repeated survey tests and added no new information. The data is consistent with independent columns in random row order. Small effects cannot be ruled out with this sample size."
+}

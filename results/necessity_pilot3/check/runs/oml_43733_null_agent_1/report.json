@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797388905.93
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 7.221554308233163e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.7832992730306602,
+      "heldout_effect": -0.043796245493207035,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Check cumulative cases vs deaths link",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.2156769315768648e-11,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3041684284515622,
+      "heldout_effect": -0.016735145231820542,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(extreme_poverty ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "extreme_poverty"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 2.6751937869381753e-12,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.7548683038340271,
+      "heldout_effect": 0.011298917168837047,
+      "threshold": 0.0033333333333333335,
+      "n_null": 7,
+      "rationale": "Lead on poverty and deaths",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, most stable pairwise dependencies; few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "OWID COVID data: expect country-constant covariates strongly correlated (age, life expectancy, HDI, GDP), deterministic links among per-million/total/smoothed columns, structured missingness, and possible joint dependence of deaths/positive rate/stringency on date and demographics. Will test joint dependence in focused search and nominate few non-trivial tests.",
+    "survey": "Survey compression results are mostly weak (the best, S52 extreme_poverty, p=0.002 over 64 tests, is not significant after correction). In the pairwise screen, the strongest links are tests_per_case~population_density, total_cases~total_deaths (an expected link between cumulative counts), new_deaths_per_million~extreme_poverty, and total_cases_per_million~cardiovasc_death_rate. Several top results involve sparse columns, such as the vaccination, ICU and hospital columns, where small samples inflate dcor, so they are likely chance. The triple profile is dominated by sparse-column artefacts (icu/hosp with tests) and is probably spurious. Focused search will test: (1) total_cases~total_deaths; (2) tests_per_case~population_density; (3) new_deaths_per_million~extreme_poverty; (4) joint dependence of deaths per million on median_age, extreme_poverty and date; (5) whether the extreme_poverty sort effect (S52) holds up. I will nominate only the few that stay strong.",
+    "focused": "Leads confirmed in exploration: total_cases~total_deaths, tests_per_case~population_density, extreme_poverty~new_deaths_per_million, and cardiovasc_death_rate~total_cases_per_million. The joint test with date and median_age adds nothing. I will nominate the top three pairwise tests.",
+    "nomination": "Three pairwise dependencies hold: cases~deaths, population density~tests per case, extreme poverty~new deaths per million.",
+    "report": "Nothing was confirmed. All three nominated dependencies (cases~deaths, population density~tests per case, extreme poverty~new deaths per million) had held-out p-values just above the corrected threshold. That is suggestive but not sufficient evidence. They were consistent with weak real links, but the data do not establish them. The survey compression tests and the joint-dependence test found nothing reliable. Many of the strongest exploratory signals involved sparse columns and are likely artefacts."
+  },
+  "summary": "Nothing was confirmed. All three nominated dependencies (cases~deaths, population density~tests per case, extreme poverty~new deaths per million) had held-out p-values just above the corrected threshold. That is suggestive but not sufficient evidence. They were consistent with weak real links, but the data do not establish them. The survey compression tests and the joint-dependence test found nothing reliable. Many of the strongest exploratory signals involved sparse columns and are likely artefacts."
+}

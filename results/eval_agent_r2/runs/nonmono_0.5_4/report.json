@@ -1,0 +1,134 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a5d38125a05262d9",
+    "explore_hash": "4224b8339c3a9572",
+    "heldout_hash": "1317570879164bf4",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951999.403
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.1651402773311759e-10,
+      "explore_bits_saved": 152.30304208719463,
+      "heldout_p": 1.8483747441257768e-05,
+      "heldout_z": 4.282461074632695,
+      "heldout_bits_saved": 83.27839253883576,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "Ordering rows by g3 makes the whole table compress better than when g3 is shuffled. So g3 is linked to at least one of the other columns, and the held-out data shows this too."
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.507840365576454e-51,
+      "explore_bits_saved": 93.25239896751282,
+      "heldout_p": 1.0388213619618645e-11,
+      "heldout_z": 6.801018421388784,
+      "heldout_bits_saved": 33.0845847193641,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "When rows are ordered by g3, g1 becomes much more regular than when g3 is shuffled. This shows that g1 and g3 are linked, and it holds on held-out data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_columns(cols=['g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 3.6588011579278284e-37,
+      "explore_bits_saved": 94.46167805087134,
+      "heldout_p": 2.4531587814324024e-08,
+      "heldout_z": 5.576563864440537,
+      "heldout_bits_saved": 32.382343525531724,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Confirm g1-g3 link by permuting g1 jointly relative to others.",
+      "description": "A second shuffle gives the same result. Shuffling g1 against the other columns destroys the gain from ordering by g3. This confirms that the g1-g3 link is real, and it holds on held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible dependence among the numeric columns (g1, g2, g3), possibly a link between the categorical column (cat) or the integer column (int) and the numeric ones. logn looks heavy-tailed and could be tied to cat or to g2's scale (variance dependence). Row order is probably not informative, but I will check it. I will look for: cross-column links using permute_columns or permute_column nulls, sorting or clustering by cat or int to expose group differences, and a row-order effect using permute_rows. I will keep the number of tests small to keep the correction bar low.",
+    "survey": "The strongest signal is a link between g3 and g1: sorting by g3 makes g1 compress much better. It is very strong when g1 is the only column kept. It could be linear, nonlinear, or a variance link. A weaker candidate is that cat, g3 and int together cluster rows in a way that structures g2, logn and g1 (S26). Other links look like noise, and row order looks uninformative. Focused tests: (1) sort_by g3 keeping g1 against permute_columns of g1 and g3 together, or permute_all, to confirm the dependence. (2) sort_by g3 with a coarser bins setting to check for a nonlinear or heteroscedastic pattern. (3) Whether g2 or logn also depend on g3 or g1 after the g1-g3 link is accounted for. I will keep the number of tests small.",
+    "focused": "g1 depends strongly on g3, and this is confirmed with a second null. g2 does not appear to depend on g3. The cluster result from the survey is weak, and I am not pursuing it.",
+    "report": "The one confirmed structure is a dependence between g1 and g3. It was tested with two different shuffles and held on held-out data. The data gave no evidence that g2, logn, cat or int are linked to g3 or g1, and none for any row-order effect. I did not characterise the form of the g1-g3 link, for example whether it is linear or a change in spread. Weak signals in other tests did not survive correction."
+  },
+  "summary": "The one confirmed structure is a dependence between g1 and g3. It was tested with two different shuffles and held on held-out data. The data gave no evidence that g2, logn, cat or int are linked to g3 or g1, and none for any row-order effect. I did not characterise the form of the g1-g3 link, for example whether it is linear or a change in spread. Weak signals in other tests did not survive correction."
+}

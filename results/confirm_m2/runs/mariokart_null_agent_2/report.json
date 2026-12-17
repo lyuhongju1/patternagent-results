@@ -1,0 +1,166 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797244468.478
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(seller_rate ; ship_sp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "seller_rate"
+        ],
+        "y": "ship_sp"
+      },
+      "explore_p": 0.00018947781576277996,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -0.8846329183833745,
+      "heldout_effect": -0.05596134560602062,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2,
+      "rationale": "Isolate seller_rate's contribution to shipping option separate from wheels.",
+      "description": null
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "dcor(seller_rate ; stock_photo)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "seller_rate"
+        ],
+        "y": "stock_photo"
+      },
+      "explore_p": 0.0037277507964314205,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -3.5171608691486926,
+      "heldout_effect": -0.02115449622073022,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2,
+      "rationale": "Confirm the seller_rate to stock_photo dependence in isolation.",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(wheels ; ship_sp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "wheels"
+        ],
+        "y": "ship_sp"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -0.270614056162441,
+      "heldout_effect": -0.005869817364010821,
+      "threshold": 0.0016666666666666668,
+      "n_null": 3,
+      "rationale": "Isolate wheels' contribution to shipping option, separate from seller_rate.",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(seller_rate, wheels ; ship_sp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "seller_rate",
+          "wheels"
+        ],
+        "y": "ship_sp"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": 0.08240310045894253,
+      "heldout_effect": 0.003409664180759331,
+      "threshold": 0.0016666666666666668,
+      "n_null": 4,
+      "rationale": "Test whether shipping option depends jointly on seller reputation and number of wheels.",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(cond ; stock_photo)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond"
+        ],
+        "y": "stock_photo"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -28.99228136250656,
+      "heldout_effect": -0.10621319911889623,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2,
+      "rationale": "Check whether the cond to stock_photo lead is a real dependency.",
+      "description": null
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(cond, seller_rate ; stock_photo)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "cond",
+          "seller_rate"
+        ],
+        "y": "stock_photo"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.002497918401332223,
+      "heldout_z": -2.2387744640425504,
+      "heldout_effect": -0.12206302208891234,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2,
+      "rationale": "Test whether stock_photo depends jointly on seller and condition.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These are the focused-search tests that showed the strongest, most interpretable structure and directly test distinct hypotheses. F6 and F11 capture the strong seller_rate links to shipping option and stock photo; F5 and F1 capture the wheels/shipping-option dependence (F1 the more complete joint version); F4 and F12 capture the cond/stock-photo dependence (F12 the more complete joint version). All are non-price, non-bid attribute relationships, which is where the whole exploration clearly pointed.",
+  "confirmed": [],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This looks like eBay-style auction data (an item indexed by number of wheels and shipping conditions). I expect: (1) price columns (start_pr, total_pr, ship_pr) to be mutually associated, with total_pr built partly from start_pr and shipping; (2) n_bids to depend on pricing (low start prices attract more bids) and on seller reputation (seller_rate, stock_photo); (3) categorical condition (cond) and shipping options to be linked to prices and bid counts. I would first run a pairwise dependence screen over all column pairs, then a compression-based survey of row-order and grouped structure, and finally focused joint tests (e.g., n_bids ~ start_pr + seller_rate + cond) that pairwise methods miss.",
+    "survey": "Real structure clusters around seller and shipping attributes rather than the price/bid columns. Strong independent signals: start_pr depends on seller_rate (D38); ship_sp depends on seller_rate (D50) and on wheels (D52); seller_rate predicts stock_photo (D53); and sorting by n_bids sorts stock_photo (S27). These look like a connected block: seller reputation (seller_rate) and item characteristics (wheels, stock_photo, ship_sp) are mutually related, possibly with each item type/seller carrying a fixed price and shipping option. Weak leads (duration~ship_pr, cond~stock_photo) and mid-ranking survey hits are likely chance or residual. The pairwise batteries cannot see joint interactions, so the focused search should test: (1) whether ship_sp depends jointly on seller_rate and wheels; (2) whether stock_photo depends jointly on seller_rate and n_bids; (3) whether start_pr's link to seller_rate survives with a robust statistic; and (4) whether the cond/stock_photo lead is a real dependency or noise.",
+    "focused": "The real structure is a seller/item attribute block, not pricing or bidding dynamics. Robust, repeatable signals: (1) shipping option (ship_sp) depends on seller_rate strongly (F6) and on wheels (F5), modestly jointly (F1); (2) stock_photo depends on seller_rate strongly (F11) and on cond (F4), with a joint seller+cond effect (F12); (3) start_pr shows a dcor link to seller_rate (D38) but this weakens under a rank check (F8). Price columns (start_pr, ship_pr, total_pr) show no real mutual structure\u2014total_pr is not explained by start_pr+ship_pr in either dcor or linear form, and n_bids is essentially unrelated to everything (including stock_photo despite the S27 compression lead). Candidates for confirmation are the shipping-option and stock-photo dependencies on seller_rate, wheels, and cond.",
+    "nomination": "Nominating six focused tests capturing the attribute block: shipping option and stock-photo each depend on seller reputation (and shipping also on wheels; stock photo also on condition), including the joint versions.",
+    "report": "No finding survived confirmation. The exploration phase suggested a connected block among seller and item attributes\u2014shipping option and stock-photo usage each appearing to track seller reputation, shipping also track item type (wheels) and stock-photo track condition\u2014but none of the six nominated dependence tests reproduced on the held-out half, so we cannot claim any real relationship. The data shows no reliable dependence among its columns: pricing columns carry no meaningful mutual structure (total price is not explained by starting and shipping price), bid count is unrelated to prices, reputation, and item attributes, and the apparent seller/attribute associations were consistent with exploration-phase noise. With no confirmed findings, the honest conclusion is that these columns appear mutually unstructured beyond what chance would produce."
+  },
+  "summary": "No finding survived confirmation. The exploration phase suggested a connected block among seller and item attributes\u2014shipping option and stock-photo usage each appearing to track seller reputation, shipping also track item type (wheels) and stock-photo track condition\u2014but none of the six nominated dependence tests reproduced on the held-out half, so we cannot claim any real relationship. The data shows no reliable dependence among its columns: pricing columns carry no meaningful mutual structure (total price is not explained by starting and shipping price), bid count is unrelated to prices, reputation, and item attributes, and the apparent seller/attribute associations were consistent with exploration-phase noise. With no confirmed findings, the honest conclusion is that these columns appear mutually unstructured beyond what chance would produce."
+}

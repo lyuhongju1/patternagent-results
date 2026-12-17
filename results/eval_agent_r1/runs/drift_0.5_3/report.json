@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e56bfbe381b13089",
+    "explore_hash": "68e915500df0f1dc",
+    "heldout_hash": "447d2acb6fe34376",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945755.109
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: a small-integer column (int), a skewed positive column (logn, likely lognormal), three Gaussian-like columns (g1, g2, g3; g2 has a wider spread), and a 4-level category (cat). I expect most columns to be independent noise. Possible structure to check: dependence of cat or int on the continuous columns (e.g. group means or variances differing by cat), correlation between g1, g2 and g3 (g2 could be a mix of g1 and g3), a link between logn and int or cat, and row-order structure such as drift or blocks. I'll start with column-link tests using permute_column and permute_columns, then row-order tests with permute_rows. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant. The smallest p is 0.06, and the bar after 26 tests is about 0.0004. The data looks mostly like independent noise. The weak leads are: (1) clusters on int, g1 and cat carrying information about logn, g2 and g3 (S23), which may be a variance or scale link, since g2 is wide and logn is skewed; (2) int linked to g3 (S12); (3) g2 linked to cat (S20). I'll run a few targeted tests only: sort_by int or cat keeping g2 and logn, with the matching permute_column null, and a check for g2 or logn scale differing by cat. I'll stop early if these show nothing, to keep the correction small.",
+    "focused": "No evidence of structure. The cat-to-g2 and cat-to-logn tests showed nothing. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and the two follow-up tests found nothing that beat the shuffled copies at the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure. This does not prove the columns are unrelated. Weak or subtle links could be too small to detect with this many rows and the few tests I ran."
+  },
+  "summary": "No pattern was confirmed. The survey and the two follow-up tests found nothing that beat the shuffled copies at the corrected threshold, so no candidates went to confirmation. The data looks like independent columns with no row-order structure. This does not prove the columns are unrelated. Weak or subtle links could be too small to detect with this many rows and the few tests I ran."
+}

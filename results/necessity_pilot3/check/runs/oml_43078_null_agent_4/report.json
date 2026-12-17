@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797403049.788
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint dependence of statements on semicolons and max cyclomatic",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "top pairwise lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest, distinct leads: joint dependence of statement count on semicolons and max cyclomatic (more complete than the pairwise F7), and line count vs comment lines.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect redundant metric families (cyclomatic, line counts, statements), a block of rows missing together, repository/file clustering along row order, and possibly severity depending jointly on size/complexity metrics. Plan: survey, then joint dependence tests, then nominate a few complete tests.",
+    "survey": "Survey is weak: only the CountStmtDecl sort (p about 0.002) stands out, and it is not strong after correction. Row order and repository show no structure. In the pairwise screen, CountLine~CountLineComment and CountStmt~MaxCyclomaticModified are strongest. These are plausible size/complexity links but oddly low in dcor, which suggests the missing-value block and heavy tails are diluting them. The joint profile is dominated by metric-family redundancy (e.g. CountStmt from CountSemicolon and MaxCyclomaticModified), which is largely trivial. Focused tests: (1) joint dcor of CountStmt on CountSemicolon and MaxCyclomaticModified; (2) CountLine on CountLineComment and CountClassDerived; (3) CountDeclClassMethod on CountLineCode and TCC; (4) CountLineComment on CountDeclMethodPublic and TCC; (5) the CountStmtDecl sort compression test. Treat the many weak pairwise hits as chance unless the joint tests confirm.",
+    "focused": "Strongest: CountStmt depends on CountSemicolon and MaxCyclomaticModified jointly (F1); pairwise CountLine~CountLineComment (F6) and CountStmt~MaxCyclomaticModified (F7) are also strong, but F1 is the more complete description of the statement-count structure. Others (F2, F4) are weak; F3 and F5 are null.",
+    "nomination": "Nominated F1 and F6.",
+    "report": "Nothing was confirmed. Two leads were nominated: statement count depending jointly on semicolon count and maximum modified cyclomatic complexity, and line count depending on comment-line count. Both looked strong on the exploration part. On the held-out part each came close to, but did not pass, the stricter threshold set by nominating two tests. I can't claim any structure from this run. The other survey and pairwise results were weak or consistent with chance. The many redundant code-metric links are expected from how the metrics are defined and were not tested as findings. The data neither confirms nor rules out these links."
+  },
+  "summary": "Nothing was confirmed. Two leads were nominated: statement count depending jointly on semicolon count and maximum modified cyclomatic complexity, and line count depending on comment-line count. Both looked strong on the exploration part. On the held-out part each came close to, but did not pass, the stricter threshold set by nominating two tests. I can't claim any structure from this run. The other survey and pairwise results were weak or consistent with chance. The many redundant code-metric links are expected from how the metrics are defined and were not tested as findings. The data neither confirms nor rules out these links."
+}

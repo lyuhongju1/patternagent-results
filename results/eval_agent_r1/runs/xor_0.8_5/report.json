@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "51929dcdff9bd465",
+    "explore_hash": "bbb3e633028f7158",
+    "heldout_hash": "0fd2583ac72ba06e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945308.124
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: a 4-level category (cat), a 5-level integer (int), a heavy-tailed positive column (logn, probably log-normal), and three continuous columns (g1, g2, g3) that look Gaussian-like, though g2 has a wider spread. I expect the columns to be mostly independent. The most likely real structure is dependence between columns, for example cat shifting the mean or variance of a continuous column, or g1, g2 and g3 being correlated. g2 may depend on another column through its scale. Row order is probably not meaningful, but I will check for drift or autocorrelation with permute_rows. I will use permute_all as the main null for cross-column links. I will then use sort_by on cat or int, and cluster, to see whether the continuous columns compress better within groups. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.07, which does not survive correction for 26 tests. The data looks close to independent columns with no row-order structure. The weak hints are cat linked to the continuous columns (S2, S8) and logn linked to g2 (S22), possibly through scale or variance rather than mean. Compression of sorted columns may not catch variance effects well. I will run only a few targeted tests: sort_by cat keeping g2 and logn, with permute_column on cat, and logn against g2 with a different binning. If these are also null, I will conclude there is no real structure.",
+    "focused": "No significant structure was found. The logn\u2013g2 and cat\u2013g3 hints stayed weak (p of about 0.09 and 0.19) and do not survive correction. The data is most likely independent columns.",
+    "report": "No pattern was confirmed. No test passed the corrected threshold, so nothing went to held-out confirmation. The weak hints were a link between logn and g2 and a link between cat and the continuous columns. Neither was strong enough to separate from chance. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Small effects could be hidden at this sample size, and the tests I ran cover only some kinds of structure."
+  },
+  "summary": "No pattern was confirmed. No test passed the corrected threshold, so nothing went to held-out confirmation. The weak hints were a link between logn and g2 and a link between cat and the continuous columns. Neither was strong enough to separate from chance. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. Small effects could be hidden at this sample size, and the tests I ran cover only some kinds of structure."
+}

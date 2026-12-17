@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5c380a75aee0bb4c",
+    "explore_hash": "8d75b264d1a72323",
+    "heldout_hash": "f6983049fbcd784c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955682.836
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns: a categorical (cat, 4 levels), a small-integer column (int, 0-4), and four continuous columns (g1, g2, g3, logn). About 10% of values are missing in every column. I expect that logn is heavy-tailed and right-skewed (log-normal-like), and that g2 has wider spread than g1 and g3. Row order is probably not meaningful, so I don't expect structure along it. I'll look for these links between columns: (1) cat or int shifting the mean or variance of the continuous columns; (2) correlation between g1, g2 and g3, which could be linear or could show up as g2 depending on a product or square of the others; (3) logn relating to the scale of the g columns; (4) a cluster structure. I will test column links with permute_column and permute_columns, and test row-order structure with permute_rows. Because each test raises the bar for the others, I'll run only a few targeted tests.",
+    "survey": "No survey result is significant after correction. The best is cat vs g1 (p about 0.015), and cat vs g3 is weaker (p about 0.06). That could mean cat shifts the mean or spread of the g columns, but it is weak evidence. Row order, int, logn and the clusters show nothing. In the focused search I will run a small number of targeted tests: (1) cat vs g1 again with a different sort, keeping g1 and g3 together; (2) cat vs g3 and g2 using permute_column on cat, to see if the effect is a shared one. I will not run many tests, because each one raises the bar. If nothing holds up, the data is likely mostly noise.",
+    "focused": "The one follow-up test did not reach significance. The cat vs g1 and g3 link is weak and is probably noise. I'm stopping here to avoid raising the threshold further.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The strongest hint was a weak link between the category column and the g1 column, with a smaller echo in g3. A follow-up that used g1 and g3 together was weaker still. These hints are consistent with chance. I found no evidence of structure in row order, in the integer column, in logn, or in clusters. The data looks like mostly independent columns. I cannot rule out a small effect that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The strongest hint was a weak link between the category column and the g1 column, with a smaller echo in g3. A follow-up that used g1 and g3 together was weaker still. These hints are consistent with chance. I found no evidence of structure in row order, in the integer column, in logn, or in clusters. The data looks like mostly independent columns. I cannot rule out a small effect that these tests were too weak to detect."
+}

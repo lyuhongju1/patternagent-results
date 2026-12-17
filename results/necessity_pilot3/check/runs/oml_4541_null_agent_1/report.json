@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797385533.593
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "row-order dependence of gender",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; number_emergency)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "number_emergency"
+      },
+      "explore_p": 0.0027532238631676285,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.8447025574979655,
+      "heldout_effect": -0.0065174694460229665,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "row-order dependence of emergency",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; change)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "change"
+      },
+      "explore_p": 0.0007904782246585619,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -10.563870766537677,
+      "heldout_effect": -0.011440104647503037,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "emergency vs change",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "age vs diag_2",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads with plausible non-artifact structure: row-order drift in gender and emergency visits, emergency vs change, age vs diag_2.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect readmitted to depend on prior inpatient/emergency visits; time_in_hospital to track num_medications/lab/procedures; insulin/change/diabetesMed linked; age-payer link; diag columns related. Row order likely structureless. Test joint dependence in focused search, nominate few.",
+    "survey": "Weight-based joint hits and rare-level drug/diag pairs are likely artifacts. Test: row-order dependence of gender and number_emergency; age~diag_2; number_emergency~change; joint readmitted ~ inpatient/emergency/diagnoses; time_in_hospital ~ medications/labs/procedures.",
+    "focused": "Best leads: gender vs row position, number_emergency vs row position, number_emergency vs change, age vs diag_2. Joint utilization and stay-size tests were not significant.",
+    "nomination": "Row-order structure in gender and number_emergency; emergency visits relate to medication change; age relates to secondary diagnosis.",
+    "report": "No finding was confirmed. The four nominated leads were row-order drift in gender and in emergency visits, emergency visits against medication change, and age against secondary diagnosis. Each looked suggestive in exploration, but none met the corrected held-out threshold. Their held-out p-values were small but just short of it, so they may be weak real effects or chance. This data does not support any firm claim. The joint tests of readmission on prior utilization and of hospital stay on medications, labs and procedures were not significant in exploration. The survey and screen hits involving the mostly missing weight column and rare drug levels were likely artifacts."
+  },
+  "summary": "No finding was confirmed. The four nominated leads were row-order drift in gender and in emergency visits, emergency visits against medication change, and age against secondary diagnosis. Each looked suggestive in exploration, but none met the corrected held-out threshold. Their held-out p-values were small but just short of it, so they may be weak real effects or chance. This data does not support any firm claim. The joint tests of readmission on prior utilization and of hospital stay on medications, labs and procedures were not significant in exploration. The survey and screen hits involving the mostly missing weight column and rare drug levels were likely artifacts."
+}

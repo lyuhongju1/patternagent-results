@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797400050.209
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.0954764681499286e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Strongest pairwise hit.",
+      "description": "Tests performed per detected case is linked to population density. The link is a weak, non-linear association that a distance-correlation test picks up."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_tests ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 5.549865982088867e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Second strongest pairwise hit.",
+      "description": "New deaths per million are linked to the number of new tests. The association is modest in size and not simply linear."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(total_deaths ; total_cases)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_deaths"
+        ],
+        "y": "total_cases"
+      },
+      "explore_p": 9.741885804712437e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Third pairwise hit.",
+      "description": "Cumulative deaths are linked to cumulative cases. The association is weak but clearly present, as expected for epidemic counts."
+    }
+  ],
+  "nomination_reason": "Strongest dependencies, confirmed in focused tests with very small p-values.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(population_density ; tests_per_case)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population_density"
+        ],
+        "y": "tests_per_case"
+      },
+      "explore_p": 1.0954764681499286e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Strongest pairwise hit.",
+      "description": "Tests performed per detected case is linked to population density. The link is a weak, non-linear association that a distance-correlation test picks up."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(new_tests ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_tests"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 5.549865982088867e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Second strongest pairwise hit.",
+      "description": "New deaths per million are linked to the number of new tests. The association is modest in size and not simply linear."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(total_deaths ; total_cases)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_deaths"
+        ],
+        "y": "total_cases"
+      },
+      "explore_p": 9.741885804712437e-11,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Third pairwise hit.",
+      "description": "Cumulative deaths are linked to cumulative cases. The association is weak but clearly present, as expected for epidemic counts."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "COVID country-day panel. Expect country-constant covariates to be strongly interrelated, per-million columns to be redundant with raw columns, block missingness tied to date, and date-dependent stringency and cases. Plan focused multi-column dependence tests for joint effects, e.g. deaths on age, date and country covariates.",
+    "survey": "Survey is mostly noise: the best compression result has p near 0.003, which is weak given 64 tests. The pairwise screen has odd hits such as tests_per_case vs population_density and new_deaths_per_million vs new_tests. These have small dcor values and are likely driven by heavy tails or by repeated country-constant values. The pairs with large dcor involve sparse, mostly-missing columns (vaccination, hospital), so they rest on few rows and are unreliable. The joint-effect profile is dominated by hosp_patients and icu columns, which also have few rows. That makes it a selection artifact, because it is the best of thousands of triples. The dcor test with its shuffles will not fully correct for this. Focused tests to run: (1) the two-column and three-column dcor tests for the top profile triples, to see whether any survive. Candidates are new_deaths on hosp_patients and new_tests, and new_deaths_per_million on icu_patients_per_million and new_tests. (2) Dependence of tests_per_case on population_density, and of new_deaths_per_million on new_tests. (3) Country-constant covariates against each other, for example life_expectancy on human_development_index and median_age, as a positive control. (4) Date joint with location-level covariates for stringency_index. I expect most to fail; report only those that pass Bonferroni.",
+    "focused": "Three pairwise dependencies replicate in focused tests: tests_per_case with population_density, new_deaths_per_million with new_tests, and total_cases with total_deaths. The joint-effect leads from the profile did not hold up.",
+    "nomination": "Three pairwise dependencies stand out. The rest of the survey and the joint-effect leads look like chance.",
+    "report": "The data shows three modest pairwise dependencies. Tests per case relate to population density, new deaths per million relate to new tests, and total deaths relate to total cases. It does not show reliable structure in row order, in clusters, or in joint effects of two columns on a third. Those leads from the survey and profile did not hold up. The associations found are weak and may be shaped by heavy tails or by repeated country-level values, so they should not be read as causal."
+  },
+  "summary": "The data shows three modest pairwise dependencies. Tests per case relate to population density, new deaths per million relate to new tests, and total deaths relate to total cases. It does not show reliable structure in row order, in clusters, or in joint effects of two columns on a third. Those leads from the survey and profile did not hold up. The associations found are weak and may be shaped by heavy tails or by repeated country-level values, so they should not be read as causal."
+}

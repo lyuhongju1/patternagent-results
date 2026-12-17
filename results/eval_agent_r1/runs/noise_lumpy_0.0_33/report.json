@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e82798c5efe18497",
+    "explore_hash": "37cb7cbae4d57f73",
+    "heldout_hash": "010f5d3e38dc9189",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942679.239
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns: g1, g2 and g3 look like continuous Gaussian-ish noise. g2 has a heavy left tail (min -33), so it may be a mixture or outlier column. cat is skewed, with 'a' and 'b' dominant. int and logn are count-like with heavy tails. Possible structure: dependence between cat and the numeric columns (for example, group-specific means or scales), correlations among g1, g2 and g3, and monotone links between int and logn. Row order may also matter, for example drift or blocks, so I'll check it with permute_rows. I'll use permute_all as the baseline for column links and permute_column to isolate single columns. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result has p of about 0.04, and that is before any correction for 26 tests. The data looks like mostly independent columns. The weak hints are a row-order effect (identity | permute_rows, p about 0.06), an int-logn link, and a cat-logn link. In the focused search I will run a few targeted tests: row-order structure with permute_rows, and a link between int and logn, for example sort_by int keeping logn, tested with permute_all. I expect these to be null, and I will keep the test count small.",
+    "focused": "The only candidate is a weak link between int and logn (p about 0.01). That is above the corrected threshold of about 0.01 divided by 28, so it is unlikely to confirm. The row-order structure is not significant. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. Across the survey and the focused search, no test cleared the corrected significance threshold, so no candidate went to confirmation. The weak hints were a possible link between the integer and log-count columns and a possible row-order effect. Neither was strong enough to count, and both are consistent with chance. The data looks like largely independent columns, with no evidence of structure between columns or along the row order. This does not rule out small effects that this amount of data could not detect."
+  },
+  "summary": "No pattern was confirmed. Across the survey and the focused search, no test cleared the corrected significance threshold, so no candidate went to confirmation. The weak hints were a possible link between the integer and log-count columns and a possible row-order effect. Neither was strong enough to count, and both are consistent with chance. The data looks like largely independent columns, with no evidence of structure between columns or along the row order. This does not rule out small effects that this amount of data could not detect."
+}

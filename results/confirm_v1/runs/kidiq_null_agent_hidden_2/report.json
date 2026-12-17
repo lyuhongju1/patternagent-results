@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2eabe32114d4a89a",
+    "explore_hash": "f231d2de166ec8f1",
+    "heldout_hash": "c5e96da3a1d02b98",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797128816.036
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.400962552635774e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8206757544665123,
+      "heldout_effect": -0.01712932490181121,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['c01'],keep=['c02']) | permute_column(col=c01)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c01"
+                ],
+                "keep": [
+                  "c02"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c01"
+          }
+        }
+      },
+      "explore_p": 0.0003404840301427382,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.6386889512316449,
+      "heldout_effect": -4.894283714298581,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads; others are weak or likely chance.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Five columns, 304 rows: c01 is a 4-level ordinal/categorical, c03 is binary, c04 is a small integer (17-29), c02 and c05 are continuous-ish. I have no prior knowledge of what they mean, so I expect at most a few modest dependences and will not assume any. Row-order structure is possible but unlikely. Plan: run the fixed survey, then use the focused tests for pairwise and joint dependence (dcor) of c05 and c02 on the other columns, including interactions among c01, c03 and c04. I will check for nonlinear or categorical-group effects, nominate only the few most complete and strongest leads, and treat weak exploration p-values as probable chance.",
+    "survey": "Two leads look real. First, c02 and c03 depend on each other (dcor screen, strong). Second, c01 sorting compresses c02 (S7), so c02 varies by c01 group. The two may be linked through a joint structure. c03 with c05 is borderline. The other results look like chance. The survey and the pairwise screen cannot see joint dependence, so the focused search should test: (a) c02 against c01 and c03 jointly (dcor); (b) c05 against c01, c02, c03 and c04 in pairs and triples, looking for interactions; (c) c04 against c01, c03 and c02 jointly; (d) a c02-by-c01 grouping check in the compression tests, with c03 kept or permuted. I will nominate only the few strongest and most complete tests.",
+    "focused": "Leads: c02-c03 dependence (D10, strongest); c01 grouping of c02 (S7, shows in compression but not in dcor, so likely a non-mean effect like spread or a particular level); c05 weakly on c02/c03/c04. Nominate D10 and S7, maybe nothing else.",
+    "nomination": "c02 differs by c03 group; c02 is structured by c01 level.",
+    "report": "Nothing was confirmed. Two leads, a link between c02 and c03 and a grouping of c02 by c01 level, pointed the same way on held-out data. Both narrowly missed the corrected threshold, so they remain suggestive but unproven. The other results look like chance. The data may be too small to resolve weak effects, and no firm structure can be claimed."
+  },
+  "summary": "Nothing was confirmed. Two leads, a link between c02 and c03 and a grouping of c02 by c01 level, pointed the same way on held-out data. Both narrowly missed the corrected threshold, so they remain suggestive but unproven. The other results look like chance. The data may be too small to resolve weak effects, and no firm structure can be claimed."
+}

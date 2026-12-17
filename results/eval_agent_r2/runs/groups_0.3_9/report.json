@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d13747af06f824fe",
+    "explore_hash": "1872e6c85a674c62",
+    "heldout_hash": "82d9999197fdea24",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952543.657
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with a categorical column (cat, 4 levels), an integer column (int, 0-4), three Gaussian-like columns (g1, g3, and g2, which has a heavy left tail), and a skewed positive column (logn, probably log-normal). I expect most columns to be independent noise. I would look for: (1) links between cat and the numeric columns, such as group-dependent means or variances; (2) correlations among g1, g2 and g3, possibly nonlinear or driven by the g2 outliers; (3) dependence of logn on cat or int; (4) row-order structure such as drift or blocks, tested with permute_rows. Sorting by cat or int, or clustering, and then comparing against column-wise shuffles should reveal these. I will keep the number of tests small to preserve the multiple-testing threshold.",
+    "survey": "Nothing in the survey clears the multiple-testing bar (0.01/26). The best result, S23, is a 2-cluster split on cat, g2 and logn that carries g1, int and g3 along. It has p of about 0.008 and is probably weak or spurious. Its k=4 version, S25, is weaker. The next best are g2 sorted against g3 (S19) and cat sorted against logn (S11), both marginal. There is no row-order structure (S1 is null). My hypothesis is that the data are mostly independent, with possibly a weak link between g2, in particular its heavy-tailed outliers, and the other columns, or between cat and logn (scale or mean differences by group). Focused tests, kept few: (a) sort_by cat then keep logn, g2 and g3 against permute_columns of cat, to test group-dependent distributions; (b) g2 against g3 and logn with sort_by g2, using permute_columns; (c) a repeat of the S23 clustering with k=2 and a different null, such as permute_all, to see if it is robust. I will avoid further fishing.",
+    "focused": "Follow-up tests found no structure. cat is not linked to g2, logn or g3, and g2 is not jointly linked to the other columns. The earlier survey signals look like noise. The data appear to be independent columns, so I'm stopping to keep the multiple-testing threshold from rising.",
+    "report": "No pattern was confirmed. In the exploration data, none of the survey or focused tests cleared the multiple-testing threshold, so nothing went to held-out confirmation. The data look like largely independent columns with no detectable row-order structure, no link between the categorical column and the numeric ones, and no joint link among the numeric columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. In the exploration data, none of the survey or focused tests cleared the multiple-testing threshold, so nothing went to held-out confirmation. The data look like largely independent columns with no detectable row-order structure, no link between the categorical column and the numeric ones, and no joint link among the numeric columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

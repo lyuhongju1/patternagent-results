@@ -1,0 +1,31 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a1fa083345310b8d",
+    "explore_hash": "3a37ec9975e54265",
+    "heldout_hash": "27403aa055f8d7dc",
+    "n_explore": 190,
+    "n_heldout": 82,
+    "created": 1797049591.309
+  },
+  "n_survey": 6,
+  "n_screen": 3,
+  "n_focused": 3,
+  "nominated": [],
+  "nomination_reason": "No test showed structure beyond chance.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like Old Faithful geyser data (eruption duration and waiting time). I expect a strong positive dependence between duration and waiting, probably nonlinear or bimodal (short and long eruption clusters). I will test the dependence with dcor, linear and rank statistics, and check for clustering and row-order structure with compression tests against shuffles.",
+    "survey": "Nothing here looks like real structure. The best compression leads (S4, S6, S2) have p-values of 0.09 or higher, which is about what chance gives across six tests. The dcor between duration and waiting is no better than shuffles. This is surprising for geyser-like data, so the columns may have been decoupled. With only two columns there is no joint multi-column test to run. The focused search will do a few checks: rank and linear dependence between duration and waiting, a sort_by(duration) compression test with permute_column on waiting, and a cluster test on the bimodality of each column. I expect null results and will report only what holds up.",
+    "focused": "Rank, linear and dcor tests all show no dependence between duration and waiting, and no row-order trend. No real structure found.",
+    "nomination": "No real structure found.",
+    "report": "I found no reliable structure in this table. The compression tests, the dependence tests (distance correlation, rank and linear) and the row-order checks all looked like chance. The data show no detectable link between duration and waiting and no trend along row order. I ran only a small number of tests on two columns, so a weak effect could still be hidden. I could not rule out that kind of effect."
+  },
+  "summary": "I found no reliable structure in this table. The compression tests, the dependence tests (distance correlation, rank and linear) and the row-order checks all looked like chance. The data show no detectable link between duration and waiting and no trend along row order. I ran only a small number of tests on two columns, so a weak effect could still be hidden. I could not rule out that kind of effect."
+}

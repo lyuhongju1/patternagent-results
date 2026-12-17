@@ -1,0 +1,92 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2eabe32114d4a89a",
+    "explore_hash": "f231d2de166ec8f1",
+    "heldout_hash": "c5e96da3a1d02b98",
+    "n_explore": 304,
+    "n_heldout": 130,
+    "created": 1797128803.33
+  },
+  "n_survey": 18,
+  "n_screen": 15,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "D10",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.400962552635774e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8206757544665123,
+      "heldout_effect": -0.01712932490181121,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['c01'],keep=['c02']) | permute_column(col=c01)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c01"
+                ],
+                "keep": [
+                  "c02"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c01"
+          }
+        }
+      },
+      "explore_p": 0.0003404840301427382,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": -0.6386889512316449,
+      "heldout_effect": -4.894283714298581,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Two strongest leads: c02-c03 dependence and c01-sorted compression of c02.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Small table, 5 columns: c01 is a 4-level category/ordinal, c03 is binary, c04 is a narrow integer (17-29), c02 and c05 are continuous-like. I don't expect row-order structure, so I'd test column dependence rather than row order. I'd look for pairwise dependence of c05 and c02 on the others, and for joint or interaction dependence of one column on two or three others (for example c05 on c02 and c04). I'd check c01 and c03 as group labels that shift the means of the continuous columns. I'll keep the nominations few and prefer the joint tests where they cover the pairwise ones.",
+    "survey": "Two leads look real. First, c02 and c03 are dependent (D10, strong). Second, S7 shows c01 sorted against c02 compresses better, so c02 probably differs by c01 level. The two may be linked, since c03 and c01 could both relate to c02. c03 with c05 is borderline. The rest looks like chance. Pairwise tests would miss joint dependence, so the focused search should test: c02 on (c01, c03) jointly; c05 on (c01, c02, c03) and on (c02, c03, c04); c04 on (c01, c03, c05). It should also test linear and rank dependence of c02 on c01 and on c03 to sharpen the leads. I would nominate the joint test that covers the most.",
+    "focused": "Strongest leads: c02 depends on c03 (D10, and rank F7). S7/F6 shows c01 sorting helps compress c02 even though dcor of c01 with c02 is null, which suggests a non-mean effect such as spread, or a chance result. Joint tests (F1, F4) are only marginal. I will nominate D10, S7, and possibly F7.",
+    "nomination": "Nominated D10 (c02-c03) and S7 (c01 ordering of c02).",
+    "report": "Nothing was confirmed. Both nominated leads, the link between c02 and c03 and the c01 ordering of c02, were suggestive on the held-out part but narrowly missed the corrected threshold. They may be weak real effects, but this data does not establish them. The other tests showed no reliable structure."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, the link between c02 and c03 and the c01 ordering of c02, were suggestive on the held-out part but narrowly missed the corrected threshold. They may be weak real effects, but this data does not establish them. The other tests showed no reliable structure."
+}

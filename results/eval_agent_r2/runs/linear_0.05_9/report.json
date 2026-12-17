@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "10e108ebcc602c04",
+    "explore_hash": "944cc34907f8cb10",
+    "heldout_hash": "825a68b6296f74d5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951554.498
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns with possible cross-column links: g1, g2, g3 are Gaussian-like (g2 has a heavy left tail, so possibly a nonlinear function of g1/g3); logn is skewed positive (log-normal-like) and may depend on cat or int; cat and int may be linked to each other or to the continuous columns. Row order is probably not meaningful, so I expect no structure along it. I'll look for column-to-column dependence: sorting by cat/int and checking whether the continuous columns compress better, and clustering for group structure. I'll use permute_all and permute_column nulls, and keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Only weak signal: sorting by cat saves bits when cat is permuted (S3, p~0.001), but this is the whole table sorted by cat, and the single-column keeps (int, g1, logn, g2) show nothing. The effect could therefore come from g3, from several columns jointly, or from a dependence between cat and the heavy-tailed g2 or logn. g2 sorted by itself with logn kept gives a weak hint. Focused search: sort_by cat keeping g3 (not yet tested); sort_by cat with g2 and logn as spread/variance differences (heavy tails by group); logn vs g2 relationships. Use permute_column(cat) as the null. Run few tests to keep the correction mild.",
+    "focused": "No further support found. The cat sort signal from the survey was not explained by g3 or any single column. It is likely a chance result or a weak multi-column effect that does not survive correction.",
+    "report": "Nothing was confirmed. The survey and the one focused test found no link between columns and no structure along the row order that survived the multiple-testing bar. The one early hint, a weak gain from sorting by the category column, did not trace to any single other column and nothing reached confirmation. The data look like largely independent columns. This does not rule out small effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the one focused test found no link between columns and no structure along the row order that survived the multiple-testing bar. The one early hint, a weak gain from sorting by the category column, did not trace to any single other column and nothing reached confirmation. The data look like largely independent columns. This does not rule out small effects that these tests were too few or too coarse to detect."
+}

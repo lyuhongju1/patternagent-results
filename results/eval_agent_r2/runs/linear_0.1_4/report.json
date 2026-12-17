@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6a6d8c51ac890e6e",
+    "explore_hash": "5ffaf31de9778e0b",
+    "heldout_hash": "237448c108669c5b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951569.16
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: an integer column (0-4), three roughly Gaussian columns (g1, g2, g3), a skewed positive column (logn, likely lognormal), and a 4-level category (cat). I expect the columns to be mostly independent, with a few possible links: cat or int may shift the mean or spread of the g columns or logn. g2 has a much wider range, so it may be heavy-tailed or scale-dependent on a group. Row order is probably random, but I will check for drift or blocks. I'll look at links between columns, using permute_column and permute_columns nulls, and at sorting or clustering by cat or int. I'll also check for row-order structure with permute_rows.",
+    "survey": "The strongest lead is int -> logn: sorting by int makes logn compress better than shuffles (p about 0.001). The weaker leads are int -> g1 and g3 -> g2. These may be scale or variance dependence rather than mean shifts, because g2 and logn are heavy-tailed. Cat and row order look null. In the focused search I will test the following. (1) sort_by int, keep logn, with permute_column int, re-run with more bins or sorted by value. (2) sort_by g3, keep g2, to check for a g3-g2 link such as variance growing with |g3|. (3) sort_by int, keep g1. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "The int to logn link is the best candidate, with g3 to g2 weaker. Neither clearly passes the corrected threshold. Cat and row order look null.",
+    "report": "Nothing was confirmed. The exploration part showed weak hints that the integer column is linked to logn, and that g3 is linked to g2. Neither was strong enough to pass the corrected threshold, so neither went to confirmation. Row order, the category column, and the other column pairs showed no structure beyond what shuffles produce. The data is consistent with mostly independent columns. These hints are not established findings. A real weak link is not ruled out, but this data does not support one."
+  },
+  "summary": "Nothing was confirmed. The exploration part showed weak hints that the integer column is linked to logn, and that g3 is linked to g2. Neither was strong enough to pass the corrected threshold, so neither went to confirmation. Row order, the category column, and the other column pairs showed no structure beyond what shuffles produce. The data is consistent with mostly independent columns. These hints are not established findings. A real weak link is not ruled out, but this data does not support one."
+}

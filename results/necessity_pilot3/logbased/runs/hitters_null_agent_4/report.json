@@ -1,0 +1,127 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ab70ad4bfa3b9eae",
+    "explore_hash": "1808ba640525a95b",
+    "heldout_hash": "42b4028b34442ffd",
+    "n_explore": 225,
+    "n_heldout": 97,
+    "created": 1797401034.926
+  },
+  "n_survey": 25,
+  "n_screen": 210,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 1.352059708730808e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division jointly depends on HmRun and RBI",
+      "description": "A player's Division (East or West) is linked to his home runs and runs batted in taken together. The link is weak but real, and it is stronger than what either column shows on its own."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CAtBat, Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat",
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 4.507264525694348e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits jointly on PutOuts, Division, CAtBat",
+      "description": "A player's Hits in a season depend jointly on his career at-bats, his Division and his putouts. The link is weak. It is a joint pattern across the three columns, not a simple pairwise correlation."
+    }
+  ],
+  "nomination_reason": "Only these joint tests are near the Bonferroni threshold; F1 clears it, and F2 is borderline.",
+  "confirmed": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(HmRun, RBI ; Division)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "HmRun",
+          "RBI"
+        ],
+        "y": "Division"
+      },
+      "explore_p": 1.352059708730808e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Division jointly depends on HmRun and RBI",
+      "description": "A player's Division (East or West) is linked to his home runs and runs batted in taken together. The link is weak but real, and it is stronger than what either column shows on its own."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(CAtBat, Division, PutOuts ; Hits)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CAtBat",
+          "Division",
+          "PutOuts"
+        ],
+        "y": "Hits"
+      },
+      "explore_p": 4.507264525694348e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Hits jointly on PutOuts, Division, CAtBat",
+      "description": "A player's Hits in a season depend jointly on his career at-bats, his Division and his putouts. The link is weak. It is a joint pattern across the three columns, not a simple pairwise correlation."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Hitters data: expect strong correlation blocks (season stats, career stats tied to Years), Salary depending nonlinearly and jointly on career stats and Years, League~NewLeague near-duplicates, and fielding columns (PutOuts, Assists, Errors) jointly reflecting position. Plan: survey, then a few joint dcor tests on Salary and fielding columns.",
+    "survey": "Weak structure overall. Candidates: Hits linked to PutOuts/Division/CAtBat; Division jointly on HmRun+RBI; Runs-CAtBat; Salary jointly on Years and career stats; CRBI jointly on League+Division. Test a handful of joint dcor tests; expect most to be chance.",
+    "focused": "Division relates jointly to HmRun and RBI (F1) and Hits relates to CAtBat, Division, PutOuts (F2); Salary and CRBI leads did not hold.",
+    "nomination": "Division relates to HmRun and RBI jointly; Hits relates to CAtBat, Division, PutOuts.",
+    "report": "The data shows two weak joint links, and both involve Division. Division goes with home runs and RBI together. Season hits go with career at-bats, Division and putouts together. The data does not show the strong baseball relationships I expected, such as Salary depending on career stats and Years. The pairwise and compression leads were mostly consistent with chance after correction for the number of tests."
+  },
+  "summary": "The data shows two weak joint links, and both involve Division. Division goes with home runs and RBI together. Season hits go with career at-bats, Division and putouts together. The data does not show the strong baseball relationships I expected, such as Salary depending on career stats and Years. The pairwise and compression leads were mostly consistent with chance after correction for the number of tests."
+}

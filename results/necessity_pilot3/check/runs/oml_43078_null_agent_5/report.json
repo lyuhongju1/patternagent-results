@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8b4a038dd6a2cfdf",
+    "explore_hash": "3a82f6df87efa23d",
+    "heldout_hash": "232c2756307377ef",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797408721.721
+  },
+  "n_survey": 62,
+  "n_screen": 1653,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(CountSemicolon, MaxCyclomaticModified ; CountStmt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountSemicolon",
+          "MaxCyclomaticModified"
+        ],
+        "y": "CountStmt"
+      },
+      "explore_p": 5.463282831384787e-17,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.46697725948336655,
+      "heldout_effect": -0.03177475804686236,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint dependence of statements",
+      "description": null
+    },
+    {
+      "id": "D1223",
+      "origin": "screen",
+      "test": "dcor(CountLine ; CountLineComment)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "CountLine"
+        ],
+        "y": "CountLineComment"
+      },
+      "explore_p": 7.587118802966093e-29,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.22247872349367293,
+      "heldout_effect": -0.0006031940420201803,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest results: joint CountStmt on CountSemicolon+MaxCyclomaticModified, and CountLine~CountLineComment.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect block-wise missingness across metric columns, heavy redundancy among size/complexity metrics, row-order grouping by repo/commit/file, and severity possibly dependent jointly on metrics. Plan: survey, then joint dcor tests and sorted/clustered compression tests, nominating few.",
+    "survey": "Survey is weak: only S37 (CountStmtDecl sorted) is marginal, likely chance after correction; row order and clustering show nothing. The dcor screen has a few strong pairs, but they sit on columns that are missing together and heavy-tailed, so they may just reflect size metrics being redundant: CountLine~CountLineComment, CountStmt~MaxCyclomaticModified, CountLineBlank~SumCyclomaticStrict. The pairwise screen's top hits are most likely real but mundane. Focused search should test joint dependences: CountStmt on CountSemicolon plus MaxCyclomaticModified, CountLine on CountLineComment plus CountClassDerived, CountDeclClassMethod on CountLineCode plus TCC, CountLineComment on CountDeclMethodPublic plus TCC. It should also test whether missingness structure and repository/commit identity explain the metrics. Nominate only a few of the strongest and most complete tests.",
+    "focused": "Best leads: CountStmt jointly on CountSemicolon and MaxCyclomaticModified (F1, strong; also its pair F6). CountLine~CountLineComment pair (D1223) is also strong. Other joint leads (F2, F7) did not replicate; F3, F4 are weak.",
+    "nomination": "Nominated F1 and D1223.",
+    "report": "No finding was confirmed. Both nominated tests (CountStmt jointly on CountSemicolon and MaxCyclomaticModified; CountLine with CountLineComment) fell just short of the held-out threshold. They are suggestive and plausible, since code-size metrics overlap, but not established. The survey found no reliable row-order, repository or cluster structure, and other joint-dependence leads did not hold up. A larger sample would be needed to settle the two borderline leads."
+  },
+  "summary": "No finding was confirmed. Both nominated tests (CountStmt jointly on CountSemicolon and MaxCyclomaticModified; CountLine with CountLineComment) fell just short of the held-out threshold. They are suggestive and plausible, since code-size metrics overlap, but not established. The survey found no reliable row-order, repository or cluster structure, and other joint-dependence leads did not hold up. A larger sample would be needed to settle the two borderline leads."
+}

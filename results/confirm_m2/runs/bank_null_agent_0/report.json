@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239179.894
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F18",
+      "origin": "focused",
+      "test": "dcor(balance, housing, loan ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance",
+          "housing",
+          "loan"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.0003391877234879282,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.073463999553525,
+      "heldout_effect": -0.0071032487006931,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Does default depend on housing, loan and balance together?",
+      "description": null
+    },
+    {
+      "id": "F21",
+      "origin": "focused",
+      "test": "dcor(balance, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "balance",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.001005008157126045,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3200521219734425,
+      "heldout_effect": 0.02692771581365226,
+      "threshold": 0.0033333333333333335,
+      "n_null": 17,
+      "rationale": "Does balance with campaign predict y?",
+      "description": null
+    }
+  ],
+  "nomination_reason": "D77 (default\u2194housing) is the single strongest and most-repeated structure, very likely to replicate. F18 (default | housing, loan, balance) is the more complete form of that credit-status association. F21 (y | balance, campaign) is the strongest signal on the target y and is corroborated by a rank-statistic test. Each is a complete, single finding; three nominations keeps the confirmation threshold at 0.0033 while covering the two genuine structures found.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "This is the bank marketing dataset; I expect strong links between the target y and predictors duration, poutcome, pdays/previous, contact and month, plus internal links among predictors (pdays with previous, month with day). I will screen pairwise with compression and dependence tests and then hunt joint effects with sort/cluster transforms.",
+    "survey": "Only one robust structure so far: default and housing are linked (D77, p=3.6e-6, survives correction). Everything else in the screen is within chance after 153 tests. The classic y-drivers (duration, poutcome, pdays) look weak pairwise, so I'll test joint/conditional effects: y vs (pdays, previous, poutcome), y vs (duration, campaign), y vs (duration, poutcome), y vs (month, day), y vs (job, education); and confirm default with a targeted compression test while checking whether loan also joins the default/housing cluster.",
+    "focused": "Two real structures emerged. (1) Credit status: default is linked to housing, and the joint trio (housing, loan, balance) predicts default even a bit better (z~3.4). (2) The subscription target y is best predicted jointly by balance and campaign (z~3.1, rank-corroborated), and also by campaign with duration. The classic drivers (poutcome, pdays, previous, duration alone, contact, month/day) were all null in this split. I will nominate D77 (default-housing), F18 (default | housing, loan, balance), and F21 (y | balance, campaign).",
+    "nomination": "Nominating D77, F18, and F21 for confirmation: the default-housing link, its more complete credit-status form, and the balance-campaign predictor of y.",
+    "report": "No structure was confirmed on the held-out data. The apparent link between credit default and housing status, its fuller form involving balance and loan, and the balance-and-campaign predictor of subscription all failed to replicate beyond the confirmation threshold \u2014 their held-out evidence was consistent with chance. The exploration-stage signals, including the classic banking predictors of subscription, were not robust: with the multiple-testing burden accounted for, this dataset yields no reliable relationship we can stand behind. The honest conclusion is that the data show no dependable association among the variables at the size available."
+  },
+  "summary": "No structure was confirmed on the held-out data. The apparent link between credit default and housing status, its fuller form involving balance and loan, and the balance-and-campaign predictor of subscription all failed to replicate beyond the confirmation threshold \u2014 their held-out evidence was consistent with chance. The exploration-stage signals, including the classic banking predictors of subscription, were not robust: with the multiple-testing burden accounted for, this dataset yields no reliable relationship we can stand behind. The honest conclusion is that the data show no dependable association among the variables at the size available."
+}

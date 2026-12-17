@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423725.737
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default is weakly linked to whether a client has a housing loan. The association is small, and it is the only pairwise link that stood out from chance."
+    }
+  ],
+  "nomination_reason": "Only result with a small p-value (default with housing); borderline against the correction.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 0.00019003064006854937,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Having credit in default is weakly linked to whether a client has a housing loan. The association is small, and it is the only pairwise link that stood out from chance."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "This looks like the bank marketing data. I expect these structures. (1) pdays, previous and poutcome are tied together: pdays = -1 goes with previous = 0 and poutcome unknown. (2) contact, month and day are linked, and month and day may show a row-order pattern. (3) The outcome y depends on duration, poutcome and month. (4) job, age, education and marital are linked, as are housing, loan and balance. I will check these with pairwise and joint dependence tests, for example y against duration, poutcome and month. I will also run column-permutation tests and test for row-order structure. I will report only the most complete tests that survive correction.",
+    "survey": "Little here looks real. The only pairwise result that clearly survives is default with housing, and it is weak and probably chance after correction across 153 tests. The survey tests are all non-significant. The joint-dependence profile is dominated by job and month, but it is not a test and is probably inflated by the many-level categorical columns. For the focused search I will run a small number of targeted tests. First, a joint dcor of duration on job and month. Second, a joint dcor of y on housing, poutcome and loan. Third, the default-housing link, to check it. I will nominate only what survives strong correction. If nothing does, I will report no findings.",
+    "focused": "The joint tests show nothing. The only candidate is the default-housing pair from the screen.",
+    "nomination": "Only the default-housing link was nominated. It is weak and may not survive correction.",
+    "report": "The data shows at most one weak link, between credit default and housing loan. The survey and the joint-dependence tests found nothing beyond chance: no row-order structure, no clustering, and no joint effect of job and month or of housing and poutcome. The tests did not look for subtler or more complex structure, so its absence is not proven."
+  },
+  "summary": "The data shows at most one weak link, between credit default and housing loan. The survey and the joint-dependence tests found nothing beyond chance: no row-order structure, no clustering, and no joint effect of job and month or of housing and poutcome. The tests did not look for subtler or more complex structure, so its absence is not proven."
+}

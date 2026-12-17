@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c36f4ae3c2d16660",
+    "explore_hash": "1520e7b04a28e41e",
+    "heldout_hash": "a0a71668390089fd",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955696.019
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: logn is a skewed positive (lognormal-like) column, cat is a 4-level categorical, int is a small count (0-4), and g1, g2, g3 are roughly Gaussian (g2 has a wider spread). About 10% of values are missing in each column, which looks random. Rows may be i.i.d., so I don't expect row-order structure. I will look for dependence between columns: g2 may depend on g1 or g3 (linear or heteroscedastic), cat may shift the mean of the numeric columns, and logn may relate to int. I will test those with permute_column or permute_columns nulls and check row-order structure with permute_rows. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows nothing significant. The best result has p around 0.09, and none would survive correction. The data looks like independent columns with no row-order structure. The weak hints are cluster structure from logn, g3 and int (S25), g2 sorting (S7), and logn against g1 (S10). They are probably noise. In the focused search I will run only a few targeted tests: g2 against g1 or g3 with a permute_columns null, and logn against g1. I will stop if those come back null.",
+    "focused": "No evidence of structure. The one focused test was null, and the survey was null as well. The data looks like independent columns. I'm stopping here to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No test in the survey or the focused search cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. The search was small, and it could have missed weak or unusual dependencies."
+  },
+  "summary": "Nothing was confirmed. No test in the survey or the focused search cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. This does not prove that no structure exists. The search was small, and it could have missed weak or unusual dependencies."
+}

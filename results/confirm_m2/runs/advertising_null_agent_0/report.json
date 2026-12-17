@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797240731.751
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "linear(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.0007057406584961975,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -6.610231797015011,
+      "heldout_effect": -0.08185784444054969,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Linear trend of sales along row order.",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "dcor(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.2663355263655339,
+      "heldout_effect": -0.0062220089980604965,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "Row-order dependence of sales (time trend/seasonality).",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F12 is the strongest and most specific evidence of the sales row-order trend (linear). F10 (dcor row vs sales) corroborates that the trend is genuine dependence, not merely linear fit. Both are cheap to nominate and target the single real structure found.",
+  "confirmed": [],
+  "api_calls": 14,
+  "hypotheses": {
+    "scoping": "Sales is driven largely by TV and radio spend (likely additive and approximately linear); newspaper likely adds little; row order is probably uninformative.",
+    "survey": "Sales depends on TV and radio jointly (possibly additively-linear or through an interaction) while each alone is weak; newspaper likely adds little; row order is uninformative.",
+    "focused": "Sales has a genuine monotone (largely linear) trend along row order that is not explained by TV, radio, or newspaper; the media columns carry no detectable relation to sales.",
+    "nomination": "Sales follows a monotone linear trend along row order; the media columns (TV, radio, newspaper) show no relation to sales.",
+    "report": "No reliable structure was confirmed: the apparent trend of sales along row order and any relation between the media columns (TV, radio, newspaper) and sales did not replicate on held-out data. The exploration part showed no detectable dependence of sales on any media column, and the one promising lead (a sales row-order trend) failed confirmation, indicating it was chance."
+  },
+  "summary": "No reliable structure was confirmed: the apparent trend of sales along row order and any relation between the media columns (TV, radio, newspaper) and sales did not replicate on held-out data. The exploration part showed no detectable dependence of sales on any media column, and the one promising lead (a sales row-order trend) failed confirmation, indicating it was chance."
+}

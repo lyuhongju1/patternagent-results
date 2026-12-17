@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797417819.538
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(gdp_per_capita ; handwashing_facilities)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "gdp_per_capita"
+        ],
+        "y": "handwashing_facilities"
+      },
+      "explore_p": 9.769992531850717e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.9740534596123319,
+      "heldout_effect": -0.032098679648681364,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Development vs handwashing",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.0033333333333333335,
+      "n_null": 55,
+      "rationale": "Row-order trend in vaccination",
+      "description": null
+    },
+    {
+      "id": "F12",
+      "origin": "focused",
+      "test": "dcor(population ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 4.924614891689346e-10,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.3628942624402292,
+      "heldout_effect": 0.005689354070914768,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Screen lead recheck",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest, consistently replicated leads on dense columns: gdp-handwashing, row position-vaccination, population-new deaths per million.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "OWID COVID data: expect trivial total/per-million redundancy, strong country-level covariate clusters (development indicators, age, life expectancy), and date-related dependence in vaccination, stringency and deaths. Will look for joint dependences and nominate few, non-trivial tests.",
+    "survey": "Survey is null; screen/triple profile dominated by sparse-column dcor bias and redundant columns. Test joint dependence among dense columns: life_expectancy ~ median_age+gdp+HDI; vaccination rate ~ row/date + aged_70_older; gdp~handwashing; cases~tests.",
+    "focused": "Obvious country-level links (life expectancy vs age, cases vs deaths) are absent, suggesting columns are largely decoupled. Candidate leads: gdp~handwashing (dcor and rank), row position~vaccination rate, population~new_deaths_per_million; cases~tests is weaker.",
+    "nomination": "Three weak pairwise dependences may be real; rest likely null.",
+    "report": "Nothing was confirmed."
+  },
+  "summary": "Nothing was confirmed."
+}

@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797407633.935
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Top screen lead",
+      "description": "The secondary diagnosis code is weakly but reliably linked to whether the patient is on rosiglitazone. Some diagnosis codes go with different rosiglitazone use than others. The link is small and does not show direction or cause."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Second screen lead",
+      "description": "The number of prior emergency visits is weakly but reliably linked to pioglitazone use. Patients with different emergency-visit counts differ somewhat in pioglitazone status. The link is small, and the data do not show whether it is causal."
+    }
+  ],
+  "nomination_reason": "Only these have p far below 0.01/999.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Top screen lead",
+      "description": "The secondary diagnosis code is weakly but reliably linked to whether the patient is on rosiglitazone. Some diagnosis codes go with different rosiglitazone use than others. The link is small and does not show direction or cause."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Second screen lead",
+      "description": "The number of prior emergency visits is weakly but reliably linked to pioglitazone use. Patients with different emergency-visit counts differ somewhat in pioglitazone status. The link is small, and the data do not show whether it is causal."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect readmitted to depend on prior inpatient/emergency visits; time_in_hospital linked to medications, lab procedures and procedures; change/diabetesMed determined by drug columns (insulin etc.); age linked to payer_code; diag columns related. Many constant columns are uninformative. Plan: review survey and screen, then run a few joint dependence tests.",
+    "survey": "Most survey results look like chance. The best, age sorting (p=0.019), would not survive correction. In the pairwise screen only a few results are strong: diag_2 vs rosiglitazone, number_emergency vs pioglitazone, and age vs diag_2. These may be real or artifacts of high-cardinality columns. The joint-effect profile is dominated by high-cardinality categoricals (medical_specialty, payer_code, diag_*), where dcor gains are likely inflated by sparse categories. I treat that profile as probably an artifact. The expected links (readmitted vs number_inpatient, change vs drug columns) did not show up pairwise. Focused tests: (1) dcor of diag_2 on rosiglitazone; (2) number_emergency on pioglitazone; (3) age on diag_2; (4) joint dcor of readmitted on number_inpatient, number_emergency and number_outpatient; (5) joint dcor of change on insulin, metformin and glipizide; (6) joint dcor of time_in_hospital on num_medications, num_lab_procedures and num_procedures. I'll keep the test count low and report only results with very small p.",
+    "focused": "Expected joint structures (utilization to readmission, drugs to change, care intensity to stay length) were not supported. The two strongest pairwise leads, diag_2 with rosiglitazone and number_emergency with pioglitazone, replicate with very small p-values. I will nominate those two.",
+    "nomination": "Two weak but significant dependencies: diag_2 with rosiglitazone, number_emergency with pioglitazone.",
+    "report": "Two weak dependencies held up: secondary diagnosis with rosiglitazone use, and prior emergency visits with pioglitazone use. The expected links did not show up. These were readmission with prior utilization, medication change with the drug columns, and stay length with care intensity. The compression survey found nothing significant, and row order shows no structure. The joint-dependence leads among high-cardinality columns (specialty, payer, diagnosis codes) were not tested, because they are likely inflated by sparse categories. Neither finding says anything about direction or cause."
+  },
+  "summary": "Two weak dependencies held up: secondary diagnosis with rosiglitazone use, and prior emergency visits with pioglitazone use. The expected links did not show up. These were readmission with prior utilization, medication change with the drug columns, and stay length with care intensity. The compression survey found nothing significant, and row order shows no structure. The joint-dependence leads among high-cardinality columns (specialty, payer, diagnosis codes) were not tested, because they are likely inflated by sparse categories. Neither finding says anything about direction or cause."
+}

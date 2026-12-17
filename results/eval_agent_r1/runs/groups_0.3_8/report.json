@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e2b03277df57bef5",
+    "explore_hash": "f12e1592c91acf87",
+    "heldout_hash": "09b61471e8701cb8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944722.692
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g2, g3 look like roughly Gaussian columns (g2 has a wider scale), and logn looks right-skewed and positive (log-normal-like). cat has 4 levels and int has 5 levels. I expect mostly independent columns, so most tests should find nothing. Things worth checking: (1) dependence between cat or int and the continuous columns, such as a group-dependent mean or variance in g1, g2, g3 or logn; (2) correlations among g1, g2 and g3, possibly nonlinear or only within clusters; (3) a link between cat and int; (4) row-order structure such as drift or blocks, tested with permute_rows. I will use sort_by or cluster with column-wise nulls to separate these, and keep the number of tests small because each test raises the significance bar.",
+    "survey": "The survey shows nothing significant. The best result has p of about 0.06, which does not survive correction for 26 tests. The data look like independent columns with no row-order structure. The weak hints are g3 against int, and g1 or int sorted against their own shuffles, and all of these are probably noise. For the focused search I would run only a few targeted tests that the survey did not cover: variance or mean dependence of g2 on cat or int, and cat against int association. I would also check whether the large g2 scale or the heavy logn tail reflects a group-dependent mixture. If these also come back null, I will report no confirmed structure.",
+    "focused": "Three extra tests (g2 against cat, cat against int, g2 against int) all came back null. The data look like independent columns with no detectable structure. I expect no confirmed findings.",
+    "report": "No pattern was confirmed. Neither the fixed survey nor my follow-up tests found any structure that held up after correcting for the number of tests. The columns behave as if they are independent of each other and of row order. The follow-up tests looked at how g2 relates to cat and to int, and at how cat relates to int. This does not prove the columns are unrelated. Weak effects, or ones the tests cannot see, could remain in a dataset of this size."
+  },
+  "summary": "No pattern was confirmed. Neither the fixed survey nor my follow-up tests found any structure that held up after correcting for the number of tests. The columns behave as if they are independent of each other and of row order. The follow-up tests looked at how g2 relates to cat and to int, and at how cat relates to int. This does not prove the columns are unrelated. Weak effects, or ones the tests cannot see, could remain in a dataset of this size."
+}

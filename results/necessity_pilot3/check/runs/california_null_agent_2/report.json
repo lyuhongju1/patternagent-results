@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389763.174
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.1335655551765755,
+      "heldout_effect": -0.01870834723985902,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "Joint of two screen leads",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint dcor of value on longitude and total_rooms is the most complete and strongest lead; nominating only one keeps the bar low.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect California housing structure: location (lon/lat) tied to ocean_proximity and house value; income strongly tied to value (with a cap at 500001); rooms/bedrooms/population/households nearly collinear; possible joint dependence of value on lon, lat and income; no row-order structure. Will check via survey, then joint dcor tests, and nominate few complete tests.",
+    "survey": "Data looks mostly independent columns. Weak leads: total_rooms and longitude vs median_house_value (dcor), households vs ocean_proximity sort. Test joint dependence of median_house_value on (longitude, total_rooms), (longitude, latitude, total_rooms), (lon, lat, income); nominate only the strongest few.",
+    "focused": "Weak dependence of median_house_value on longitude and total_rooms; F1 joint is best, with F2 as an alternative.",
+    "nomination": "Median house value depends weakly on longitude and total_rooms jointly.",
+    "report": "Nothing was confirmed. The one nominated lead, a weak joint dependence of house value on longitude and total rooms, did not pass the held-out threshold. Its held-out p-value was close to the threshold but above it, so it is suggestive at most. The survey and screen showed no other reliable structure. Expected links such as income with house value and location with ocean proximity were not seen in this sample. The columns look close to independent here, and no row-order structure was found."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a weak joint dependence of house value on longitude and total rooms, did not pass the held-out threshold. Its held-out p-value was close to the threshold but above it, so it is suggestive at most. The survey and screen showed no other reliable structure. Expected links such as income with house value and location with ocean proximity were not seen in this sample. The columns look close to independent here, and no row-order structure was found."
+}

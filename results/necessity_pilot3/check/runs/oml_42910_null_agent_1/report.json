@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797385871.812
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 18,
+  "nominated": [
+    {
+      "id": "F14",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 103,
+      "rationale": "Row drift lead.",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "Sharpen the within-trip lead from the screen.",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "sort_by(by=['i2_rcf_1_e']) | permute_column(col=i2_rcf_1_e)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "i2_rcf_1_e"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "i2_rcf_1_e"
+          }
+        }
+      },
+      "explore_p": 3.2899953267377596e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.7449437560009132,
+      "heldout_effect": -51.22213610794279,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Re-run survey lead S34.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads that are not obviously sparse-overlap artefacts: row drift of o_dep_2_e, i1_rcs_p vs i1_rcf_1_e, and sorted structure around i2_rcf_1_e. Few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Itinerary-style data: structural missingness tied to legs/hops, price-time coupling within trips, cross-trip price/place links, possible row-order drift and joint dependence of delivery time on hops, price and other times. Will test these with dcor (pairwise and joint) and row-order compression tests.",
+    "survey": "Most screen/profile hits are likely chance or sparse-overlap artefacts (columns missing in most rows). Candidates to test: (1) within-trip price/time coupling among fully observed columns, e.g. i1_rcs_p vs i1_rcf_1_e and o_dlv_e/o_dlv_p jointly on o_rcs_*, o_dep_1_*, o_rcf_1_* and hops; (2) survey leads sort_by o_rcs_p and i2_rcf_1_e; (3) hops/legs-dependent structure. Row order shows nothing.",
+    "focused": "Leads: (a) o_dep_2_e drifts with row position (dcor and rank both significant in exploration; sibling columns do not); (b) i1_rcf_1_e depends on i1_rcs_p (dcor strong, rank weak, so likely outlier-driven); (c) sort-based leads o_rcs_p and i2_rcf_1_e. Joint tests on outbound columns found nothing. Most else looks like chance.",
+    "nomination": "Three nominated leads; others judged chance.",
+    "report": "Nothing was confirmed. The three nominated leads each fell just short of the held-out threshold, which is suggestive at best, so I make no claim for any of them. The leads were a drift of one outbound departure-time column along row order, a link between an inbound trip's start price and its first-leg arrival time, and sorted structure around another inbound trip's arrival-time column. The other screen and profile hits were mostly pairs of sparse, mostly-missing columns with small overlaps, which inflate dependence statistics. Joint tests on the fully observed outbound columns found nothing. The data show no reliable structure beyond what the design builds in, such as the missingness that follows from the number of legs and hops."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads each fell just short of the held-out threshold, which is suggestive at best, so I make no claim for any of them. The leads were a drift of one outbound departure-time column along row order, a link between an inbound trip's start price and its first-leg arrival time, and sorted structure around another inbound trip's arrival-time column. The other screen and profile hits were mostly pairs of sparse, mostly-missing columns with small overlaps, which inflate dependence statistics. Joint tests on the fully observed outbound columns found nothing. The data show no reliable structure beyond what the design builds in, such as the missingness that follows from the number of legs and hops."
+}

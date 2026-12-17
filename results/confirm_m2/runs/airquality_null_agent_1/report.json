@@ -1,0 +1,138 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797238293.605
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 27,
+  "nominated": [
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0003141986936767046,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.8060435647087022,
+      "heldout_effect": -0.08009513380250646,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Confirm the core Ozone~Temp link is the dominant signal.",
+      "description": null
+    },
+    {
+      "id": "F26",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.502025139807859,
+      "heldout_effect": -0.06818314907761633,
+      "threshold": 0.0025,
+      "n_null": 5,
+      "rationale": "Monotonic shape of Ozone vs Temp for nomination support.",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Solar_R, Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Solar_R",
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.7620650857381285,
+      "heldout_effect": 0.035399968694632855,
+      "threshold": 0.0025,
+      "n_null": 8,
+      "rationale": "Joint dependence of Ozone on Temp, Wind, Solar_R together (interactions invisible to pairwise tests).",
+      "description": null
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['Temp'],keep=['Month']) | permute_column(col=Temp)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Temp"
+                ],
+                "keep": [
+                  "Month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Temp"
+          }
+        }
+      },
+      "explore_p": 3.894623633465197e-05,
+      "confirmed": false,
+      "heldout_p": 0.0037476577139287947,
+      "heldout_z": 0.3208079312271508,
+      "heldout_effect": 1.5205705821974789,
+      "threshold": 0.0025,
+      "n_null": 7,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F25 (dcor Temp\u2192Ozone) is the core replicated link; F26 (rank) captures its monotonic shape; F1 (joint Temp,Wind,Solar_R\u2192Ozone) checks whether the other predictors add anything beyond Temp; S20 (sort Temp, keep Month) tests the seasonal Temp~Month lead.",
+  "confirmed": [],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "Ozone depends on Temp, Wind, and Solar_R (monotonic, possibly interacting); Temp and Solar_R also track Month seasonally; Ozone and Solar_R missingness is structured.",
+    "survey": "Ozone depends strongly on Temp (likely the dominant driver), with Wind and Solar_R possibly contributing jointly/through interactions; Temp tracks Month seasonally. Focused tests should check the joint (Temp,Wind,Solar_R)\u2192Ozone dependence and the Temp~Month relationship.",
+    "focused": "Ozone's real dependence is essentially on Temp (monotonic increasing); Wind and Solar_R add nothing beyond Temp. Confirmation should target the Ozone~Temp dependence and the Temp~Month seasonality lead.",
+    "nomination": "Ozone depends on Temp (monotonic increasing), with no additional contribution from Wind or Solar_R, and a possible seasonal Temp~Month relationship.",
+    "report": "None of the nominated findings was confirmed on held-out data. The exploration part showed a suggestive monotonic link from temperature to ozone, and a weak seasonal temperature-month relationship, but neither survived confirmation once the correction for multiple testing and fresh data were applied. The data therefore provide no confirmed structure: ozone's apparent dependence on temperature, and any contribution from wind or solar radiation, remain unsubstantiated at this sample size."
+  },
+  "summary": "None of the nominated findings was confirmed on held-out data. The exploration part showed a suggestive monotonic link from temperature to ozone, and a weak seasonal temperature-month relationship, but neither survived confirmation once the correction for multiple testing and fresh data were applied. The data therefore provide no confirmed structure: ozone's apparent dependence on temperature, and any contribution from wind or solar radiation, remain unsubstantiated at this sample size."
+}

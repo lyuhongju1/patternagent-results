@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bda699c0b7f6d32e",
+    "explore_hash": "5b4f51d847e6e51c",
+    "heldout_hash": "4280a9354e9a03c1",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951080.58
+  },
+  "n_tests": 26,
+  "n_survey": 26,
+  "n_focused": 0,
+  "explore_threshold": 0.0003846153846153846,
+  "alpha": 0.01,
+  "api_calls": 4,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: the table has 6 columns with about 10% of values missing in each. g1, g2 and g3 look like roughly Gaussian numeric columns. g2 has a wider spread, so it may be a scaled version of one of the others or a mixture. logn is positive and skewed, probably log-normal or a variance-like quantity. cat has 4 levels and int has 5 levels from 0 to 4. I have no evidence of row-order structure, so I expect little there. I would look for three things. First, dependence between the numeric columns, for example g1 and g3 correlated or g2 depending on them, tested with permute_all. Second, links between cat or int and the numeric columns, especially a shift in the mean or variance of g1, g2, g3 or logn by group, tested with sort_by or cluster on cat and int. Third, whether logn drives the spread of the other columns (heteroscedasticity). I will also check row order with permute_rows in case the data is sorted or drifts. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey found nothing significant. The best result was sorting by g2 against a g2 shuffle (p about 0.06), and it is not close to the corrected threshold. Row order shows no structure, and the cat/int links look absent. The data may be close to noise. If I run anything in the focused search, I will keep it to a few targeted tests. One is the g2 sort effect, possibly through its tails or its variance, since g2 is wide and may be heavy-tailed or a mixture. Another is dependence of g2 on logn or on the g1/g3 pair, using permute_columns. I do not expect much, and I will not run many tests, to avoid raising the bar.",
+    "focused": "I ran no further tests. The survey showed no signal near the corrected threshold, and extra tests would only raise the bar. The best candidate, g2 sorted against a g2 shuffle, has p of about 0.06 and looks like chance among 26 tests. My conclusion is that the data is most likely independent noise with no real structure.",
+    "report": "Nothing was confirmed. The survey found no pattern that passed the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns that have no row-order structure and no links between the numeric and categorical columns. The strongest hint, in g2, was weak and probably chance. This does not prove that no structure exists. It only says that the tests I ran had too little power to find any in this sample."
+  },
+  "summary": "Nothing was confirmed. The survey found no pattern that passed the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns that have no row-order structure and no links between the numeric and categorical columns. The strongest hint, in g2, was weak and probably chance. This does not prove that no structure exists. It only says that the tests I ran had too little power to find any in this sample."
+}

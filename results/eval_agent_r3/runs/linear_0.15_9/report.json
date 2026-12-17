@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d771edde53b77f9",
+    "explore_hash": "1d2fccc971af9267",
+    "heldout_hash": "976e31d43dad12d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957129.264
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect: logn is heavy-tailed (log-normal-like, positive), so rank-based or sorted transforms may help. g1, g2, g3 are roughly Gaussian-like; g2 has wider spread and may be related to g1/g3 or to logn (e.g. variance scaling with logn). int (0-4) and cat (p,q,r,s) are discrete and may associate with the continuous columns (group-dependent means or clusters). Row order may carry no structure (likely i.i.d. rows), so I'd test column links with permute_column/permute_columns, e.g. sort by cat/int and cluster on g1-g3, and check row-order structure with permute_rows on identity. Keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "Mostly null. The only notable signal is g1 -> g3 (sort by g1, keep g3; p=0.0037, which does not clear the bar for 26 tests). It may be a nonlinear link, such as variance dependence, since a linear link would probably also show up elsewhere. Follow-up: a few targeted tests of g1 vs g3, for example sort_by g1 with keep g3 and g2 under permute_columns, and g1 with g2. Also test whether g2 (heavy-tailed) depends on logn or g1. Row order looks i.i.d. Keep follow-ups few.",
+    "focused": "A weak g1-g3 link (p about 0.004-0.007) is the only candidate. It probably will not clear the corrected threshold. Nothing else found.",
+    "report": "Nothing was confirmed. The exploration tests showed a faint hint of a link between g1 and g3. It did not pass the corrected threshold, so it went no further. The data look like independent columns with no row-order structure. This does not rule out weak effects that these tests were too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The exploration tests showed a faint hint of a link between g1 and g3. It did not pass the corrected threshold, so it went no further. The data look like independent columns with no row-order structure. This does not rule out weak effects that these tests were too coarse to detect."
+}

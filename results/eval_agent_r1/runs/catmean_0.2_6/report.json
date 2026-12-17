@@ -1,0 +1,96 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5274461a83132eea",
+    "explore_hash": "d92d070c8c3afc69",
+    "heldout_hash": "fac5797657512356",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944362.537
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 1.3318222857227293e-12,
+      "explore_bits_saved": 103.08909577940722,
+      "heldout_p": 0.5538461538461539,
+      "heldout_z": 0.6377521784667372,
+      "heldout_bits_saved": 8.181462901975465,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "S20",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 6.362113794150218e-11,
+      "explore_bits_saved": 37.85675299191462,
+      "heldout_p": 1.0,
+      "heldout_z": -0.037769663678644774,
+      "heldout_bits_saved": -0.17197249061882758,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: g1, g2, g3 are continuous (g2 has heavy tails, wide range), logn is positive and skewed (log-normal-like), cat has 4 unbalanced levels, int has 5 levels. Rows are probably i.i.d. with no order structure, so I expect little from permute_rows. I'd look for dependence between columns: g2 may depend on g1 or g3 (nonlinear or heteroscedastic), cat may shift the means or scales of the continuous columns, and int may relate to logn (count-like). I'd test these with sort_by/cluster transforms against permute_column or permute_columns nulls, keeping the number of tests small because of the multiple-testing correction.",
+    "survey": "Main signal: cat is linked to g3 (strongest, sorted by cat then g3 compresses much better), with weaker links to int. Also a possible cluster structure involving g1/cat/int relative to g2/logn/g3 (S24, S25), which may just be the cat-g3 link. Row order appears random. Focused search: test whether g3 differs by cat in mean or scale (sort_by cat, keep g3, permute_column cat); check whether g2 or logn depend on cat (sort_by cat keep g2 / logn); and check cat-int. Also try g3 vs logn. Keep the number of tests small.",
+    "focused": "Only cat-g3 dependence (and possibly cat-int) looks real; g1, g2, logn are not linked to cat.",
+    "report": "No pattern was confirmed. The exploration part suggested that g3 differs by cat, but that did not hold on the held-out part, so it may be chance. I found no evidence of row-order structure. I also found no evidence that g1, g2 or logn depend on cat. The data looks consistent with independent columns, as far as these tests can tell."
+  },
+  "summary": "No pattern was confirmed. The exploration part suggested that g3 differs by cat, but that did not hold on the held-out part, so it may be chance. I found no evidence of row-order structure. I also found no evidence that g1, g2 or logn depend on cat. The data looks consistent with independent columns, as far as these tests can tell."
+}

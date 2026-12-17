@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79f686d5952f72a1",
+    "explore_hash": "d10b38d089a73a37",
+    "heldout_hash": "413fed66d832f716",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797423663.78
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(Ozone ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Ozone"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 2.5316932008058325e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.03502100400317799,
+      "heldout_effect": -0.0018604882268341838,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "rank(Temp ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "Temp"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 0.0008946318827604357,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.502025139807859,
+      "heldout_effect": -0.06818314907761633,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "Monotone Ozone~Temp",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Ozone-Temp dependence, nonlinear (dcor) and monotone (rank) forms.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong Ozone~Temp (+) and Ozone~Wind (-) dependence, weaker Solar_R link, seasonal/row-order trend in Temp and Ozone (rows in date order), and possible joint Ozone ~ Wind+Temp+Solar_R dependence. Will test joint dependence and row-order structure, nominate few tests.",
+    "survey": "Real: Ozone-Temp dependence (D9 and S20 both strong). Surprisingly weak: Ozone-Wind and Ozone-Solar_R, probably because the exploration part is small (107 rows, 26 missing Ozone). Joint-effect profile gains are small and are likely chance. Focused search: joint dcor of Ozone on Temp+Wind(+Solar_R), a rank/linear Ozone~Temp check, and Temp~Month seasonality. Nominate Ozone~Temp (or the joint test if it is clearly stronger) and perhaps S20.",
+    "focused": "Ozone depends on Temp (D9 strongest, F3 rank confirms monotone). Joint tests do not beat the pairwise Ozone~Temp. Nominate D9 (and maybe S20/F3).",
+    "nomination": "Ozone rises with Temp.",
+    "report": "Nothing was confirmed. Ozone looked linked to Temperature in the exploration data, and both nominated tests were suggestive on held-out data. Neither passed the stricter threshold, so this is a lead and not a finding. I found no support for joint effects, row-order structure or seasonality."
+  },
+  "summary": "Nothing was confirmed. Ozone looked linked to Temperature in the exploration data, and both nominated tests were suggestive on held-out data. Neither passed the stricter threshold, so this is a lead and not a finding. I found no support for joint effects, row-order structure or seasonality."
+}

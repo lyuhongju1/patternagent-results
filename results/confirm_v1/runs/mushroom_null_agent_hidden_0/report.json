@@ -1,0 +1,89 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "91a46b1eabe68850",
+    "explore_hash": "b8d39592b992f1c1",
+    "heldout_hash": "a08de2700adbae8c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797123091.785
+  },
+  "n_survey": 27,
+  "n_screen": 253,
+  "n_focused": 16,
+  "nominated": [
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "sort_by(by=['c16']) | permute_column(col=c16)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "c16"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "c16"
+          }
+        }
+      },
+      "explore_p": 0.000370043748439103,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 1.5627370069254538,
+      "heldout_effect": 39.85475275569843,
+      "threshold": 0.005,
+      "n_null": 26,
+      "rationale": "repeat S17 for stability",
+      "description": null
+    },
+    {
+      "id": "D196",
+      "origin": "screen",
+      "test": "dcor(c11 ; c20)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c11"
+        ],
+        "y": "c20"
+      },
+      "explore_p": 0.0005146869766566441,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6899253797874132,
+      "heldout_effect": -0.023332270936664692,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The c16 sort test is the strongest and most complete result. The c11\u2013c20 dcor is a second, independent lead.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Categorical, mushroom-like table. Expect strong associations among redundant column pairs (c02/c06, c03/c15), joint dependence of some columns on others, and possible latent clusters. Expect no row-order structure. Plan: survey and screen, then joint dcor tests and cluster compression tests, then nominate a few of the strongest and most complete.",
+    "survey": "The pairwise columns look mostly like noise, so my mushroom-like guess is wrong: c02 and c06 are not strongly linked. Two leads are worth following. (1) S17: sorting by c16 compresses c16 itself better than shuffles do, which suggests c16 has a local or row-order pattern. This is the strongest result and survives the survey's multiplicity. I'll test it with permute_rows and sort variants, and check whether c16 is tied to other columns jointly. (2) D196, c11 with c20, is a weak pairwise lead. c11 is almost constant, so it may be a few rare rows. The focused search should test joint dependence of c16 and c20 on two or three other columns, including interactions that pairwise tests miss, such as c08 with c06 on c16 and c04 with c06 on c12. It should also check c16 against row position. I'll nominate only what holds up, likely S17 or a sharper version of it.",
+    "focused": "c16 is diffusely linked to the other columns. Sorting by c16 makes the whole table compress better than shuffles of c16 do, and this repeats exactly. The effect is spread over all three column blocks, and no single pair or triple of columns explains it. A weak pairwise c11\u2013c20 lead is also present, but c11 is nearly constant. I'll nominate the c16 compression test, and possibly the c11\u2013c20 test.",
+    "nomination": "c16 is associated diffusely with the rest of the table; c11 and c20 may be weakly linked.",
+    "report": "Nothing was confirmed. Both nominated leads, the link between c16 and the rest of the table and the c11\u2013c20 association, had small p-values on the held-out part. Neither cleared the corrected threshold, so they are suggestive only and not established. The survey and the focused search found no other structure. They found no row-order pattern, no strong pairwise links, and no joint dependence of c16 on any triple of columns I tried. Weak real effects cannot be ruled out, and more data would be needed to settle these two leads."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads, the link between c16 and the rest of the table and the c11\u2013c20 association, had small p-values on the held-out part. Neither cleared the corrected threshold, so they are suggestive only and not established. The survey and the focused search found no other structure. They found no row-order pattern, no strong pairwise links, and no joint dependence of c16 on any triple of columns I tried. Weak real effects cannot be ruled out, and more data would be needed to settle these two leads."
+}

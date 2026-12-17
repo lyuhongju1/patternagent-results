@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8dc50b569ec2098b",
+    "explore_hash": "81d663498d5d9e3f",
+    "heldout_hash": "017a09c155f7f0e3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126132.947
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(__row__ ; c08)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c08"
+      },
+      "explore_p": 2.5172711327634858e-06,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.03486504525292999,
+      "heldout_effect": -0.00035997721110885006,
+      "threshold": 0.01,
+      "n_null": 8,
+      "rationale": "confirm c08 row trend",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, robust lead: c08 vs row position.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely Seoul bike-sharing style data. Expected: temperature (c09) strongly tied to dew point (c06) and season (c02); bike count (c08) depends nonlinearly on hour (c10) and jointly on hour and temperature; humidity (c13) tied to visibility (c04) and rain (c01); zero-inflated precipitation columns related to season; possible row-order structure (hourly cycle). Will test with dcor (including joint x sets), permute_rows and permute_column compression tests, then nominate a few of the strongest.",
+    "survey": "The only strong lead is c08 against row position (dcor, very small p): c08 drifts or has a local trend along the row order. The weak survey hit S16 (cluster on c02, c04, c06, c08, c10, c12 and keep the rest) may be chance, since its p is only about 0.016 across 18 tests. Pairs such as c06 with c10 or c12 are marginal and likely chance. The columns look nearly independent pairwise, unlike the real bike data I expected, so any remaining structure is probably joint or an interaction. The focused search will (1) sharpen the c08 vs row trend with dcor and rank tests, and with sort or permute_rows compression restricted to c08; (2) test joint dependence of c08 on row with c10 and c09; (3) test joint dependence of c06 on c09, c13 and c10, and of c09 on c02 with row position; (4) check c04 jointly with c13 and c01. Then I will nominate only the most robust one to three tests.",
+    "focused": "c08 depends on row position (trend or drift along the row order). Nothing else held up in the focused tests.",
+    "nomination": "c08 varies with row position.",
+    "report": "Nothing was confirmed. The one strong lead in exploration was a link between c08 and row position. On the held-out part it came close but missed the required threshold, so it stays a suggestive, unconfirmed hint of a drift in c08 along the row order. The other survey, screen and joint tests showed no reliable structure. The columns look largely independent of each other. Weak structure may exist that these tests lacked the power to detect."
+  },
+  "summary": "Nothing was confirmed. The one strong lead in exploration was a link between c08 and row position. On the held-out part it came close but missed the required threshold, so it stays a suggestive, unconfirmed hint of a drift in c08 along the row order. The other survey, screen and joint tests showed no reliable structure. The columns look largely independent of each other. Weak structure may exist that these tests lacked the power to detect."
+}

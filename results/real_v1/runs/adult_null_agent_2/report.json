@@ -1,0 +1,80 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6badace796c3b718",
+    "explore_hash": "f27cf93a4ef0bf78",
+    "heldout_hash": "47b68b2d0ea82ead",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797052590.647
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 10,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(capital_gain, education, hours_per_week ; income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "capital_gain",
+          "education",
+          "hours_per_week"
+        ],
+        "y": "income"
+      },
+      "explore_p": 0.0005532335198057559,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.3027614715268955,
+      "heldout_effect": -0.0015895674563028428,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint income dependence variant",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(marital_status, occupation, sex ; capital_loss)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "marital_status",
+          "occupation",
+          "sex"
+        ],
+        "y": "capital_loss"
+      },
+      "explore_p": 0.0003719097174173558,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -1.7782017140034712,
+      "heldout_effect": -0.020309165974178228,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "joint capital_loss dependence",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest joint dependences; the triples are more complete than their pairs.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Adult-census structure: strong marital_status/relationship/sex links, income depending on age, education, hours, marital status and capital gain, possible joint effects, linked missingness of workclass and occupation, and no row-order structure. fnlwgt is probably noise.",
+    "survey": "Only education-income shows modest pairwise dependence; the rest looks like chance and the usual census links are oddly weak, so any structure may be joint. Test joint dcor: income ~ education+age+hours; income ~ marital_status+age+capital_gain; hours ~ sex+relationship+workclass; capital_loss ~ occupation+marital_status+sex; relationship ~ marital_status+sex+age; plus income-column compression tests.",
+    "focused": "Best leads: income depends jointly on education, hours_per_week and capital_gain (F6), and capital_loss depends jointly on marital_status, occupation and sex (F4). The weaker related tests are F8, F9, F7 and F10. Nominate F6 and F4, the more complete triples.",
+    "nomination": "Income depends jointly on education, hours and capital gain; capital loss on marital status, occupation and sex.",
+    "report": "Nothing was confirmed. Two joint dependences looked promising in exploration: income on education, hours and capital gain, and capital loss on marital status, occupation and sex. On held-out data both came out suggestive but just short of the corrected threshold, so they are not established findings. The survey, the pairwise screen and the row-order tests showed nothing else reliable. These data give no confirmed evidence of structure, though the two leads could be weak real effects that a larger sample might settle."
+  },
+  "summary": "Nothing was confirmed. Two joint dependences looked promising in exploration: income on education, hours and capital gain, and capital loss on marital status, occupation and sex. On held-out data both came out suggestive but just short of the corrected threshold, so they are not established findings. The survey, the pairwise screen and the row-order tests showed nothing else reliable. These data give no confirmed evidence of structure, though the two leads could be weak real effects that a larger sample might settle."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7685ca86648e5cc8",
+    "explore_hash": "afd63f422398ab42",
+    "heldout_hash": "7aad442a5fc35e11",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959419.581
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels, imbalanced), Gaussian-like g1, g3, g2 (g2 has a wider spread), a heavy-tailed positive logn (log-normal-like), and a small-integer int (5 levels). I expect possible dependence between columns, such as cat shifting the mean or variance of the Gaussians, g1/g3/g2 being correlated, or g2's scale depending on another column. I'd also check row-order structure (drift or blocks) with permute_rows. I'll look for column links using permute_all and permute_column nulls, and for group structure by sorting on cat or int, or clustering. I expect most links to be absent, so I'll test sparingly to keep the multiple-testing bar low.",
+    "survey": "The only notable signal is a link between cat and int (sorting by cat compresses int better than when cat is shuffled; p about 0.0015). That is above the multiple-testing bar of 0.01/26, so it is not yet confirmed. Cat's links to the Gaussians and logn look absent. Focused search: a few targeted tests of the cat-int dependence, e.g. select cat and int with sort_by cat and permute_column on int or cat, and a cluster-based variant. I'll also check whether cat affects the variance of g2 or g3, which the survey would miss, and keep the test count small.",
+    "focused": "The cat-int link is suggestive (p about 0.001) but does not clear the corrected bar. The reverse direction showed nothing. I'll stop here to avoid raising the threshold further.",
+    "report": "No pattern was confirmed. The survey and focused tests found one weak hint of a link between the category column and the small-integer column. It did not pass the multiple-testing threshold, and it did not show up when the test was run in the reverse direction. The data show no reliable row-order structure, no links among the numeric columns, and no link between the category and the numeric columns. Nothing here is distinguishable from chance."
+  },
+  "summary": "No pattern was confirmed. The survey and focused tests found one weak hint of a link between the category column and the small-integer column. It did not pass the multiple-testing threshold, and it did not show up when the test was run in the reverse direction. The data show no reliable row-order structure, no links among the numeric columns, and no link between the category and the numeric columns. Nothing here is distinguishable from chance."
+}

@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c7cb25446cf44358",
+    "explore_hash": "df7af932b4881a75",
+    "heldout_hash": "43ebfc29a1f4a110",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797126927.676
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(c01, c09 ; c08)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c09"
+        ],
+        "y": "c08"
+      },
+      "explore_p": 6.785625646306915e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.0838449101093945,
+      "heldout_effect": 0.037679666588981336,
+      "threshold": 0.005,
+      "n_null": 19,
+      "rationale": "joint c08 on c01,c09",
+      "description": null
+    },
+    {
+      "id": "D18",
+      "origin": "screen",
+      "test": "dcor(c01 ; c08)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c08"
+      },
+      "explore_p": 0.0002206505504985552,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.4366552435415438,
+      "heldout_effect": 0.02651065326107996,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "c08 depends on c01 (D18), and F1 is the joint version with c09. Nominating both is a hedge, since D18 may hold up if c09 adds nothing.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "I have no prior knowledge of the columns. The table looks like mixed demographic or financial records: three categorical columns (c01 region, c07, c09), one rare binary (c10), and numeric columns that include age-like (c02), income-like (c03, c08, c11) and count-like (c04, c06) values. I expect some pairwise dependence between numeric columns, for example c03 with c05 or c11. I also expect group differences by c01, c07 and c09. I will start with the survey and the pairwise screen. In the focused search I will test joint dependence of one column on two or three others, including interactions. I will also check row-order structure with permute_rows. I will nominate only the few strongest and most complete tests.",
+    "survey": "Only D18 (c01 region vs c08) is strong, and it is likely real. S3 (c02 sorted) is a weak lead and may be chance. The other results look like noise, with no row-order structure (S1 is null). Neither battery can see joint dependence of one column on two or three others, such as interactions, so the focused search should test those. Planned tests: (1) c08 on c01 with c09 or c07 (D61, D19, D17 hint at a c01/c09/c07/c08 cluster); (2) c10 on c05 with c07 and c02; (3) c11 on c03, c05 and c02; (4) c03 on c02, c04 and c06; (5) a sharpened c01-c08 test, such as c08 sorted within c01 groups. I will nominate only the few that hold up, preferring joint tests over their pairs.",
+    "focused": "c08 depends on region c01, and adding c09 may sharpen this. The joint test F1 (c01, c09 -> c08) is the most complete. The other leads (c10, c11, c03) look weak or null.",
+    "nomination": "c08 varies by region c01, possibly with c09 as well.",
+    "report": "No finding was confirmed. The one lead, that c08 varies with region c01 (alone or together with c09), was strong in the exploration part. On the held-out part its p-value was small but just above the corrected threshold, so it is suggestive and not established. The row-order tests, the other pairwise dependences and the joint tests for c10, c11 and c03 showed nothing that held up. The data gives no confirmed structure. The c01\u2013c08 link is the only thing worth following up, and it needs more data."
+  },
+  "summary": "No finding was confirmed. The one lead, that c08 varies with region c01 (alone or together with c09), was strong in the exploration part. On the held-out part its p-value was small but just above the corrected threshold, so it is suggestive and not established. The row-order tests, the other pairwise dependences and the joint tests for c10, c11 and c03 showed nothing that held up. The data gives no confirmed structure. The c01\u2013c08 link is the only thing worth following up, and it needs more data."
+}

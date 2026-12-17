@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "095e20ce6fcbf7da",
+    "explore_hash": "259938afcfcbb2f0",
+    "heldout_hash": "26fb3267055637be",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942381.738
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: g1, g2, g3 are roughly Gaussian (g2 has a wider spread and heavy tails), logn is positive and skewed (log-normal-like), int is a 0-4 integer, and cat has 4 levels. About 10% of values are missing in every column, probably at random. I would look for: (1) dependence between cat or int and the continuous columns, such as shifts in mean or variance by group; (2) correlations between g1, g2 and g3, possibly nonlinear; (3) row-order structure such as drift or blocks, tested with permute_rows; (4) a link between logn and int or cat. I expect the strongest signals, if any, to be group-dependent structure, found by sorting or clustering and compared against column-wise shuffles. Because every test raises the multiple-testing bar, I will run only a few targeted tests.",
+    "survey": "The only near-signal is a link between g2 and g1: sorting by g2 makes g1 compress better. The g2-g3 and g3-g1 sorts point the same way, but weakly. This may be a nonlinear relation, for example g1 depending on the magnitude of g2, or a shared variance. It did not pass the survey threshold. Everything else looks like noise, and there is no row-order structure. In the focused search I will run a few tests. (1) sort_by g2 and keep g1 against permute_column g1, to check the link from the other side. (2) sort_by g3 and keep g1 against permute_column g3. (3) sort_by g2 and keep g1 and g3 together against permute_columns. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "No confirmed-worthy structure found. The g1-g2 link is weak and inconsistent: it is borderline in both directions and vanishes when g3 is added. It is most likely noise, and I stop here to avoid raising the threshold.",
+    "report": "Nothing was confirmed. The only hint was a weak link between g1 and g2, and it did not reach the corrected threshold. It also did not hold up when g3 was added. The data show no reliable row-order structure and no reliable dependence of the continuous columns on the categorical or integer columns. The tests do not rule out a small effect, because only a limited number of tests were run on a modest sample."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between g1 and g2, and it did not reach the corrected threshold. It also did not hold up when g3 was added. The data show no reliable row-order structure and no reliable dependence of the continuous columns on the categorical or integer columns. The tests do not rule out a small effect, because only a limited number of tests were run on a modest sample."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "530516f985a5ec72",
+    "explore_hash": "16db4d686154065d",
+    "heldout_hash": "f309dc331d4fdf6d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953504.675
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table of 1400 rows and 6 columns. logn looks log-normal and right-skewed. g1, g2 and g3 look roughly Gaussian, with g2 having a wider spread. cat is categorical with 4 levels, and int is a small integer with 5 levels. I expect row order to carry little structure, since this looks like a tabular sample. I would look for dependence between columns: correlations among g1, g2 and g3, and whether cat or int shifts the mean or variance of the numeric columns, for example g2's variance or logn's scale by cat. I would also check for cluster structure and for any row-order drift. I would test column links with permute_column or permute_columns nulls, and test row order with permute_rows.",
+    "survey": "Nothing in the survey is significant. The best result, a cluster test with k=4 on logn, g1 and int, has p of about 0.09, which would not survive correction. The sort tests and the row-order test are also null. The data may be close to independent noise. The one weak lead is that cluster structure in logn, g1 and int may relate to g2, g3 and cat. The survey only tested sort_by with a single keep column and single-key sorts, so I will try a few targeted follow-ups: sort by int or cat and keep g2, check variance-type structure (for example g2 spread by cat), and cluster with other k values. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "focused": "Nothing significant. The repeat of the k=4 cluster lead gave the same weak result (p about 0.09), which is not enough after correction. The joint cat and int test against g2 was null. The data looks like independent noise, so I will stop here rather than add more tests.",
+    "report": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates went to the held-out part. The strongest lead was a weak cluster structure over logn, g1 and int, and it did not reach significance. The tests found no evidence of row-order structure, of links between columns, or of links between the categorical columns and the numeric ones. The data is consistent with independent columns. This does not prove that no structure exists. Subtle effects, or effects outside the tests I ran, could be missed."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or the focused search passed the corrected threshold, so no candidates went to the held-out part. The strongest lead was a weak cluster structure over logn, g1 and int, and it did not reach significance. The tests found no evidence of row-order structure, of links between columns, or of links between the categorical columns and the numeric ones. The data is consistent with independent columns. This does not prove that no structure exists. Subtle effects, or effects outside the tests I ran, could be missed."
+}

@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797390966.357
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 3.116190794825778e-08,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -6.442879081673475,
+      "heldout_effect": -0.010828988643611426,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 1.224545463987712e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.6182215906871523,
+      "heldout_effect": 0.015208287035258172,
+      "threshold": 0.0025,
+      "n_null": 11,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age ; diag_2)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age"
+        ],
+        "y": "diag_2"
+      },
+      "explore_p": 4.359410683011271e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.6911852194451118,
+      "heldout_effect": -0.0080993730447535,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "age vs diag_2",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; gender)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "gender"
+      },
+      "explore_p": 6.571962234010207e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.1631996213813143,
+      "heldout_effect": -0.029268760977697053,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "row drift in gender",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads (diag_2-rosiglitazone, emergency-pioglitazone, age-diag_2, row-gender); joint tests were null.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect readmitted linked to prior inpatient/emergency visits; time_in_hospital linked to num_medications, lab procedures and diagnoses; change/diabetesMed linked to insulin and other drug columns; age linked to payer_code; diagnosis codes linked to each other. Probably no row-order structure. Will check joint dependence on 2-3 columns and nominate a few strong, non-redundant tests.",
+    "survey": "Survey: nothing significant after correction; the compression leads (outpatient, insulin, row order) are weak. Screen: a few pairs look strong (diag_2-rosiglitazone, number_emergency-pioglitazone, age-diag_2, row-gender, number_emergency-change). Several of these involve rare drug levels or high-cardinality diag codes, so they may be artefacts of sparse categories. The joint-profile leads involving weight and diag codes are mostly artefacts of weight being 97% missing and diag cardinality, so I distrust them. Focused search: check row-gender and row-number_emergency for drift in row order, with permute_rows and dcor against __row__. Re-test age-diag_2 and diag_2-rosiglitazone. Test joint dependence of readmitted on number_inpatient, number_emergency and number_outpatient, and of time_in_hospital on num_medications, num_lab_procedures and num_procedures. Nominate only the few that hold up.",
+    "focused": "Joint tests on utilisation, workload and drug-change were null. Leads that replicate in exploration: diag_2-rosiglitazone, number_emergency-pioglitazone, age-diag_2, row-gender. Some of these may be sparse-category artefacts. I will nominate a few of the strongest.",
+    "nomination": "Four nominated pairwise leads; the rest was null or weak.",
+    "report": "Nothing was confirmed. The four nominated leads were the pairs diag_2 with rosiglitazone, number_emergency with pioglitazone, age with diag_2, and row position with gender. None passed on the held-out data at the corrected threshold. Joint tests of readmission on prior visits, stay length on workload, and treatment change on drugs showed nothing in exploration. The data shows no reliable structure here. The exploration signals were most likely chance, or came from sparse drug categories and high-cardinality diagnosis codes. This does not prove the absence of weak real effects. The sample was modest, and the held-out p-values sat at the edge of the threshold."
+  },
+  "summary": "Nothing was confirmed. The four nominated leads were the pairs diag_2 with rosiglitazone, number_emergency with pioglitazone, age with diag_2, and row position with gender. None passed on the held-out data at the corrected threshold. Joint tests of readmission on prior visits, stay length on workload, and treatment change on drugs showed nothing in exploration. The data shows no reliable structure here. The exploration signals were most likely chance, or came from sparse drug categories and high-cardinality diagnosis codes. This does not prove the absence of weak real effects. The sample was modest, and the held-out p-values sat at the edge of the threshold."
+}

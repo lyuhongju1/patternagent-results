@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239797.014
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 22,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.19571868845841559,
+      "heldout_effect": 0.001661489384179024,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F9",
+      "origin": "focused",
+      "test": "linear(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 0.0006521627236457857,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.1948533419556422,
+      "heldout_effect": 0.019433628240230944,
+      "threshold": 0.005,
+      "n_null": 12,
+      "rationale": "Check whether the row-order signal is a linear trend.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Both tests characterize the single real finding: Rented_Bike_Count depends on row order. D1 (dcor) is the strongest signal (z=4.23), and F9 (linear) shows the trend is at least partly linear (z=3.22). All covariate-based tests were null, so no predictor test is worth nominating.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "Rented_Bike_Count is driven most by Hour (strong, non-linear, interacting with Functioning_Day/Holiday) and Temperature, with weather variables (humidity, rainfall, snow, solar radiation) adding weaker negative effects, and Seasons largely redundant given temperature.",
+    "survey": "The dominant real signal is temporal: Rented_Bike_Count varies along row order (a trend/seasonality not captured by covariates). Other structure is likely joint or monotone: Hour drives count non-linearly, and Hour interacts with Temperature/Holiday/Functioning_Day, so these must be tested jointly or with rank statistics, not pairwise dcor. The fixed survey and pairwise screen largely miss target-focused dependence.",
+    "focused": "The only detectable structure is that Rented_Bike_Count varies along row order (a temporal trend/sequence specific to the target), robust under dcor, rank, and linear statistics. No predictor column \u2014 singly or jointly \u2014 explains rentals, so all weather, time-of-day, and calendar covariates appear decoupled from the target in the exploration data.",
+    "nomination": "Confirm two characterizations of the row-order dependence of Rented_Bike_Count: distance correlation (D1) and linear trend (F9).",
+    "report": "The data show no reproducible structure relating any recorded covariate to Rented_Bike_Count. An apparent dependence of the rental count on row order was prominent in the exploration part but failed to confirm on held-out data, so it is not evidence of a real temporal effect. No predictor, alone or jointly, explains bike rental counts in these data."
+  },
+  "summary": "The data show no reproducible structure relating any recorded covariate to Rented_Bike_Count. An apparent dependence of the rental count on row order was prominent in the exploration part but failed to confirm on held-out data, so it is not evidence of a real temporal effect. No predictor, alone or jointly, explains bike rental counts in these data."
+}

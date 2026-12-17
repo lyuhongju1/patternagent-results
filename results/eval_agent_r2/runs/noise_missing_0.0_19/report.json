@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2f64c65eb8045629",
+    "explore_hash": "65a10cd001f46cc4",
+    "heldout_hash": "f4fd47b5789ba289",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951053.3
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: g1, g2, g3 are continuous, with g1 and g3 roughly standard normal. g2 is heavy-tailed, and logn is positive and skewed. cat is categorical with 4 levels, and int is an integer from 0 to 4. About 10% of values are missing in each column. I expect possible dependence between columns, such as correlations among g1, g2 and g3, or cat shifting the continuous columns. These are tested with permute_columns and permute_column nulls. Row order is probably random, so I expect no structure along it, which permute_rows would test. I will look for cat-conditioned differences by sorting or clustering, and for nonlinear links between g2 and logn. Missingness may be informative, so I will check for it. I'll keep the number of tests low to keep the multiple-testing bar manageable.",
+    "survey": "Two weak leads. (1) Row-order structure: identity under permute_rows saved bits (p about 0.008), which suggests drift, autocorrelation or blocks along row order in some column. I would test single columns with select under permute_rows, with g2 and logn first, to find which column carries it. (2) cat is linked to g2: the cat-sorted g2 result has p about 0.008, which suggests g2 differs in scale or location by category. I would test select of cat and g2 together, with sort_by cat, under permute_columns. Everything else looks null. I'll run only a few targeted tests to keep the correction small.",
+    "focused": "No confirmed-level structure found. g2 shows a weak row-order signal, and the cat\u2013g2 link is weak. Neither survives correction. Most likely the data is largely null.",
+    "report": "Nothing was confirmed. The survey and the few focused tests showed only weak hints: some row-order structure, mostly in one continuous column, and a possible link between the category column and that same column. None of these cleared the multiple-testing threshold, so no candidates reached the held-out check. The data is consistent with mostly unstructured columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the few focused tests showed only weak hints: some row-order structure, mostly in one continuous column, and a possible link between the category column and that same column. None of these cleared the multiple-testing threshold, so no candidates reached the held-out check. The data is consistent with mostly unstructured columns. This does not rule out small effects that these tests were too weak to detect."
+}

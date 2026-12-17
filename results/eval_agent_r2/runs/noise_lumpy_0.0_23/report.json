@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "109f35bd41b81785",
+    "explore_hash": "aa94191d6d787d40",
+    "heldout_hash": "fbaaed6fb787c787",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951372.161
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible hidden links. g1, g2, g3 are continuous (g2 has a wider spread and may be a mixture or a combination of g1 and g3). 'int' and 'logn' look like skewed count columns, and 'cat' is dominated by one level (a). I would look for: (1) correlations or nonlinear dependence among g1, g2 and g3, for example g2 depending on g1 and g3; (2) links between cat and the numeric columns, since cat levels may shift means or variances; (3) links between the count columns int and logn and the others; (4) row-order structure such as drift or blocks, tested with permute_rows. Use permute_all as the broad baseline, then permute_column or permute_columns to separate specific links. Keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey found nothing significant. The best result was int linked to g2 (p about 0.03), which does not survive correction for 26 tests. It is likely noise, but it is the only lead. The focused search should be small. Candidate tests: sort by int and keep g2 with a permute_column null on int, perhaps with a different bin count. Another is a variance link, where g2's spread depends on int or on cat (g2 has heavy tails, so possibly a mixture). I would also test cat against g2, and logn against g2, with permute_columns. Otherwise the data is probably independent noise.",
+    "focused": "No evidence of structure. The one extra test of g2 against cat and int showed nothing, and the survey lead (int with g2) is most likely noise. I'm stopping to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The data look consistent with independent columns and no row-order structure. The weak lead linking int to g2 did not hold up. This does not prove the columns are independent. Small effects could be missed by the limited set of tests I ran."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected threshold, so no candidates went to the held-out part. The data look consistent with independent columns and no row-order structure. The weak lead linking int to g2 did not hold up. This does not prove the columns are independent. Small effects could be missed by the limited set of tests I ran."
+}

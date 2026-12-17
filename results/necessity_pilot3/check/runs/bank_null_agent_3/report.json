@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395573.971
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "confirm strongest pair",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(age, campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.00010048694936850944,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.17301306763826063,
+      "heldout_effect": 0.002126415375956328,
+      "threshold": 0.0033333333333333335,
+      "n_null": 9,
+      "rationale": "joint y dependence",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "row drift of loan",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: default-housing, joint y on age/campaign/duration (subsumes campaign-y), row-loan drift.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect y to depend on duration, poutcome, month and contact. Expect deterministic links among pdays, previous and poutcome, and links between month, day and contact. Expect age to relate to job and marital. Possible joint effects on y. Row order is probably shuffled. I will test these with dependence tests and a few joint tests, then nominate a small set.",
+    "survey": "The data looks close to null. Most strong expected links (duration-y, poutcome-pdays, month-contact) did not show up in the screen, which suggests the columns were shuffled or this sample is weak. Only default-housing is clearly significant. dcor(row;loan) and campaign-y are weaker leads, and the survey is nothing beyond marginal. The joint profile is dominated by job\u00d7month gains, which are likely a high-cardinality artifact. Focused tests: default vs housing (confirm), row vs loan (drift in loan along row order), campaign vs y, and joint y ~ housing+loan. Also try joint y ~ campaign+duration+age, and compression sort_by loan with permute_rows. Nominate few.",
+    "focused": "Leads: default-housing (strong), age+campaign+duration jointly on y (more complete than campaign-y alone), and loan drifting along row order (weaker). Housing+loan on y is null.",
+    "nomination": "Nominated three leads.",
+    "report": "Nothing was confirmed. The three nominated leads were default with housing, y with age, campaign and duration jointly, and loan with row position. All three had small held-out p-values, but none passed the corrected threshold, so they are suggestive at most. The held-out p-values were all the same, which may reflect the resolution of the shuffle test. I can't tell whether that means weak real effects or chance. The data shows no firmly established structure. The rest of the survey and screen results looked consistent with chance."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were default with housing, y with age, campaign and duration jointly, and loan with row position. All three had small held-out p-values, but none passed the corrected threshold, so they are suggestive at most. The held-out p-values were all the same, which may reflect the resolution of the shuffle test. I can't tell whether that means weak real effects or chance. The data shows no firmly established structure. The rest of the survey and screen results looked consistent with chance."
+}

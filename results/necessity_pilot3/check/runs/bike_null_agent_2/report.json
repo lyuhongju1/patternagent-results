@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797389522.004
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(hum, weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "hum",
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 5.235148415587657e-07,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.48638842664125154,
+      "heldout_effect": -0.015933791665813213,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "joint dependence of temp on weekday and hum",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.005624994923456257,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.2048849237905155,
+      "heldout_effect": -0.009413704105307223,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "row order vs yr",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F1 is the joint test (temp on weekday and hum), the strongest and the most complete. F4 is row order vs yr, a plausible time-ordering effect.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Bike-sharing daily data: expect cnt to depend on temp, yr, season, weathersit, hum, with joint and nonlinear effects, plus trivial calendar redundancies, a temp/atemp duplicate, and temporal order structure along the rows.",
+    "survey": "Columns look mostly decoupled (temp/atemp barely related), so real signal is sparse. Leads: temp-hum, weekday-temp, row-yr (time ordering), weak temp-cnt. Test joint dependence: temp on (weekday,hum), cnt on (temp,hum,windspeed), cnt on (temp,yr,weathersit), weathersit on (yr,workingday), plus row-position tests, and sharpen the pairwise leads.",
+    "focused": "Strongest: temp jointly depends on weekday and hum (F1), more complete than its pairs. Secondary: row-yr ordering (F4). cnt joint tests are null.",
+    "nomination": "Temp depends jointly on weekday and hum; yr is ordered along rows.",
+    "report": "Nothing was confirmed. Two leads, the joint dependence of temperature on weekday and humidity and the ordering of year along the rows, were suggestive in exploration. In the held-out part both came close to the threshold but did not pass it. They are possible weak effects that this data cannot establish. The other tests found nothing reliable. That includes the joint tests of the bike count on weather and year. Apart from those two near-misses, the columns look largely unrelated."
+  },
+  "summary": "Nothing was confirmed. Two leads, the joint dependence of temperature on weekday and humidity and the ordering of year along the rows, were suggestive in exploration. In the held-out part both came close to the threshold but did not pass it. They are possible weak effects that this data cannot establish. The other tests found nothing reliable. That includes the joint tests of the bike count on weather and year. Apart from those two near-misses, the columns look largely unrelated."
+}

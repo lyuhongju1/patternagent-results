@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "41c312d357895429",
+    "explore_hash": "cd87625d8a7316e1",
+    "heldout_hash": "653e05707616cf27",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946043.924
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.558330856803476e-24,
+      "explore_bits_saved": 268.937321457237,
+      "heldout_p": 9.228348268874501e-08,
+      "heldout_z": 5.341297855249759,
+      "heldout_bits_saved": 106.66089190297134,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The order of the rows in the table is not random. Shuffling whole rows makes the table compress worse, so neighbouring rows resemble each other. The follow-up tests trace this to a single column, g3."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 219.50503318024766,
+      "heldout_p": 2.2994131332846515e-71,
+      "heldout_z": 17.86276954143997,
+      "heldout_bits_saved": 85.09135049040833,
+      "heldout_threshold": 0.005,
+      "rationale": "Row-order structure in g3 alone",
+      "description": "The g3 column on its own has strong row-order structure: values near each other in the table are similar, as with a slow drift or serial dependence. This holds on the held-out part of the data. It accounts for the whole-table row-order result."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect cross-column links (possibly category-dependent mean or variance shifts, and g1/g2/g3 dependence, possibly nonlinear), with little row-order structure. Plan: a few targeted tests using sort_by or cluster with column-level nulls.",
+    "survey": "Only S1 (identity | permute_rows) is significant, which suggests the row order itself carries structure, such as drift, autocorrelation, or blocks, in some column. All the between-column link tests are null. Focused search: test row-order structure column by column, using select on a single column with permute_rows, to find which columns (likely g1, g2, g3 or logn) carry serial dependence. Also check whether sorting by cat or int blocks matters. Avoid more cross-column tests.",
+    "focused": "g3 has strong serial structure in row order (autocorrelation or drift). Other columns show little or none. cat is only weakly suggestive and did not clear the threshold.",
+    "report": "The confirmed structure is serial dependence in g3 along the row order. No reliable links between columns were found. The other columns showed no confirmed row-order structure. cat and int were only weakly suggestive and were not confirmed. This does not show what kind of serial pattern g3 has, such as a trend, a cycle, or autocorrelation, because only the presence of order structure was tested."
+  },
+  "summary": "The confirmed structure is serial dependence in g3 along the row order. No reliable links between columns were found. The other columns showed no confirmed row-order structure. cat and int were only weakly suggestive and were not confirmed. This does not show what kind of serial pattern g3 has, such as a trend, a cycle, or autocorrelation, because only the presence of order structure was tested."
+}

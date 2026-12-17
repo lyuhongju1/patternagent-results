@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797418391.113
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "top screen lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(concave_points_mean ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 1.0865651815289411e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.0049473388016197,
+      "heldout_effect": -0.0394038187606955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "second screen lead",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.309533068202346e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.24537551571061128,
+      "heldout_effect": -0.0019324729246917027,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "third screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only the strongest dcor leads; few nominations keep the bar low.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Wisconsin breast cancer data: near-deterministic links among radius/perimeter/area (mean, se, worst), a correlated block of compactness/concavity/concave points, and diagnosis M associated with large size and concavity. Little row-order structure expected. Plan: survey, then joint dependence tests for diagnosis and for worst-columns vs mean-columns, plus a compression test with a column-permutation null; nominate few broad tests.",
+    "survey": "Likely mostly null: expected strong size/shape links (radius-perimeter-area, diagnosis) are absent, suggesting decoupled columns. Weak leads to check: dcor pairs concavity_mean-fractal_dimension_se, concave_points_mean-smoothness_se, symmetry_mean-texture_se; concavity_se/concavity_worst sort compression; joint diagnosis~area_worst+concavity_worst; row position vs compactness_worst; sanity radius_mean vs perimeter_mean.",
+    "focused": "Columns appear mutually decoupled (radius-perimeter null). Only weak dcor leads (concavity_mean~fractal_dimension_se, concave_points_mean~smoothness_se, symmetry_mean~texture_se) which are not supported by rank tests, so likely outlier/chance. Will nominate those three at most.",
+    "nomination": "Three weak pairwise dependences nominated; most likely chance.",
+    "report": "Nothing was confirmed. The three nominated pairwise dependences did not pass the held-out threshold, so they are best treated as chance or outlier-driven. The expected links did not show up in the exploration data either: the size columns were not tied to each other, and diagnosis was not tied to size or concavity. The columns look largely independent. I found no reliable evidence of structure across columns or along the row order."
+  },
+  "summary": "Nothing was confirmed. The three nominated pairwise dependences did not pass the held-out threshold, so they are best treated as chance or outlier-driven. The expected links did not show up in the exploration data either: the size columns were not tied to each other, and diagnosis was not tied to size or concavity. The columns look largely independent. I found no reliable evidence of structure across columns or along the row order."
+}

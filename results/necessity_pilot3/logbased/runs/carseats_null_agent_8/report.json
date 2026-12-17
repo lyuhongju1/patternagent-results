@@ -1,0 +1,109 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d630121edc04904",
+    "explore_hash": "399e37905798244c",
+    "heldout_hash": "70826e7424b9d98a",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797423978.154
+  },
+  "n_survey": 71,
+  "n_screen": 66,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. This means Population and US are linked: stores with similar populations tend to share the same US value. The link is small in size, but it is far beyond what chance would give."
+    }
+  ],
+  "nomination_reason": "Only result strong enough to survive correction; F3 is an identical rerun.",
+  "confirmed": [
+    {
+      "id": "S52",
+      "origin": "survey",
+      "test": "sort_by(by=['Population'],keep=['US']) | permute_column(col=Population)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "Population"
+                ],
+                "keep": [
+                  "US"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "Population"
+          }
+        }
+      },
+      "explore_p": 6.542513575342894e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "When stores are ordered by Population, the US column compresses better than it does after Population is shuffled. This means Population and US are linked: stores with similar populations tend to share the same US value. The link is small in size, but it is far beyond what chance would give."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Carseats-like data: expect Sales to depend on Price (negative), Advertising (positive), ShelveLoc and Age, with CompPrice correlated with Price. Possible joint effect of Price and CompPrice on Sales. Population, Education and Urban are likely noise, and row order is likely random. Plan: survey, then a few targeted joint dependence tests on Sales, with a small test budget.",
+    "survey": "Mostly noise. One strong candidate: S52 (Population sorted, US kept), a Population-US link. Focused tests: Population vs US directly; joint dependence of Sales on (Price, CompPrice), (Price, Advertising), (Population, Urban); Price on (Advertising, Age). Keep the test count small.",
+    "focused": "Only the Population-US compression lead (S52, replicated as F3) looks real. The joint Sales tests show nothing.",
+    "nomination": "Population ordering carries information about US.",
+    "report": "The data shows one real, small link between Population and the US indicator. It does not show the effects one might expect, such as Sales depending on Price, Advertising or ShelveLoc, or joint effects of several columns on Sales. Those tests were weak and are consistent with chance. Row order carries no structure."
+  },
+  "summary": "The data shows one real, small link between Population and the US indicator. It does not show the effects one might expect, such as Sales depending on Price, Advertising or ShelveLoc, or joint effects of several columns on Sales. Those tests were weak and are consistent with chance. Row order carries no structure."
+}

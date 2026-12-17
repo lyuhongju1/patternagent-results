@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bca3bb4ffbf11acb",
+    "explore_hash": "5c80436d3a071af9",
+    "heldout_hash": "fb2b321816e49aba",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953460.002
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 2.3460704139680974e-32,
+      "explore_bits_saved": 296.2632429125115,
+      "heldout_p": 5.3637329872063295e-08,
+      "heldout_z": 5.438810956362096,
+      "heldout_bits_saved": 160.5168424646854,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than after whole rows are shuffled, so neighbouring rows resemble each other. Follow-up single-column tests trace this to the g3 column, not to a link between columns."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.27987708114637e-186,
+      "explore_bits_saved": 211.46180169497984,
+      "heldout_p": 1.9656375175281698e-23,
+      "heldout_z": 9.97476624412361,
+      "heldout_bits_saved": 55.73173621461001,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone have row-order structure?",
+      "description": "The g3 column on its own has structure along the row order. Its values change smoothly or persist from one row to the next, as in a drift or serial correlation, and this holds on held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has six columns: three continuous Gaussian-like columns (g1, g2, g3), one lognormal-like skewed column (logn), a small-integer column (int, 0-4) and a categorical column (cat, 4 levels). I have no evidence yet of any structure, so my prior is that the columns may be mostly independent, with possible planted links between columns. Candidates are a correlation among g1, g2 and g3 (g2 has a much wider range, so it may be a scaled combination of the others), dependence of logn or g2 on cat or int, and a link between int and cat. I don't expect row-order structure, but I will check it with permute_rows. I'll test column links with permute_all and with permute_column or permute_columns. I'll also try sorting or clustering on cat or int to look for group-wise structure. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The only strong signal is row-order structure. Shuffling whole rows destroys a large amount of compressibility (S1), so some column or columns have serial dependence, such as autocorrelation, drift or regimes along the row order. The cross-column tests are weak: none clears the bar, and the nominal p of about 0.01 for logn sorting (S6) is only marginal. So I suspect the structure is within-column and along the row index, not links between columns. Focused search: run identity with permute_rows on single columns through select, one column at a time, to find which ones carry the order structure. The candidates are g3, logn and g2. The run should show whether it is a trend, autocorrelation or a level shift. I'll also check whether the structure is shared across columns, using select on pairs. I'll skip further cross-column tests unless the row-order result points to them.",
+    "focused": "g3 alone has strong serial structure along the row order, such as autocorrelation or a smooth drift. The other columns show no clear row-order structure. logn is weak and borderline. I found no cross-column links.",
+    "report": "The data shows one confirmed pattern: the g3 column has order-dependent structure, meaning nearby rows have similar values. This accounts for the whole-table row-order result. The other columns showed no reliable row-order structure. logn was borderline and did not qualify. No links between columns were confirmed. The tests did not establish the exact form of the g3 structure, whether a trend, autocorrelation or regime shifts."
+  },
+  "summary": "The data shows one confirmed pattern: the g3 column has order-dependent structure, meaning nearby rows have similar values. This accounts for the whole-table row-order result. The other columns showed no reliable row-order structure. logn was borderline and did not qualify. No links between columns were confirmed. The tests did not establish the exact form of the g3 structure, whether a trend, autocorrelation or regime shifts."
+}

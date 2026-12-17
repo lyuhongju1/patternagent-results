@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8fd7b67a54c9f738",
+    "explore_hash": "3f5b5c270017470b",
+    "heldout_hash": "36825ed6f91f241a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945135.782
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1, g3, g2 look like Gaussian-ish continuous columns (g2 has a wider spread, possibly a sum or scaled combination of g1/g3 plus noise). logn is heavy-tailed positive (lognormal), int is a small count (0-4), and cat is a 4-level categorical with unequal frequencies. I would look for: (1) linear or monotone dependence among g1, g2, g3 (tested with permute_column or permute_columns, which preserve marginals); (2) links between cat or int and the continuous columns, e.g. group-wise shifts in mean or variance, via sort_by or cluster on cat/int; (3) a link between logn and the others, perhaps through scale; (4) row-order structure, such as drift or autocorrelation, via permute_rows on identity. Because every test raises the multiple-testing bar, I will keep the number of follow-ups small and targeted.",
+    "survey": "The survey shows only weak signals. The best is int linked to g3 (S15, p about 0.006, which would not clear the Bonferroni bar of 0.01/26 and is borderline). The cluster tests with g1, logn and g3 versus int, cat and g2 are suggestive but not significant. There is no evidence of row-order structure. Focused search: a few targeted tests of whether g3 depends on int (for example a mean shift or variance difference across int levels), using sort_by int keeping g3 with permute_column on int, and possibly the same with g1 or with the cat/g2 pair. I would also try the cluster on g1, logn and g3 versus the others with a different k. I will keep the number of tests small to avoid raising the bar.",
+    "focused": "The int-g3 link is weak and does not clear the multiple-testing bar (p about 0.0096 versus a threshold of about 0.00036). Adding cat gave nothing. I found no solid pattern; the data looks mostly like independent columns.",
+    "report": "Nothing was confirmed. The only hint was a weak link between the small-integer column and g3, which did not pass the multiple-testing threshold, so no candidates reached confirmation. The data shows no row-order structure and no reliable dependence between columns. It looks consistent with independent columns, though weak effects below what these tests could detect cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The only hint was a weak link between the small-integer column and g3, which did not pass the multiple-testing threshold, so no candidates reached confirmation. The data shows no row-order structure and no reliable dependence between columns. It looks consistent with independent columns, though weak effects below what these tests could detect cannot be ruled out."
+}

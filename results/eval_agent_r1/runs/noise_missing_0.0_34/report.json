@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1423e80723f4e6f6",
+    "explore_hash": "3fbee2a65ae70ae3",
+    "heldout_hash": "6868c16a02f3373b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942432.72
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Mixed-type table with about 10% missing per column. I expect possible links between cat/int and the numeric columns (mean or spread shifts), a g1\u2013g3 relation, and a logn\u2013g2 tail relation. Row-order structure is possible but less likely. I'll test a few targeted sort_by and cluster transforms against column-permutation nulls.",
+    "survey": "The only notable signal is S22: g1 ordered by g3 compresses better than under a g3 shuffle (p about 0.0015). It has not yet passed the multiple-testing bar. S7 (sort by g1) points the same way, and S26, a cluster on g2/cat/g1, is weaker. Together they suggest a g1\u2013g3 link, possibly nonlinear (for example a variance or magnitude relation), and not a plain linear correlation. Row order (S1) and the cat/int/logn links show nothing. Focused tests: (1) sort_by g3 keep g1 against permute_columns, and against permute_all as a cross-check; (2) the reverse, sort_by g1 keep g3; (3) a finer binning of the sort, to see whether the link is a local trend or a spread change. I'll keep the number of tests small.",
+    "focused": "The g1\u2013g3 link is weak and asymmetric. g1 ordered by g3 saves bits, but g3 ordered by g1 saves almost nothing. This is more likely a chance fluctuation than a real pattern. I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The only hint was a possible link between g1 and g3 when g1 was ordered by g3. It did not reach the corrected threshold, and it did not appear in the reverse direction, so it is most likely chance. No evidence was found for row-order structure, or for links between the categorical, integer or logn columns and the rest. This does not show the data is structureless. It shows that the tests run here, on this amount of data, found nothing reliable."
+  },
+  "summary": "No pattern was confirmed. The only hint was a possible link between g1 and g3 when g1 was ordered by g3. It did not reach the corrected threshold, and it did not appear in the reverse direction, so it is most likely chance. No evidence was found for row-order structure, or for links between the categorical, integer or logn columns and the rest. This does not show the data is structureless. It shows that the tests run here, on this amount of data, found nothing reliable."
+}

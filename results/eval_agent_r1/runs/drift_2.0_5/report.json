@@ -1,0 +1,117 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e5797dcc8697f9ef",
+    "explore_hash": "866d76c875cc08d6",
+    "heldout_hash": "2aed6ceb8ad6c9b3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946213.7
+  },
+  "n_tests": 33,
+  "n_survey": 26,
+  "n_focused": 7,
+  "explore_threshold": 0.00030303030303030303,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.966370578154804e-33,
+      "explore_bits_saved": 273.2814361736091,
+      "heldout_p": 4.610859133461212e-19,
+      "heldout_z": 8.921242464064443,
+      "heldout_bits_saved": 173.82141148027767,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "The full table compresses better in its given row order than after shuffling whole rows, so neighbouring rows are related. The single-column tests suggest this comes mainly from g3."
+    },
+    {
+      "id": "F31",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.021431762927068e-91,
+      "explore_bits_saved": 139.06826072095464,
+      "heldout_p": 5.101829681528179e-18,
+      "heldout_z": 8.651071114261065,
+      "heldout_bits_saved": 44.17689048268403,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Do g1/g3 carry row-order structure?",
+      "description": "The g1 and g3 pair keeps its row-order structure on held-out data. Single-column tests point to g3 as the source, because g1 alone showed no reliable order effect."
+    },
+    {
+      "id": "F33",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.1247766759481191e-197,
+      "explore_bits_saved": 194.70613313222202,
+      "heldout_p": 8.945649017691005e-41,
+      "heldout_z": 13.370896190679977,
+      "heldout_bits_saved": 84.0943199590738,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "g3 alone order structure?",
+      "description": "g3 on its own is strongly ordered along the rows. Nearby rows have similar values, like a slow drift or serial dependence, and this held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I have only seen the column summaries, so these are expectations, not findings. The table has 1400 rows and 6 columns: a small integer \"int\" (0-4), a category \"cat\" (p, q, r, s), and four numeric columns. Of those, \"logn\" is right-skewed and positive, probably log-normal. \"g1\", \"g2\" and \"g3\" look roughly Gaussian, and g2 has a wide spread and heavy tails.\n\nI expect the rows to be exchangeable, so I don't expect much structure along the row order. I'll check it with permute_rows anyway, in case the rows are sorted or drift.\n\nThe more likely structure is between columns. I'll look for:\n- dependence of the numeric columns on cat or int, such as shifted means or different variances by group;\n- correlations among g1, g2 and g3;\n- a link between logn and int or cat;\n- possible heteroscedasticity in g2.\n\nTests: sort_by or cluster on cat/int against permute_column or permute_columns nulls, to test group-dependent structure beyond the marginals. I'll keep the number of tests small, because each one raises the significance bar for all the others.",
+    "survey": "The one clear signal is S1 (identity | permute_rows). The row order carries structure, so the rows are not exchangeable. The cross-column tests that sort or cluster on one column and check another found little: nothing else survives correction, and the nearest, S25 and S7, are only suggestive. The likely cause is serial dependence or drift along the row order, such as autocorrelation, regime changes, or blocks in one or more columns. Because the sort-based tests destroy the row order, they would miss this.\n\nFor the focused search I will find which columns carry the order structure. I'll run identity, or a select of a single column, against permute_rows, and against permute_column on that same column. The candidates are g2, logn, cat and int. g2 is heavy-tailed and could have volatility clustering. cat and int could come in runs. The sort-based S7 on cat is a weaker hint of a link between cat and the other columns. I'll run few tests to keep the correction light.",
+    "focused": "The row-order structure is in g3. On its own, g3 compresses far better than its row-shuffled copies. This looks like a smooth drift or autocorrelation in g3 along the row order, such as a random walk or slowly varying level. Selecting int, cat, logn or g2 alone showed nothing along the row order, and g1 alone showed only a weak, non-significant hint. The g1+g3 pair was strongly significant, and I read that as coming from g3.",
+    "report": "The data's one confirmed pattern is that the row order matters, and the source is g3, which varies smoothly or persistently from row to row. The other columns (int, cat, logn, g2, and g1 alone) showed no reliable order structure. No cross-column links, such as group-dependent shifts by cat or int, survived correction. I did not characterise the exact form of the g3 dependence, for example a trend versus autocorrelation."
+  },
+  "summary": "The data's one confirmed pattern is that the row order matters, and the source is g3, which varies smoothly or persistently from row to row. The other columns (int, cat, logn, g2, and g1 alone) showed no reliable order structure. No cross-column links, such as group-dependent shifts by cat or int, survived correction. I did not characterise the exact form of the g3 dependence, for example a trend versus autocorrelation."
+}

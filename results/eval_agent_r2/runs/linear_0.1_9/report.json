@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d0e798be30802ef0",
+    "explore_hash": "8ead0b504bfc7d2f",
+    "heldout_hash": "9775703ab8a95e0c",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951618.042
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['cat']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018984137498955617,
+      "explore_bits_saved": 10.904851071462417,
+      "heldout_p": 0.12307692307692308,
+      "heldout_z": 1.7931941963775542,
+      "heldout_bits_saved": 5.99687305935322,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: the table has 6 columns: three continuous (g1, g2, g3), an integer with 5 levels (int), a skewed positive column (logn, likely log-normal), and a 4-level category (cat). I expect the rows to be mostly unordered, so permute_rows should show little. I would look for dependence between columns: g1, g2 and g3 may be correlated, and g2 has a wider spread, so it may be a mixture or a scaled copy of the others. I would also check whether cat or int shifts the continuous columns or logn, and whether logn's heavy tail links to other columns. Plan: run a few targeted tests with permute_column or permute_columns for those links, and use clustering to look for group structure. I will keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The only strong signal is S19: when rows are sorted by g1, cat compresses better than it does with g1 shuffled. This suggests that cat's distribution depends on g1, for example that some categories sit at higher or lower g1. Nothing else stands out, and row order shows no structure. The focused search should test the g1\u2013cat link in a few ways. First, sort by g1 with cat kept, using permute_column on cat and on g1. Second, check whether the dependence is a mean shift or a variance difference, for example by sorting by cat and keeping g1. Third, check whether g2 or g3 relate to cat in the same way, and whether int is involved. I will keep the number of tests small to limit the multiple-testing penalty. The weak g1\u2013g3 hint (S18) is only worth a single check.",
+    "focused": "The g1 link to cat (and possibly int) shows up when sorting by g1, but not when sorting by cat. This suggests a weak or nonlinear dependence. I'm stopping here to keep the multiple-testing penalty low.",
+    "report": "No pattern was confirmed. One early hint linked g1 to the category column. It did not hold on the held-out data, so it is probably chance. I found no evidence of row-order structure or of links among the other columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. One early hint linked g1 to the category column. It did not hold on the held-out data, so it is probably chance. I found no evidence of row-order structure or of links among the other columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

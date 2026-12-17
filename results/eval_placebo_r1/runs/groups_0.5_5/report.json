@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "13afe7cc2630b743",
+    "explore_hash": "3fa63da35f5a6e7d",
+    "heldout_hash": "d14330f04789a4be",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949741.292
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect six columns: three continuous Gaussian-like (g1, g2, g3; g2 has a much larger scale), one heavy-tailed positive (logn, log-normal), one small-integer (int, 0-4) and one categorical (cat, 4 levels). Row order is probably arbitrary, so I expect no row-order structure. I'd look for dependence between columns: correlations among g1, g2, g3. Also whether cat or int shifts the mean or scale of the continuous columns, and whether logn depends on cat or int. I'd test column links with permute_column or permute_columns, and test row order with permute_rows. I'll keep the number of tests small because of the multiple-testing correction.",
+    "survey": "The survey shows little clear structure. The p-values look odd: some are tiny while bits saved are negative or z is near zero, so I don't trust p alone. The only results with positive savings and decent z are S19 (int sorted, keeping cat; z 3.8), S15 (g1 sorted, keeping logn; z 2.5) and S20 (g2 sorted, keeping logn; z 5.2 but p 0.19). These hint at weak links between int and cat, and between logn and g1 or g2, possibly through scale (heteroscedasticity) rather than mean. Row order appears arbitrary (S1 negative). In the focused search I will run a few targeted tests. First, int against cat with permute_columns. Second, logn sorted by g2 and by g1, with a permute_column null. Third, cat against the continuous columns. I'll keep the test count small. I expect most of these to be null.",
+    "focused": "Targeted follow-ups found nothing: int-cat, g2-logn and cat-g2 links are all consistent with null. The data looks like independent columns with no row-order structure.",
+    "report": "No pattern was confirmed. The survey and my follow-up tests showed no link between columns that survived the multiple-testing threshold, and no structure along the row order. Some survey p-values were small while the bits saved were negative or the z-scores were near zero, so I did not treat them as evidence. The data is consistent with independent columns in arbitrary row order. This only rules out the effects these tests could detect at this sample size. Weak effects, or structure the tested transforms don't capture, could still exist."
+  },
+  "summary": "No pattern was confirmed. The survey and my follow-up tests showed no link between columns that survived the multiple-testing threshold, and no structure along the row order. Some survey p-values were small while the bits saved were negative or the z-scores were near zero, so I did not treat them as evidence. The data is consistent with independent columns in arbitrary row order. This only rules out the effects these tests could detect at this sample size. Weak effects, or structure the tested transforms don't capture, could still exist."
+}

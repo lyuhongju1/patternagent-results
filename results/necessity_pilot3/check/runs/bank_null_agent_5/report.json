@@ -1,0 +1,78 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797406378.418
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, campaign, duration ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "duration"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.00010048694936850944,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.17301306763826063,
+      "heldout_effect": 0.002126415375956328,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "Joint dependence of y",
+      "description": null
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(housing ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.0006400262346984925,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.2721140685830623,
+      "heldout_effect": -0.009403418672165102,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Sharpen top screen lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: joint y dependence and default-housing. F2 is subsumed by F3. F4 is weak.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect bank-marketing structure: y depends on duration, poutcome, month and contact. pdays, previous and poutcome are tightly linked. Month, day and contact are linked. Age, job, marital and education are linked. Possible joint effects on y. Likely no row-order structure. I will check these with the survey, the screen and focused joint tests, then nominate a few non-redundant ones.",
+    "survey": "The data looks nearly structure-free, unlike the full bank dataset. It is probably a subsample with weak dependencies. Only default-housing (D77) is clearly strong. Campaign-y (D147) is a modest lead. D8 (row position vs loan) could be a drift in row order, or chance. The survey has nothing significant. The joint-effect profile is dominated by job, month and education combinations on many targets. Those gains are typical of high-cardinality inflation and are probably chance. Focused tests: (1) default vs housing, and the weaker loan, default and housing links. (2) campaign vs y, and age vs y. (3) joint dcor of y on campaign, age and duration. (4) joint dcor of y on housing and loan. (5) row position vs loan, to check for drift. (6) joint dcor of campaign on contact and month. I will nominate only a few survivors.",
+    "focused": "Leads: F3 (y on age, campaign, duration jointly), F1/D77 (default-housing), F2 (campaign-y, covered by F3), F4 (loan vs row position, weak). Housing and loan jointly on y: nothing. I will nominate F3, F1 and possibly F4.",
+    "nomination": "y depends jointly on age, campaign and duration. Default is linked to housing.",
+    "report": "No finding was confirmed. Two leads from exploration were a joint dependence of the subscription outcome on age, campaign and duration, and a link between default and housing. Both came close on the held-out data but missed the corrected threshold. They may be weak real effects, but this data cannot establish them. The survey found nothing significant. The remaining pairwise and joint patterns looked like chance. The data does not show reliable structure."
+  },
+  "summary": "No finding was confirmed. Two leads from exploration were a joint dependence of the subscription outcome on age, campaign and duration, and a link between default and housing. Both came close on the held-out data but missed the corrected threshold. They may be weak real effects, but this data cannot establish them. The survey found nothing significant. The remaining pairwise and joint patterns looked like chance. The data does not show reliable structure."
+}

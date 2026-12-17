@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "9b0f1e7eb27bab8f",
+    "explore_hash": "e6a82b301b07449d",
+    "heldout_hash": "9d453fecb511a4c2",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946582.216
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S9",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 0.000159273158530387,
+      "explore_bits_saved": 12.795001081377904,
+      "heldout_p": 1.0,
+      "heldout_z": -0.15228550692877718,
+      "heldout_bits_saved": -0.5471864223784451,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "The table has six columns: three continuous (g1, g2, g3), one skewed positive (logn, probably log-normal), one small integer (int, 0-4) and one categorical (cat, 4 levels). I can't see the row order, so I expect little or no structure along it. If there is structure, I expect it between columns. These are the checks I would run:\n- Dependence of g2 and g3 on g1, since g2 has a wider range and may be a noisy or nonlinear function of g1.\n- Differences in logn, g-column means or variances across levels of cat and int.\n- Possible clusters in the continuous columns.\n- Row-order effects, such as drift or blocks, by comparing identity against permute_rows.\nI will use permute_all as the baseline for column links, and permute_column or permute_columns to test individual links. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The survey shows no convincing structure. The p-values and z-scores disagree: tiny p-values go with negative or near-zero bits saved (S21, S13, S2), so they look like artefacts of the null distribution rather than real signal. S1 (row order) saved a negative number of bits, so I see no row-order structure. The only moderately consistent hints are:\n- int with g3 (S19, z=3.8)\n- g2 with g3 (S12, z=2.9)\n- logn with g1 (S15, z=2.5)\n- cat with g1 (S20, z=5.2, but p=0.19)\nNone of these is strong. My expectation is that the data is mostly independent noise. In the focused search I will run a few targeted tests, each with a null that preserves the marginals:\n- g1, g3 and g2 against each other, using permute_columns.\n- g1 against cat, using sort_by cat with permute_column.\n- g3 against int.\nI will keep the test count low and treat any result as tentative unless it clears the corrected threshold.",
+    "focused": "The follow-up tests found nothing. g1 by cat and g3 by int both came out null. I conclude the data is probably independent noise with no detectable structure.",
+    "report": "No pattern was confirmed. The one candidate, a link between g2 and int, did not hold on the held-out part of the data. The survey's small p-values mostly came with zero or negative compression gains, so I treated them as artefacts. The targeted follow-ups on g1 by cat and g3 by int also showed nothing. I found no row-order structure either. The data looks like independent columns without detectable structure. I ran only a few targeted tests, so weak effects cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between g2 and int, did not hold on the held-out part of the data. The survey's small p-values mostly came with zero or negative compression gains, so I treated them as artefacts. The targeted follow-ups on g1 by cat and g3 by int also showed nothing. I found no row-order structure either. The data looks like independent columns without detectable structure. I ran only a few targeted tests, so weak effects cannot be ruled out."
+}

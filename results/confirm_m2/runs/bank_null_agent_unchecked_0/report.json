@@ -1,0 +1,169 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797239486.151
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has a loan in default is associated with whether they have a housing loan. This is the single clearest relationship in the data: customers' housing-loan status and default status go together in a way that cannot be explained by chance, with the same relationship confirmed both by distance correlation and by a rank-based test."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.005257311908772627,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether campaign alone predicts outcome, to see if F5 is just campaign.",
+      "description": "Whether a customer subscribes (the outcome) depends on the number of contacts (campaign) made during the current campaign. The number of contact attempts carries information about the outcome on its own."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "dcor(age, balance, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "balance",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.0004514069994788724,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether the campaign-to-outcome signal survives combining with age and balance jointly.",
+      "description": "The subscription outcome depends jointly on the number of contacts together with the customer's age and account balance. This joint relationship is stronger than the campaign count alone, meaning age and balance add signal about the outcome beyond the contact count."
+    }
+  ],
+  "nomination_reason": "These are the two real dependencies found: (1) default depends on housing \u2014 the single clearest signal in the whole screen (D77, z=4.49), confirmed in focused tests; (2) the outcome y depends on campaign (number of contacts) \u2014 moderate but consistent (F13), and best described jointly with age and balance (F27). All other leads (duration\u2192y, the prior-contact trio, row-order/loan) failed to reach significance or lacked support.",
+  "confirmed": [
+    {
+      "id": "D77",
+      "origin": "screen",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Whether a customer has a loan in default is associated with whether they have a housing loan. This is the single clearest relationship in the data: customers' housing-loan status and default status go together in a way that cannot be explained by chance, with the same relationship confirmed both by distance correlation and by a rank-based test."
+    },
+    {
+      "id": "F13",
+      "origin": "focused",
+      "test": "dcor(campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.005257311908772627,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether campaign alone predicts outcome, to see if F5 is just campaign.",
+      "description": "Whether a customer subscribes (the outcome) depends on the number of contacts (campaign) made during the current campaign. The number of contact attempts carries information about the outcome on its own."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "dcor(age, balance, campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "balance",
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.0004514069994788724,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Check whether the campaign-to-outcome signal survives combining with age and balance jointly.",
+      "description": "The subscription outcome depends jointly on the number of contacts together with the customer's age and account balance. This joint relationship is stronger than the campaign count alone, meaning age and balance add signal about the outcome beyond the contact count."
+    }
+  ],
+  "api_calls": 11,
+  "hypotheses": {
+    "scoping": "The table likely contains real predictive structure for the binary outcome y, concentrated in duration and the prior-contact variables (pdays, previous, poutcome), which are strongly interrelated; other demographic and campaign-timing variables may add weaker or conditional signal.",
+    "survey": "The strongest real structure is a dependency between default and housing (and possibly loan/balance jointly). Any relationship of y with duration and the prior-contact variables is likely joint rather than pairwise, and the row-order association with loan may be real or chance.",
+    "focused": "Two real structures stand out: (1) a strong, robust dependence of `default` on `housing` (possibly with the other account variables `loan`/`balance` contributing only weakly), and (2) a moderate dependence of the outcome `y` on `campaign` (number of contacts), which strengthens somewhat when `age` and `balance` are included jointly. The classic bank-marketing links (duration\u2192y and the prior-contact trio poutcome/previous/pdays\u2192y) are essentially absent from this dataset, and the row-order association with `loan` is unexplained but weak.",
+    "nomination": "The final findings are two real structures: (1) default depends on housing; (2) the subscription outcome y depends on the campaign contact count, described jointly with age and balance.",
+    "report": "The data shows two reliable relationships. First, a customer's housing-loan status is associated with whether they have a loan in default \u2014 by far the clearest structure found. Second, the subscription outcome depends on the number of campaign contacts in the current campaign, with the customer's age and balance adding further signal when considered jointly. Notably, the relationships one would expect from such a dataset are absent: the subscription outcome does not show meaningful dependence on call duration, on the prior-contact variables (poutcome, previous, pdays), or on most demographic and account variables, either individually or jointly. The mild ordering of loan status along the row index was not confirmed as meaningful structure."
+  },
+  "summary": "The data shows two reliable relationships. First, a customer's housing-loan status is associated with whether they have a loan in default \u2014 by far the clearest structure found. Second, the subscription outcome depends on the number of campaign contacts in the current campaign, with the customer's age and balance adding further signal when considered jointly. Notably, the relationships one would expect from such a dataset are absent: the subscription outcome does not show meaningful dependence on call duration, on the prior-contact variables (poutcome, previous, pdays), or on most demographic and account variables, either individually or jointly. The mild ordering of loan status along the row index was not confirmed as meaningful structure."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "839451a204b83435",
+    "explore_hash": "f815078965a97e7e",
+    "heldout_hash": "d5127842e3686895",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951548.934
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns, mixed types (three Gaussian-like numerics g1, g2, g3; a heavy-tailed positive column logn that looks log-normal; a 4-level categorical cat; a 5-level integer int). I don't know yet whether the rows are ordered, so I'll check row-order structure (permute_rows) such as drift or autocorrelation. I'll also look for links between columns (permute_all as the null), such as g1, g2 and g3 being correlated, g2 having a larger variance that depends on cat or int, and logn depending on cat. Where I find dependence, I'll try sort_by or cluster on the relevant columns. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey found nothing significant. The best result, S7 (sorting by g1), has p of 0.03, which does not clear the multiple-testing bar. The row-order test is also weak. The data may be mostly noise, with a possible weak dependence involving g1 or a weak row-order effect. For the focused search I'll run a few targeted tests that the survey did not cover. First, whether g1 is related to the other columns, using sort_by g1 with all columns kept and permute_columns on g1. Second, pairwise links such as g1 with g2 or g3, and logn with cat. Third, row-order structure with permute_rows. I'll keep the number of tests small. If none of them pass, I'll report no confirmed structure.",
+    "focused": "No test came close to the multiple-testing threshold. The g1 effect is weak and doesn't hold up under a link-specific null. The cat test also found nothing. I conclude the data is probably mostly noise, and I'm not claiming any structure.",
+    "report": "Nothing was confirmed. The survey and the two follow-up tests found no structure that passed the multiple-testing threshold. The weak hints involved g1 and row order, but they were not significant and did not hold up under tests aimed at links between columns. The data looks consistent with noise given what was tested. This does not rule out weak structure that these tests were too few or too coarse to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the two follow-up tests found no structure that passed the multiple-testing threshold. The weak hints involved g1 and row order, but they were not significant and did not hold up under tests aimed at links between columns. The data looks consistent with noise given what was tested. This does not rule out weak structure that these tests were too few or too coarse to detect."
+}

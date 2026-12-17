@@ -1,0 +1,91 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797422198.456
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "S94",
+      "origin": "survey",
+      "test": "sort_by(by=['csdiffat10']) | permute_column(col=csdiffat10)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "csdiffat10"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "csdiffat10"
+          }
+        }
+      },
+      "explore_p": 0.004186077953988056,
+      "confirmed": false,
+      "heldout_p": 0.00749063670411985,
+      "heldout_z": 0.5798116562251642,
+      "heldout_effect": 18.890580216771923,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(csat15, goldat15, xpat15 ; opp_goldat15)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "csat15",
+          "goldat15",
+          "xpat15"
+        ],
+        "y": "opp_goldat15"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.23446411491861163,
+      "heldout_effect": 0.003740884409283163,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "Own vs opponent at 15",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak leads: the csdiffat10 sort (the best survey result) and the joint own-vs-opponent test at 15 minutes. Nominating two keeps the bar reasonable.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Esports player/team-game rows. Expect near-deterministic redundancy among related stats, result depending jointly on early gold/xp/cs diffs and kills/deaths, missingness tied to team rows, and row-order grouping by game. Will prefer joint tests and avoid trivial redundancies.",
+    "survey": "Survey is mostly null: the best result, csdiffat10 order, is weak and sits among 107 tests. The dcor screen top hits have tiny statistics (about 0.08) and look like large-n noise or sparse-column artifacts. The joint triples are dominated by high-cardinality or sparse columns (bans, team, dragons__type_unknown), which inflate dcor, so I treat them as artifacts. The real structure is likely in the obvious game mechanics, which the focused search should test directly: (1) result jointly on golddiffat15, xpdiffat15 and csdiffat15; (2) result jointly on kills, deaths and assists; (3) gamelength jointly on kills, deaths and towers; (4) golddiffat10 against golddiffat15; (5) a few pairs such as side with result. I will nominate only those that are strong and complete.",
+    "focused": "Data looks essentially independent across columns, with no strong structure. Only weak leads remain: csdiffat10 ordering (p about 0.004, uncorrected) and own versus opponent gold, xp and cs at 15 minutes. Joint tests of result and gamelength found nothing.",
+    "nomination": "Weak leads only; expect likely no confirmation.",
+    "report": "Nothing was confirmed. Both nominated leads were close to the threshold on the held-out part but did not clear it, so they are suggestive at best. The leads were the ordering of rows by early-game cs difference and the joint link between a player's own early gold, xp and cs and the opponent's gold. The expected game-mechanics links, such as result against gold, kill or xp differences and game length against kills and towers, showed no detectable dependence in this data. The data therefore gives no reliable evidence of structure beyond chance."
+  },
+  "summary": "Nothing was confirmed. Both nominated leads were close to the threshold on the held-out part but did not clear it, so they are suggestive at best. The leads were the ordering of rows by early-game cs difference and the joint link between a player's own early gold, xp and cs and the opponent's gold. The expected game-mechanics links, such as result against gold, kill or xp differences and game length against kills and towers, showed no detectable dependence in this data. The data therefore gives no reliable evidence of structure beyond chance."
+}

@@ -1,0 +1,231 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b78196dc036138b3",
+    "explore_hash": "b49e742d0ea58758",
+    "heldout_hash": "d7c068f789ce0a1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125003.751
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 44.18153207890971,
+      "heldout_effect": 3146.525101868603,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "Row order carries structure: neighbouring rows resemble each other, so the table is not randomly ordered. Contact type, month and previous-campaign columns drift along the rows, as if the data were stored in time or campaign blocks."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(duration, month, poutcome ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "month",
+          "poutcome"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.5260336730682045e-173,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.812622313006571,
+      "heldout_effect": 0.18693910561743798,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint y dependence",
+      "description": "Whether a client subscribed (y) depends jointly on call duration, month of contact and the outcome of the previous campaign. Longer calls and earlier successes go with more subscriptions, and month adds to this."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, contact, month ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "contact",
+          "month"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 1.7266927484379348e-246,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.137948766203067,
+      "heldout_effect": 0.2634270781274803,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint housing",
+      "description": "Having a housing loan depends jointly on the client's age, the contact type and the month of contact. Loan status shifts with the calendar and the contact channel, and with age."
+    },
+    {
+      "id": "D149",
+      "origin": "screen",
+      "test": "dcor(pdays ; poutcome)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays"
+        ],
+        "y": "poutcome"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 47.385160936481476,
+      "heldout_effect": 0.8145789854655083,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Days since previous contact (pdays) and the previous campaign outcome (poutcome) are closely tied. Clients with no earlier contact have the unknown outcome, and those contacted before have a recorded outcome. This is largely a built-in redundancy of the columns."
+    }
+  ],
+  "nomination_reason": "Most complete, strongest tests: row-order structure, joint y dependence, joint housing dependence, previous-campaign block.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 44.18153207890971,
+      "heldout_effect": 3146.525101868603,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "",
+      "description": "Row order carries structure: neighbouring rows resemble each other, so the table is not randomly ordered. Contact type, month and previous-campaign columns drift along the rows, as if the data were stored in time or campaign blocks."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(duration, month, poutcome ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "month",
+          "poutcome"
+        ],
+        "y": "y"
+      },
+      "explore_p": 1.5260336730682045e-173,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 13.812622313006571,
+      "heldout_effect": 0.18693910561743798,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint y dependence",
+      "description": "Whether a client subscribed (y) depends jointly on call duration, month of contact and the outcome of the previous campaign. Longer calls and earlier successes go with more subscriptions, and month adds to this."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, contact, month ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "contact",
+          "month"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 1.7266927484379348e-246,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 20.137948766203067,
+      "heldout_effect": 0.2634270781274803,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "joint housing",
+      "description": "Having a housing loan depends jointly on the client's age, the contact type and the month of contact. Loan status shifts with the calendar and the contact channel, and with age."
+    },
+    {
+      "id": "D149",
+      "origin": "screen",
+      "test": "dcor(pdays ; poutcome)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "pdays"
+        ],
+        "y": "poutcome"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 47.385160936481476,
+      "heldout_effect": 0.8145789854655083,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Days since previous contact (pdays) and the previous campaign outcome (poutcome) are closely tied. Clients with no earlier contact have the unknown outcome, and those contacted before have a recorded outcome. This is largely a built-in redundancy of the columns."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect y driven by duration/poutcome/month/contact; strong redundancy among pdays/previous/poutcome; contact/month/housing linked; job-age-education links; no row-order structure. Test joint dependences in focused search, nominate few.",
+    "survey": "Rows are NOT shuffled: strong row-order structure (S1; row vs contact, month, poutcome, pdays, previous, y) - data seems ordered/blocked in time (month, contact drift). Real redundancy: pdays/previous/poutcome; job-education; contact-month; housing-month; duration-y; age-marital. Focused search: (1) row-order structure via sort/permute_rows e.g. identity|permute_rows variants and month vs row; (2) joint y ~ duration+poutcome+month, y ~ duration+previous+row; (3) housing ~ month+contact+age; (4) contact ~ row+month+day; (5) campaign~day+month. Nominate the most complete: S1 row-order, joint y dependence, and one for the pdays/previous/poutcome block.",
+    "focused": "Row-order structure (identity|permute_rows) is the most complete finding; also joint y~duration+month+poutcome and housing~age+contact+month, plus pdays/previous/poutcome redundancy.",
+    "nomination": "Nominated row-order, joint y, joint housing, and pdays-poutcome link.",
+    "report": "Confirmed: the rows are ordered (not shuffled), subscription depends jointly on call duration, month and previous outcome, housing loan depends on age, contact type and month, and the previous-contact columns are redundant. Not shown: causal direction, and no confirmed claims about other pairs such as job-education or age-marital, which were not nominated."
+  },
+  "summary": "Confirmed: the rows are ordered (not shuffled), subscription depends jointly on call duration, month and previous outcome, housing loan depends on age, contact type and month, and the previous-contact columns are redundant. Not shown: causal direction, and no confirmed claims about other pairs such as job-education or age-marital, which were not nominated."
+}

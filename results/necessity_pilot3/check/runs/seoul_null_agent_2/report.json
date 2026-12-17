@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c4d3d8fe319e60c6",
+    "explore_hash": "02d46c9b92047a5a",
+    "heldout_hash": "9b2eeff5b929fe94",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797389732.28
+  },
+  "n_survey": 18,
+  "n_screen": 91,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D1",
+      "origin": "screen",
+      "test": "dcor(__row__ ; Rented_Bike_Count)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "Rented_Bike_Count"
+      },
+      "explore_p": 1.1671219828451589e-05,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": 0.045498016715505706,
+      "heldout_effect": 0.0006181543466070583,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only strong, consistent lead: bike count depends on row position. Nominating one test gives the lowest bar.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong nonlinear Hour cycle in bike count, temperature/season/solar/rain effects, count=0 when Functioning_Day=No, Temp-Dew-Humidity-Visibility couplings, row-order autocorrelation (time series). Joint tests (Hour+Temp -> Count) to look for interactions.",
+    "survey": "Almost everything is null: the expected Hour/Temperature/Season links to bike count are absent, so the columns look decoupled and the rows look shuffled. The one clear lead is D1, where Rented_Bike_Count depends on row position (dcor z about 4). That suggests a drift or trend in the count along the row order. Focused tests: (1) dcor, rank and linear of row vs Count, to see whether it is monotone, and whether it is a trend or local autocorrelation; (2) a compression test of sorting by row/Count with permute_column on Count; (3) a check whether the row effect is mediated by Hour, Seasons or Temperature. The Humidity sort test (S5, p 0.035) is a weak lead and likely chance. The joint-effect profile is probably noise, since all gains are small and similar. I will spend a few tests on Count against Hour+Temperature and Hour+Seasons for completeness.",
+    "focused": "Bike count drifts with row position (linear and dcor significant); no other robust structure found. Nominate D1 and possibly F2.",
+    "nomination": "Bike count varies with row position (drift along row order).",
+    "report": "Nothing was confirmed. The one lead was a possible drift of bike rental count along the row order. It was strong in the exploration part, but it narrowly missed the confirmation threshold on held-out rows, so I can't call it real. The expected links between count and hour, temperature, season, rain or functioning day did not show up at all. The columns look largely unrelated to each other and the row order looks shuffled. This differs from what the data's apparent origin would suggest, so the table may have been altered or subsampled. The data gives no evidence for any other structure."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible drift of bike rental count along the row order. It was strong in the exploration part, but it narrowly missed the confirmation threshold on held-out rows, so I can't call it real. The expected links between count and hour, temperature, season, rain or functioning day did not show up at all. The columns look largely unrelated to each other and the row order looks shuffled. This differs from what the data's apparent origin would suggest, so the table may have been altered or subsampled. The data gives no evidence for any other structure."
+}

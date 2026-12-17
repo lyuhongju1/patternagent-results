@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "43422d23949729a9",
+    "explore_hash": "4e690e1d1ed3c342",
+    "heldout_hash": "f9a1ac538d086caa",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947542.032
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect: g1, g2, g3 are continuous and may be correlated, since g2 has a heavy left tail and could depend on g1 or g3 nonlinearly. cat is skewed (a and b dominate) and may shift the continuous columns or int/logn. int and logn are skewed counts and may relate to cat or to each other. Row order may carry no structure, but I'll check it. Plan: test links between columns with permute_columns or permute_column nulls. Examples are sorting by cat and looking at g-columns, and clustering on the g-columns. I'll also run one row-order test with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little. The p-values look odd: some are tiny with negative bits saved and small z, so they are not reliable. The only results with positive bits and a decent z are S19 (sort by int, keep g3; z 3.8) and S15 (cat vs logn; z 2.5), plus weaker hints in S12 and S20. I suspect weak links between int and g3, and between cat and logn. Both could come from a shared latent factor, for example cat acting as a group label that shifts logn. For the focused search I'll run a few targeted tests. (1) sort_by int keep g3 with permute_columns of int and logn. (2) sort_by cat keep logn with a permute_column null on logn. (3) Possibly a cluster test on g1, g2 and g3 to look for a mixture. I'll keep the number of tests small. Expect most findings to be null.",
+    "focused": "No reliable structure found. The cat-logn and int-g3 hints from the survey did not replicate when I re-ran them. The data looks like independent columns. I'm stopping to keep the multiple-testing bar low.",
+    "report": "No pattern was confirmed. The survey hinted at weak links between category and logn and between int and g3. Neither held up when I re-tested it, and neither reached the significance bar, so no candidates went to confirmation. The data is consistent with largely independent columns and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "No pattern was confirmed. The survey hinted at weak links between category and logn and between int and g3. Neither held up when I re-tested it, and neither reached the significance bar, so no candidates went to confirmation. The data is consistent with largely independent columns and no row-order structure. This does not rule out weak effects that these tests were too coarse or too few to detect."
+}

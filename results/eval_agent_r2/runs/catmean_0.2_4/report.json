@@ -1,0 +1,133 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7841db776fea3465",
+    "explore_hash": "500f5d2aa41e5940",
+    "heldout_hash": "3ff5f65e42293afb",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952247.608
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 6.343677389179935e-06,
+      "explore_bits_saved": 19.228397250380112,
+      "heldout_p": 0.12966216025411376,
+      "heldout_z": 1.5154354711624503,
+      "heldout_bits_saved": 7.093367366666598,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.00019019648359009606,
+      "explore_bits_saved": 20.818175642340066,
+      "heldout_p": 0.25260283472137723,
+      "heldout_z": 1.1440501616375496,
+      "heldout_bits_saved": 6.288894257059837,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Check g3 depends on cat when sorted by cat."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(bins=8,by=['g3'],keep=['cat']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "bins": 8,
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 7.843829147279116e-06,
+      "explore_bits_saved": 19.902892895693185,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 1.9081512455455285,
+      "heldout_bits_saved": 8.04568067394598,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Re-test g3-cat link permuting cat instead."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed types: g1, g2, g3 continuous (g1 and g3 look roughly standard normal; g2 has a wider range and may be a combination or have heavier tails), logn is positive and right-skewed (log-normal-like), cat has 4 levels, int has 5 levels. I'd look for dependence between columns: g2 may depend on g1/g3 (linear or nonlinear), cat may shift the continuous columns or logn, and int may relate to cat or logn. Row order may carry structure (drift or clusters), so I will test row permutation too. Sorting by cat or clustering may expose group structure. I'll use permute_all as the broad null for column links, and permute_rows for order effects. I have no numbers beyond the description.",
+    "survey": "The strongest signal is a link between g3 and cat: sorting by g3 and keeping cat compresses better than when g3 is permuted. This suggests the category distribution changes with g3, such as a shift in the cat mix at high or low g3. Other survey results are weak. Row order shows nothing. A weak hint of cluster structure in g1, g2 and g3 shows up against the other columns. Focused tests: (1) re-test g3 vs cat with finer or coarser bins, and with cat as the sort key and g3 kept; (2) check whether g2 combined with g3 predicts cat better; (3) check g2 against g1 and g3 for nonlinear links, since g2 has a wider range. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "focused": "g3 and cat are linked: the g3 distribution differs by category, confirmed from both directions. Nothing else was tested.",
+    "report": "Nothing was confirmed. The exploration part hinted that g3 and cat are linked. The held-out part did not confirm it. It pointed the same way but was too weak to count. I can't call this a real pattern. The data show no confirmed link between columns and no confirmed structure in row order."
+  },
+  "summary": "Nothing was confirmed. The exploration part hinted that g3 and cat are linked. The held-out part did not confirm it. It pointed the same way but was too weak to count. I can't call this a real pattern. The data show no confirmed link between columns and no confirmed structure in row order."
+}

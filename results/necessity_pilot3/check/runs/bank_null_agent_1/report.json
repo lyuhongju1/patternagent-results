@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797384273.259
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(housing ; default)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "housing"
+        ],
+        "y": "default"
+      },
+      "explore_p": 0.0006400262346984925,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.2721140685830623,
+      "heldout_effect": -0.009403418672165102,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Confirm top screen lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "Row order drift in loan",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.005257311908772627,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.456045668102736,
+      "heldout_effect": -0.0023657520623387926,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Campaign vs subscription",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: default-housing, row-loan, campaign-y; joint tests showed nothing.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect bank-marketing structure: y driven by duration, poutcome, month, contact; pdays/previous/poutcome redundancy; day-month and month-contact links; age-job-marital-education links; balance with age/housing. Likely no row-order structure. Check joint dependences of y and balance in focused search.",
+    "survey": "Data appears weak/near-null; the expected strong bank-marketing links (duration-y, poutcome-pdays) are not showing, so this may be a sample with little structure. Only default-housing (D77) is clearly strong, and it's possibly real. Weaker leads: row position vs loan (D8), campaign vs y (D147), loan vs previous. Survey compression p-values are all weak. Joint profile is dominated by job x month gains, which are likely chance from high-cardinality categoricals. Focused search: confirm default-housing; test campaign-y, row-loan; joint y on (housing, loan), (campaign, contact), (duration, poutcome, month); campaign on (contact, month). Nominate few.",
+    "focused": "Leads: default-housing (F1), row-loan drift (F2), campaign-y (F3). Joint tests found nothing. Nominate F1, F2, F3 possibly.",
+    "nomination": "Weak pairwise links: default-housing, loan drift along row order, campaign-y.",
+    "report": "Nothing was confirmed. The three nominated leads were a link between default and housing, a drift of loan along row order, and a link between campaign and y. Each had a small held-out p-value, but none cleared the threshold set by nominating three tests, so I can't separate them from chance. The joint tests of y on several columns showed nothing. The survey and screen did not show the strong links I expected in this kind of data, such as call duration and earlier outcome with subscription. This sample shows no reliable structure, and the data doesn't rule out weak effects that a larger sample might detect."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads were a link between default and housing, a drift of loan along row order, and a link between campaign and y. Each had a small held-out p-value, but none cleared the threshold set by nominating three tests, so I can't separate them from chance. The joint tests of y on several columns showed nothing. The survey and screen did not show the strong links I expected in this kind of data, such as call duration and earlier outcome with subscription. This sample shows no reliable structure, and the data doesn't rule out weak effects that a larger sample might detect."
+}

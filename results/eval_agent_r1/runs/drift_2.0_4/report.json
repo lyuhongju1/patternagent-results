@@ -1,0 +1,87 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1d3533e39cda3b0b",
+    "explore_hash": "12b9a164ed26f9c4",
+    "heldout_hash": "74e1101bb1c66926",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796946205.348
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 5.156911994653937e-28,
+      "explore_bits_saved": 303.1936681643747,
+      "heldout_p": 2.1706884810343083e-12,
+      "heldout_z": 7.023054912195368,
+      "heldout_bits_saved": 120.95250994815433,
+      "heldout_threshold": 0.005,
+      "rationale": "",
+      "description": "The table compresses better in its given row order than after shuffling whole rows, so neighbouring rows are related. Follow-up tests trace this to the g3 column."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 1.5915653342638238e-219,
+      "explore_bits_saved": 214.46381106777244,
+      "heldout_p": 1.8906373623121192e-51,
+      "heldout_z": 15.089782768690867,
+      "heldout_bits_saved": 75.55946588908046,
+      "heldout_threshold": 0.005,
+      "rationale": "Does g3 alone carry row-order structure?",
+      "description": "The g3 column on its own is ordered along the rows. Nearby rows have similar values, which looks like a slow drift or autocorrelation rather than independent noise. The pattern held on the held-out part of the data."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: an integer column (0-4), a categorical column (4 levels), three roughly Gaussian columns (g1, g2, g3), and a heavy-tailed positive column (logn). I can't tell yet whether the rows are in a meaningful order, so I'll look for row-order structure first, using permute_rows. Then I'll look for links between columns. Candidates are g1, g2 and g3 correlating with each other, and the categorical or integer column shifting the means or spread of the continuous columns. g2 has a heavy right tail (max about 62), so outliers or a mixture may drive any link involving it. logn is probably log-normal and may depend on cat. I'll use permute_all as the main null for cross-column links and permute_rows for ordering. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The strong result is row-order structure (identity | permute_rows). The rows are not exchangeable, so there is probably autocorrelation, drift or regime changes along the row order in at least one column. The sort_by tests with permute_column are mostly weak, so cross-column links look absent or minor. S26 is borderline and probably noise. Focused search plan: find which column carries the order dependence. Run select of a single column (g1, g2, g3, logn, int, cat) with identity and permute_rows, which breaks only the row order. Then check whether it is a slow trend or local autocorrelation, and whether g2's heavy tail occurs in bursts. Keep the number of tests small.",
+    "focused": "The row-order structure sits in g3, which is strongly ordered along the rows (probably autocorrelated or a smooth trend or random walk). The other columns show no order dependence on their own. Cross-column links appear absent.",
+    "report": "The confirmed structure is row-order dependence in g3 only. The other columns showed no order structure on their own, and no cross-column links survived. These tests did not characterise the exact form of the g3 dependence (drift versus short-range autocorrelation). Weak hints elsewhere were not confirmed."
+  },
+  "summary": "The confirmed structure is row-order dependence in g3 only. The other columns showed no order structure on their own, and no cross-column links survived. These tests did not characterise the exact form of the g3 dependence (drift versus short-range autocorrelation). Weak hints elsewhere were not confirmed."
+}

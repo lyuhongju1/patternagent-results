@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "72e08e2f6fd6f4bc",
+    "explore_hash": "c659b61c8d4e236d",
+    "heldout_hash": "91364cfe752e833d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951045.433
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns (small-integer int, heavy-tailed positive logn, Gaussian-like g1, g2, g3, categorical cat), roughly 10% missing in each column. Row order is probably random, so I expect little structure along the row order. Possible links to check: dependence between columns (g1, g2, g3 correlated, or g2 heavy-tailed and tied to g1), cat or int shifting the means of the numeric columns, and missingness patterns. I would test column links with permute_all and permute_column nulls, using sorting or clustering on cat/int. I would also run one row-order test with permute_rows. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "The survey shows nothing significant. The best result has p of about 0.06 and would not survive correction for 26 tests. The weak hints are logn vs g1, int vs logn, and g1 vs g2, none of them convincing. Row order shows no structure. My leading hypothesis is that the columns are independent noise. In the focused search I would run only a few targeted tests: logn sorted against g1 (possibly in the tails, since logn is heavy-tailed), g1 against g2 with a permute_all null, and perhaps a nonlinear g1-g2 link such as a variance dependence. I expect most of these to come out null.",
+    "focused": "No convincing structure. The best result, logn vs g1, has a p-value around 0.02. That is far above the corrected threshold, so I treat it as probably noise. The columns look independent.",
+    "report": "Nothing was confirmed. No test passed the corrected significance threshold, so no candidates went to confirmation. The strongest hint was a weak link between logn and g1, but it was far from the threshold and is consistent with chance. Row order showed no structure. The data look like independent columns with no detectable structure. This does not rule out weak effects that these tests were too few or too small to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the corrected significance threshold, so no candidates went to confirmation. The strongest hint was a weak link between logn and g1, but it was far from the threshold and is consistent with chance. Row order showed no structure. The data look like independent columns with no detectable structure. This does not rule out weak effects that these tests were too few or too small to detect."
+}

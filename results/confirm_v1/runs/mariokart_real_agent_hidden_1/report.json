@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "baa7e0c78f27a033",
+    "explore_hash": "9bb20b85fac42807",
+    "heldout_hash": "2330b26c524d0475",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128574.925
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(c02 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 5.590175262422239e-61,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.899007579148186,
+      "heldout_effect": 0.5177248526801614,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c10 and c02 are strongly linked. In the exploration data the link was largely monotone, so c10 moves in step with c02 in one direction. Adding c03 or c05 did not strengthen it, so c02 alone seems to carry the relationship."
+    },
+    {
+      "id": "D37",
+      "origin": "screen",
+      "test": "dcor(c04 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 3.84861388135369e-39,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.199588936617069,
+      "heldout_effect": 0.4492720686299709,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c07 depends on c04. The link is partly monotone but not purely so. In the exploration data, adding c06 gave little beyond c04 itself."
+    }
+  ],
+  "nomination_reason": "Strongest, simplest pairwise dependences; joint versions added nothing.",
+  "confirmed": [
+    {
+      "id": "D27",
+      "origin": "screen",
+      "test": "dcor(c02 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 5.590175262422239e-61,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.899007579148186,
+      "heldout_effect": 0.5177248526801614,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c10 and c02 are strongly linked. In the exploration data the link was largely monotone, so c10 moves in step with c02 in one direction. Adding c03 or c05 did not strengthen it, so c02 alone seems to carry the relationship."
+    },
+    {
+      "id": "D37",
+      "origin": "screen",
+      "test": "dcor(c04 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 3.84861388135369e-39,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 8.199588936617069,
+      "heldout_effect": 0.4492720686299709,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "",
+      "description": "c07 depends on c04. The link is partly monotone but not purely so. In the exploration data, adding c06 gave little beyond c04 itself."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "With only 99 rows and 10 mixed columns (numeric, two binary categoricals, one 7-level categorical), I expect little or weak structure. Plausible leads: pairwise dependence among numeric columns (e.g. c01, c06 and c07, which look skewed and may be related), and group differences by the categoricals c03, c08 and c09. A joint or interaction effect on one column from two or three others is also possible. Row-order structure is unlikely. Plan: run the fixed survey and pairwise screen, then use focused dependence tests (dcor on pairs and triples, rank for monotone links) on the strongest leads. I will nominate only a few tests, preferring the more complete joint test, to keep the confirmation threshold low.",
+    "survey": "Survey compression tests that sort a column and then permute that same column mostly reflect skew or ties in the column and its own smoothness, not links to others, so I discount them. The strongest pairwise leads are c02 with c10 (very strong), c04 with c07, c02 with c03, c03 with c05, c03 with c10, c05 with c10, and c06 with c07. Many of these may come from a shared hidden factor, such as c03 group driving c02, c05 and c10. Focused search: (1) joint dcor of c10 on c02 with c03 or c05, to see if c02-c10 is explained by group; (2) c07 on c04 with c06; (3) c02 on c03 and c05; (4) rank and linear tests on c02-c10 and c04-c07 to learn whether they are monotone; (5) interactions that pairwise tests miss, such as c07 on c04 and c09. I will nominate only a few of the strongest, most complete tests.",
+    "focused": "Two robust leads: c10 rises monotonically with c02 (rank correlation is higher than dcor). Adding c03 or c05 doesn't improve on c02 alone. c07 depends on c04, and c06 adds little; the link is partly monotone. Nominate c02-c10 and c04-c07.",
+    "nomination": "c10 depends on c02; c07 depends on c04.",
+    "report": "Two dependences held up on held-out data: c10 with c02, and c07 with c04. The other pairwise and survey leads were not nominated, so they are untested. Many of them probably reflect column skew or secondary links. Joint tests of two or three columns showed no interaction beyond the pairs. Nothing in the row order was found. The data cannot show cause or direction, and the sample is small."
+  },
+  "summary": "Two dependences held up on held-out data: c10 with c02, and c07 with c04. The other pairwise and survey leads were not nominated, so they are untested. Many of them probably reflect column skew or secondary links. Joint tests of two or three columns showed no interaction beyond the pairs. Nothing in the row order was found. The data cannot show cause or direction, and the sample is small."
+}

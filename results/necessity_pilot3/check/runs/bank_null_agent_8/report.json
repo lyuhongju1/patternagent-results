@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423739.087
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "Confirm top screen lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(campaign ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "campaign"
+        ],
+        "y": "y"
+      },
+      "explore_p": 0.005257311908772627,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -2.456045668102736,
+      "heldout_effect": -0.0023657520623387926,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Recheck campaign-y",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The strongest lead is default\u2013housing. campaign\u2013y is a moderate lead. I'm leaving out row\u2013loan, which is more likely chance, so the threshold for the other two stays lower.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Bank-marketing-like data. Expect y to depend on duration, poutcome, month, contact; strong redundancy among pdays/previous/poutcome; contact/month/day link; moderate age/job/marital/education links; weak balance effects; likely no row-order structure. Will check joint dependence of y on several columns and nominate few, non-redundant tests.",
+    "survey": "The survey is mostly null. The best compression results (marital, loan, default sorts; row permutation) have p around 0.09 and look like chance. In the screen, default\u2013housing is the only strong result (p about 4e-6) and will survive a multiple-testing correction. campaign\u2013y is a modest lead. The __row__\u2013loan link (p about 0.002) is a possible drift along row order, so it is worth a check. The rest, including loan\u2013previous and marital\u2013campaign, is probably chance. The joint-effect profile is dominated by job\u00d7month combinations, but those gains are small. Many of them are inflated by high-cardinality categorical predictors, so I'd treat them as weak. Surprisingly, y shows no clear dependence on duration or poutcome here, which is unexpected for bank-marketing data.\n\nPlan for the focused search:\n1. Confirm default vs housing with a dcor test.\n2. Test y jointly on duration, campaign and poutcome.\n3. Test y jointly on housing and loan, and on contact, campaign and month.\n4. Test campaign on contact and month.\n5. Check row-order structure for loan.\n6. Check marital against job and month.\n\nNominate few tests, and prefer joint tests over the pairs they contain.",
+    "focused": "Only default\u2013housing is strong (p about 4e-6). campaign\u2013y (p about 0.005) and the row-order link of loan (p about 0.002) are weaker leads. The joint tests I ran were null. I will nominate default\u2013housing, campaign\u2013y and row\u2013loan.",
+    "nomination": "Nominated default\u2013housing and campaign\u2013y.",
+    "report": "No finding was confirmed. Both nominated leads, default\u2013housing and campaign\u2013y, were suggestive on held-out data but fell just short of the corrected threshold. Neither can be reported as real structure. The survey, the screen and the joint tests showed nothing else reliable. The data may contain weak links between default and housing, and between campaign and subscription. This sample is too small to separate those from chance."
+  },
+  "summary": "No finding was confirmed. Both nominated leads, default\u2013housing and campaign\u2013y, were suggestive on held-out data but fell just short of the corrected threshold. Neither can be reported as real structure. The survey, the screen and the joint tests showed nothing else reliable. The data may contain weak links between default and housing, and between campaign and subscription. This sample is too small to separate those from chance."
+}

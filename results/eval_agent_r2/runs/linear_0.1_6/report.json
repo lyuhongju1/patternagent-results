@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "df1b56afd66ec8df",
+    "explore_hash": "f0a9600e1b15dfe5",
+    "heldout_hash": "2f26b9b63ca8d9b0",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951585.726
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table of 1400 rows with 6 columns. g1 and g3 look roughly standard normal. g2 has a heavy right tail, and logn looks like a skewed positive variable (log-normal or similar). int has 5 levels and cat has 4 levels. I don't know yet whether the rows have a meaningful order, so I'll test for that with permute_rows. I'll also look for dependence between columns: g1, g2 and g3 may be correlated or have nonlinear links, and int or cat may shift the continuous columns. For that I'll sort or cluster by cat or int and compare against permute_all and permute_column nulls. I'll also check whether the heavy tails in g2 and logn are tied to other columns, for example through scale that varies by category. I'll keep the number of tests small because each one raises the significance bar.",
+    "survey": "Nothing in the survey is significant. The best result, g3 sorted against g1, has p of about 0.025, which is well above the corrected threshold. The logn-to-g1 link is weaker, and the cluster result on (g3, g2, int) is weak too. Row order shows no structure. The data may be mostly independent noise. If I search further, I'll make a few targeted tests: a g3-g1 dependence check, a logn-g1 check, and a scale or heteroscedasticity check of g1 against g3 or logn. For these I'll use permute_column or permute_columns nulls. I expect to find little and will keep the test count low.",
+    "focused": "The only candidate is a weak link between g1 and g3, with p of about 0.007. That is above the corrected threshold of about 0.0004, so it is probably noise. g1 shows no link to logn. I'm stopping here to keep the multiple-testing bar low.",
+    "report": "Nothing was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction. Row order showed no pattern. The only hint was a weak link between g1 and g3, and it did not reach the corrected threshold, so no candidate went to confirmation. The data looks like independent columns, but small effects could still be hidden. This search could not rule those out."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused tests found no structure that survived the multiple-testing correction. Row order showed no pattern. The only hint was a weak link between g1 and g3, and it did not reach the corrected threshold, so no candidate went to confirmation. The data looks like independent columns, but small effects could still be hidden. This search could not rule those out."
+}

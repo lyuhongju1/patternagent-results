@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b932fc8dd63a583b",
+    "explore_hash": "65eb8918fde72722",
+    "heldout_hash": "381b746fa1e92cac",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127307.694
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 9,
+  "nominated": [
+    {
+      "id": "D5",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c05)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c05"
+      },
+      "explore_p": 9.619115670442927e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.5730957980570345,
+      "heldout_effect": 0.005580257746262904,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c03 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.00010137210817316863,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.3303876209862273,
+      "heldout_effect": -0.011397764850610462,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "race vs marital",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(c04, c05, c06 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04",
+          "c05",
+          "c06"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 0.002910410823266715,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.7024789003790377,
+      "heldout_effect": -0.004469645252622639,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "joint age health insurance on wage",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: row-age drift, race-marital association, joint wage dependence on insurance, age and health.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "The table looks like the Wage dataset. Columns are job class (c01), year (c02), race (c03), a yes/no field (c04, probably health insurance), age (c05), health (c06), marital status (c07), education (c08) and wage (c09). I expect c09 to depend on education (c08), on age (c05) in a non-linear way, and on marital status (c07), health (c06) and insurance (c04). I also expect a weak upward drift over year (c02). Education, marital status and age should be linked to each other. Row order is probably random. I will run the survey and screen first. In the focused search I will use joint dependence tests of c09 on (c08, c05) and (c05, c07), then nominate the few strongest and most complete tests.",
+    "survey": "The survey shows no compression signal that holds up. The best p-value is about 0.06, which is consistent with chance across 50 tests. In the screen, two results stand out. One is dcor of row position against c05 (age), and it is strong. It suggests rows are ordered or drifting by age, so row order is not random. This is odd because permute_rows in the survey was null, which means the dependence may be local or a trend that compression missed. The other is c03 against c07 (race and marital status), which may be real. The screen cannot see joint dependence, so I expect an interaction. The focused search should test: (1) row position against c05 with linear and rank statistics, to characterise the trend; (2) row position against c09; (3) c03 against c07; (4) joint dependence of c09 on (c05, c08, c07) and (c05, c02, c08), since wage should depend on age and education together; (5) c05 on (row, c02); (6) c06 on (c05, c04) and other triples. Then I will nominate only the few that hold up, preferring the most complete joint test.",
+    "focused": "Leads: c03 with c07 (race and marital status; strong, p about 1e-4); row position against c05 (age drift; strong in the screen); c09 on (c04, c05, c06) jointly (p about 0.003, plausibly an interaction, since its pairs are weaker). Education and age did not jointly predict wage here. Nominate the c03-c07, row-c05 dcor and triple c09 tests.",
+    "nomination": "Nominated three tests: row position against age, race against marital status, and wage on the joint triple of insurance, age and health.",
+    "report": "Nothing was confirmed. Three leads were tested on held-out data: age drifting with row position, an association between race and marital status, and wage depending jointly on insurance, age and health. Each got a small held-out p-value, but none cleared the corrected threshold, so none counts as established. The held-out p-values were identical across the three tests. That fits a resolution limit in the shuffle test, but I can't confirm it from what I was given. The survey found no compression signal that survived chance. The data shows no confirmed structure. The leads above are suggestive and would need more data."
+  },
+  "summary": "Nothing was confirmed. Three leads were tested on held-out data: age drifting with row position, an association between race and marital status, and wage depending jointly on insurance, age and health. Each got a small held-out p-value, but none cleared the corrected threshold, so none counts as established. The held-out p-values were identical across the three tests. That fits a resolution limit in the shuffle test, but I can't confirm it from what I was given. The survey found no compression signal that survived chance. The data shows no confirmed structure. The leads above are suggestive and would need more data."
+}

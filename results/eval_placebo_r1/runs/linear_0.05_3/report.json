@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ea6bbaf8ea3f4ab3",
+    "explore_hash": "4681a45dc612ddfa",
+    "heldout_hash": "1917acbcb7212d73",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947940.23
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: g1 and g3 look like standard normals, probably independent noise. logn is positive and right-skewed (lognormal-like), so a log transform may matter. g2 has a wide range and heavy tails, so it may depend on logn, cat or int through its scale or mean. cat has 4 levels and int has 5 levels, and either could shift the other columns' distributions. I would look for dependence between columns, using permute_column or permute_columns nulls. Examples are cat or int against g2 and logn, and logn against g2. I would also check for row-order structure, such as drift or autocorrelation, with permute_rows. Sorting by cat or int and then testing is a good follow-up. I expect g1 and g3 to be mostly null, but I'll check for hidden pairwise links.",
+    "survey": "The survey shows little that is convincing. The p-values look odd: several tiny p's go with negative or near-zero bits saved and z near zero, so I don't trust them. The p's are probably miscalibrated for those tests, and I will rely on z and bits saved instead. The most plausible signals are these. (1) cat against g2: S20 has z about 5 and 81 bits saved, but its p is 0.19. That suggests g2's location or scale depends on cat, and the heavy tails of g2 may be inflating the null variance. (2) logn against g2: S15 has z about 2.5. (3) g3 and g1 against int: z about 3-4 in S19 and S12. Row order shows nothing (S1 is negative). Follow-up plan: test g2 by cat directly with sort_by(cat, keep g2) under permute_columns or permute_column on cat. Test whether g2 relates to logn with sort_by logn, keep g2. Test int against g1 and g3. Check whether the cat effect holds on g2 together with logn and int. I'll run only a few targeted tests, to keep the multiple-testing bar low.",
+    "focused": "Follow-up tests found no convincing structure. g2 against cat and g2 against logn both gave weak or negative results. The data look mostly like independent noise, so I have nothing to send to confirmation.",
+    "report": "Nothing was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The data look like independent noise. A few hints, such as g2 against cat, were weak and did not hold up. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the follow-up tests found no link between columns and no row-order structure that survived the multiple-testing threshold. The data look like independent noise. A few hints, such as g2 against cat, were weak and did not hold up. This does not rule out small effects that these tests were too weak to detect."
+}

@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1dece082d5c6b44a",
+    "explore_hash": "962244b020771142",
+    "heldout_hash": "190937ad74a40ca3",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797405583.921
+  },
+  "n_survey": 64,
+  "n_screen": 1770,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Tests per case is linked to population density. The link is nonlinear and fairly weak, and it is stronger than chance would give."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Daily deaths per million are linked to the number of new tests. The dependence is weak but clearly above chance."
+    },
+    {
+      "id": "D288",
+      "origin": "screen",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 6.706252535413897e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total cases and total deaths move together. This is expected, since both are cumulative counts. The measured dependence is modest, probably because the counts span very different scales across countries."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise results, with p-values small enough to plausibly survive correction over m=1837.",
+  "confirmed": [
+    {
+      "id": "D1432",
+      "origin": "screen",
+      "test": "dcor(tests_per_case ; population_density)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "tests_per_case"
+        ],
+        "y": "population_density"
+      },
+      "explore_p": 1.2532178645778102e-18,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Tests per case is linked to population density. The link is nonlinear and fairly weak, and it is stronger than chance would give."
+    },
+    {
+      "id": "D792",
+      "origin": "screen",
+      "test": "dcor(new_deaths_per_million ; new_tests)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_deaths_per_million"
+        ],
+        "y": "new_tests"
+      },
+      "explore_p": 5.407370718028987e-13,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Daily deaths per million are linked to the number of new tests. The dependence is weak but clearly above chance."
+    },
+    {
+      "id": "D288",
+      "origin": "screen",
+      "test": "dcor(total_cases ; total_deaths)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_cases"
+        ],
+        "y": "total_deaths"
+      },
+      "explore_p": 6.706252535413897e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Total cases and total deaths move together. This is expected, since both are cumulative counts. The measured dependence is modest, probably because the counts span very different scales across countries."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Covid country-day data: expect strong country-level covariate links (age, HDI, life expectancy, GDP), per-capita/raw column identities, and time/country structure. Will check joint dependence of a few outcomes on 2-3 predictors and report the most complete tests.",
+    "survey": "Survey compression results are mostly null. Pairwise leads worth confirming: tests_per_case vs population_density, new_deaths_per_million vs new_tests, total_cases vs total_deaths. The joint profile is dominated by mostly-missing hospital/ICU columns and is likely small-sample artifact. Focused tests: joint dcor of tests_per_case on population_density plus gdp/poverty; new_deaths_per_million on new_tests plus well-populated columns; life_expectancy on median_age, HDI and gdp; and row-position effects.",
+    "focused": "Little robust structure; only the pairwise tests_per_case vs population_density lead is notable. Joint tests were weak or null, and even the expected covariate links showed nothing.",
+    "nomination": "Three pairwise dependences nominated; the rest looks like chance.",
+    "report": "The data shows a few pairwise dependences: tests per case with population density, deaths per million with new tests, and total cases with total deaths. It shows no strong row-order, clustering or joint multi-column structure. The joint-dependence leads were weak. Even the expected links among country-level covariates were not found, so most apparent patterns are likely chance, especially those involving sparsely filled columns."
+  },
+  "summary": "The data shows a few pairwise dependences: tests per case with population density, deaths per million with new tests, and total cases with total deaths. It shows no strong row-order, clustering or joint multi-column structure. The joint-dependence leads were weak. Even the expected links among country-level covariates were not found, so most apparent patterns are likely chance, especially those involving sparsely filled columns."
+}

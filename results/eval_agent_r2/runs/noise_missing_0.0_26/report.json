@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a92f9b02bf54038a",
+    "explore_hash": "cf8fc4a25892bba5",
+    "heldout_hash": "4cced595a901bd70",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951111.051
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 6 columns (three Gaussian-like g1,g2,g3, a skewed positive logn, a small integer 'int', a categorical 'cat'), about 10% missing in each column. I expect possible dependence between columns (e.g. correlations among g1-g3, g2 looks heavier-tailed or larger scale, cat or int shifting the means or scales of the numeric columns, logn linked to others). Row order is probably unstructured, so I expect little from permute_rows. I will look for cross-column links using permute_all as the null, then check whether specific columns (cat, int) explain them with permute_column or permute_columns. I will also watch for cluster structure and whether missingness is related to other columns.",
+    "survey": "Nothing in the survey is significant. The best hint is that cat is linked to the other columns (S6), and a weaker one is that clusters on g1, int and g2 carry information about g3, logn and cat. Next I will run a few targeted tests: cat against g2 and logn (their scale may differ by group), and a sort on cat with the others kept, using permute_column on cat. I will keep the number of tests small to protect the significance threshold. The default expectation is that the data is mostly independent noise.",
+    "focused": "No evidence of structure. The targeted cat tests were not significant, so the survey hint was most likely noise. The data looks like independent columns.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. A weak hint that cat is linked to other columns did not hold up in follow-up tests. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to confirmation. The data is consistent with independent columns and no row-order structure. A weak hint that cat is linked to other columns did not hold up in follow-up tests. This does not rule out small effects that these tests were too weak to detect."
+}

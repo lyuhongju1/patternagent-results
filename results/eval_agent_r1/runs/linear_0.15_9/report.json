@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "7d771edde53b77f9",
+    "explore_hash": "1d2fccc971af9267",
+    "heldout_hash": "976e31d43dad12d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942886.252
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: logn is positive and heavy-tailed (lognormal-like), g1, g2 and g3 look like Gaussian-ish columns (g2 has wider spread and heavier tails), int is a small count (0-4) and cat is a 4-level categorical. I would look for dependence between columns: whether int or cat shifts the location or scale of logn and the g columns, and whether logn's magnitude tracks the spread of g2 (heteroscedasticity). I would also look for correlations among g1, g2 and g3, and for any row-order structure such as drift or blocks. Tests would be permute_column or permute_columns for links between columns, and permute_rows for order effects. I'd use sort_by or cluster on cat/int to expose group structure.",
+    "survey": "The only notable survey signal is g1 linked to g3 (sorting by g1 makes g3 compress better), p of about 0.004, which is not yet below the corrected threshold. It may be a nonlinear or variance relation, such as g3's spread depending on g1, since a plain linear link would probably show up more strongly. Everything else looks like noise, and there is no row-order structure. Focused search plan: a few targeted tests of g1 against g3, with sort_by g1 keeping g3 under permute_columns or permute_column, and variants with a different number of bins. I will also check g1 with g2, and logn with g2 for heteroscedasticity. I will keep the number of tests small to protect the multiple-testing bar.",
+    "focused": "The g1-g3 link replicates in both directions at p of about 0.007, but this is well above the corrected threshold. It is likely weak or nonlinear, and I stopped testing to avoid raising the bar further.",
+    "report": "Nothing was confirmed. The exploration part showed one weak hint of a link between g1 and g3. It did not clear the corrected threshold, so it went no further. We found no solid evidence of structure in the other columns, in how the categorical and count columns relate to the rest, or in the row order. The data is consistent with mostly independent columns. A weak g1-g3 relation cannot be ruled out, but this data does not support it."
+  },
+  "summary": "Nothing was confirmed. The exploration part showed one weak hint of a link between g1 and g3. It did not clear the corrected threshold, so it went no further. We found no solid evidence of structure in the other columns, in how the categorical and count columns relate to the rest, or in the row order. The data is consistent with mostly independent columns. A weak g1-g3 relation cannot be ruled out, but this data does not support it."
+}

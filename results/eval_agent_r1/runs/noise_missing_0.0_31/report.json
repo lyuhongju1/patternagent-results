@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "883fcd51205286cc",
+    "explore_hash": "8e925e91706aac3c",
+    "heldout_hash": "496c8e817b25d039",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942400.181
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows, 6 columns with about 10% missing values per column: an ordinal column (int, 0-4), a categorical column (cat: p, q, r, s), and four continuous columns (g1, g2, g3 look roughly Gaussian; logn is positive and heavy-tailed, probably log-normal). I expect the main structure to be links between columns, not row order. Candidates are g2 depending on g1 or g3 (correlation), logn or g2 varying by cat or int (group means or variances), and int linked to cat. Row-order structure is possible but less likely, since the rows look like independent samples. Plan: use permute_all to test for any column link, then permute_column or permute_columns to isolate specific links. Sorting by cat or int and clustering are the transforms to try. I'll also check for a row-order trend with permute_rows. The many missing values may be random, but I'll watch whether missingness depends on other columns.",
+    "survey": "The survey shows no result that is clearly significant. The best is S25, a k=4 cluster on int, logn and g1 that carries g2, g3 and cat along. It has p near 0.01, which is not enough once 26 tests are counted. That suggests a weak link between {int, logn, g1} and {g2, g3, cat}, possibly a latent group or mixture. A second weak hint is that g3 and g1 relate to cat (S21, S22). A third is that int relates to logn and g2 (S8, S9). Row order shows nothing (S1). Plan for the focused search, using few tests to keep the correction small: (1) cluster with k=3 and k=4, on int, logn and g1, keeping the rest, against permute_columns, to check whether S25 holds up; (2) sort_by cat or cluster on g1 and g3 to look for cat-dependent group means or variances, tested with permute_column on cat; (3) int against logn with a group-structure transform. I expect most of these to be null. The data may be mostly noise, with at most a weak latent-cluster structure.",
+    "focused": "Follow-up tests found nothing beyond the survey's weak hint. The k=3 cluster version of S25 was not significant, and neither was the cluster on the Gaussian columns. The data looks like mostly independent columns with no reliable structure. I'm stopping here to keep the multiple-testing threshold from rising.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The best survey hint was a weak link between a cluster grouping of three columns and the remaining columns. It did not hold up when I varied the number of clusters, and it did not reach significance after correction. Row order and single-column sorting showed nothing. The data is consistent with mostly independent columns. These tests cannot rule out weak structure, but they found no reliable evidence of it."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to held-out confirmation. The best survey hint was a weak link between a cluster grouping of three columns and the remaining columns. It did not hold up when I varied the number of clusters, and it did not reach significance after correction. Row order and single-column sorting showed nothing. The data is consistent with mostly independent columns. These tests cannot rule out weak structure, but they found no reliable evidence of it."
+}

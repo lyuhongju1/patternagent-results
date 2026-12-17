@@ -1,0 +1,161 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "c6a790ce5a7e930e",
+    "explore_hash": "a3912cfebbdde1a8",
+    "heldout_hash": "d918b197c572e97a",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124588.654
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02, c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 3.4633957982651225e-57,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.76574997864722,
+      "heldout_effect": 0.4865935635795845,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint wind, temp",
+      "description": "The first measurement column (c01, likely ozone) depends jointly on the wind column (c02) and the temperature column (c06). It tends to be higher when it is warm and calm, and lower when it is windy and cool. The dependence was confirmed on held-out rows. It is not necessarily a straight line."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c02, c04, c05 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c04",
+          "c05"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 4.767484387030238e-29,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.927377352027324,
+      "heldout_effect": 0.1176832318169116,
+      "threshold": 0.0033333333333333335,
+      "n_null": 203,
+      "rationale": "temp on month, wind, solar",
+      "description": null
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2940811961398214e-88,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.288094003846277,
+      "heldout_effect": 85.56801798680203,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table is ordered in a meaningful way. Rows next to each other resemble each other much more than shuffled rows do. This fits a time-ordered record, with the month column increasing down the table and values drifting with the season."
+    }
+  ],
+  "nomination_reason": "Joint ozone~wind+temp; joint temp~month+wind+solar; row-order structure. Complete joint tests preferred over pairs.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c02, c06 ; c01)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02",
+          "c06"
+        ],
+        "y": "c01"
+      },
+      "explore_p": 3.4633957982651225e-57,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.76574997864722,
+      "heldout_effect": 0.4865935635795845,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint wind, temp",
+      "description": "The first measurement column (c01, likely ozone) depends jointly on the wind column (c02) and the temperature column (c06). It tends to be higher when it is warm and calm, and lower when it is windy and cool. The dependence was confirmed on held-out rows. It is not necessarily a straight line."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.2940811961398214e-88,
+      "confirmed": true,
+      "heldout_p": 0.0016652789342214821,
+      "heldout_z": 7.288094003846277,
+      "heldout_effect": 85.56801798680203,
+      "threshold": 0.0033333333333333335,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "The table is ordered in a meaningful way. Rows next to each other resemble each other much more than shuffled rows do. This fits a time-ordered record, with the month column increasing down the table and values drifting with the season."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely airquality-like data: ozone (c01) rises with temp (c06), falls with wind (c02), possibly rises with solar (c05); temp seasonal by month (c04)/row order; wind-temp negative; day (c03) is noise. Plan: pairwise and joint dcor tests of c01 on (c02,c06,c05), row-order/seasonality tests, and compression tests with row permutation. Nominate few, preferring joint tests.",
+    "survey": "Real: row order is structured (month is sorted by row, which is trivial; temp follows season). Ozone c01 depends strongly on temp c06, wind c02, and solar c05 (pairwise). Wind-temp and temp-solar also related. S17 (sort by day c03) is likely an artifact of the day cycling within each month, not a real effect; c03 is probably noise. Pairwise tests cannot see the joint structure, so the focused search should test the joint dcor of c01 on (c02,c06), on (c05,c06,c02), and on (c02,c05,c06) against pairs, plus c06 on (c04,__row__), plus rank/linear checks. It should also test whether the missingness in c01 and c05 follows the row order. The most complete joint test should be nominated.",
+    "focused": "Ozone c01 depends jointly on wind c02 and temp c06 (F2 strongest, F1 with solar adds little). Temp depends on month/wind/solar. Nominate F2 (joint) and possibly D11 / F3 / S1 row order structure.",
+    "nomination": "Ozone depends jointly on wind and temp; temp depends on season/wind/solar; table has row-order structure.",
+    "report": "Confirmed: the first measurement column depends jointly on wind and temperature. The rows also have strong order structure, consistent with a time series by month. Not confirmed: the joint dependence of temperature on month, wind and solar. It was strong on the exploration rows but missed the held-out threshold. The day column showed no real structure. The pairwise leads involving solar radiation were not separately confirmed."
+  },
+  "summary": "Confirmed: the first measurement column depends jointly on wind and temperature. The rows also have strong order structure, consistent with a time series by month. Not confirmed: the joint dependence of temperature on month, wind and solar. It was strong on the exploration rows but missed the held-out threshold. The day column showed no real structure. The pairwise leads involving solar radiation were not separately confirmed."
+}

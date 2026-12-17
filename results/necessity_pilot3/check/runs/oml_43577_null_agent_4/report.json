@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797404476.826
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(map ; team_role)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "map"
+        ],
+        "y": "team_role"
+      },
+      "explore_p": 0.004535899373460218,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.12807179196339524,
+      "heldout_effect": 0.00171456422004157,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "role by map",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(psychological_condition ; result)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "psychological_condition"
+        ],
+        "y": "result"
+      },
+      "explore_p": 0.046153846153846156,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.5243999386869693,
+      "heldout_effect": -0.02651082903872358,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "mood vs result",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Most plausible weak leads: role depends on map; mood relates to result.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Overwatch match log. Expect arithmetic links among SR columns, result tied to sr_delta/team_sr_delta/streak, season and SR trending with row order, block missingness, and map-linked role/capscore. Will test joint dependence (my_team_sr, enemy_team_sr -> result) and row-order structure, and nominate a few non-trivial ones.",
+    "survey": "Most survey and joint-profile hits are artifacts of sparse or high-cardinality columns. Test: result ~ psychological_condition; result ~ (my_team_sr, enemy_team_sr) jointly; result ~ sr_delta/team_sr_delta; team_role ~ map; round ~ capscore; row drift of time_left and sr_finish/season; streak_number vs result.",
+    "focused": "Skill/SR-delta effects on result are absent. Weak leads: map->team_role (p~0.005), psychological_condition->result, round->capscore. Nominate map->team_role first, maybe the other two.",
+    "nomination": "Map influences team role; psychological condition relates to result.",
+    "report": "Nothing was confirmed. Two weak leads, map with team role and psychological condition with result, were suggestive on the held-out part but missed the corrected threshold, so they are not established. Skill-rating gaps, streaks and row-order drift showed no usable structure. The many strong-looking joint effects in the exploratory profile came from sparse or high-cardinality columns and are most likely artifacts."
+  },
+  "summary": "Nothing was confirmed. Two weak leads, map with team role and psychological condition with result, were suggestive on the held-out part but missed the corrected threshold, so they are not established. Skill-rating gaps, streaks and row-order drift showed no usable structure. The many strong-looking joint effects in the exploratory profile came from sparse or high-cardinality columns and are most likely artifacts."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "64d1f274d3e98050",
+    "explore_hash": "c2851dcfe6629dd1",
+    "heldout_hash": "f216252b7e41c48f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949948.994
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: a mixed-type table of 1400 rows with 6 columns. logn is positive and heavily right-skewed (log-normal-like), so rank or log handling matters. int is a 5-level count and cat has 4 levels. g1, g2 and g3 look roughly Gaussian, though g2 has a heavy left tail. I expect rows to be independent, so I don't expect row-order structure; I'll check it with permute_rows. I'd look for links between columns: cat or int shifting the mean or variance of the g columns or of logn, correlations among g1\u2013g3, and a possible cluster structure. I'd use sort_by on cat or int, and cluster, with permute_all or permute_column as nulls. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows little that is convincing. The p-values and z-scores are inconsistent with each other, so I put little weight on the p-values. The bits saved are mostly small or negative. Candidate signals: g1 sorted, keeping g3 (z 3.8); cat sorted, keeping g2 (z 5.2, but p 0.19, so probably a fluke from heavy tails in g2); int sorted, keeping g2 (z 2.5). The weak hint is that g2 is linked to cat or int, perhaps through its variance or its heavy tail, and that g3 is linked to g1. In the focused search I'll run a few targeted tests: g2 against cat with permute_column on cat, g2 against int, g1 against g3 with permute_columns, and one test of logn against the g columns. I'll keep the number of tests small. The null expectation is that there is no real structure and that rows are independent.",
+    "focused": "The follow-up tests found no support for any link: g3 against g1 and g2 against cat both come out null. The data looks like independent columns with no detectable structure, and I'm not testing further.",
+    "report": "No pattern was confirmed. The survey and the few follow-up tests showed no reliable links between columns and no structure in row order. The apparent hints, such as g3 with g1 and g2 with cat, did not hold up in follow-up. The data is consistent with independent columns. That does not rule out weak effects that these tests were too coarse or too few to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and the few follow-up tests showed no reliable links between columns and no structure in row order. The apparent hints, such as g3 with g1 and g2 with cat, did not hold up in follow-up. The data is consistent with independent columns. That does not rule out weak effects that these tests were too coarse or too few to detect."
+}

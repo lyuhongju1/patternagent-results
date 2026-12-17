@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2d401e93ed4c25d1",
+    "explore_hash": "af4aaa73bf0b63e6",
+    "heldout_hash": "49db6b040df6530f",
+    "n_explore": 280,
+    "n_heldout": 120,
+    "created": 1797413117.271
+  },
+  "n_survey": 69,
+  "n_screen": 66,
+  "n_focused": 7,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Age, Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Age",
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 1.9858038710763223e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.12789340235814078,
+      "heldout_effect": 0.0068249488699309024,
+      "threshold": 0.005,
+      "n_null": 5,
+      "rationale": "Joint dependence of Rating on Age and Region",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Region ; Rating)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Region"
+        ],
+        "y": "Rating"
+      },
+      "explore_p": 0.00010851963297454559,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.840797958267016,
+      "heldout_effect": 0.04613251015642658,
+      "threshold": 0.005,
+      "n_null": 12,
+      "rationale": "Sharpen Rating-Region lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint Age+Region on Rating is most complete; Region alone as a fallback.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect Limit-Rating near collinear, Income strongly linked to both, and Balance depending on Limit/Rating/Income and Student. Demographics (Age, Education, Cards, Own, Married, Region) likely noise. Will test joint dependence of Balance on several columns and nominate few, complete tests.",
+    "survey": "Mostly noise. Only credible lead: Rating depends on Region (maybe jointly with Age). Test Rating~Region+Age jointly, sharpen with compression sort by Region, and probe a few 3-column joints for Balance (Limit, Rating, Student; Income, Limit, Cards). Expect little else to hold.",
+    "focused": "Rating depends on Region and jointly on Age and Region (F1 strongest, adding other columns does not help). Balance joints are null. Nominate F1 (and possibly F2).",
+    "nomination": "Rating depends on Region and Age jointly.",
+    "report": "Nothing was confirmed. The one lead, Rating depending on Region (alone and with Age), was strong on the exploration part. On held-out data it came close but missed the corrected threshold, so it may be real but weak, or chance. Balance showed no joint dependence on Limit, Rating, Student, Income or Cards. The other survey and screen results looked like noise. No finding is supported."
+  },
+  "summary": "Nothing was confirmed. The one lead, Rating depending on Region (alone and with Age), was strong on the exploration part. On held-out data it came close but missed the corrected threshold, so it may be real but weak, or chance. Balance showed no joint dependence on Limit, Rating, Student, Income or Cards. The other survey and screen results looked like noise. No finding is supported."
+}

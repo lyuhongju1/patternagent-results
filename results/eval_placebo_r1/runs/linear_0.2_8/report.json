@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "2868a28e6e5e521c",
+    "explore_hash": "bdd4261391d9995d",
+    "heldout_hash": "b89cb32a55b960a9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948324.032
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "The table has 6 columns of mixed types: three Gaussian-like numeric columns (g1, g2, g3), a skewed positive column (logn, probably log-normal), a 4-level categorical (cat) and a small integer column (int, 5 levels). I expect little or no row-order structure, since the rows look like an i.i.d. sample. Most of the likely structure is between columns. Candidates are: cat or int shifting the means or spreads of the numeric columns, correlations among g1, g2 and g3, and a dependence of logn on cat or int. g2 has a wide range, so it may have heavy tails or a mixture. I will check column-link tests with permute_column and permute_columns, with sort_by or cluster on cat or int. I will also run a few row-order checks with permute_rows. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows no convincing structure. The p-values are odd: some are tiny while bits_saved is negative or z is near zero, so I don't trust them. The only results with a positive z worth noting are S20 (cat linked to g1, z about 5 but p 0.19), S19 (logn sorted, int kept, z about 3.8), S12 (g2 with int) and S15 (g3 with g1). Row order looks like noise (S1 is negative). My hypothesis is that the data is mostly i.i.d. with at most weak links of g1 to cat, and of logn and g2 to int. In the focused search I will run a few targeted tests: sort_by cat keeping g1 against permute_column cat, sort_by int keeping logn and g2, and a g1/g2/g3 correlation check using permute_all. I will keep the test count small and expect that nothing may be confirmed.",
+    "focused": "No evidence of structure. The data looks like independent columns with no row-order structure. I expect nothing to be confirmed.",
+    "report": "Nothing was confirmed. The tests found no links between columns and no row-order structure beyond what shuffling produces. The data is consistent with independent columns in random row order. This is not proof that no structure exists. I ran few follow-up tests, and weak effects could be missed with this sample size."
+  },
+  "summary": "Nothing was confirmed. The tests found no links between columns and no row-order structure beyond what shuffling produces. The data is consistent with independent columns in random row order. This is not proof that no structure exists. I ran few follow-up tests, and weak effects could be missed with this sample size."
+}

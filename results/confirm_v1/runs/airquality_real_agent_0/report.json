@@ -1,0 +1,101 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fd23ef1d483e6751",
+    "explore_hash": "d108e9f81b047cab",
+    "heldout_hash": "8747baf649db01ce",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797124538.366
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.783686363843946,
+      "heldout_effect": 0.48933809586946797,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint Temp,Wind",
+      "description": "Ozone levels depend jointly on temperature and wind speed. Ozone tends to be higher on hotter, calmer days and lower on cooler, windier days. The dependence holds on data that was not used to find it."
+    },
+    {
+      "id": "D19",
+      "origin": "screen",
+      "test": "dcor(Temp ; Month)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp"
+        ],
+        "y": "Month"
+      },
+      "explore_p": 2.953116791169819e-27,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.5798057693028182,
+      "heldout_effect": 0.14427249553240695,
+      "threshold": 0.005,
+      "n_null": 13,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint Ozone~Temp,Wind is the most complete Ozone test; Temp-Month seasonality is a separate structure.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.001996007984031936,
+      "heldout_z": 9.783686363843946,
+      "heldout_effect": 0.48933809586946797,
+      "threshold": 0.005,
+      "n_null": 500,
+      "rationale": "Joint Temp,Wind",
+      "description": "Ozone levels depend jointly on temperature and wind speed. Ozone tends to be higher on hotter, calmer days and lower on cooler, windier days. The dependence holds on data that was not used to find it."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect Ozone to depend on Temp (+), Wind (-) and Solar_R (weaker), jointly stronger than pairwise; Temp seasonal across Month/row order; row-order autocorrelation since rows are daily. Plan: dcor joint tests, row-order tests, then nominate few.",
+    "survey": "Real: Ozone-Temp and Ozone-Wind dependence, Temp-Month/row seasonality, Ozone-Solar_R. Month-row and row-order results are trivial because rows are in date order (Month is monotone in row position), so they are not interesting. Wind-Temp is moderate. Focused search: joint dcor of Ozone on (Temp, Wind), (Temp, Wind, Solar_R); Ozone on Temp+Month; Temp on Wind+Solar_R. Possible interaction not visible pairwise. Check whether adjacent-day autocorrelation exists beyond Month trend via permute_rows after sort. Nominate the joint Ozone test and Ozone-Temp or Ozone-Wind if justified.",
+    "focused": "Ozone depends jointly on Temp and Wind (F2) strongly; Solar_R adds little. Nominate F2, maybe D9.",
+    "nomination": "Ozone depends on Temp and Wind jointly; Temp is seasonal.",
+    "report": "Ozone is tied to temperature and wind together, and this was confirmed on held-out data. The link between temperature and month was not confirmed: it narrowly missed the stricter threshold, so it is neither established nor ruled out. Solar radiation appeared to add little beyond temperature and wind. Other leads were not confirmed. These include the other pairwise links and the row-order structure, which mostly reflects the data being in date order."
+  },
+  "summary": "Ozone is tied to temperature and wind together, and this was confirmed on held-out data. The link between temperature and month was not confirmed: it narrowly missed the stricter threshold, so it is neither established nor ruled out. Solar radiation appeared to add little beyond temperature and wind. Other leads were not confirmed. These include the other pairwise links and the row-order structure, which mostly reflects the data being in date order."
+}

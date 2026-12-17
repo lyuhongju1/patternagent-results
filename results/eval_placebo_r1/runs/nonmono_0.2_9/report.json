@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "bad7b798a91fa8b7",
+    "explore_hash": "c9c39030627521c9",
+    "heldout_hash": "17e0573bca8f0916",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796948666.342
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: a small-integer column (int, 0-4), a heavy-tailed positive column (logn, likely lognormal), three continuous columns (g1, g2, g3; g1 and g3 look roughly Gaussian, g2 has a heavy right tail and may be a mixture or depend on another column), and a categorical column (cat, 4 levels with unequal frequencies). I expect possible links between columns: e.g. cat or int shifting the mean or scale of g2/logn, and correlations among g1, g2, g3. Row order is probably unstructured, but I will check it with permute_rows. Plan: test column-column dependence with permute_all, then use sort_by/cluster on cat or int to check for group-dependent structure, using permute_column to isolate which column carries the link. I will keep the number of tests small to limit the multiple-testing penalty.",
+    "survey": "The survey shows little real structure. The p-values are odd: several are tiny while bits saved are negative or z is near zero, so they look like artifacts of the compressor and null rather than genuine effects. Only weak candidates remain: g3 sorted with g1 kept (z about 3.8, modest bits saved), logn sorted with cat kept (z about 2.5), and int with g1 (z about 2.9). g2 with cat has a large z but a non-significant p. Row order shows nothing. My working hypothesis is that the columns are mostly independent, with at most a weak link between g3 and g1 and perhaps between logn and cat. The focused search should be small: permute_all on identity, and a few targeted tests such as sort_by g3 keeping g1, and sort_by cat keeping g2 and logn, against permute_column nulls. I will avoid many tests so the multiple-testing bar stays low.",
+    "focused": "No supported structure found. Targeted tests of cat against g2 and logn, and of g3 against g1, were not significant. The data look like independent columns with no row-order structure. I expect no confirmed findings.",
+    "report": "Nothing was confirmed. No test survived the multiple-testing threshold and the held-out check, so the data show no pattern. The columns look independent of each other and the row order looks unstructured. Some survey p-values were small, but they came with negative or tiny bits saved and did not hold up in follow-up tests, so I treat them as artifacts. This does not rule out weak effects that this sample size and the limited number of tests could not detect."
+  },
+  "summary": "Nothing was confirmed. No test survived the multiple-testing threshold and the held-out check, so the data show no pattern. The columns look independent of each other and the row order looks unstructured. Some survey p-values were small, but they came with negative or tiny bits saved and did not hold up in follow-up tests, so I treat them as artifacts. This does not rule out weak effects that this sample size and the limited number of tests could not detect."
+}

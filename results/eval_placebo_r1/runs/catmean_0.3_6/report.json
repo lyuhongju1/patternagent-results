@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9fa46c24d3038bc",
+    "explore_hash": "0857b9891b50e1b0",
+    "heldout_hash": "38adf884b3fa29de",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949368.215
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed type (three Gaussian-like numerics g1, g2, g3; a skewed positive column logn, probably lognormal; a 4-level categorical cat; a 5-level integer int). Row order is probably arbitrary, so I expect little or no row-order structure. I would look for dependence between columns: correlations among g1, g2, g3 (g2 has heavy tails or outliers), links from cat or int to the numeric columns (group mean or variance shifts), and any dependence of logn on the others. I will use column-wise nulls (permute_all, permute_columns) and a few sort_by/cluster follow-ups, keeping the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: some are tiny while bits saved is negative or z is near zero, so they look unreliable. The positive savings are small compared with the noise. The most plausible weak lead is cat with int (z 3.8) and g2 with g1 (z 2.5), plus the logn/g1 link (z 5.2, but p 0.19). I expect little or no real structure, and row order is probably arbitrary (permute_rows shows no gain). In the focused search I will run a few targeted tests: cat sorted against int and against g1/g2 with permute_column(cat); g2 sorted with g1 kept; and a g1-g2-g3 correlation test using permute_columns. I will keep the test count low to avoid raising the multiple-testing bar.",
+    "focused": "Follow-up tests on the survey leads (int given cat, g1 given g2) did not reproduce them. No evidence of real structure. Most likely the columns are independent and the row order is arbitrary.",
+    "report": "No pattern was confirmed. The survey leads did not hold up when I tested them directly, and no candidates reached confirmation. The data look consistent with independent columns and an arbitrary row order. This does not prove there is no structure. I only ran a limited set of tests, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. The survey leads did not hold up when I tested them directly, and no candidates reached confirmation. The data look consistent with independent columns and an arbitrary row order. This does not prove there is no structure. I only ran a limited set of tests, and weak effects could be missed."
+}

@@ -1,0 +1,90 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ef1e90288ae951c8",
+    "explore_hash": "efb406d1dbfb7274",
+    "heldout_hash": "7eee14b5f34135ce",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945915.682
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 6.338258719009658e-14,
+      "explore_bits_saved": 45.78345755067858,
+      "heldout_p": 0.1358275641431446,
+      "heldout_z": 1.4915103186334449,
+      "heldout_bits_saved": 8.758211694904276,
+      "heldout_threshold": 0.005,
+      "rationale": "Check whether g1 and g3 carry row-order structure."
+    },
+    {
+      "id": "F32",
+      "origin": "focused",
+      "test": "select(cols=['g3']) | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 7.4425329512399095e-28,
+      "explore_bits_saved": 64.32381557110602,
+      "heldout_p": 0.01409680608470003,
+      "heldout_z": 2.4547870676940744,
+      "heldout_bits_saved": 12.187331844464552,
+      "heldout_threshold": 0.005,
+      "rationale": "Is the row-order structure in g3 alone?"
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: a table with 6 columns (categorical cat, small integer int, Gaussian-like g1, g3, heavy-tailed g2, lognormal-like logn). Likely nulls: columns mostly independent, but there may be dependence between cat/int and the continuous columns, or between g columns (e.g. g2 may be a nonlinear function of g1/g3, given its skew and outliers). Row order may carry structure (drift or runs) too. I will look for: cross-column links via permute_all versus sort_by/cluster transforms, group-level differences in the continuous columns by cat or int, and row-order structure via permute_rows on identity. I will keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey is significant after correction. The only hint is S1, row-order structure (identity vs permute_rows, p about 0.012), which suggests some serial dependence or drift in one or more columns. The column-to-column links look absent. For the focused search I would run a few targeted row-order tests, for example permute_rows on a single column or on the heavy-tailed g2 and logn columns, to find which column carries the order structure. I would keep the number of tests small and not pursue the weak cross-column hints.",
+    "focused": "g3 has strong row-order structure, such as serial correlation or drift. g1, g2, logn, cat and int show none on their own. The g1+g3 result is explained by g3 alone.",
+    "report": "No finding was confirmed. In the exploration part, the g3 column looked strongly ordered by row, so neighbouring values resembled each other. On the held-out part the same effect was much weaker and did not pass the required threshold. I therefore can't call it a real pattern. It may be a weak real effect, but this data doesn't establish it. The other columns showed no clear structure in row order or in links between columns."
+  },
+  "summary": "No finding was confirmed. In the exploration part, the g3 column looked strongly ordered by row, so neighbouring values resembled each other. On the held-out part the same effect was much weaker and did not pass the required threshold. I therefore can't call it a real pattern. It may be a weak real effect, but this data doesn't establish it. The other columns showed no clear structure in row order or in links between columns."
+}

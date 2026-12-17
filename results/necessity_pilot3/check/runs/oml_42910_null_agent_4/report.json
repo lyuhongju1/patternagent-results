@@ -1,0 +1,111 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797402494.248
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 8.435800459125168e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 2.534866372625775,
+      "heldout_effect": 0.05707667072957144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 103,
+      "rationale": "recheck row drift",
+      "description": null
+    },
+    {
+      "id": "S34",
+      "origin": "survey",
+      "test": "sort_by(by=['i2_rcf_1_e']) | permute_column(col=i2_rcf_1_e)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "i2_rcf_1_e"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "i2_rcf_1_e"
+          }
+        }
+      },
+      "explore_p": 3.2899953267377596e-05,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": -0.7449437560009132,
+      "heldout_effect": -51.22213610794279,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_p ; i1_rcf_1_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_p"
+        ],
+        "y": "i1_rcf_1_e"
+      },
+      "explore_p": 2.449827593015015e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.026093863408340204,
+      "heldout_effect": -0.00045763537431549317,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "within-leg link",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Row-position drift of o_dep_2_e (robust in rank too), plus the two strongest lower-confidence leads.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Itinerary-like table: expect missingness of i2/i3 blocks tied to legs, strong within-block links (p vs e, dlv vs hops), cross-leg similarity, and possible joint dependence of dlv_e on hops and dlv_p. Check ID/row-order structure in nr cautiously. Will use survey and screen leads, then joint dcor tests and block compression tests.",
+    "survey": "Most survey/screen/profile hits look like chance or sparse-column artifacts. Test: (1) o_dep_2_e vs row position; (2) legs vs missingness/dense columns of leg blocks; (3) joint dependence among dense columns, e.g. dlv_e on dlv_p and hops within a leg, and rcs_p/rcs_e; (4) sharpen S34/S76 sort_by leads on o_rcs_p and i2_rcf_1_e.",
+    "focused": "Best leads: o_dep_2_e drifts with row position (dcor and rank both significant); i1_rcs_p vs i1_rcf_1_e is weaker (dcor only, rank marginal); sort_by leads on o_rcs_p and i2_rcf_1_e are modest. No joint dependence among dense columns found; legs not tied to dense columns.",
+    "nomination": "o_dep_2_e drifts with row order; weaker leads: i2_rcf_1_e ordering and i1_rcs_p/i1_rcf_1_e link.",
+    "report": "Nothing was confirmed. I nominated three leads: o_dep_2_e drifting with row order, the ordering of i2_rcf_1_e, and the link between i1_rcs_p and i1_rcf_1_e. On the held-out rows each one missed the corrected threshold, although each held-out p-value was small. So I can't call any of them real structure. They may be weak real effects that need more data, or they may be chance. The remaining survey, screen and joint-profile hits looked like multiple-testing noise, and sparse mostly-missing columns inflated some of them. I found no joint dependence among the dense columns, and the number of legs was not tied to the dense columns I tested."
+  },
+  "summary": "Nothing was confirmed. I nominated three leads: o_dep_2_e drifting with row order, the ordering of i2_rcf_1_e, and the link between i1_rcs_p and i1_rcf_1_e. On the held-out rows each one missed the corrected threshold, although each held-out p-value was small. So I can't call any of them real structure. They may be weak real effects that need more data, or they may be chance. The remaining survey, screen and joint-profile hits looked like multiple-testing noise, and sparse mostly-missing columns inflated some of them. I found no joint dependence among the dense columns, and the number of legs was not tied to the dense columns I tested."
+}

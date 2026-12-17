@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "844f6f4b4e35bd63",
+    "explore_hash": "0b84d4e1ad1a56e5",
+    "heldout_hash": "5e1e8acee2f9f17d",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949024.654
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['cat'],keep=['g1']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00010956327999042708,
+      "explore_bits_saved": 51.09789964170068,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9846719880954735,
+      "heldout_bits_saved": 15.4157834543621,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['cat'],keep=['g1']) | permute_column(col=cat)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "cat"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "cat"
+        }
+      },
+      "explore_p": 0.00010956327999042708,
+      "explore_bits_saved": 51.09789964170068,
+      "heldout_p": 0.36923076923076925,
+      "heldout_z": 0.9846719880954735,
+      "heldout_bits_saved": 15.4157834543621,
+      "heldout_threshold": 0.005,
+      "rationale": "Check whether cat is linked to g1 (group shift)."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: three continuous Gaussian-like columns (g1, g2, g3), a lognormal-like column (logn), a small integer column (int, 5 levels) and a categorical column (cat, 4 levels). I expect there is little or no row-order structure, so permute_rows is unlikely to find anything. I would look for dependence between columns: correlations among g1, g2 and g3; a link between cat or int and the continuous columns (group mean or variance shifts); and a link between int and cat. The tests are sort_by or cluster on the suspected driver column, scored against permute_all or permute_column. The heavy-tailed logn column may relate to the others through scale. I will be sparing with tests to keep the multiple-testing bar low.",
+    "survey": "The survey shows nothing convincing. The p-values are odd: negative bits saved still get small p, so the p-values look unreliable. The z-scores are mostly small. The largest positive z are S20 (g2 sorted, logn kept, z 5.2, p 0.19), S19 (cat sorted, g1 kept, z 3.8) and S12 and S15 (int sorted, logn kept, z 2.5). S20 has a large z but a poor p, so it may be a heavy-tailed or noisy compression result. The best guess is that the columns are mostly independent, with a possible weak link between cat and g1, and between g2 and logn (a scale relation) or int and logn. For the focused search I will run a few targeted tests: sort by cat with g1 kept, using permute_column on cat; sort by g2 with logn kept; and sort by int with logn kept. I might also try select on two columns with permute_columns to check the g2/logn link. I will keep the number of tests small. The default expectation is that the data is mostly null.",
+    "focused": "No pattern found. The repeat tests did not reproduce the survey's weak signals, so these look like noise. The columns appear independent.",
+    "report": "No pattern was confirmed. The one candidate, a possible link between the category column and g1, failed on the held-out part. The other survey results looked like noise. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a possible link between the category column and g1, failed on the held-out part. The other survey results looked like noise. The data is consistent with independent columns and no row-order structure. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

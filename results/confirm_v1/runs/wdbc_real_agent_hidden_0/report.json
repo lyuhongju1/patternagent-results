@@ -1,0 +1,158 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b2437ba349b57e86",
+    "explore_hash": "28f833ae2201fcc8",
+    "heldout_hash": "81e1a300cf4a89af",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797124764.924
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c01, c10, c21 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c10",
+          "c21"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 20.448504984483552,
+      "heldout_effect": 0.7259435584869955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "label vs size",
+      "description": "The two-level label c09 is jointly associated with the three size-type columns c01, c10 and c21. Rows labelled L1 and L2 tend to occupy different regions of this size space."
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 1.198233133290203e-06,
+      "confirmed": false,
+      "heldout_p": 0.004995836802664446,
+      "heldout_z": 2.268557236639401,
+      "heldout_effect": 74.891526416126,
+      "threshold": 0.0033333333333333335,
+      "n_null": 220,
+      "rationale": "row order structure",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c10, c22, c25 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c10",
+          "c22",
+          "c25"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 1.4734820565497062e-258,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 21.759533804514714,
+      "heldout_effect": 0.6941391319448006,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence of label",
+      "description": "The label c09 is also jointly associated with c10, c22 and c25, which mix a size column with two shape-type columns. The label is tied to both size and shape together."
+    }
+  ],
+  "nomination_reason": "Joint label dependence and row-order structure.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c01, c10, c21 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c10",
+          "c21"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 20.448504984483552,
+      "heldout_effect": 0.7259435584869955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "label vs size",
+      "description": "The two-level label c09 is jointly associated with the three size-type columns c01, c10 and c21. Rows labelled L1 and L2 tend to occupy different regions of this size space."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(c10, c22, c25 ; c09)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c10",
+          "c22",
+          "c25"
+        ],
+        "y": "c09"
+      },
+      "explore_p": 1.4734820565497062e-258,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 21.759533804514714,
+      "heldout_effect": 0.6941391319448006,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "joint dependence of label",
+      "description": "The label c09 is also jointly associated with c10, c22 and c25, which mix a size column with two shape-type columns. The label is tied to both size and shape together."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong correlation blocks among size-related columns, many columns depending on binary c09, possible nonlinear/joint links, and no row-order structure. Plan: survey, then joint dcor tests on c09 and key columns, nominate a few complete tests.",
+    "survey": "Strong correlation blocks (size: c01,c10,c12,c18,c21,c27; c17,c19,c31; shape: c02,c06,c07,c22,c23,c25,c26; c04-c13) are real but obvious. Focus on: joint dependence of c09 on 2-3 columns (e.g. c22,c25,c10), joint dependence of a column on pairs (e.g. c04 on c13+size), and row-order structure (S1) via __row__ dependence tests.",
+    "focused": "c09 label depends jointly on size columns (and on c10,c22,c25); a weak row-order structure exists. Nominate F4 and F5.",
+    "nomination": "Label depends on size/shape columns; weak row-order structure.",
+    "report": "Summary: the label column c09 depends on combinations of size and shape columns, and this held up on held-out data. The strong correlations among size columns were obvious and were not nominated. A weak row-order pattern did not confirm, so it is not established."
+  },
+  "summary": "Summary: the label column c09 depends on combinations of size and shape columns, and this held up on held-out data. The strong correlations among size columns were obvious and were not nominated. A weak row-order pattern did not confirm, so it is not established."
+}

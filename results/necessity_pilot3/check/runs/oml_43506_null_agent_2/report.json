@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d213c7f6cb397a55",
+    "explore_hash": "1c6e943133f79cfe",
+    "heldout_hash": "a58bde483f7c48c5",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797392109.797
+  },
+  "n_survey": 52,
+  "n_screen": 1128,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Chinese_Yuan ; Indian_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Chinese_Yuan"
+        ],
+        "y": "Indian_Rupee"
+      },
+      "explore_p": 1.5731483447706463e-08,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.3351484373951781,
+      "heldout_effect": 0.00777251259687943,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "Check top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(Australian_Dollar ; Sri_Lanka_Rupee)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Australian_Dollar"
+        ],
+        "y": "Sri_Lanka_Rupee"
+      },
+      "explore_p": 1.3766716150754779e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8389021527258711,
+      "heldout_effect": -0.008343177845026611,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Check pairwise lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise dependences that replicated in the focused search.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The table looks like daily exchange rates against the US dollar, with 47 currencies and 1400 rows that are probably in time order. I expect three kinds of structure:\n1. Strong row-order structure. Each currency should be a slowly drifting, autocorrelated series. I would test this with permute_rows against the identity transform.\n2. Strong cross-currency dependence. Euro, Danish Krone, Swiss Franc and Swedish Krona should be linked. The pegged currencies (Saudi Riyal, UAE Dirham, Kuwaiti Dinar) and the commodity currencies (AUD, NZD, CAD, NOK) should form their own groups. I would check this with pairwise dependence tests and with joint tests of one currency on two or three others.\n3. Missingness that depends on the period, since many columns start or stop at different times. This could show up as a shared structure across columns.\nMost of this is trivially strong because the series are non-stationary, so I would favour tests with a clear, specific signal. Examples are a joint test of one currency on a few others, and a test of structure along the row order. I would nominate only a few of these.",
+    "survey": "The rows look shuffled, not in time order. The row-order test is weak, and pairwise dependence between currencies is small even for pairs that should move together, such as the Euro with the Danish Krone. So I don't expect the usual time-series structure.\n\nLikely real:\n- Chinese_Yuan with Indian_Rupee has by far the strongest pairwise result (z 5.5). Indian_Rupee with U_K__Pound_Sterling and Australian_Dollar with Sri_Lanka_Rupee are the next candidates. Canadian_Dollar with Japanese_Yen and Brunei_Dollar with Libyan_Dinar are weaker.\n- The Mexican_Peso sort test is the only compression lead that stands out (p 0.0006). It says other columns are organised by Mexican_Peso value. I'd follow it up with dependence tests of Mexican_Peso against specific partners.\n\nProbably artifacts:\n- The joint-triple profile is dominated by Nuevo_Sol, Tunisian_Dinar, Algerian_Dinar and Peso_Uruguayo. These columns are 70% or more missing. Their joint dcor is probably inflated by the small number of complete rows, and by shared missingness blocks, which suggests a period effect. I wouldn't trust these without a check.\n- The other sort-by-column tests, the cluster tests and the weaker pairwise results are consistent with chance given about 1,200 tests.\n\nPlan for the focused search:\n1. Run dcor and rank tests on Chinese_Yuan vs Indian_Rupee, and on Indian_Rupee vs U_K__Pound_Sterling.\n2. Run joint dcor tests of a well-observed column on two or three others, for example Indian_Rupee on Chinese_Yuan plus the Pound. Run the same joint tests for the Mexican_Peso lead.\n3. Run one or two of the Nuevo_Sol/Tunisian_Dinar triples to see whether they hold up. They probably won't.\n4. Nominate only a few tests.",
+    "focused": "Leads that hold up in the focused search: Chinese_Yuan with Indian_Rupee, and Australian_Dollar with Sri_Lanka_Rupee. The joint test of the Rupee on the Yuan and the Pound adds nothing over the Yuan alone. The Nuevo_Sol/Tunisian_Dinar joint triple was an artifact of missing data and did not hold up. I plan to nominate Yuan\u2013Rupee and AUD\u2013Sri Lanka Rupee.",
+    "nomination": "Yuan\u2013Rupee and AUD\u2013Sri Lanka Rupee dependence.",
+    "report": "Nothing was confirmed. The two nominated pairwise dependences, Chinese_Yuan with Indian_Rupee and Australian_Dollar with Sri_Lanka_Rupee, both missed the held-out threshold. Their held-out p-values were small but just above the bar, so they may be weak real effects. This data does not establish them. The joint-column leads were driven by heavy missingness and did not hold up. The data show no solid evidence of row-order structure or of cross-currency dependence beyond what chance would produce."
+  },
+  "summary": "Nothing was confirmed. The two nominated pairwise dependences, Chinese_Yuan with Indian_Rupee and Australian_Dollar with Sri_Lanka_Rupee, both missed the held-out threshold. Their held-out p-values were small but just above the bar, so they may be weak real effects. This data does not establish them. The joint-column leads were driven by heavy missingness and did not hold up. The data show no solid evidence of row-order structure or of cross-currency dependence beyond what chance would produce."
+}

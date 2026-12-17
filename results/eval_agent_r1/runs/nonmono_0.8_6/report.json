@@ -1,0 +1,229 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "4b82e3a7c241b76f",
+    "explore_hash": "61b6f0a646169b3e",
+    "heldout_hash": "59476b9779ff2e42",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944175.369
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 9.172160572644179e-23,
+      "explore_bits_saved": 207.40149898633172,
+      "heldout_p": 0.0014525365632397616,
+      "heldout_z": 3.1840027023872857,
+      "heldout_bits_saved": 93.74117346620005,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "",
+      "description": "Sorting rows by g1 makes the table compress better than when g1 is shuffled. This means g1 is linked to at least one other column. The test does not say which column, and the g1-g3 finding is the likely source."
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 231.47650704702392,
+      "heldout_p": 1.2606955224084048e-94,
+      "heldout_z": 20.637640027225977,
+      "heldout_bits_saved": 103.68369284093205,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "",
+      "description": "When rows are ordered by g3, neighbouring g1 values are similar. Shuffling g3 destroys this, so g3 and g1 are really related. The result held on the held-out data."
+    },
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.0,
+      "explore_bits_saved": 232.06558732555004,
+      "heldout_p": 2.583165721308385e-120,
+      "heldout_z": 23.32312709390655,
+      "heldout_bits_saved": 105.58673528458758,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "Check g1-g3 link by shuffling g1 instead of g3.",
+      "description": "The same g1-g3 relationship appears when g1 is the column that is shuffled. The link holds whichever of the two columns is shuffled, so it is a genuine dependence between them and not a quirk of one column's distribution. It held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 3.509376455241142e-23,
+      "explore_bits_saved": 219.98435959938433,
+      "heldout_p": 0.06153846153846154,
+      "heldout_z": 2.496527745197591,
+      "heldout_bits_saved": 42.56159648883113,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": ""
+    },
+    {
+      "id": "S13",
+      "origin": "survey",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=g2)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g2"
+        }
+      },
+      "explore_p": 4.581812042976303e-05,
+      "explore_bits_saved": 13.70447818425464,
+      "heldout_p": 1.0,
+      "heldout_z": -0.0067055210130711005,
+      "heldout_bits_saved": -0.026419710546861097,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": ""
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g2'],keep=['int']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g2"
+              ],
+              "keep": [
+                "int"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 0.00027791937087358494,
+      "explore_bits_saved": 13.510879626398946,
+      "heldout_p": 0.9846153846153847,
+      "heldout_z": 0.03705514882487505,
+      "heldout_bits_saved": 0.1295415850822792,
+      "heldout_threshold": 0.0016666666666666668,
+      "rationale": "Check g2-int link with the other column shuffled."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns: three continuous columns (g1, g2, g3), one integer column (0-4), one categorical column (p, q, r, s) and a skewed positive column (logn, probably log-normal). I expect g2 and g3 to have heavy tails or outliers. Likely structure is dependence between columns, for example the categorical or integer column shifting the mean or spread of the continuous columns, or correlation between g1, g2 and g3. There may also be a monotone or nonlinear link with logn. I have no reason to expect row-order structure unless the rows are sorted by time, so I'll check that with permute_rows. I'll use permute_all as the main null for between-column links. Then I'll follow up with sort_by or cluster on the strongest candidate columns, using column-specific nulls to separate real effects from marginal skew. I'll keep the number of tests small because each one raises the bar for the others.",
+    "survey": "g3 and g1 are strongly linked. Sorting by g3 and keeping g1 compresses far better than the shuffle (S11), and sorting by g1 alone also saves bits (S6). That points to a dependence between g1 and g3, perhaps nonlinear, since sort_by on g3 with g1 kept gives a huge z. g3 sorted with other columns kept (cat, int, logn, g2) shows nothing, so the link looks specific to the g1-g3 pair. S2 and S6 keep all columns, so they probably pick up the same g1-g3 link. A weaker lead is g2 with int (S13, p about 5e-5), which may or may not survive the multiple-testing correction. Other leads (int with g1, row order) are not significant. Plan for the focused search: (1) confirm g1-g3 with permute_columns or permute_column on g1 after sorting by g3, and check whether g2 modifies it; (2) test the g2-int link with sort_by g2 keeping int against permute_column(int); (3) check whether g1 and g3 together relate to g2 through select([g1,g3,g2]) with cluster. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are strongly linked, and the link holds whichever of the two is shuffled. A weaker g2-int link is p about 3e-4, which may fall short of the corrected threshold.",
+    "report": "The data shows one robust pattern: g1 and g3 are statistically dependent, and this held on the held-out data. The g1 sorting result is probably the same dependence. The g2-int lead and the all-columns g3 sort did not confirm. No other links were found for cat, logn, int, or row order. The form of the g1-g3 relationship (for example linear or curved) was not characterised."
+  },
+  "summary": "The data shows one robust pattern: g1 and g3 are statistically dependent, and this held on the held-out data. The g1 sorting result is probably the same dependence. The g2-int lead and the all-columns g3 sort did not confirm. No other links were found for cat, logn, int, or row order. The form of the g1-g3 relationship (for example linear or curved) was not characterised."
+}

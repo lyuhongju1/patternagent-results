@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423136.311
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 11,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(aged_70_older ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "aged_70_older"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 2.3692953068785543e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 2.861381299627869,
+      "heldout_effect": 0.11317499939684189,
+      "threshold": 0.005,
+      "n_null": 108,
+      "rationale": "Sharpen lead.",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.005,
+      "n_null": 55,
+      "rationale": "Row lead.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Vaccination coverage vs aged_70_older (supported by dcor and rank) and vs row order (time proxy); the population-deaths lead failed the rank check.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "COVID country-date panel: expect country-constant demographic columns to be strongly inter-related, per-capita/count/smoothed columns to be near-deterministic (trivial), and time-dependent vaccination and stringency structure. Look for non-trivial joint dependence (e.g. deaths per million on age, vaccination, date) and row-order/date structure.",
+    "survey": "Survey is null; screen leads are mostly sparse-column artefacts. Test a few joint dependences on well-populated columns (vaccination per hundred on row/date + age/HDI; deaths/cases per million on date + demographics) and sharpen the dense-column leads (deaths vs population, vaccination vs aged_70_older, vaccination vs row). Expect most to be chance.",
+    "focused": "Population vs deaths per million is significant on distance correlation but not on ranks, so it is likely driven by a few extreme values. Vaccination coverage vs aged_70_older holds on both dcor and rank, and vaccination vs row order (date proxy) is also significant. Candidates to nominate: F2, F6, maybe F9; F1/F5 are doubtful.",
+    "nomination": "Vaccination coverage depends on older-age share and on time/row position.",
+    "report": "Nothing was confirmed. Both nominated tests were suggestive on held-out data but missed the corrected threshold, so they are not established findings. The survey showed no significant structure. The screen's strongest leads mostly involved sparse columns or were driven by a few extreme values: the population and deaths link disappeared on ranks. The two vaccination leads (older-age share, and row position as a time proxy) stayed weakly suggestive but unproven. The data shows no reliably confirmed structure."
+  },
+  "summary": "Nothing was confirmed. Both nominated tests were suggestive on held-out data but missed the corrected threshold, so they are not established findings. The survey showed no significant structure. The screen's strongest leads mostly involved sparse columns or were driven by a few extreme values: the population and deaths link disappeared on ranks. The two vaccination leads (older-age share, and row position as a time proxy) stayed weakly suggestive but unproven. The data shows no reliably confirmed structure."
+}

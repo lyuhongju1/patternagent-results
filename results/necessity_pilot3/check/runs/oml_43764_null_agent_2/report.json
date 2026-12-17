@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "aae6c291066bc135",
+    "explore_hash": "93fafeec52d65ce1",
+    "heldout_hash": "ab0b49497e45b6d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797395034.378
+  },
+  "n_survey": 72,
+  "n_screen": 2278,
+  "n_focused": 15,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(population ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "population"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 4.924614891689346e-10,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.3628942624402292,
+      "heldout_effect": 0.005689354070914768,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(total_tests ; new_deaths_per_million)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "total_tests"
+        ],
+        "y": "new_deaths_per_million"
+      },
+      "explore_p": 2.614118441972258e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.5412978278865497,
+      "heldout_effect": -0.014034579784973342,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(new_cases_per_million ; new_tests_smoothed)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "new_cases_per_million"
+        ],
+        "y": "new_tests_smoothed"
+      },
+      "explore_p": 3.0367342402181697e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.017514365002955,
+      "heldout_effect": 0.00034519857754604366,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "screen lead",
+      "description": null
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(__row__ ; people_fully_vaccinated_per_hundred)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "people_fully_vaccinated_per_hundred"
+      },
+      "explore_p": 7.532516221772354e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 1.8191575756154006,
+      "heldout_effect": 0.04977372656578369,
+      "threshold": 0.0025,
+      "n_null": 55,
+      "rationale": "row lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest dense-column leads; others are sparse-column artefacts or weaker.",
+  "confirmed": [],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "COVID country-day panel. Expect strong country-constant covariate links (age, life expectancy, HDI, GDP), definitional links (per-million vs raw, smoothed vs raw), date-driven vaccination and cumulative columns, and block-wise missingness. Look for non-trivial joint dependence (e.g. deaths per million on age, vaccination, date) with dcor on 2-3 columns; nominate few tests.",
+    "survey": "Survey is null (best p 0.064, no row-order structure). Screen's top hits mostly involve sparse columns (small overlap, inflated dcor) and are likely chance. Test in focused search: (1) dense definitional/country-level links (median_age~aged_65_older, life_expectancy~HDI, gdp~HDI, cases per million~new_cases); (2) joint dependence of deaths/positive rate on date, age and vaccination; (3) modest screen leads (new_cases_per_million~new_tests_smoothed, new_deaths_per_million~total_tests, vaccination rate~aged_70_older); (4) vaccination vs date/row. Nominate few.",
+    "focused": "Definitional/country-level links absent. Candidate leads: population~new_deaths_per_million (F6, non-monotone, possibly outlier-driven), total_tests~new_deaths_per_million (F7), new_cases_per_million~new_tests_smoothed (F5), row position~vaccination rate (F15). Joint tests did not add beyond single leads.",
+    "nomination": "Weak dependences of new deaths per million on population and total tests, cases per million on tests, and vaccination rate on row position.",
+    "report": "Nothing was confirmed. The survey found nothing beyond chance, and no row-order structure. In the focused search, the expected links between dense columns (age measures with each other, life expectancy with development index, per-million with raw counts) did not show up. Four weak leads from the exploration part went to confirmation: new deaths per million against population, new deaths per million against total tests, new cases per million against smoothed new tests, and vaccination rate against row position. Each held-out p-value was small but did not pass the multiple-testing threshold, so they are suggestive at most. The data show no reliable structure here, and I cannot rule out weak dependences."
+  },
+  "summary": "Nothing was confirmed. The survey found nothing beyond chance, and no row-order structure. In the focused search, the expected links between dense columns (age measures with each other, life expectancy with development index, per-million with raw counts) did not show up. Four weak leads from the exploration part went to confirmation: new deaths per million against population, new deaths per million against total tests, new cases per million against smoothed new tests, and vaccination rate against row position. Each held-out p-value was small but did not pass the multiple-testing threshold, so they are suggestive at most. The data show no reliable structure here, and I cannot rule out weak dependences."
+}

@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3521f19e21829f02",
+    "explore_hash": "f58518ecbb901135",
+    "heldout_hash": "e0de5b4993a34ce7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952513.45
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mostly tabular dataset with rows probably in arbitrary order, so row-order structure is unlikely. Likely structure is between columns: the categorical column (cat) may shift the means or variances of the Gaussian columns (g1, g2, g3). The skewed logn column may depend on cat or on a Gaussian column. The integer column (int, 5 levels) may relate to cat or to the others. g2 has a wide range and may be a mixture or mix of g1/g3. I will look for column dependence with permute_column and permute_columns nulls, sorting by cat or int, and clustering. I will also check for row-order structure with permute_rows.",
+    "survey": "The only notable signal is g1: sorting by g1 compresses better than shuffled g1 (S7, p about 0.0016), which suggests g1 has row-order structure or a link to other columns. Sorting by g1 alone does not compress the other columns more than shuffles in a few of the tests, but int sorted with g1 kept is weak. Test the following in focused search: (1) g1 versus int (sort_by int, keep g1, with permute_column int, already weak); (2) g1 against each of cat, logn, g2, g3 with permute_column g1; (3) a possible nonlinear or heavy-tail link, such as g1 variance depending on int or cat. The row-order null (permute_rows) was null, so row-order structure is unlikely. Keep the number of tests small because of the multiple-testing correction.",
+    "focused": "No further support for g1 linking to g2, g3 or logn. The survey g1 signal (S7) is likely a weak or chance effect, or a link to int/cat only. I found nothing new.",
+    "report": "No pattern was confirmed. The survey's strongest result was a weak hint involving the g1 column, but follow-up tests did not support it and no candidate reached confirmation. The data look consistent with independent columns in arbitrary row order. This does not prove there is no structure, only that none was detectable with the tests run."
+  },
+  "summary": "No pattern was confirmed. The survey's strongest result was a weak hint involving the g1 column, but follow-up tests did not support it and no candidate reached confirmation. The data look consistent with independent columns in arbitrary row order. This does not prove there is no structure, only that none was detectable with the tests run."
+}

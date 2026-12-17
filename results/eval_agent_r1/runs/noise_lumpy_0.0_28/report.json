@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d1caa79f7a74e79",
+    "explore_hash": "6b79c789f72b1e83",
+    "heldout_hash": "55936a61f40c6f2f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796942646.516
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect three continuous columns (g1, g2, g3) that may be correlated with each other. g2 has a heavy left tail, so possibly a nonlinear or outlier-driven link. The categorical column cat is dominated by level a, and the int and logn columns are skewed counts. I would look for these things:\n- links between the continuous columns, tested with permute_columns against permute_all;\n- links between cat and the numeric columns, using sort_by or cluster;\n- any dependence on row order, tested with permute_rows, in case the rows are ordered in time or by group.\nI will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Two leads. (1) logn: sorting by logn saves many bits against a shuffle of logn, so logn is linked to the other columns. It does not clearly link to g2 (S22 weak), so check logn against cat, int, g1 and g3 together. (2) g3 and int: sorting by g3 and keeping int is nominally significant, and g1 and int is weaker, so int may depend on the continuous columns. Everything else, including row order, looks null. Focused tests: sort_by logn keeping each of the other columns, with permute_column(logn); a g3 or g1 sort keeping int, with a different bin count; and a combined sort_by logn then int. I will keep the number of tests small because the multiple-testing bar rises with each one.",
+    "focused": "The follow-ups did not explain the logn lead. logn shows only a weak link to cat, and nothing clear with int, g1 or g3. I found no new structure.",
+    "report": "Nothing was confirmed. No test passed the multiple-testing threshold, so no candidates went to the held-out part. The strongest lead was a possible link between logn and the other columns, and a weaker one between int and g3. Neither survived follow-up, and the follow-up tests did not isolate which column logn was linked to. Row order and the cluster tests showed nothing. The data is consistent with mostly independent columns, though weak structure could exist that these tests lacked the power to detect."
+  },
+  "summary": "Nothing was confirmed. No test passed the multiple-testing threshold, so no candidates went to the held-out part. The strongest lead was a possible link between logn and the other columns, and a weaker one between int and g3. Neither survived follow-up, and the follow-up tests did not isolate which column logn was linked to. Row order and the cluster tests showed nothing. The data is consistent with mostly independent columns, though weak structure could exist that these tests lacked the power to detect."
+}

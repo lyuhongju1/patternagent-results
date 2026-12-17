@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "209b79018baa7582",
+    "explore_hash": "2569c5d591fd371b",
+    "heldout_hash": "45bd659cfc7f5cc8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956579.119
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table: a skewed categorical (cat, dominated by a and b), three continuous columns (g1, g2, g3; g2 looks heavy-tailed, wider than the others), a heavy-tailed count-like column (logn) and a bounded integer (int). Likely structure: dependence between columns, e.g. cat shifting the mean or scale of g2/g3, logn and int related to each other or to cat, and possibly correlated Gaussians among g1-g3. Row order may carry no structure, but I'll check for drift or blocks. I'll test cross-column links with column-level shuffles (permute_all, permute_column on cat), sort_by or cluster on cat or on the g columns, and use permute_rows only to check row order. I'll keep the number of tests small to hold the multiple-testing bar.",
+    "survey": "The survey found only one lead: g1 sorted by int (S22, p about 0.001). That is below the 0.01 threshold divided by the 26 survey tests, so it's borderline. Everything else is consistent with noise, including row order and the cat links. The focused search should check whether g1 depends on int, perhaps as a mean shift or a trend. I'd test sort_by int keeping g1 with a different bin setting, and a version that keeps g1 and g2 or g3 to see whether the link is specific to g1. I'd run only a few tests so the multiple-testing bar stays low. The rest of the data looks like independent columns.",
+    "focused": "The only candidate is a link between int and g1. Re-testing it with a different shuffle gave a similar result (p about 0.002), but that is the same signal and doesn't clear a threshold that accounts for the 28 tests so far. Adding g2 and g3 diluted it, so the link looks specific to g1. The rest looks like noise. I'm stopping here to keep the bar low.",
+    "report": "Nothing was confirmed. The one lead was a possible link between the integer column and g1. It was suggestive but did not clear the corrected threshold, so it did not reach confirmation. No evidence was found of row-order structure, or of links between the categorical column and the other columns. Nothing was found among the continuous columns either. The data looks like mostly independent columns. A weak int\u2013g1 relationship can't be ruled out, but this analysis doesn't support it."
+  },
+  "summary": "Nothing was confirmed. The one lead was a possible link between the integer column and g1. It was suggestive but did not clear the corrected threshold, so it did not reach confirmation. No evidence was found of row-order structure, or of links between the categorical column and the other columns. Nothing was found among the continuous columns either. The data looks like mostly independent columns. A weak int\u2013g1 relationship can't be ruled out, but this analysis doesn't support it."
+}

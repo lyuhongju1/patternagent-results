@@ -1,0 +1,123 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "55be2fe66ac212c3",
+    "explore_hash": "6ffca155eda9dee7",
+    "heldout_hash": "2a24d3a094cb8693",
+    "n_explore": 277,
+    "n_heldout": 118,
+    "created": 1797234527.366
+  },
+  "n_survey": 36,
+  "n_screen": 561,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F24",
+      "origin": "focused",
+      "test": "dcor(failures, school ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "failures",
+          "school"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0005473278329431779,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.40929445405284565,
+      "heldout_effect": -0.017962719759944956,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "Joint dependence of G3 on school and failures together.",
+      "description": null
+    },
+    {
+      "id": "F23",
+      "origin": "focused",
+      "test": "linear(failures, school ; G3)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "failures",
+          "school"
+        ],
+        "y": "G3"
+      },
+      "explore_p": 0.0003116789395221864,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.7467089517900832,
+      "heldout_effect": 0.06439343976142226,
+      "threshold": 0.0025,
+      "n_null": 7,
+      "rationale": "Joint linear dependence of G3 on school and failures.",
+      "description": null
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "dcor(school, schoolsup ; health)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "school",
+          "schoolsup"
+        ],
+        "y": "health"
+      },
+      "explore_p": 2.7276669150056153e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -6.655457002686971,
+      "heldout_effect": -0.06898050743402159,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Test whether health depends on school and school support, to see if schoolup drives the link.",
+      "description": null
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "dcor(schoolsup ; health)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "schoolsup"
+        ],
+        "y": "health"
+      },
+      "explore_p": 0.00038272624734461875,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.6341175397273864,
+      "heldout_effect": -0.023707220275842766,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Recheck schoolsup-health with rank stat to gauge robustness.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominate the two complete joint structures discovered: (1) final grade G3 depending jointly on failures and school (F24 dcor, F23 linear); (2) health depending on school support, both alone (F28) and jointly with school (F30). These are the strongest, most complete findings; the schoolup-health joint test subsumes the simpler schoolup-health link.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "A strong block of inter-correlated grade columns (G1/G2/G3), school-level differences (GP vs MS), and links from background/behavioral features (failures, studytime, absences, parental education) to grades dominate the structure.",
+    "survey": "Focused search should test: (1) direct G1\u2192G3, G2\u2192G3, G1\u2192G2 dependence (the expected dominant block, surprisingly absent from the screen); (2) joint dependence of G3 on G2+failures and on G2+G1 (interactions the pairwise screen cannot see); (3) confirm school\u2192G3 and failures\u2192G3; (4) verify the top screen hit schoolsup\u2013health.",
+    "focused": "Two robust structures emerge: (1) final grade (G3) depends jointly on past failures and school; (2) health depends on school support (schoolsup), strengthened jointly with school. The expected grade inter-correlation is genuinely absent.",
+    "nomination": "Final grade depends jointly on past failures and school; health status depends on school support, strengthened jointly with school. Confirming these four tests on held-out data.",
+    "report": "No finding survived confirmation on held-out data. The exploration part suggested two candidate structures \u2014 final grade depending jointly on past failures and school, and health depending on school support \u2014 but neither replicated, so they must be treated as chance or as effects too weak to generalize. Notably, the expected year-to-year grade correlation is entirely absent from this dataset, an absence that itself held consistently across every statistic tried. The data therefore offers no reliably confirmed relationships, and the apparent leads in the exploration part are best regarded as noise."
+  },
+  "summary": "No finding survived confirmation on held-out data. The exploration part suggested two candidate structures \u2014 final grade depending jointly on past failures and school, and health depending on school support \u2014 but neither replicated, so they must be treated as chance or as effects too weak to generalize. Notably, the expected year-to-year grade correlation is entirely absent from this dataset, an absence that itself held consistently across every statistic tried. The data therefore offers no reliably confirmed relationships, and the apparent leads in the exploration part are best regarded as noise."
+}

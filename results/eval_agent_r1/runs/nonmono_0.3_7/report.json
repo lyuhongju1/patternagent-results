@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e1d115f0da2af8f0",
+    "explore_hash": "f8cfc5eed7f3b52f",
+    "heldout_hash": "10a381dfbe3b373f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796943174.403
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mix of column types: a 4-level categorical (cat), a small integer (int, 0-4), and four continuous columns. g1 and g3 look roughly standard normal. g2 has a wide range, so it may be heavy-tailed or scaled by another column. logn is positive and right-skewed (lognormal-like). I'll look for dependence between columns, such as cat or int shifting the mean or variance of the continuous columns, correlations among g1, g2 and g3, and g2 or logn scale depending on cat. I'll also check for row-order structure such as drift or blocks. Row order is probably random, so I expect little there. Tests will compare against permute_all or permute_columns shuffles, and I'll keep the number of tests small to protect the significance threshold.",
+    "survey": "The survey shows nothing significant. The best p-value is 0.08, and the 26 tests set a threshold far below that. The data may be close to independent noise. The weak hints all involve g2 and g3 or cat, plus the cluster tests on (cat, g1, g2). Possible targets are g2's scale or mean depending on cat or g3 (a variance effect, which sorting may miss), and a link between logn and the other columns. For the focused search I'll run a few targeted tests: sort_by cat then g2 under permute_column(cat), a cluster on g3 and g2, and a g2-g3 relationship under permute_columns. I'll keep the number of tests small, because each one raises the bar. If none passes, I'll conclude there is no reliable structure.",
+    "focused": "No significant structure found. The g3-to-g2 link and the cat-to-g2 link both stayed well above the corrected threshold. The data looks like independent columns with no row-order structure.",
+    "report": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The weak hints, mainly a possible link between g3 and g2 and between cat and g2, are consistent with chance. The data looks like largely independent columns with no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and small effects would not have been detectable with this sample."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected significance threshold, so no candidates went to confirmation. The weak hints, mainly a possible link between g3 and g2 and between cat and g2, are consistent with chance. The data looks like largely independent columns with no row-order structure. This does not prove that no structure exists. Only a limited set of tests was run, and small effects would not have been detectable with this sample."
+}

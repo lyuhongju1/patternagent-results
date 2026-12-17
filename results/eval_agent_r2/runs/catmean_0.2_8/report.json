@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "01ff1bb4a353b457",
+    "explore_hash": "6745c38d60e5ac46",
+    "heldout_hash": "a103757d75afaca9",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952288.254
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S10",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['cat']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "cat"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.1852602588121968e-06,
+      "explore_bits_saved": 19.932874464350334,
+      "heldout_p": 0.014995681636859376,
+      "heldout_z": 2.4324833332611533,
+      "heldout_bits_saved": 8.350577625750248,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect g1 and g3 to be roughly standard normal, possibly correlated with each other. g2 has a heavy left tail (min near -39), so it may be a mixture or have outliers. logn looks log-normal and skewed. cat has 4 unbalanced levels and int has 5 levels. I would look for: (1) dependence between numeric columns, mainly g1, g2 and g3, tested with permute_columns or permute_column; (2) cat or int shifting the numeric columns, using sort_by or cluster; (3) row-order structure such as drift or autocorrelation, tested with permute_rows. I'd treat the heavy tail in g2 and the skew in logn as marginal features. They would not count as findings unless they are linked to other columns.",
+    "survey": "The one clear signal is a link between g3 and cat (S10): sorting by g3 makes cat compress better than it does when g3 is permuted. The link probably means the cat level shifts g3's distribution, for example through a different mean or spread per level. Weaker, unconfirmed hints: g1 with int (S16), g1 with g2 (S13), and some row-order structure (S1). Plan for the focused search: (1) Repeat g3-cat with other framings, such as sort_by cat keeping g3, permute_column on cat, and sort_by g3 with bins keeping cat and int together. (2) Check whether g3 also relates to int or logn through cat. (3) Re-test g1 with int and g1 with g2 only if few tests are needed. (4) Run a permute_rows test on a few columns to check for drift. I will keep the number of tests small, because each one raises the significance bar.",
+    "focused": "The g3-cat link from the survey (S10) is the only candidate. Two follow-up framings did not reinforce it: sorting by cat and keeping g3, and sorting by g3 and keeping cat plus int. The link may be weak or nonlinear, for example a difference in spread rather than in mean. I'm stopping here to avoid raising the multiple-testing bar further.",
+    "report": "No finding was confirmed. One candidate link between g3 and cat stood out in the survey. On the held-out data it pointed the same way, but it was not strong enough to meet the confirmation bar. The two follow-up tests I ran did not support it either. The data therefore shows no reliable structure between columns or along row order. I cannot rule out a weak g3-cat relationship, but this analysis does not establish one. The heavy tail in one column and the skew in another are properties of single columns. They are not links between columns."
+  },
+  "summary": "No finding was confirmed. One candidate link between g3 and cat stood out in the survey. On the held-out data it pointed the same way, but it was not strong enough to meet the confirmation bar. The two follow-up tests I ran did not support it either. The data therefore shows no reliable structure between columns or along row order. I cannot rule out a weak g3-cat relationship, but this analysis does not establish one. The heavy tail in one column and the skew in another are properties of single columns. They are not links between columns."
+}

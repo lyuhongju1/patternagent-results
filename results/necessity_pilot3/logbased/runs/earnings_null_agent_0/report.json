@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797379268.696
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak association with row position, so its values drift slightly along the order of the table. It may be an artefact of missing values or unknown-codes and should be treated cautiously."
+    }
+  ],
+  "nomination_reason": "Only candidate with p about 0.001; borderline against the correction.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak association with row position, so its values drift slightly along the order of the table. It may be an artefact of missing values or unknown-codes and should be treated cautiously."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the survey of earnings and height (Gelman's \"earnings\" data). I expect these links: height with male and weight; earn with male, age, education and height; education with mother's and father's education; weight with height and male; tense with angry; walk with exercise. I also expect joint effects, such as earn depending on male, age and education together, or on height and male. Mother's and father's education have a lot of missing values and some 99 codes (likely \"unknown\"), which could create artefacts. I'll start with the fixed survey, then run joint dependence tests on earn and weight with up to three predictors. I'll also check whether row order carries any structure.",
+    "survey": "The data looks mostly like noise. The survey found nothing. In the screen, only mother_education against row position (p about 0.001) is notable. It may be a real drift in row order, or an artefact of the 99 codes and missing values, and it needs checking. The strongest joint candidate is earn depending on male and mother_education, with a smaller one on height and mother_education. Other candidates: height on weight and male, and ethnicity on education and age. The expected links (height-male-weight, earn-male) are surprisingly weak in the pairwise screen. That may mean this is a shuffled or synthetic version of the data. In the focused search I'll test: mother_education against row position, earn on male+mother_education, earn on male+height+age, height on weight+male, and ethnicity on education+age. I'll keep the number of tests small because of the Bonferroni correction.",
+    "focused": "Joint tests found nothing. Only D7 (mother_education against row position) is a candidate, and it is likely to be weak after correction.",
+    "nomination": "Mostly noise; D7 is the only candidate.",
+    "report": "The data is mostly consistent with noise. The survey and the joint tests found no clear structure. The one candidate is a weak drift of mother's education along row order, which may not survive correction. The tests did not detect the relationships one would expect, such as height with sex and weight, or earnings with sex and age. I did not look for those in detail, so nothing here shows they are absent."
+  },
+  "summary": "The data is mostly consistent with noise. The survey and the joint tests found no clear structure. The one candidate is a weak drift of mother's education along row order, which may not survive correction. The tests did not detect the relationships one would expect, such as height with sex and weight, or earnings with sex and age. I did not look for those in detail, so nothing here shows they are absent."
+}

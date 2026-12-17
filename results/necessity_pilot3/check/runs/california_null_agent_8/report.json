@@ -1,0 +1,55 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "47bacec809e924de",
+    "explore_hash": "757f949610f329f9",
+    "heldout_hash": "99e2e1564e0eb38a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797423824.047
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(longitude, total_rooms ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "longitude",
+          "total_rooms"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.00010428201199396196,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -1.1335655551765755,
+      "heldout_effect": -0.01870834723985902,
+      "threshold": 0.01,
+      "n_null": 5,
+      "rationale": "two leads combined",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Joint dcor of value on longitude and rooms is the most complete and strongest lead.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the California housing data. I expect these structures:\n- Strong pairwise links among total_rooms, total_bedrooms, population and households, which are all size measures.\n- median_house_value rising with median_income, with a cap at 500001.\n- Geographic structure: longitude and latitude jointly determine ocean_proximity and house value, which is a joint dependence that pairwise tests may miss.\n- Possibly weaker links between housing_median_age and the other columns.\n- Row order is probably random, so I expect no structure along it.\n\nPlan:\n1. Run the survey and screen.\n2. Use dependence tests for joint dependence of median_house_value on longitude, latitude and median_income.\n3. Check ocean_proximity against longitude and latitude.\n4. Nominate a few of the most complete tests.",
+    "survey": "Most of the structure expected from the real California data is absent. Income vs house value and rooms vs households show nothing, so the columns look largely decoupled, apparently shuffled. The survey and screen results are mostly consistent with chance.\n\nWeak leads worth checking:\n- median_house_value vs longitude (D18) and vs total_rooms (D39). Both are small effects, and could be chance among 55 tests.\n- S53, households sorted against ocean_proximity. This is probably chance.\n- Latitude and longitude together against median_house_value, since geography could act jointly. The profile shows a small gain.\n\nFocused tests to run:\n1. Joint dcor of median_house_value on longitude, latitude and total_rooms.\n2. dcor of median_house_value on longitude and latitude.\n3. dcor of median_house_value on longitude and total_rooms.\n4. Joint dcor of ocean_proximity on location.\n5. Joint dcor of total_rooms on total_bedrooms, households and population.\n\nThen nominate only the one or two most robust tests.",
+    "focused": "The only consistent lead is that median_house_value depends weakly on longitude and total_rooms, separately and jointly. The joint test of the two (F2) is the strongest result. Latitude adds nothing. Everything else looks like chance.",
+    "nomination": "Nominated F2 only.",
+    "report": "Nothing was confirmed. The one nominated lead was a weak joint dependence of house value on longitude and total rooms. On the held-out part it came close but missed the corrected threshold, so it may be a small real effect or chance. The remaining survey, screen and focused results were consistent with chance. The columns look largely independent of each other, and there was no structure along row order."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead was a weak joint dependence of house value on longitude and total rooms. On the held-out part it came close but missed the corrected threshold, so it may be a small real effect or chance. The remaining survey, screen and focused results were consistent with chance. The columns look largely independent of each other, and there was no structure along row order."
+}

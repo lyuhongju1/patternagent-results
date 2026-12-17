@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3adaf563111bb0f2",
+    "explore_hash": "ebc43e5a18e1ace2",
+    "heldout_hash": "1fc019c3ec6d11ff",
+    "n_explore": 700,
+    "n_heldout": 300,
+    "created": 1797123771.438
+  },
+  "n_survey": 26,
+  "n_screen": 231,
+  "n_focused": 12,
+  "nominated": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Loan amount differs between borrowers with different numbers of people liable for maintenance. This is a general dependence, not necessarily a straight line."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Age differs across the personal status and sex categories, so the age profile varies by group."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 0.0008247641072405785,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "rank version",
+      "description": "The rank-based test shows the same link between loan amount and people liable. Larger amounts go with a particular liability level in a monotone way."
+    }
+  ],
+  "nomination_reason": "Strongest replicated dependences; row-order lead is weaker.",
+  "confirmed": [
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 2.3325042693849772e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Loan amount differs between borrowers with different numbers of people liable for maintenance. This is a general dependence, not necessarily a straight line."
+    },
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(personal_status_sex ; age)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "personal_status_sex"
+        ],
+        "y": "age"
+      },
+      "explore_p": 9.881053146180761e-05,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "recheck lead",
+      "description": "Age differs across the personal status and sex categories, so the age profile varies by group."
+    },
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "rank(amount ; people_liable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "amount"
+        ],
+        "y": "people_liable"
+      },
+      "explore_p": 0.0008247641072405785,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "rank version",
+      "description": "The rank-based test shows the same link between loan amount and people liable. Larger amounts go with a particular liability level in a monotone way."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect German-credit-like structure: duration~amount, credit_risk depends on status/credit_history/savings/duration/amount, age~employment/housing; no row-order structure. Will test joint dependence of credit_risk on triples and confirm strong pairs; treat marginal p-values as chance.",
+    "survey": "Leads: amount~people_liable and personal_status_sex~age are the strongest pairwise results. S1 (row-order structure, permute_rows) is nominally significant, so rows may have local ordering, with credit_risk and present_residence vs row position as weak hints. Most other results look like chance. Duration~amount is absent from the top list, so the data may be altered or partly shuffled. Neither battery sees joint effects, so focused tests will check credit_risk, duration and amount against pairs or triples (status/savings/credit_history; duration/amount/purpose), age against personal_status_sex plus other columns, and sharpen the row-order lead.",
+    "focused": "Two pairwise dependences hold up: amount~people_liable (also on rank) and personal_status_sex~age. Joint tests add nothing beyond them. The row-order signal is a weak lead.",
+    "nomination": "Amount relates to people_liable; age relates to personal_status_sex.",
+    "report": "The data shows two modest dependences: loan amount with people liable, and age with personal status and sex. The amount and people-liable link appears on both the distance-correlation and rank tests. Joint tests found nothing beyond these pairs. Expected links such as duration with amount, and credit risk with status, history or savings, did not appear. The row-order signal was weak and I did not report it. Both findings are modest in size."
+  },
+  "summary": "The data shows two modest dependences: loan amount with people liable, and age with personal status and sex. The amount and people-liable link appears on both the distance-correlation and rank tests. Joint tests found nothing beyond these pairs. Expected links such as duration with amount, and credit risk with status, history or savings, did not appear. The row-order signal was weak and I did not report it. Both findings are modest in size."
+}

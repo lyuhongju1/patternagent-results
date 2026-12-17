@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ddf3513bc86e5167",
+    "explore_hash": "350c4eb213de3b13",
+    "heldout_hash": "ceebb0ffb3e48b23",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958425.379
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "I have only the description, so these are guesses. The columns g1 and g3 look like standard normal draws. g2 is wider and has heavy tails, so it may be a function of g1 and g3 (for example a product or a nonlinear mix). logn looks log-normal and skewed. int is a small ordinal with 5 levels, and cat has 4 unevenly sized levels.\n\nI expect links between columns rather than row-order structure, because the rows are probably exchangeable. What I would look for:\n- Dependence of g2 on g1 and g3, tested by permuting g2 alone.\n- Group differences in the numeric columns across cat and int, tested by sorting on cat or int and using column-wise permutation nulls.\n- A cluster structure.\n- Any row-order drift, tested with a whole-row permutation.\n\nI will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best result is the row-order test (identity, permute_rows), at p of about 0.09, and it would not survive correction. The data looks like independent columns with exchangeable rows. g2 may still be a nonlinear function of g1 and g3, such as a product or a variance link, which the sort-based tests would miss. The focused search should be small. One option is a weak check for row-order structure, such as sorting by the row index or a column and then permuting rows. Another is a test of whether g2 depends jointly on g1 and g3, using permute_columns on g2 with a sort on g1 and g3 together. I expect mostly null results and will not run many tests.",
+    "focused": "I found no evidence of structure. The one extra test, g2 against g1 and g3 jointly, was null. The columns look independent, with exchangeable rows.",
+    "report": "Nothing was confirmed. The survey tests and the one focused test found no link between columns and no row-order structure that beat the shuffles at the corrected threshold. The data is consistent with independent columns and exchangeable rows. This does not rule out weak or unusual structure that the tests I ran could not detect."
+  },
+  "summary": "Nothing was confirmed. The survey tests and the one focused test found no link between columns and no row-order structure that beat the shuffles at the corrected threshold. The data is consistent with independent columns and exchangeable rows. This does not rule out weak or unusual structure that the tests I ran could not detect."
+}

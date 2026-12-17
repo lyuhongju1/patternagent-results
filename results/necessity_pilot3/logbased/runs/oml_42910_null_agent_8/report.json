@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "da2bce43b9025d5b",
+    "explore_hash": "33ef8c6359bdd7b9",
+    "heldout_hash": "ff3b2847eb95c56a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797425362.143
+  },
+  "n_survey": 103,
+  "n_screen": 4851,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest row drift lead.",
+      "description": "The second outbound departure's e-value changes slowly along the row order, so rows near each other tend to have similar values. The effect is weak."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest top screen lead.",
+      "description": "The first inbound leg's rcs e-value is statistically related to the third inbound leg's first departure p-value. The link is weak and not a simple linear one. The third inbound leg is present in only some rows."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest screen lead D825.",
+      "description": "The first inbound leg's first rcf p-value is weakly related to the outbound leg's first departure p-value. A similar quantity on the two legs moves together slightly."
+    }
+  ],
+  "nomination_reason": "Strongest dcor leads, p-values far below the Bonferroni threshold of about 2e-6.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(__row__ ; o_dep_2_e)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "o_dep_2_e"
+      },
+      "explore_p": 4.201643921908253e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest row drift lead.",
+      "description": "The second outbound departure's e-value changes slowly along the row order, so rows near each other tend to have similar values. The effect is weak."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(i1_rcs_e ; i3_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcs_e"
+        ],
+        "y": "i3_dep_1_p"
+      },
+      "explore_p": 3.2263230337707278e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest top screen lead.",
+      "description": "The first inbound leg's rcs e-value is statistically related to the third inbound leg's first departure p-value. The link is weak and not a simple linear one. The third inbound leg is present in only some rows."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(i1_rcf_1_p ; o_dep_1_p)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "i1_rcf_1_p"
+        ],
+        "y": "o_dep_1_p"
+      },
+      "explore_p": 4.513251566448543e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "Retest screen lead D825.",
+      "description": "The first inbound leg's first rcf p-value is weakly related to the outbound leg's first departure p-value. A similar quantity on the two legs moves together slightly."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect missingness of i2/i3 blocks tied to legs (trivial), strong within-leg dependence (p vs e, hops vs filled stages), cross-leg similarity, and possible joint dependence of outbound columns on inbound ones. Will check via survey, then multi-column dcor tests and a few compression tests.",
+    "survey": "Survey compression results are noise (none near Bonferroni). Pairwise top dcor hits (D435, D84, D825) may be real but small and could be artifacts of sparse/heavy-tailed columns; profile triples are selection-biased and driven by missingness of i2/i3 columns. Focused tests: legs vs i2_hops/i3_hops; o_hops/o_dlv vs inbound hops+legs; row drift of o_dep_2_e; i1_rcs_e vs i3 columns; within-leg p/e pairs. Nominate only the cleanest few.",
+    "focused": "Leads F2 (o_dep_2_e drifts with row position), F3 (i1_rcs_e vs i3_dep_1_p) and F4 (i1_rcf_1_p vs o_dep_1_p) reproduce with tiny p-values; inbound hops do not predict outbound hops. Nominate F2, F3, F4.",
+    "nomination": "Three weak but significant dependencies: o_dep_2_e vs row position, i1_rcs_e vs i3_dep_1_p, i1_rcf_1_p vs o_dep_1_p.",
+    "report": "The data shows three weak but statistically solid dependencies: slow drift of one outbound column along row order, and two cross-leg links between inbound and outbound or other inbound columns. It does not show that inbound hops predict outbound hops, and the compression survey found nothing reliable. Many of the apparent joint effects in the exploratory profile are probably artifacts of sparse, mostly missing columns. The effects found are small, and I don't know the cause."
+  },
+  "summary": "The data shows three weak but statistically solid dependencies: slow drift of one outbound column along row order, and two cross-leg links between inbound and outbound or other inbound columns. It does not show that inbound hops predict outbound hops, and the compression survey found nothing reliable. Many of the apparent joint effects in the exploratory profile are probably artifacts of sparse, mostly missing columns. The effects found are small, and I don't know the cause."
+}

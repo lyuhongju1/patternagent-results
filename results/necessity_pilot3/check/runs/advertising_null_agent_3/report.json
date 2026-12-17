@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797395698.352
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.10321768802501954,
+      "heldout_effect": -0.0035459209713532003,
+      "threshold": 0.01,
+      "n_null": 11,
+      "rationale": "row drift in sales",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead: sales vs row position. Nominating one keeps the bar as low as possible.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "This looks like the advertising dataset. I expect sales to depend strongly on TV and on radio. I also expect an interaction, with sales rising more than additively when TV and radio are both high. I expect newspaper to have little or no independent effect, though it may correlate weakly with radio. Plan: run dependence tests of sales on TV, on radio, and on TV and radio jointly (dcor). Run newspaper alone and newspaper with the others as a control. Check row-order structure, which I expect to be absent. Nominate the joint TV+radio test on sales as the most complete one, and add a single-column test only if it adds something.",
+    "survey": "Nothing in the survey or screen is convincing. The best results (TV sort vs newspaper, row order vs sales) are weak and probably chance. Surprisingly, TV vs sales is not detected pairwise, which contradicts my prior for this dataset. The data may be shuffled or noisy, or the dependence may be non-monotone. Focused search: test sales against TV and radio jointly (dcor), the TV-by-radio interaction, and linear and rank tests of sales on TV and on radio. Also test row position vs sales, since the drift is weak but is the top lead. Expect most to fail. Nominate only what is clearly significant.",
+    "focused": "No joint or pairwise dependence among the ad columns was detected. The only lead is a weak drift of sales along row order, which is probably chance. I will nominate at most that one.",
+    "nomination": "Row-order drift in sales, weak and probably chance.",
+    "report": "Nothing was confirmed. The one nominated lead, a drift of sales along row order, did not pass the held-out threshold. It was borderline, so it is not strong enough to call real. The exploration part showed no detectable dependence of sales on TV, radio or newspaper, alone or jointly. That is surprising for advertising data, and it may reflect the small sample or weak tests rather than true absence. I can only say these data gave no confirmed structure."
+  },
+  "summary": "Nothing was confirmed. The one nominated lead, a drift of sales along row order, did not pass the held-out threshold. It was borderline, so it is not strong enough to call real. The exploration part showed no detectable dependence of sales on TV, radio or newspaper, alone or jointly. That is surprising for advertising data, and it may reflect the small sample or weak tests rather than true absence. I can only say these data gave no confirmed structure."
+}

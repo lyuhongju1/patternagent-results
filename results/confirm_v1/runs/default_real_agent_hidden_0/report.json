@@ -1,0 +1,165 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b4bc2844accd05fe",
+    "explore_hash": "6b73ea283b3f18c2",
+    "heldout_hash": "1cf86b86e7d5e08f",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797127844.788
+  },
+  "n_survey": 15,
+  "n_screen": 10,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 37.59266888373632,
+      "heldout_effect": 0.7049826834764839,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The c04 label is strongly tied to the value of c02: the two c04 groups occupy largely different ranges of c02."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 18.449195385451926,
+      "heldout_effect": 0.34493039016349886,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The c03 values differ between the rare c01 level and the common one, so c03 depends on c01."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 8.282663036518589e-23,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.121224269259282,
+      "heldout_effect": 0.08757120213341915,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c02 and c03 are modestly related. This link is weaker than the others, and it may be partly indirect, through c04."
+    }
+  ],
+  "nomination_reason": "Strongest pairwise leads: c02-c04, c01-c03, c02-c03.",
+  "confirmed": [
+    {
+      "id": "D9",
+      "origin": "screen",
+      "test": "dcor(c02 ; c04)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c04"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 37.59266888373632,
+      "heldout_effect": 0.7049826834764839,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The c04 label is strongly tied to the value of c02: the two c04 groups occupy largely different ranges of c02."
+    },
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(c01 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 1.2333002518629673e-100,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 18.449195385451926,
+      "heldout_effect": 0.34493039016349886,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "The c03 values differ between the rare c01 level and the common one, so c03 depends on c01."
+    },
+    {
+      "id": "D8",
+      "origin": "screen",
+      "test": "dcor(c02 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 8.282663036518589e-23,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 6.121224269259282,
+      "heldout_effect": 0.08757120213341915,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "",
+      "description": "c02 and c03 are modestly related. This link is weaker than the others, and it may be partly indirect, through c04."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Four columns: c01 is a rare binary label (L2 is about 3%), c02 is a continuous positive value, c03 is a nonnegative value with some zeros, and c04 is a binary label. I expect some dependence between the continuous columns c02 and c03 (possibly nonlinear). I also expect c04, and perhaps the rare c01 level, to shift the distribution of c02 or c03. Plan: run the survey and screen, then use dependence tests (dcor) for c03 against c02 and c04, and for joint dependence of c03 on c02 and c01/c04. I will check row-order structure with permute_rows. I will nominate only a few of the strongest leads.",
+    "survey": "Strong leads: c02 and c04 are tightly linked (c04 level tracks c02 value). c03 depends on c01 (the rare L2 level likely has a different c03 distribution, e.g. more zeros or a shifted value). c03 also depends weakly on c02 and c04, which may be indirect through c02-c04 or a joint effect. The row-order links are probably chance. c01 vs c02 and c04 shows nothing pairwise. Focused search: (1) dcor of c03 on c01 with c02 and c04 jointly, to see whether c03 depends on an interaction, e.g. c01 with c02; (2) dcor of c04 on c02 plus c03 or c01, to check whether c03 adds beyond c02; (3) check whether c03 vs c02 holds within c04 levels, and whether c01=L2 rows differ in c03. I will nominate a few: c02-c04, the joint c03 test, and possibly c01-c03.",
+    "focused": "Real: c02-c04 dependence (strongest) and c01-c03 dependence (the rare L2 level differs in c03). c03 also relates weakly to c02 and c04. Joint tests added nothing beyond the pairs.",
+    "nomination": "Nominated c02-c04, c01-c03, c02-c03.",
+    "report": "Three dependences were confirmed on held-out data. c04 separates strongly by c02. c03 differs by c01 level. c03 is weakly related to c02. Joint tests of three columns added nothing beyond these pairs. No row-order structure was confirmed. c01 showed no link to c02 or c04. I did not test whether the c02-c03 link is only indirect through c04."
+  },
+  "summary": "Three dependences were confirmed on held-out data. c04 separates strongly by c02. c03 differs by c01 level. c03 is weakly related to c02. Joint tests of three columns added nothing beyond these pairs. No row-order structure was confirmed. c01 showed no link to c02 or c04. I did not test whether the c02-c03 link is only indirect through c04."
+}

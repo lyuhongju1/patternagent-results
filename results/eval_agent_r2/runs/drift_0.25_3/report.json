@@ -1,0 +1,99 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "e9abb28406588041",
+    "explore_hash": "63c193c0945252b5",
+    "heldout_hash": "e06409fe0d2bc9d6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796953148.665
+  },
+  "n_tests": 33,
+  "n_survey": 26,
+  "n_focused": 7,
+  "explore_threshold": 0.00030303030303030303,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['int'],keep=['logn']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "int"
+              ],
+              "keep": [
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 0.0002175190617213097,
+      "explore_bits_saved": 54.36238845107255,
+      "heldout_p": 1.0,
+      "heldout_z": -1.6196384239285664,
+      "heldout_bits_saved": -8.853022129882447,
+      "heldout_threshold": 0.005,
+      "rationale": ""
+    },
+    {
+      "id": "F33",
+      "origin": "focused",
+      "test": "sort_by(by=['int'],keep=['logn']) | permute_column(col=int)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "int"
+              ],
+              "keep": [
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "int"
+        }
+      },
+      "explore_p": 0.0002175190617213097,
+      "explore_bits_saved": 54.36238845107255,
+      "heldout_p": 1.0,
+      "heldout_z": -1.6196384239285664,
+      "heldout_bits_saved": -8.853022129882447,
+      "heldout_threshold": 0.005,
+      "rationale": "Replicate the int-logn link in focused phase."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with a categorical column (cat, 4 levels), a small integer (int, 0-4), three continuous columns (g1, g2, g3, roughly Gaussian, g2 has wider spread) and a skewed positive column (logn, likely lognormal). I expect mostly independent columns, so the main candidates are: (1) dependence between columns, e.g. g1, g2, g3 correlated, or cat/int shifting the mean or variance of the continuous columns or logn; (2) row-order structure (drift, runs, autocorrelation) if rows are time-ordered. I will look at cross-column links with permute_all as the null, then at cat- or int-conditioned structure (sort_by cat, cluster) with column-specific nulls, and at row order with permute_rows. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Two leads. (1) int is linked to logn (S19 strongest), and possibly to g2 (S17): the level of int may shift the location or scale of logn and g2. (2) Row order has structure (S1), perhaps drift or autocorrelation in one or more columns. Follow-up tests: sort_by int keeping logn, with a permute_column null on int, to test the int-logn link on its own; the same for g2 with int; select single columns with permute_rows to find which column carries the row-order structure, with logn and g2 first. I will not chase the weaker g3-logn or cat-g2 hints unless these results suggest it. I will keep the number of tests small.",
+    "focused": "The int-logn link is the main candidate. Single-column row-order tests found nothing, so the identity row-order hint probably comes from cross-column structure or is weak. The int-g2 link is weaker and was not retested.",
+    "report": "No pattern was confirmed. The one candidate, a link between the integer column and the skewed positive column, did not hold on the held-out data. The other survey hints did not reach significance. Row order showed nothing in any single column. The data looks consistent with independent columns, within what these tests could detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between the integer column and the skewed positive column, did not hold on the held-out data. The other survey hints did not reach significance. Row order showed nothing in any single column. The data looks consistent with independent columns, within what these tests could detect."
+}

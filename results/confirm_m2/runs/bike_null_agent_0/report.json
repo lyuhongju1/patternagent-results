@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797236976.205
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "linear(atemp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "atemp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 3.227531281971343e-05,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.8263101472726698,
+      "heldout_effect": 0.0272286033591405,
+      "threshold": 0.0025,
+      "n_null": 5,
+      "rationale": "Re-confirm the strongest single-feature linear signal.",
+      "description": null
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "rank(atemp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "atemp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0017158105564399214,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.028643308959839,
+      "heldout_effect": -0.05133435035663871,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Test monotonic relationship between atemp and cnt.",
+      "description": null
+    },
+    {
+      "id": "F25",
+      "origin": "focused",
+      "test": "dcor(atemp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "atemp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.5399475981914353,
+      "heldout_effect": -0.011229210683901647,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "Test nonlinear dependence of cnt on atemp alone.",
+      "description": null
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "rank(atemp, temp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "atemp",
+          "temp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0002320884025652369,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -5.761450610874552,
+      "heldout_effect": -0.061603873688115623,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Test whether temp adds anything to atemp with rank statistic.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "These are the cleanest and strongest tests of the target relationship: cnt depends on felt temperature (atemp), linearly (F28), monotonically (F15), generally (F25), and jointly with temp (F29). They capture one coherent structure and avoid redundant weak leads (weathersit, humidity, calendar), maximizing confirmation power.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "This looks like daily bike-sharing data with a count target \"cnt\". I expect cnt to be predictable from weather/time features: strongly and roughly monotonically from temperature (temp/atemp, which are near-collinear), negatively from bad weather (weathersit) and humidity, seasonally (season/mnth, with year as a growth trend), and modestly from calendar flags (workingday, holiday, weekday). The relationships are likely nonlinear and possibly interactive (e.g. temp effect may differ by season or workingday). I will compress cnt via sorts/clusters on candidate feature sets and compare against shuffles to test univariate and joint predictive structure, then use dependence tests to isolate which features carry signal.",
+    "survey": "The structure that looks real is almost entirely among the predictors, not with cnt: (1) temp and hum are negatively associated (D70, p~0.0007), (2) weekday is associated with temp (D53, p~0.0013), and (3) row order tracks yr (D2), i.e. the two years are laid out in calendar/time order. All of these are side structure, not target signal. Crucially, no single feature shows a strong univariate link to cnt: temp-cnt is only marginal (p~0.056) and atemp-cnt is null, while the survey shows that sorting by a feature and permuting it never compresses cnt meaningfully. Neither battery can see joint/interaction structure of cnt. The focused search should therefore (a) test whether cnt depends jointly on feature sets \u2014 e.g. temp+hum, temp+season, temp+workingday, temp+yr, weathersit+hum \u2014 via multi-column dependence tests (dcor and canonical correlation), and (b) test whether the temp->cnt relationship is nonlinear (inverted-U) using dcor and rank statistics, since a linear/monotonic sort would miss it. I will also check whether yr (growth) and season combine with temperature to explain cnt.",
+    "focused": "The real target signal is cnt's dependence on felt temperature (atemp): it is strongly linear/monotonic (linear p\u22483e-5, rank p\u22480.0017), and dcor confirms a general dependence (p\u22480.03). Combining atemp and temp (rank) gives the strongest joint statistic (p\u22480.0002). Humidity, windspeed, and weathersit add little beyond atemp, and calendar variables (season, mnth, yr) alone do not predict cnt (p\u22480.78). The predictor-side structure found in the survey (temp\u2013hum, weekday\u2013temp, row order\u2013yr) is irrelevant to cnt. The strongest, cleanest claim to confirm is the atemp\u2192cnt relationship.",
+    "nomination": "Nominated the four atemp\u2192cnt dependence tests (linear, rank, dcor, and rank joint with temp) to confirm the felt-temperature signal on held-out data.",
+    "report": "No finding survived confirmation: the apparently strong relationship between felt temperature (atemp) and ridership (cnt) seen on the exploration data did not replicate on the held-out data, where every nominated test fell short of the (Bonferroni-corrected) significance bar. The exploration-stage signal was therefore not robust. The data do show plausible internal structure among the predictors themselves \u2014 temperature and humidity are negatively associated, weekday and temperature are associated, and the two years are laid out in time order \u2014 but none of this carries over to cnt, and no feature or feature set reliably predicts ridership. Taken at face value, the data provide no confirmed statistical dependence between any of the recorded predictors and the count of bike rentals."
+  },
+  "summary": "No finding survived confirmation: the apparently strong relationship between felt temperature (atemp) and ridership (cnt) seen on the exploration data did not replicate on the held-out data, where every nominated test fell short of the (Bonferroni-corrected) significance bar. The exploration-stage signal was therefore not robust. The data do show plausible internal structure among the predictors themselves \u2014 temperature and humidity are negatively associated, weekday and temperature are associated, and the two years are laid out in time order \u2014 but none of this carries over to cnt, and no feature or feature set reliably predicts ridership. Taken at face value, the data provide no confirmed statistical dependence between any of the recorded predictors and the count of bike rentals."
+}

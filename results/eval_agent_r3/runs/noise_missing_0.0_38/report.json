@@ -1,0 +1,68 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6cf857e128d4ecdc",
+    "explore_hash": "d11a7fcc464f1459",
+    "heldout_hash": "248dcb5f3382eb28",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956258.897
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "F27",
+      "origin": "focused",
+      "test": "sort_by(by=['int'],keep=['logn']) | permute_columns(cols=['int'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "int"
+              ],
+              "keep": [
+                "logn"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "int"
+          ]
+        }
+      },
+      "explore_p": 0.00023571259521708087,
+      "explore_bits_saved": 63.609759242835935,
+      "heldout_p": 1.0,
+      "heldout_z": -0.03587915869470474,
+      "heldout_bits_saved": -0.6073448081579045,
+      "heldout_threshold": 0.01,
+      "rationale": "Check int-logn link with joint permutation of int against other columns."
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 6 columns (int 0-4 ordinal, cat with 4 levels, logn skewed positive, g1-g3 roughly Gaussian) with about 10% missing values per column. I expect no strong row-order structure, since rows are probably i.i.d. The likely patterns are links between columns: correlation among g1, g2 and g3, and dependence of the numeric columns on cat or int, such as a different mean or spread per category. logn may relate to other columns after a log transform. I will check column-pair links with permute_columns/permute_column nulls, sorting or clustering by cat or int, and row-order structure with permute_rows. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "The only standout is the link between int and logn (S11: sorting by int makes logn compress better). It is probably a shift in logn's level or spread across the int levels. Everything else looks like noise. Focused search plan: a few targeted tests of int vs logn. They include sort_by int keeping logn against permute_column on int, and possibly a version that only sorts by int and keeps logn, using permute_columns to check the joint link. I may also test cat vs g2 (S14, weak), but only if cheap. I will keep the number of tests small.",
+    "focused": "logn depends on int (its level or spread shifts across int levels). Confirmed in a second form of the test. Nothing else was tested.",
+    "report": "No pattern was confirmed. The one candidate was a link between int and logn. It showed up in the exploration part but did not hold on the held-out part, so it is probably chance. The survey found nothing else that stood out. I found no reliable evidence of row-order structure or of links between columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+  },
+  "summary": "No pattern was confirmed. The one candidate was a link between int and logn. It showed up in the exploration part but did not hold on the held-out part, so it is probably chance. The survey found nothing else that stood out. I found no reliable evidence of row-order structure or of links between columns. This does not rule out weak effects that these tests were too few or too coarse to detect."
+}

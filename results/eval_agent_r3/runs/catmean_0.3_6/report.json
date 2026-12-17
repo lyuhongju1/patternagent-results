@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f9fa46c24d3038bc",
+    "explore_hash": "0857b9891b50e1b0",
+    "heldout_hash": "38adf884b3fa29de",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958201.593
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns (g1, g2, g3 are Gaussian-like numeric, with g2 heavy-tailed; logn is positive and right-skewed, probably log-normal; cat has 4 levels; int has 5 levels, 0 to 4). I'd look for three things. (1) Dependence between columns, such as correlations among g1, g2 and g3, and cat or int shifting the numeric columns. I'd test these with permute_all, or with permute_column to check one column's links. (2) Row-order structure such as drift or autocorrelation, tested with permute_rows. (3) Clusters or heteroscedasticity, for example g2's spread depending on cat or on another column. Without seeing the data, I expect most columns to be independent noise, so I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "Nothing in the survey clears the multiple-testing bar. The two nominal hits are S26 (clusters on g2, logn and int carry information about g3, cat and g1) and S9 (sorting by g3 helps predict cat). Both are weak, and S24, a nearby test with k=2, went strongly negative, so they may be noise. The row order looks unstructured (S1 is null). I'd run a few targeted follow-ups. (a) Does cat shift g3? Sort by g3 and keep cat, with permute_column on cat or g3. (b) Does the g2, logn, int to g3, g1, cat link hold with other k values? (c) Do pairs among g1, g2 and g3 correlate, using sort_by with keep and permute_columns? I'll keep the number of tests small. The most likely truth is that the columns are mostly independent, with at most a weak cat and g3 association.",
+    "focused": "No pattern is supported. The only weak lead is that g3 may differ by cat level, and it doesn't reach significance. The g1 and g3 link is null. The data look mostly like independent columns.",
+    "report": "Nothing was confirmed. The survey and the focused follow-ups found no structure that survived correction for multiple testing. Row order showed no pattern, and the links between columns were weak at best. A faint hint that g3 differs by category did not hold up. The data are consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused follow-ups found no structure that survived correction for multiple testing. Row order showed no pattern, and the links between columns were weak at best. A faint hint that g3 differs by category did not hold up. The data are consistent with mostly independent columns. This does not rule out small effects that these tests were too weak to detect."
+}

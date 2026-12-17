@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "86c6d36bc83b7594",
+    "explore_hash": "ccf373d94976ac32",
+    "heldout_hash": "d13662ef034f34d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797424992.898
+  },
+  "n_survey": 48,
+  "n_screen": 946,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code is weakly linked to whether the patient was on rosiglitazone. Some diagnoses go with that drug more often than others. The link is small and may come from the many rare diagnosis codes and the rarely used drug."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits is weakly linked to pioglitazone use. Patients on that drug show a somewhat different emergency-visit pattern. The link is modest, and the drug is rarely used."
+    }
+  ],
+  "nomination_reason": "Only two results clear the corrected threshold; the other tests were null or weak.",
+  "confirmed": [
+    {
+      "id": "D555",
+      "origin": "screen",
+      "test": "dcor(diag_2 ; rosiglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "diag_2"
+        ],
+        "y": "rosiglitazone"
+      },
+      "explore_p": 1.3753643573299767e-09,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The secondary diagnosis code is weakly linked to whether the patient was on rosiglitazone. Some diagnoses go with that drug more often than others. The link is small and may come from the many rare diagnosis codes and the rarely used drug."
+    },
+    {
+      "id": "D467",
+      "origin": "screen",
+      "test": "dcor(number_emergency ; pioglitazone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "number_emergency"
+        ],
+        "y": "pioglitazone"
+      },
+      "explore_p": 5.460584432200148e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The number of prior emergency visits is weakly linked to pioglitazone use. Patients on that drug show a somewhat different emergency-visit pattern. The link is modest, and the drug is rarely used."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect medication-column links to change/diabetesMed, readmitted depending on prior inpatient/emergency visits, time_in_hospital linked to medication and lab counts, age linked to payer code, and diagnosis code co-occurrence. Probably no row-order structure.",
+    "survey": "Survey shows essentially nothing; pairwise screen has a couple of possibly real links (diag_2-rosiglitazone, number_emergency-pioglitazone) that may be rare-category artifacts; joint profile dominated by high-cardinality artifacts. Focused search: verify those two, then test joint dependence of readmitted on prior-visit counts, time_in_hospital on medication/lab/procedure counts, change on drug columns, age on payer_code.",
+    "focused": "Expected clinical links are absent (readmission, length of stay, change all null). Only diag_2-rosiglitazone and number_emergency-pioglitazone stand out; both involve rare drug categories so may be artifacts, but they are the candidates.",
+    "nomination": "Two weak dependencies involving rosiglitazone and pioglitazone use; rest null.",
+    "report": "The data shows two weak dependencies. One links secondary diagnosis to rosiglitazone use. The other links prior emergency visits to pioglitazone use. Both involve rarely used drugs, so they should be treated cautiously. The expected clinical structure was not found: readmission against prior visits, length of stay against care intensity, and medication change against the drug columns were all null in the tests I ran. There was no row-order structure. The strong-looking joint effects involving specialty, payer and diagnosis codes are most likely artifacts of high-cardinality columns. I did not test three-way structure or missingness patterns in any depth."
+  },
+  "summary": "The data shows two weak dependencies. One links secondary diagnosis to rosiglitazone use. The other links prior emergency visits to pioglitazone use. Both involve rarely used drugs, so they should be treated cautiously. The expected clinical structure was not found: readmission against prior visits, length of stay against care intensity, and medication change against the drug columns were all null in the tests I ran. There was no row-order structure. The strong-looking joint effects involving specialty, payer and diagnosis codes are most likely artifacts of high-cardinality columns. I did not test three-way structure or missingness patterns in any depth."
+}

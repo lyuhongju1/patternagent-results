@@ -1,0 +1,305 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "b78196dc036138b3",
+    "explore_hash": "b49e742d0ea58758",
+    "heldout_hash": "d7c068f789ce0a1b",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797125178.146
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 43.99174206964093,
+      "heldout_effect": 3146.173517151994,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, which fits a table kept in campaign sequence, with contact type, month and earlier-campaign fields drifting along the rows."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, education, marital ; job)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "marital"
+        ],
+        "y": "job"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 28.177286156525938,
+      "heldout_effect": 0.26594867747506706,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint job",
+      "description": "Job type depends jointly on age, education and marital status. For example, older people and people with more education fall into different occupations."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, job, month ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "job",
+          "month"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 2.2687675320814552e-246,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.11896540824402,
+      "heldout_effect": 0.2306079218628559,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint housing",
+      "description": "Whether a person has a housing loan depends jointly on age, job and the month of contact. Different age and job groups, and different months, have different housing-loan rates."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(duration, month, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "month",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 5.208800198835947e-141,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.55446043482432,
+      "heldout_effect": 0.16705341231123771,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of y",
+      "description": "Whether the client subscribed depends jointly on call duration, contact month and number of earlier contacts. Longer calls, certain months and prior contact history go with a higher chance of a yes."
+    },
+    {
+      "id": "S12",
+      "origin": "survey",
+      "test": "sort_by(by=['month']) | permute_column(col=month)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "month"
+          }
+        }
+      },
+      "explore_p": 5.282723595258979e-136,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 8.615197615399323,
+      "heldout_effect": 663.7517434126676,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Month is tied to the other columns. Rows sorted by month compress better than rows with month shuffled, so contact month goes with contact type, day, housing and other fields."
+    }
+  ],
+  "nomination_reason": "Strongest, non-redundant: row order, joint job, housing, y dependences, month structure.",
+  "confirmed": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 43.99174206964093,
+      "heldout_effect": 3146.173517151994,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "The row order is not random. Neighbouring rows resemble each other, which fits a table kept in campaign sequence, with contact type, month and earlier-campaign fields drifting along the rows."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, education, marital ; job)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "education",
+          "marital"
+        ],
+        "y": "job"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 28.177286156525938,
+      "heldout_effect": 0.26594867747506706,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint job",
+      "description": "Job type depends jointly on age, education and marital status. For example, older people and people with more education fall into different occupations."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(age, job, month ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "job",
+          "month"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 2.2687675320814552e-246,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 21.11896540824402,
+      "heldout_effect": 0.2306079218628559,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint housing",
+      "description": "Whether a person has a housing loan depends jointly on age, job and the month of contact. Different age and job groups, and different months, have different housing-loan rates."
+    },
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(duration, month, previous ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "duration",
+          "month",
+          "previous"
+        ],
+        "y": "y"
+      },
+      "explore_p": 5.208800198835947e-141,
+      "confirmed": true,
+      "heldout_p": 0.000999000999000999,
+      "heldout_z": 11.55446043482432,
+      "heldout_effect": 0.16705341231123771,
+      "threshold": 0.002,
+      "n_null": 1000,
+      "rationale": "joint dependence of y",
+      "description": "Whether the client subscribed depends jointly on call duration, contact month and number of earlier contacts. Longer calls, certain months and prior contact history go with a higher chance of a yes."
+    },
+    {
+      "id": "S12",
+      "origin": "survey",
+      "test": "sort_by(by=['month']) | permute_column(col=month)",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "sort_by",
+              "params": {
+                "by": [
+                  "month"
+                ]
+              }
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_column",
+          "params": {
+            "col": "month"
+          }
+        }
+      },
+      "explore_p": 5.282723595258979e-136,
+      "confirmed": true,
+      "heldout_p": 0.0009995002498750624,
+      "heldout_z": 8.615197615399323,
+      "heldout_effect": 663.7517434126676,
+      "threshold": 0.002,
+      "n_null": 2000,
+      "rationale": "",
+      "description": "Month is tied to the other columns. Rows sorted by month compress better than rows with month shuffled, so contact month goes with contact type, day, housing and other fields."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong links: contact~month, pdays/previous/poutcome cluster, y~duration/poutcome/month/contact, job~age/education, housing~age/month. Possible joint dependence of y on duration, month and poutcome. Likely no row-order structure. Will check these with joint dependence tests and nominate a few non-redundant, strong ones.",
+    "survey": "Strong structure is present. The rows are ordered, not shuffled: row position is tied to contact, month, poutcome, pdays and previous (S1, D9, D11, D16). This looks like a time or campaign-wave drift, so row-order tests are the key lead. Other strong links: the pdays/previous/poutcome cluster (partly definitional), contact~month, job~education, housing~month, age~marital/job, and y~duration. Weaker links with chance-level risk: loan, default, balance, campaign.\n\nTo test in the focused search:\n1. Joint dependence of y on duration, poutcome and month, and of y on duration, previous and contact, which pairwise tests miss.\n2. Joint dependence of contact on row position and month, to separate the row-order effect from the month effect.\n3. Whether month is ordered along the rows, using a sort_by row test or permute_rows.\n4. Joint dependence of housing on age, month and job.\n5. Joint dependence of job on education, age and marital.\n\nNomination plan: nominate the row-order test, the best joint test for y, and one or two of the strongest joint or pairwise links. Skip redundant pairs of the pdays/previous/poutcome cluster.",
+    "focused": "Rows are ordered (S1 row-order, contact/month/poutcome drift along rows). Joint links are strong: y on duration, month and previous; housing on age, job and month; job on age, education and marital. Nominate S1, F3, F2, F1, and possibly S12 or D149.",
+    "nomination": "Row order structure plus joint dependences should confirm.",
+    "report": "The held-out data confirmed five findings. The rows follow a campaign sequence. Month is linked to the other fields. Job is linked to age, education and marital status. Housing loan is linked to age, job and month. Subscription is linked to call duration, month and prior contacts. The tests did not establish causation. They did not separate the row-order drift from the month effect. They also did not examine the weaker columns (default, loan, balance, campaign), and the near-definitional links among pdays, previous and poutcome were not nominated."
+  },
+  "summary": "The held-out data confirmed five findings. The rows follow a campaign sequence. Month is linked to the other fields. Job is linked to age, education and marital status. Housing loan is linked to age, job and month. Subscription is linked to call duration, month and prior contacts. The tests did not establish causation. They did not separate the row-order drift from the month effect. They also did not examine the weaker columns (default, loan, balance, campaign), and the near-definitional links among pdays, previous and poutcome were not nominated."
+}

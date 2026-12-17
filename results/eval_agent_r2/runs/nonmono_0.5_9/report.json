@@ -1,0 +1,217 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "d74aa68dddee0ab5",
+    "explore_hash": "a027669136bb6c61",
+    "heldout_hash": "5e0e70cb75c17f03",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796952043.615
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 8,
+  "confirmed": [
+    {
+      "id": "S7",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.6660252119344595e-07,
+      "explore_bits_saved": 112.34241949735588,
+      "heldout_p": 5.856140008800794e-06,
+      "heldout_z": 4.531517805634605,
+      "heldout_bits_saved": 71.56340962200557,
+      "heldout_threshold": 0.002,
+      "rationale": "",
+      "description": "Ordering rows by g3 makes the table compress better than when g3 is shuffled against the other columns. So g3 is tied to at least one other column, and the tie held on the held-out data."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g2', 'g3']) > sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g2",
+                "g3"
+              ]
+            }
+          },
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.0636181921077503e-20,
+      "explore_bits_saved": 61.264164743421134,
+      "heldout_p": 4.786400841097999e-06,
+      "heldout_z": 4.573938633142977,
+      "heldout_bits_saved": 23.82783287753591,
+      "heldout_threshold": 0.002,
+      "rationale": "Check g3's links to g1 and g2 when sorted on g3.",
+      "description": "With only g1, g2 and g3 kept, sorting by g3 gives better compression than when g3 is shuffled. The three Gaussian-like columns are linked through g3. Pair-wise checks pointed mainly to g1 as g3's partner. g2 alone showed no link to g3."
+    },
+    {
+      "id": "F32",
+      "origin": "focused",
+      "test": "select(cols=['g1', 'g2', 'g3']) > sort_by(by=['g3'],keep=['g1', 'g2']) | permute_columns(cols=['g1', 'g2'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "select",
+            "params": {
+              "cols": [
+                "g1",
+                "g2",
+                "g3"
+              ]
+            }
+          },
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1",
+            "g2"
+          ]
+        }
+      },
+      "explore_p": 1.349359864717886e-18,
+      "explore_bits_saved": 59.51840259084929,
+      "heldout_p": 1.0521895088715808e-05,
+      "heldout_z": 4.4061606266766,
+      "heldout_bits_saved": 24.06865497968829,
+      "heldout_threshold": 0.002,
+      "rationale": "Check g1,g2 jointly as a block linked to g3.",
+      "description": "Shuffling g1 and g2 together, while keeping them paired with each other, breaks their relationship to g3. The g1/g2 block therefore carries information about g3, and the result held on the held-out data."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S4",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 3.3343692715407548e-09,
+      "explore_bits_saved": 137.10127349134564,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.5602181933217216,
+      "heldout_bits_saved": 30.640616439142832,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    },
+    {
+      "id": "S19",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 0.00018154566631547604,
+      "explore_bits_saved": 21.73762054119561,
+      "heldout_p": 0.18461538461538463,
+      "heldout_z": 1.4065236593606252,
+      "heldout_bits_saved": 23.769676278192946,
+      "heldout_threshold": 0.002,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Likely column-to-column links (cat/int shifting the Gaussian columns' mean or variance, g-column correlations), possibly row-order drift, and a heavy-tailed g2. I'll look for these with few targeted tests.",
+    "survey": "g1 and g3 are dependent, possibly nonlinearly (for example a variance or shape link rather than a plain correlation). g2 may be weakly tied to g1. cat, int, logn and row order look like noise. I'll test g1 against g3 directly, test g2 against the pair, and use few other tests.",
+    "focused": "g3 is linked to the g1/g2 block; g1-g3 is the main pairwise link, g2 adds weakly. Strongest: F28, F32.",
+    "report": "Summary: g3 is dependent on g1, with g2 possibly contributing, and this was confirmed on held-out data. Not confirmed: the g1-sorted tests alone, which failed on held-out data. No evidence of structure involving cat, int, logn or row order. The exact form of the g1-g3 link, and g2's role, remain unresolved."
+  },
+  "summary": "Summary: g3 is dependent on g1, with g2 possibly contributing, and this was confirmed on held-out data. Not confirmed: the g1-sorted tests alone, which failed on held-out data. No evidence of structure involving cat, int, logn or row order. The exact form of the g1-g3 link, and g2's role, remain unresolved."
+}

@@ -1,0 +1,100 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5dd6f72e5cf7d850",
+    "explore_hash": "b071c2a36466aaac",
+    "heldout_hash": "c76273f90a3e0320",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797304576.665
+  },
+  "n_survey": 22,
+  "n_screen": 153,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(default ; housing)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "default"
+        ],
+        "y": "housing"
+      },
+      "explore_p": 3.5717931917059264e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.5188843523780329,
+      "heldout_effect": -0.015896256282612858,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Sharpen the strongest lead.",
+      "description": null
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(age, campaign, marital ; y)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "age",
+          "campaign",
+          "marital"
+        ],
+        "y": "y"
+      },
+      "explore_p": 5.197339260530727e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -1.6208855366548094,
+      "heldout_effect": -0.013251461933752824,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "Joint dependence of y on weak leads.",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(__row__ ; loan)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "loan"
+      },
+      "explore_p": 0.001626795385732848,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.9102087248924143,
+      "heldout_effect": 0.017503816368490716,
+      "threshold": 0.0033333333333333335,
+      "n_null": 8,
+      "rationale": "Row drift of loan.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The three strongest leads, each non-redundant. F3 is the joint test, so I'm not nominating campaign~y separately.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect y (subscription) to depend on duration, poutcome and month; pdays/previous/poutcome to be strongly linked; contact=unknown linked to month; housing/job/age/education links; likely no row-order structure. Plan: survey, then joint dependence tests (e.g. y on duration+poutcome+month), then nominate few, non-redundant tests.",
+    "survey": "The data looks mostly like noise, which is unlike the real bank-marketing data, where duration and poutcome should predict y. The only strong lead is default~housing (D77, p about 4e-6). It survives the screen correction, but it is small in effect. Weaker leads: loan drifting along row position (D8), campaign~y (D147), and loan~previous, marital~campaign and age~y. All of these are marginal and may be chance. The survey is null, including S1 (row order) and the sorted-column tests. The profile's joint effects are tiny and probably chance, given the number of triples scanned. Focused search plan: (1) rerun default~housing as a dependence test. (2) Test y jointly on duration+month+poutcome. (3) Test y on campaign+marital+age. (4) Test loan on row position, and loan on age+marital. (5) Test loan on housing+contact. (6) Check pdays/previous/poutcome consistency. Nominate only the few that stay strong.",
+    "focused": "Candidates to nominate: F1 (default~housing), F3 (y on age+campaign+marital, which covers the campaign~y pair), and possibly F4 (loan vs row position). The other leads did not hold up in the focused search.",
+    "nomination": "Nominated default~housing, y on age+campaign+marital, and loan vs row position.",
+    "report": "Nothing was confirmed. The three nominated leads (default with housing, y with age, campaign and marital, and loan with row position) did not pass the held-out threshold, so the data shows no reliable structure. The exploration-part signals may have been chance, or too weak to detect with this sample. The expected links, such as y with duration, poutcome and month, did not show up either."
+  },
+  "summary": "Nothing was confirmed. The three nominated leads (default with housing, y with age, campaign and marital, and loan with row position) did not pass the held-out threshold, so the data shows no reliable structure. The exploration-part signals may have been chance, or too weak to detect with this sample. The expected links, such as y with duration, poutcome and month, did not show up either."
+}

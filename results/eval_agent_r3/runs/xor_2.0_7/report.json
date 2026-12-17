@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8d877d53ef3e1661",
+    "explore_hash": "7acf0fb36e46b071",
+    "heldout_hash": "928992cf10636a77",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796959490.296
+  },
+  "n_tests": 31,
+  "n_survey": 26,
+  "n_focused": 5,
+  "explore_threshold": 0.0003225806451612903,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: 6 columns of mixed types (categorical cat, ordinal int 0-4, heavy-tailed positive logn, three Gaussian-like g1-g3). Likely candidates: dependence between columns (e.g. g's correlated with each other or varying by cat/int), possibly a cluster structure, and row-order structure (drift or autocorrelation) if rows are ordered. logn is skewed so rank-based handling is sensible. I will look first for cross-column links using permute_all as the null, then check row-order effects with permute_rows, and use column-specific nulls to localize any link. Keep the number of tests small to preserve the significance threshold.",
+    "survey": "The strongest signal is S7: sorting by g1 makes the other columns (all of them) compress better than when g1 is permuted. This suggests g1 is linked to at least one other column. Which one is unclear, because the single-column keep tests for g1 as the sort key did not show it (g3 sort keeping g1 was weak). Weaker hints: int is linked to logn (S17, p about 0.01), and cat to int (S9, p about 0.03). Both are marginal and probably noise. Row order shows nothing (S1), and the clusters show nothing. Plan for focused search: sort by g1 and keep each other column in turn (cat, int, logn, g2, g3) with permute_column on g1, to find the partner. I may also try a nonlinear link, such as g1 with cat or int, and the int-to-logn link with a different null. I will keep the test count small.",
+    "focused": "No single partner for g1 was found. Sorting by g1 and keeping each other column alone showed nothing. The survey's S7 signal may come from a joint link across several columns, or it may be a fluke. I found nothing more to test cheaply, so I am stopping to keep the threshold low.",
+    "report": "Nothing was confirmed. The survey and the focused search found no pattern that passed the corrected threshold, so no candidates reached confirmation. One survey result, which tied g1 to the other columns jointly, looked suggestive. It did not localize to any single column when I followed it up. The weak hints linking int to logn and cat to int were not significant after correction. Row order and cluster structure showed nothing. The data is consistent with mostly independent columns and no row-order structure. The tests were limited, so small or complex effects cannot be ruled out."
+  },
+  "summary": "Nothing was confirmed. The survey and the focused search found no pattern that passed the corrected threshold, so no candidates reached confirmation. One survey result, which tied g1 to the other columns jointly, looked suggestive. It did not localize to any single column when I followed it up. The weak hints linking int to logn and cat to int were not significant after correction. Row order and cluster structure showed nothing. The data is consistent with mostly independent columns and no row-order structure. The tests were limited, so small or complex effects cannot be ruled out."
+}

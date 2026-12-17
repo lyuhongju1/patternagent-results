@@ -1,0 +1,66 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1343ba9eb9683609",
+    "explore_hash": "1f8937ba7acacddd",
+    "heldout_hash": "746db6708f13c215",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957558.767
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S16",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.536061692482004e-06,
+      "explore_bits_saved": 31.833932574380015,
+      "heldout_p": 0.27692307692307694,
+      "heldout_z": 1.1802392473728012,
+      "heldout_bits_saved": 21.06572429143307,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expected structure: six columns of mixed type: three Gaussian-like columns (g1, g2, g3), a categorical column (cat, 4 levels), a heavy-tailed positive column (logn, probably lognormal), and a small integer column (int, 0-4). g2 has a long left tail (min about -18), so it may be a heavy-tailed or mixture variable. I can't tell yet whether the columns are independent. I would look for (1) links between columns, such as g-columns shifting with cat or int, or correlations among g1, g2 and g3 (including nonlinear ones, e.g. g2 depending on g1); (2) row-order structure, such as drift or autocorrelation, tested with permute_rows; (3) cluster structure among the rows. Sorting by cat or int and checking whether the other columns compress better, against permute_column or permute_columns nulls, should isolate those links. Row order is likely uninformative if the rows are i.i.d.",
+    "survey": "The only strong signal is a link between g3 and g1: sorting by g3 makes g1 compress better than when g3 is shuffled (S16, z about 4.7). g2 also shows weak hints of a link with g3 and g1 (S8, S12). Nothing else stands out: cat, int, logn and row order look independent of the rest. The g3-g1 relation could be nonlinear, because sorting by g3 helps even though it is a single column. Focused search plan: (1) check whether g2 relates to g3 or g1 with sort_by on g1 and keep g2/g3, using permute_column nulls; (2) test g3 and g1 together against g2 with permute_columns; (3) try finer or coarser sorting with bins on g3 to see whether the g1 dependence is a mean shift, a variance change or a nonlinear curve. I will keep the number of tests small to protect the significance threshold.",
+    "focused": "g3 and g1 are linked (sorting by g3 compresses g1; the reverse direction is weaker but in the same direction). g2 adds nothing beyond that. No other structure was found.",
+    "report": "No pattern was confirmed. The one candidate, a link between g3 and g1, was strong in the exploration part but did not hold on the held-out part. The data show no reliable structure beyond what independent columns would give. The g3-g1 link may be real but weak, or it may be chance. The other links I checked (g2, cat, int, logn, row order) showed nothing either."
+  },
+  "summary": "No pattern was confirmed. The one candidate, a link between g3 and g1, was strong in the exploration part but did not hold on the held-out part. The data show no reliable structure beyond what independent columns would give. The g3-g1 link may be real but weak, or it may be chance. The other links I checked (g2, cat, int, logn, row order) showed nothing either."
+}

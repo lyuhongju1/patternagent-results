@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f5bed4bd06ac4a8b",
+    "explore_hash": "f42662854d4e4b3d",
+    "heldout_hash": "a72540bd9058af66",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797419931.452
+  },
+  "n_survey": 49,
+  "n_screen": 990,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(state ; act_english_midrange)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "state"
+        ],
+        "y": "act_english_midrange"
+      },
+      "explore_p": 8.765866450516124e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.110806484178817,
+      "heldout_effect": -0.023529636035123425,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "replicate top lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(act_math_midrange ; highest_degree)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "act_math_midrange"
+        ],
+        "y": "highest_degree"
+      },
+      "explore_p": 0.0001375272537810176,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.00577417473180292,
+      "heldout_effect": -0.00020286456139387288,
+      "threshold": 0.0025,
+      "n_null": 4,
+      "rationale": "act math vs degree",
+      "description": null
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(act_english_midrange ; median_earnings_6_years)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "act_english_midrange"
+        ],
+        "y": "median_earnings_6_years"
+      },
+      "explore_p": 0.0003575871327666329,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": 0.6923788793704818,
+      "heldout_effect": 0.028113303460531314,
+      "threshold": 0.0025,
+      "n_null": 7,
+      "rationale": "act vs earnings",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(percent_black ; percent_pell_grant)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "percent_black"
+        ],
+        "y": "percent_pell_grant"
+      },
+      "explore_p": 0.00012845863426420525,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.4475532933070553,
+      "heldout_effect": -0.0032781451810576304,
+      "threshold": 0.0025,
+      "n_null": 3,
+      "rationale": "pairwise lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads; F6 preferred over F1 as F1 added nothing beyond it.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Strong redundancy among test scores, costs, earnings and nested categoricals; earnings/completion depend on ownership, selectivity, Pell share; possible row-order structure by UNITID; joint dependencies to test with multi-column dcor.",
+    "survey": "Most of the survey is null. Possibly real, all from the pairwise screen: act_english_midrange with state and with median_earnings_6_years, act_math_midrange with highest_degree, percent_black and percent_asian with percent_pell_grant, percent_asian with completion_rate, percent_hispanic with ownership, and state with percent_white. The S12 compression lead on act_english_midrange sorting is the same signal. The joint-triple profile is dominated by sparse columns (SAT/ACT writing, agege24, carnegie_size), where high joint dcor is probably small-sample overfitting. I will check a few joint tests on denser columns instead, such as earnings on ownership with pell and completion, and completion on pell, asian and black. I will also check ACT English against state and region. I will nominate only the few strongest that replicate.",
+    "focused": "Leads to nominate: F3 (state with ACT English), F5 (ACT math with highest degree), F4 (ACT English with earnings), F6 (percent_black with pell). F1 (black and asian jointly with pell) is no stronger than F6, so it adds little.",
+    "nomination": "Four nominated leads.",
+    "report": "Nothing was confirmed. All four nominated dependence leads missed the held-out threshold. They were state with ACT English, ACT math with highest degree, ACT English with earnings, and share of Black students with Pell share. Their held-out p-values were all close to each other and just above the bar. That is suggestive, but it is not evidence. The survey and screen showed no strong structure beyond these weak links. The compression tests found no reliable row-order or cluster structure. I cannot claim any real pattern from this data."
+  },
+  "summary": "Nothing was confirmed. All four nominated dependence leads missed the held-out threshold. They were state with ACT English, ACT math with highest degree, ACT English with earnings, and share of Black students with Pell share. Their held-out p-values were all close to each other and just above the bar. That is suggestive, but it is not evidence. The survey and screen showed no strong structure beyond these weak links. The compression tests found no reliable row-order or cluster structure. I cannot claim any real pattern from this data."
+}

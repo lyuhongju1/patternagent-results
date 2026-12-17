@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3397bb21d46876a6",
+    "explore_hash": "71aad2d499090caf",
+    "heldout_hash": "eb1bb0453ddc01d7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796951686.204
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expected structure: six mixed-type columns (three numeric Gaussian-like g1, g2, g3; categorical cat with 4 levels; small integer int 0-4; skewed positive logn). Likely candidates: dependence between numeric columns (e.g. g2 as a nonlinear or heavy-tailed function of g1/g3, given its wide range), cat or int shifting the distribution of the numeric columns, and possibly row-order structure (drift or clusters). I will look for column-to-column links using permute_columns/permute_column nulls, group structure via sort_by cat/int or cluster, and row-order dependence with permute_rows. I will keep the test count small because each test raises the significance bar.",
+    "survey": "The only notable survey signal is g1 sorted, with g3 kept (p about 0.002). That is a link between g1 and g3, and it may be nonlinear because the plain correlation-style tests are weaker. Weaker hints: g1 with g2, cat with g2, and the 4-cluster tests, where g2 and g3 could depend on g1, cat and logn. There is no sign of row-order structure. Focused search plan: (1) re-test g1 vs g3 with sort_by g1 keep g3 under permute_column g3, and with a different bin setting, to check that it is robust. (2) Test g2 against g1 and g3 together, for example sort_by g1 then g3 keeping g2, under permute_column g2. (3) Test whether cat shifts g2, using sort_by cat keep g2 under permute_column g2. I will keep the number of tests small to keep the correction mild.",
+    "focused": "Weak evidence of a g1-g3 link (not strong enough to pass the corrected threshold). No support for cat-g2 or joint g1,g3 -> g2. Likely mostly noise.",
+    "report": "No pattern was confirmed. The exploration showed only a faint hint of a link between g1 and g3. It did not pass the corrected threshold and it was not tested on held-out data. The data showed no sign of row-order structure, of cat affecting g2, or of g2 depending jointly on g1 and g3. The data look consistent with mostly independent columns. This is a statement about what was tested, not proof that no structure exists."
+  },
+  "summary": "No pattern was confirmed. The exploration showed only a faint hint of a link between g1 and g3. It did not pass the corrected threshold and it was not tested on held-out data. The data showed no sign of row-order structure, of cat affecting g2, or of g2 depending jointly on g1 and g3. The data look consistent with mostly independent columns. This is a statement about what was tested, not proof that no structure exists."
+}

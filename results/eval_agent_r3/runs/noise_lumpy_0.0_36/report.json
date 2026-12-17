@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "f989d51d83d4e963",
+    "explore_hash": "d92d968ea81fde07",
+    "heldout_hash": "6f60f52736e10280",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796956758.323
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows and 6 columns: a count-like int (0-49), a heavy-tailed count logn, three continuous columns (g1, g2, g3; g2 has a much wider range), and a skewed categorical cat (a dominates). I expect mostly independent noise. Possible structure: dependence between columns (e.g. g2 scale linked to g1/g3, or int/logn linked to cat), and row-order effects (drift or blocks) if rows are time-ordered. I will check column links with permute_columns/permute_column nulls, and row order with permute_rows. I will run few tests, because each one raises the multiple-testing bar.",
+    "survey": "Nothing in the survey is significant; the best result (g3 sorted, g1 kept) has p about 0.06 and would not survive correction. The data looks like independent noise with no row-order structure. The only weak lead is a g3-g1 link, possibly nonlinear, so I will run at most one or two targeted tests on it (for example sort_by g3 keeping g1 with permute_columns nulls) and otherwise expect no confirmed findings.",
+    "focused": "The repeat of the g3-g1 link gives the same weak result (p about 0.06), which does not pass the corrected threshold. I conclude the data is most likely independent noise and stop testing.",
+    "report": "No pattern was confirmed. The survey and the one focused follow-up found no structure that passed the corrected threshold. The only lead was a weak link between g3 and g1, which showed up again in the focused test but stayed too weak to become a candidate. The data looks like independent columns with no row-order structure. This does not rule out weak effects that this sample is too small to detect, or structure outside the transforms I tried."
+  },
+  "summary": "No pattern was confirmed. The survey and the one focused follow-up found no structure that passed the corrected threshold. The only lead was a weak link between g3 and g1, which showed up again in the focused test but stayed too weak to become a candidate. The data looks like independent columns with no row-order structure. This does not rule out weak effects that this sample is too small to detect, or structure outside the transforms I tried."
+}

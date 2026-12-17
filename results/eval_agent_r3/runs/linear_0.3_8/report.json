@@ -1,0 +1,134 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "38bf3bed26d11782",
+    "explore_hash": "1bb393854111aca7",
+    "heldout_hash": "546f122ccde69c98",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796957313.286
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [
+    {
+      "id": "S5",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 6.108274696603382e-05,
+      "explore_bits_saved": 91.78363123475356,
+      "heldout_p": 1.7946446722772083e-05,
+      "heldout_z": 4.289018448951261,
+      "heldout_bits_saved": 74.21689778413202,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "Ordering rows by g1 makes the table compress better than when g1 is shuffled. So g1 is tied to the other columns, and the link held on the held-out part."
+    },
+    {
+      "id": "S14",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.6386128072837623e-11,
+      "explore_bits_saved": 48.11120406149985,
+      "heldout_p": 1.3741495443308625e-13,
+      "heldout_z": 7.398805493793907,
+      "heldout_bits_saved": 36.27640780473121,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "",
+      "description": "Sorting rows by g3 puts similar g1 values next to each other. g1 and g3 move together, and this held on the held-out part."
+    },
+    {
+      "id": "F28",
+      "origin": "focused",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_columns(cols=['g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 7.73027697363652e-13,
+      "explore_bits_saved": 47.90012062016103,
+      "heldout_p": 2.165651124654154e-13,
+      "heldout_z": 7.338150783709205,
+      "heldout_bits_saved": 35.950809049426425,
+      "heldout_threshold": 0.0033333333333333335,
+      "rationale": "Confirm g1-g3 link by shuffling g1 against the rest.",
+      "description": "This is the same g1-g3 link, tested by shuffling g1 against the other columns. It gave the same result and held on the held-out part."
+    }
+  ],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: categorical cat (4 levels), three continuous g1, g2, g3 (g2 has a much wider range, possibly a mix or linear combination of g1 and g3), an integer column int (0-4), and a skewed positive logn (log-normal). I expect possible dependence between continuous columns (g2 vs g1/g3), possible cat-dependent shifts in the g columns or in logn, and possibly row-order structure (drift or blocks). I will look for column-to-column links using permute_columns or permute_column nulls, and for row-order structure using permute_rows. I'll be economical with tests since each one raises the significance bar.",
+    "survey": "g1 and g3 are linked (S14 strongest, S5 supportive); other columns look independent in the survey. g2 is wide, so it may be a function of g1 and g3 that a simple sort does not reveal, for example a product or interaction. Focused search plan: (1) confirm g1-g3 dependence with a sort_by g3 and keep g1 test under permute_columns, to make sure it is not just marginal structure; (2) test whether g2 depends jointly on g1 and g3, e.g. cluster on g1 and g3 and keep g2, with permute_column on g2; (3) maybe check for a nonlinear or heteroscedastic g1-g3 relation. Keep the number of tests small.",
+    "focused": "g1 and g3 are dependent (strong, replicated across two nulls). g2 shows no joint dependence on g1/g3 via clustering. Other columns appear independent.",
+    "report": "The data shows one confirmed relationship: g1 and g3 are dependent on each other. The tests did not find that g2, int, logn or cat are tied to the other columns. They did not find row-order structure, and g2 did not depend jointly on g1 and g3 in the one test of that. The tests were few, so weak effects could still be missed."
+  },
+  "summary": "The data shows one confirmed relationship: g1 and g3 are dependent on each other. The tests did not find that g2, int, logn or cat are tied to the other columns. They did not find row-order structure, and g2 did not depend jointly on g1 and g3 in the one test of that. The tests were few, so weak effects could still be missed."
+}

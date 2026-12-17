@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "80a8d1bfc397cd30",
+    "explore_hash": "06068282fd015784",
+    "heldout_hash": "df9aa5a0859354e7",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797393172.363
+  },
+  "n_survey": 46,
+  "n_screen": 861,
+  "n_focused": 3,
+  "nominated": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The second teammate's name and the fourth enemy player's name are statistically linked. Particular names tend to show up together across matches. This probably reflects recurring players or queue pairings, not a causal effect."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The fourth and sixth teammate names are linked. The same players tend to be grouped together on the player's team, which suggests recurring squads or friends queueing together."
+    }
+  ],
+  "nomination_reason": "Only these two screen results are below the Bonferroni threshold of about 1.1e-5. Both are links between teammate-name columns.",
+  "confirmed": [
+    {
+      "id": "D488",
+      "origin": "screen",
+      "test": "dcor(my_team_2 ; enemy_team_4)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_2"
+        ],
+        "y": "enemy_team_4"
+      },
+      "explore_p": 9.980260435552982e-10,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The second teammate's name and the fourth enemy player's name are statistically linked. Particular names tend to show up together across matches. This probably reflects recurring players or queue pairings, not a causal effect."
+    },
+    {
+      "id": "D538",
+      "origin": "screen",
+      "test": "dcor(my_team_4 ; my_team_6)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "my_team_4"
+        ],
+        "y": "my_team_6"
+      },
+      "explore_p": 7.914615711165627e-07,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "The fourth and sixth teammate names are linked. The same players tend to be grouped together on the player's team, which suggests recurring squads or friends queueing together."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Overwatch match log: expect deterministic arithmetic links (sr_delta = finish - start, team_sr_delta = my - enemy), result tied to sr_delta sign and streak_number, row-order/time drift in SR, map determining team_role and round, hero determining player stats and secondary characters. Will test these with pairwise and joint dependence tests plus order-based compression tests.",
+    "survey": "Survey is weak: only date-sorting (S3) is near significance; row order by date carries some structure. Pairwise hits that look real: my_team_2~enemy_team_4 and my_team_4~my_team_6 (likely shared teammate names/duplicates), round~capscore, my_team_4/time~healing, streak_number~communication, __row__~round. Many pairwise hits with high-cardinality name columns are probably artifacts. The joint-effect profile is dominated by sparse columns (deaths, weapon_accuracy, offensive_assists, objective_kills with ~90% missing), so the gains are most likely small-sample artifacts and I treat them as chance. Neither battery sees joint dependence involving low-cardinality columns, so focused search should test: result on sr_delta, streak_number and team_sr_delta; round on capscore and map; team_role on map and round; time on date and row order; healing on charcter_1 and time. It should also test row-order compression by date, and sr_finish against sr_start in the next row.",
+    "focused": "Only round~capscore (F2, same as screen D691) looks like real structure; map/round to team_role and hero/time to healing are not supported. Other leads are weak or likely artifacts.",
+    "nomination": "Teammate and opponent name columns are linked, probably because the same players recur across matches.",
+    "report": "Two findings stood up. Both are links between player-name columns, and they most likely come from the same players recurring across matches. The round and capscore link was suggestive but did not clear the multiple-testing bar. The joint-dependence leads involving sparse stat columns look like small-sample artifacts. I found no solid evidence for links between result, rating changes, map, role or hero. I also did not confirm the expected rating arithmetic, because I didn't test it directly."
+  },
+  "summary": "Two findings stood up. Both are links between player-name columns, and they most likely come from the same players recurring across matches. The round and capscore link was suggestive but did not clear the multiple-testing bar. The joint-dependence leads involving sparse stat columns look like small-sample artifacts. I found no solid evidence for links between result, rating changes, map, role or hero. I also did not confirm the expected rating arithmetic, because I didn't test it directly."
+}

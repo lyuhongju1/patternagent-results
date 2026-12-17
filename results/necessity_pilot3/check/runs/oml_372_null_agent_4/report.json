@@ -1,0 +1,120 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "115c38a5812e6173",
+    "explore_hash": "7c5e104996ddd35f",
+    "heldout_hash": "03186d044779627e",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797401257.09
+  },
+  "n_survey": 77,
+  "n_screen": 2628,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F1",
+      "origin": "focused",
+      "test": "dcor(Race ; Not_Purchasing_Cant_find)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Race"
+        ],
+        "y": "Not_Purchasing_Cant_find"
+      },
+      "explore_p": 1.4038349784355557e-09,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.3124086735419922,
+      "heldout_effect": -0.007836313890056137,
+      "threshold": 0.0025,
+      "n_null": 5,
+      "rationale": "Top pairwise lead",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Community_Membership_None ; How_You_Heard_About_Survey_Usenet_News)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Community_Membership_None"
+        ],
+        "y": "How_You_Heard_About_Survey_Usenet_News"
+      },
+      "explore_p": 1.6704885062250017e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.7071067811865475,
+      "heldout_effect": -0.0133144491851876,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Second lead",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(How_You_Heard_About_Survey_Mailing_List ; Not_Purchasing_Uncomfortable)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "How_You_Heard_About_Survey_Mailing_List"
+        ],
+        "y": "Not_Purchasing_Uncomfortable"
+      },
+      "explore_p": 6.17222361221054e-07,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -0.7433676674577798,
+      "heldout_effect": -0.01842053143771781,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Third lead",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(Disability_Motor ; Opinions_on_Censorship)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Disability_Motor"
+        ],
+        "y": "Opinions_on_Censorship"
+      },
+      "explore_p": 1.9330357638309196e-06,
+      "confirmed": false,
+      "heldout_p": 0.003745318352059925,
+      "heldout_z": -1.565684831105121,
+      "heldout_effect": -0.011705671811854512,
+      "threshold": 0.0025,
+      "n_null": 2,
+      "rationale": "Lead check",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest pairwise leads, surviving Bonferroni in exploration; joint extensions add nothing over pairs.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Survey data with redundant/overlapping columns and one-hot blocks; expect demographic dependencies (age, years online, income, occupation, education, payment source) plus trivial block exclusivity. Will test joint dependences and prefer fewer, more complete nominations.",
+    "survey": "Compression survey: nothing beyond chance, and no row-order structure. Pairwise screen: a handful of pairs survive Bonferroni (Race/Not_Purchasing_Cant_find, Usenet_News/Community_None, Usenet_News/Enough_info, Mailing_List/Uncomfortable, Disability_Motor/Censorship opinion, Censorship opinion/Cant_find), but rare-flag columns make them fragile. The joint profile is likely an artefact of high-cardinality columns (Country, Age, Actual_Time). Focused search: confirm the top pairs, test joint dependence of Opinions_on_Censorship on several Not_Purchasing flags, of Usenet_News on Community_None and Enough_info, and a few low-cardinality joint tests that might show an interaction with no marginal effect.",
+    "focused": "Pairwise leads reproduce: Race/Cant_find (strongest), Usenet_News/Community_None, Mailing_List/Uncomfortable, Disability_Motor/Censorship opinion. Joint extensions add nothing over the pairs. Demographic joint test null. Nominate the strongest pairs.",
+    "nomination": "Four pairwise dependences nominated.",
+    "report": "Nothing was confirmed. The four nominated pairwise dependences (Race with Not_Purchasing_Cant_find, Community_Membership_None with the Usenet News source, Mailing_List source with Not_Purchasing_Uncomfortable, Disability_Motor with Opinions_on_Censorship) looked strong in exploration. On held-out data each one fell short of the confirmation threshold. Their held-out p-values were small but not small enough, so they may be weak real effects or chance. The compression survey found no structure, including none along row order. The joint-dependence profile was probably an artefact of columns with many levels. The data gives no evidence for any pattern. The data do not rule out weak dependences, and this sample is too small to settle them."
+  },
+  "summary": "Nothing was confirmed. The four nominated pairwise dependences (Race with Not_Purchasing_Cant_find, Community_Membership_None with the Usenet News source, Mailing_List source with Not_Purchasing_Uncomfortable, Disability_Motor with Opinions_on_Censorship) looked strong in exploration. On held-out data each one fell short of the confirmation threshold. Their held-out p-values were small but not small enough, so they may be weak real effects or chance. The compression survey found no structure, including none along row order. The joint-dependence profile was probably an artefact of columns with many levels. The data gives no evidence for any pattern. The data do not rule out weak dependences, and this sample is too small to settle them."
+}

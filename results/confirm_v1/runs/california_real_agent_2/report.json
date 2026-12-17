@@ -1,0 +1,231 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0ba7a9f2992c5d83",
+    "explore_hash": "bf6f5dc1d46c950a",
+    "heldout_hash": "8433f1d0b924266a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797126326.041
+  },
+  "n_survey": 60,
+  "n_screen": 55,
+  "n_focused": 4,
+  "nominated": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 63.640944543903366,
+      "heldout_effect": 2316.767145602411,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Row-order structure",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, so the table compresses better in its given order than after shuffling whole rows. This is probably because rows are grouped by geography."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(households, population, total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "households",
+          "population",
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 68.19295579271508,
+      "heldout_effect": 0.8638926888149802,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint size columns predict bedrooms",
+      "description": "The number of bedrooms in a block is closely tied to its total rooms, households and population taken together. These all scale with the size of the block."
+    },
+    {
+      "id": "D53",
+      "origin": "screen",
+      "test": "dcor(median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 36.47321377361613,
+      "heldout_effect": 0.5207990643839701,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Blocks with higher median income tend to have higher median house values. The relationship is clear but far from exact."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(latitude, longitude, median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "latitude",
+          "longitude",
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 23.436972925450522,
+      "heldout_effect": 0.3232787019566351,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Location plus income predict value",
+      "description": "House value depends jointly on location (longitude and latitude) and median income. Location alone explains little, and the joint test mostly reflects the income effect. It does not show that location adds anything beyond income."
+    }
+  ],
+  "nomination_reason": "Row-order structure, joint size columns to bedrooms, income-value, and the joint location+income test for value.",
+  "confirmed": [
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012492192379762648,
+      "heldout_z": 63.640944543903366,
+      "heldout_effect": 2316.767145602411,
+      "threshold": 0.0025,
+      "n_null": 1600,
+      "rationale": "Row-order structure",
+      "description": "The rows are not in random order. Neighbouring rows resemble each other, so the table compresses better in its given order than after shuffling whole rows. This is probably because rows are grouped by geography."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(households, population, total_rooms ; total_bedrooms)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "households",
+          "population",
+          "total_rooms"
+        ],
+        "y": "total_bedrooms"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 68.19295579271508,
+      "heldout_effect": 0.8638926888149802,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Joint size columns predict bedrooms",
+      "description": "The number of bedrooms in a block is closely tied to its total rooms, households and population taken together. These all scale with the size of the block."
+    },
+    {
+      "id": "D53",
+      "origin": "screen",
+      "test": "dcor(median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 36.47321377361613,
+      "heldout_effect": 0.5207990643839701,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "",
+      "description": "Blocks with higher median income tend to have higher median house values. The relationship is clear but far from exact."
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(latitude, longitude, median_income ; median_house_value)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "latitude",
+          "longitude",
+          "median_income"
+        ],
+        "y": "median_house_value"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0012484394506866417,
+      "heldout_z": 23.436972925450522,
+      "heldout_effect": 0.3232787019566351,
+      "threshold": 0.0025,
+      "n_null": 800,
+      "rationale": "Location plus income predict value",
+      "description": "House value depends jointly on location (longitude and latitude) and median income. Location alone explains little, and the joint test mostly reflects the income effect. It does not show that location adds anything beyond income."
+    }
+  ],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect California housing structure: strong links among rooms/bedrooms/population/households; value driven by income and by joint longitude-latitude (coastal location); ocean_proximity determined by coordinates; value capped at max; row order likely random. Will test joint dependences in focused search and nominate few, most complete tests.",
+    "survey": "Real: the rows are NOT in random order (S1 and the row-position dcor tests show the data is sorted or clustered along row order, likely geographically); strong links among rooms, bedrooms, population and households; longitude-latitude coastline link; income-value link; coordinates-ocean_proximity link. Weaker age links. Many sort_by tests are probably redundant with these. Focused search should test: (1) value jointly on longitude+latitude, and on income+latitude/longitude (interactions); (2) ocean_proximity/value vs coordinates jointly; (3) household size ratios, such as bedrooms against rooms+households jointly; (4) row-order structure, e.g. a permute_rows test on a few columns. Nominate few: the row-order test, a joint-location test of value, and the income-value link.",
+    "focused": "Row-order structure (F4/S1), joint size columns -> bedrooms (F3), and location+income -> value (F2) are the strongest candidates. Note F2 statistic is lower than income alone (D53), so the joint test is not clearly more complete; the income-value pair D53 is the more robust one.",
+    "nomination": "Nominated four tests: row-order structure, the size-column joint dependence, the income-value link, and the joint location+income dependence of value.",
+    "report": "Four findings were confirmed on held-out data. The rows are ordered, not random. The size columns (rooms, bedrooms, households, population) move together. Income is linked to house value. House value also depends jointly on location and income. The joint test did not separate a location effect from the income effect. The data does not show a causal story, and it says little about housing age."
+  },
+  "summary": "Four findings were confirmed on held-out data. The rows are ordered, not random. The size columns (rooms, bedrooms, households, population) move together. Income is linked to house value. House value also depends jointly on location and income. The joint test did not separate a location effect from the income effect. The data does not show a causal story, and it says little about housing age."
+}

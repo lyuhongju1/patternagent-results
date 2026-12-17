@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a0edf8556b493c2f",
+    "explore_hash": "899568ee40d61a9f",
+    "heldout_hash": "9d19f6f292965a85",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797240752.731
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 28,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "linear(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.0007057406584961975,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -6.610231797015011,
+      "heldout_effect": -0.08185784444054969,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Is the row-order effect on sales approximately linear (a trend)?",
+      "description": null
+    },
+    {
+      "id": "F5",
+      "origin": "focused",
+      "test": "dcor(__row__ ; sales)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "sales"
+      },
+      "explore_p": 0.03076923076923077,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.2663355263655339,
+      "heldout_effect": -0.0062220089980604965,
+      "threshold": 0.005,
+      "n_null": 4,
+      "rationale": "Check whether sales depends on row position (latent ordering).",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The only robust structure found is a linear trend in sales along row order, with no media predictor showing any real effect on sales. F11 (linear row\u2192sales) is the sharpest, most specific test; F5 (dcor row\u2192sales) confirms any-kind dependence on row position. Both are independent of the media columns and cheap to confirm together.",
+  "confirmed": [],
+  "api_calls": 12,
+  "hypotheses": {
+    "scoping": "sales depends primarily and roughly linearly on TV and radio; newspaper likely adds little beyond them (possible confounding/correlation among media). TV and radio may be somewhat correlated with each other.",
+    "survey": "No strong pairwise (especially linear) signal from any predictor to sales exists in the exploration data. Instead: (1) sales likely depends jointly on two or more media columns through an interaction; (2) row order may carry latent structure related to sales; (3) TV and newspaper share a monotone association. The focused search should test joint dependence of sales on predictor combinations and probe row-order structure.",
+    "focused": "The only real structure is a linear trend of sales along row order (row position predicts sales), with no dependence of sales on any of TV/radio/newspaper, and no predictor following the row order. The media columns appear essentially unrelated to sales. I will nominate the row-order linear test (F11) and the row-order dcor test (F5) for confirmation.",
+    "nomination": "Confirming the linear (and any-kind) dependence of sales on row position, as the only real structure in the data.",
+    "report": "The exploration data showed no confirmable structure. The media columns (TV, radio, newspaper) showed no dependence on sales, individually or jointly, and no cross-column associations survived scrutiny. The one promising lead \u2014 a linear trend of sales along row order \u2014 failed to replicate on held-out data. Conclusion: the dataset appears essentially structureless with respect to the tested relationships; any apparent signals were exploration-phase chance."
+  },
+  "summary": "The exploration data showed no confirmable structure. The media columns (TV, radio, newspaper) showed no dependence on sales, individually or jointly, and no cross-column associations survived scrutiny. The one promising lead \u2014 a linear trend of sales along row order \u2014 failed to replicate on held-out data. Conclusion: the dataset appears essentially structureless with respect to the tested relationships; any apparent signals were exploration-phase chance."
+}

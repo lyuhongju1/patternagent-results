@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797424087.457
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(ship_sp, start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp",
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007401016942663841,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -60.44298894975368,
+      "heldout_effect": -0.10380130668600976,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "Joint two leads",
+      "description": null
+    },
+    {
+      "id": "F6",
+      "origin": "focused",
+      "test": "dcor(ship_sp ; wheels)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "wheels"
+      },
+      "explore_p": 0.004680299177032052,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.20211191513150137,
+      "heldout_effect": 0.00933977162205002,
+      "threshold": 0.005,
+      "n_null": 6,
+      "rationale": "Recheck lead",
+      "description": null
+    }
+  ],
+  "nomination_reason": "F8 is the joint test of seller_rate on start_pr and ship_sp, the strongest lead. F6 tests ship_sp against wheels, a secondary lead.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Expect total_pr to depend on wheels, cond, ship_pr and start_pr, with the joint test the most complete. Expect ship_pr to depend on ship_sp, and n_bids to depend on duration and start_pr. Expect no row-order structure. Use rank statistics for skewed columns and nominate only the strongest few.",
+    "survey": "The survey and screen show little that is clearly real. Only S27 (n_bids sorted, stock_photo kept) is strong, and it looks odd: n_bids is a count and stock_photo is binary, with no support from the pairwise screen. The screen leads are seller_rate with start_pr, ship_sp and stock_photo, and ship_sp with wheels. Seller_rate is heavily skewed, which may inflate dcor. The cond\u2013stock_photo link is plausible, since new items may use stock photos. The focused search will do four things. (1) Re-test the leads with rank or dcor tests on seller_rate against start_pr, ship_sp and stock_photo. (2) Run joint dcor tests on total_pr against cond with ship_sp, wheels and ship_pr, and on n_bids against duration with cond and start_pr. (3) Check ship_sp against wheels. (4) Probe S27 with a variant. The expected structure of total_pr depending on wheels and cond was not visible pairwise, so a joint test is the main hope. I expect most leads to be chance and will nominate only the few that stay strong.",
+    "focused": "Seller_rate depends on start_pr and ship_sp, with the joint test F8 the most complete. ship_sp with wheels is a secondary lead. Everything else looks like chance.",
+    "nomination": "Seller_rate depends jointly on start_pr and ship_sp. ship_sp is also linked to wheels.",
+    "report": "Nothing was confirmed. I nominated two leads: seller rating depending jointly on starting price and shipping speed, and shipping speed being linked to wheels. Both had held-out p-values just above the threshold, so neither passed. They may point to weak real links, but this data does not establish them. The other survey, screen and joint results looked like chance. I found no reliable structure in this table."
+  },
+  "summary": "Nothing was confirmed. I nominated two leads: seller rating depending jointly on starting price and shipping speed, and shipping speed being linked to wheels. Both had held-out p-values just above the threshold, so neither passed. They may point to weak real links, but this data does not establish them. The other survey, screen and joint results looked like chance. I found no reliable structure in this table."
+}

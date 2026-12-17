@@ -1,0 +1,57 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "79c8087a1f9ae3a7",
+    "explore_hash": "46095028e36b8d77",
+    "heldout_hash": "ca5ec5d14e252224",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958998.846
+  },
+  "n_tests": 32,
+  "n_survey": 26,
+  "n_focused": 6,
+  "explore_threshold": 0.0003125,
+  "alpha": 0.01,
+  "api_calls": 7,
+  "confirmed": [],
+  "failed_confirmation": [
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "transform": {
+        "steps": [
+          {
+            "name": "identity",
+            "params": {}
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_rows",
+        "params": {}
+      },
+      "explore_p": 0.00019950824981925208,
+      "explore_bits_saved": 80.27127170174208,
+      "heldout_p": 0.9538461538461539,
+      "heldout_z": 0.2776888155846671,
+      "heldout_bits_saved": 4.916488801865853,
+      "heldout_threshold": 0.01,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Table of 1400 rows with 6 columns: an ordinal int (0-4), a categorical cat (p, q, r, s), three roughly Gaussian columns (g1, g2, g3) and a skewed positive column (logn, likely log-normal). I expect possible dependence between columns, such as g-columns shifting with cat or int, correlations among g1, g2 and g3, and a scale (variance) link, since g2 has a wider range. I'll also check for row-order structure like drift or runs. I'll use permute_all to test for any column links, permute_rows for order effects, and permute_column or permute_columns to separate specific links. I'll keep the number of tests small because each one raises the bar.",
+    "survey": "The strongest signal is row-order structure (identity vs permute_rows). That suggests serial dependence or drift in one or more columns, such as autocorrelation or regime changes along the row index. Links between columns look weak. int vs g3 and int vs logn are marginal. In the focused search I'll test row-order structure per column, using identity or select of single columns against permute_rows, to find which column carries it. Candidates are g3, int and logn. I'll also test whether the order effect remains after permuting columns independently, and run a few targeted int-to-g3 and int-to-logn checks. I'll keep the number of tests small.",
+    "focused": "Row-order structure is mainly in logn (serial dependence or drift, perhaps clustered or regime-like scale). Other columns show little order structure on their own.",
+    "report": "No finding was confirmed. The one candidate was a row-order signal across the whole table. It did not hold on the held-out data, so it is probably chance. The follow-up hinted that the signal sat in the logn column, but that hint did not clear the corrected threshold and was never confirmed. Links between columns and order effects in the other columns were weak or absent. This data shows no reliable structure beyond what shuffling produces."
+  },
+  "summary": "No finding was confirmed. The one candidate was a row-order signal across the whole table. It did not hold on the held-out data, so it is probably chance. The follow-up hinted that the signal sat in the logn column, but that hint did not clear the corrected threshold and was never confirmed. Links between columns and order effects in the other columns were weak or absent. This data shows no reliable structure beyond what shuffling produces."
+}

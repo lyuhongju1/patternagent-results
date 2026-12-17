@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "ac7077c4338aacc6",
+    "explore_hash": "63b812fa89ed83c3",
+    "heldout_hash": "5fb8c12e1a9177da",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796949287.091
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table: a categorical column (cat, 4 levels), three continuous columns (g1, g3 roughly standard normal; g2 heavy right-tailed, logn skewed positive) and a small-integer column (int, 0-4). Likely structure is dependence between columns, for example g2 or logn varying by cat, or g1/g3 correlated with each other or with g2. Row order may also carry structure, which I can't tell yet. Plan: use column-linking nulls (permute_all, permute_column on cat) and check sort_by cat or clustering. Also run a permute_rows check for row-order structure. I'll keep the number of tests small to keep the multiple-testing bar low.",
+    "survey": "The survey shows little that is convincing. The small p-values sit next to negative or tiny bit savings and low z, which suggests the p-values are unreliable for these tests, so I treat them as noise. The few positive results with decent z are S15 (g2 sorted, logn kept) and S19 (g3 sorted, int kept), and S20 has high z but p of 0.19. Row order shows no structure (S1 is negative). The data may be mostly independent columns. The focused search should be small: test g2 against logn (heavy tails in both, so possibly a link), g3 against int, and cat against int, using permute_column nulls. Also try a few sort_by variants with an explicit keep. Expect to find nothing unless a result repeats on the held-out part.",
+    "focused": "Both follow-up tests were null (g2 with logn, g3 with int). I see no reliable structure, so I'm stopping to avoid raising the multiple-testing bar.",
+    "report": "Nothing was confirmed. No pattern survived the survey and the two follow-up tests, so no candidates reached the held-out part. The data look like largely independent columns with no usable row-order structure. This does not prove there is no structure. Only a small set of tests was run, and weak effects could have gone undetected."
+  },
+  "summary": "Nothing was confirmed. No pattern survived the survey and the two follow-up tests, so no candidates reached the held-out part. The data look like largely independent columns with no usable row-order structure. This does not prove there is no structure. Only a small set of tests was run, and weak effects could have gone undetected."
+}

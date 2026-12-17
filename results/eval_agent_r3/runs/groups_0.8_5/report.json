@@ -1,0 +1,495 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "dc686ccbf47583e4",
+    "explore_hash": "5a6179dacc3fcb40",
+    "heldout_hash": "cc5b82b07465d8a6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796958720.243
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [
+    {
+      "id": "S2",
+      "origin": "survey",
+      "test": "sort_by(by=['g3']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 4.2658641786791463e-17,
+      "explore_bits_saved": 182.6582751852584,
+      "heldout_p": 0.000977679856481698,
+      "heldout_z": 3.2968721760591717,
+      "heldout_bits_saved": 100.24344300892699,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "",
+      "description": "Sorting rows by g3 makes the whole table compress better than it does after shuffling g3. So g3 is linked to the other columns, mainly g1."
+    },
+    {
+      "id": "S6",
+      "origin": "survey",
+      "test": "sort_by(by=['g1']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.360894647030841e-10,
+      "explore_bits_saved": 140.48523824272706,
+      "heldout_p": 0.0005198899001290639,
+      "heldout_z": 3.470293516706658,
+      "heldout_bits_saved": 99.69378116515145,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "",
+      "description": "Sorting rows by g1 makes the table compress better than it does after shuffling g1. So g1 is linked to other columns, namely g3 and g2."
+    },
+    {
+      "id": "S11",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g1']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 1.7157462037440243e-33,
+      "explore_bits_saved": 76.63621037951816,
+      "heldout_p": 1.5564711981196696e-06,
+      "heldout_z": 4.803845279694067,
+      "heldout_bits_saved": 28.738827491497887,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "",
+      "description": "When rows are ordered by g3, g1 becomes more predictable from its neighbours. This shows a direct dependence between g1 and g3."
+    },
+    {
+      "id": "S22",
+      "origin": "survey",
+      "test": "sort_by(by=['g1'],keep=['g2']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 2.4489752783508462e-17,
+      "explore_bits_saved": 55.27133262015104,
+      "heldout_p": 1.4616257130909068e-07,
+      "heldout_z": 5.257329154448505,
+      "heldout_bits_saved": 29.538206012644878,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "",
+      "description": "When rows are ordered by g1, g2 becomes more predictable from its neighbours. This shows that g2 depends on g1."
+    },
+    {
+      "id": "S23",
+      "origin": "survey",
+      "test": "cluster(k=2,keep=['logn', 'int', 'g2'],on=['g3', 'cat', 'g1']) | permute_columns(cols=['g3', 'cat', 'g1'])",
+      "transform": {
+        "steps": [
+          {
+            "name": "cluster",
+            "params": {
+              "_centroids": [
+                [
+                  0.717433,
+                  0.497434,
+                  0.715967
+                ],
+                [
+                  0.32017,
+                  0.502784,
+                  0.321387
+                ]
+              ],
+              "_ref": {
+                "cat": null,
+                "g1": [
+                  -3.121778865290678,
+                  -2.609151000285348,
+                  -2.3961811566326285,
+                  -2.2536921358350916,
+                  -2.1401898210854973,
+                  -2.0047659764937418,
+                  -1.9165076407069885,
+                  -1.8322854407253235,
+                  -1.762374723290437,
+                  -1.6987045531643838,
+                  -1.6281461335256977,
+                  -1.5576588904948252,
+                  -1.5077815149980398,
+                  -1.4643873173059458,
+                  -1.4089199940615,
+                  -1.3673098986921186,
+                  -1.291062043070978,
+                  -1.238652459322775,
+                  -1.2034494990241518,
+                  -1.1459003965077421,
+                  -1.1157528542287203,
+                  -1.0747498256015382,
+                  -1.0316050550637126,
+                  -1.005190886602512,
+                  -0.9720537984647702,
+                  -0.9399181124706728,
+                  -0.9145269925449773,
+                  -0.8903258141544944,
+                  -0.8407793315923142,
+                  -0.8077289266112031,
+                  -0.7620413067221348,
+                  -0.7323922271700631,
+                  -0.699128623751526,
+                  -0.6662461719365066,
+                  -0.6396278093685888,
+                  -0.5918494335354392,
+                  -0.5574933216475983,
+                  -0.5166199959354758,
+                  -0.47821030739258796,
+                  -0.4547533537274263,
+                  -0.4105509220275596,
+                  -0.3826123171453069,
+                  -0.36902286147844565,
+                  -0.34105170225933107,
+                  -0.32258691584075244,
+                  -0.28846465431077134,
+                  -0.2590768634157727,
+                  -0.23112278840832118,
+                  -0.20457258154189173,
+                  -0.1740770882172864,
+                  -0.14540529233650312,
+                  -0.11309370721867584,
+                  -0.07186565685969648,
+                  -0.03272960745098308,
+                  -0.011178123286326724,
+                  0.026888798233752398,
+                  0.058163550928274854,
+                  0.0908674855539176,
+                  0.12284671171926831,
+                  0.16078607887460028,
+                  0.1891038506239493,
+                  0.2334026111277242,
+                  0.27676981480091123,
+                  0.3132770956720049,
+                  0.3475403700341265,
+                  0.40780240233535914,
+                  0.43593012756542404,
+                  0.4637433547746044,
+                  0.5087377453886799,
+                  0.5534172959612325,
+                  0.5963844468617968,
+                  0.6393225295281392,
+                  0.6775342528864097,
+                  0.7209408077221204,
+                  0.7463203219909215,
+                  0.7852249399745674,
+                  0.8122416247788226,
+                  0.8828992528788722,
+                  0.9740290810269134,
+                  1.0130826352844178,
+                  1.095279391022532,
+                  1.165685042173385,
+                  1.2120566622015183,
+                  1.2665390104719572,
+                  1.3207463476742674,
+                  1.3646814282122346,
+                  1.4250765987350382,
+                  1.5064656620638648,
+                  1.5741619997445904,
+                  1.6189830416056665,
+                  1.6909184844635148,
+                  1.7506533590653368,
+                  1.8206797479765178,
+                  1.885458080388097,
+                  1.99596083098993,
+                  2.066819167173503,
+                  2.1638015773745085,
+                  2.318374748974896,
+                  2.6553187943677816,
+                  2.9367241674129136,
+                  3.9663192249897534
+                ],
+                "g3": [
+                  -3.4062857998757554,
+                  -2.771733439795251,
+                  -2.4300041510489048,
+                  -2.2154440599948106,
+                  -2.057227662822174,
+                  -1.9626727607280239,
+                  -1.8433331043873349,
+                  -1.798116814356098,
+                  -1.7347421396110025,
+                  -1.667654170305629,
+                  -1.5978520186937897,
+                  -1.5278734043986488,
+                  -1.4546147873922308,
+                  -1.3974785189310355,
+                  -1.359077003351802,
+                  -1.3179791962867817,
+                  -1.2857786476616404,
+                  -1.2490078447428785,
+                  -1.1884299695450897,
+                  -1.1277047592785516,
+                  -1.0829575427137539,
+                  -1.016666611082272,
+                  -0.98938578440152,
+                  -0.962813783985091,
+                  -0.9103250756745251,
+                  -0.8895686088796915,
+                  -0.8640291021525001,
+                  -0.8180240807406558,
+                  -0.780356658402573,
+                  -0.7469993452611494,
+                  -0.6778439880177439,
+                  -0.6463384622445241,
+                  -0.6168845908636778,
+                  -0.5881885561574804,
+                  -0.5558446193785043,
+                  -0.5193960165872538,
+                  -0.49020218913215535,
+                  -0.440862717553389,
+                  -0.39734741469296336,
+                  -0.34928442675350224,
+                  -0.32515632351624946,
+                  -0.30381701819083984,
+                  -0.27312399676734767,
+                  -0.22513183937988315,
+                  -0.1900776443328884,
+                  -0.15063795937770189,
+                  -0.12179235966693847,
+                  -0.09783048505981706,
+                  -0.07293693184747485,
+                  -0.058315810681070945,
+                  -0.030240002220603523,
+                  0.005790239075079695,
+                  0.027450605140221684,
+                  0.06765067044295026,
+                  0.10633699005070496,
+                  0.1292445374284691,
+                  0.15932570194956397,
+                  0.18919135008664933,
+                  0.22837388245820378,
+                  0.259513509170029,
+                  0.3001009376635364,
+                  0.3249531717250589,
+                  0.3648022613887315,
+                  0.411157120970693,
+                  0.44209155277143175,
+                  0.4685229638176108,
+                  0.5156042013105464,
+                  0.5400472134914196,
+                  0.5662674022453695,
+                  0.593875393468948,
+                  0.6162325905399983,
+                  0.6474497641709487,
+                  0.6879630164680394,
+                  0.7513614192400426,
+                  0.793975561129681,
+                  0.8330803420481177,
+                  0.8694606668991955,
+                  0.9081540688882102,
+                  0.9337441039678673,
+                  0.9664071714193591,
+                  1.0026928026078954,
+                  1.0630270764577634,
+                  1.125775970080621,
+                  1.1641831411971006,
+                  1.2564120982752847,
+                  1.302694253829071,
+                  1.3450413118656483,
+                  1.417438632822209,
+                  1.4729812600951975,
+                  1.5536854797642052,
+                  1.6154119621087264,
+                  1.6833318690977546,
+                  1.7500141150040438,
+                  1.8406317137547568,
+                  1.9579910977240473,
+                  2.0577274383376607,
+                  2.167297930793771,
+                  2.3018354025739995,
+                  2.5206127507025116,
+                  2.8792212378261457,
+                  4.208933583597783
+                ]
+              },
+              "k": 2,
+              "keep": [
+                "logn",
+                "int",
+                "g2"
+              ],
+              "on": [
+                "g3",
+                "cat",
+                "g1"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_columns",
+        "params": {
+          "cols": [
+            "g3",
+            "cat",
+            "g1"
+          ]
+        }
+      },
+      "explore_p": 5.930209754749204e-08,
+      "explore_bits_saved": 98.25299966248895,
+      "heldout_p": 4.5389069811882595e-05,
+      "heldout_z": 4.078182821638642,
+      "heldout_bits_saved": 59.08815489477274,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "",
+      "description": "Grouping rows by similarity in g3, cat and g1 gives groups that also differ in logn, int and g2. So there is group-like structure tied to those three columns, and it carries over to the other three."
+    },
+    {
+      "id": "F29",
+      "origin": "focused",
+      "test": "sort_by(by=['g1'],keep=['g3']) | permute_column(col=g1)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g1"
+              ],
+              "keep": [
+                "g3"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g1"
+        }
+      },
+      "explore_p": 5.240907248900715e-14,
+      "explore_bits_saved": 53.421217228363275,
+      "heldout_p": 2.231440389572838e-11,
+      "heldout_z": 6.690017415870864,
+      "heldout_bits_saved": 34.68462207737866,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": "Direct g1-g3 link.",
+      "description": "When rows are ordered by g1, g3 becomes more predictable from its neighbours. This confirms a direct g1 to g3 dependence."
+    }
+  ],
+  "failed_confirmation": [
+    {
+      "id": "S12",
+      "origin": "survey",
+      "test": "sort_by(by=['g3'],keep=['g2']) | permute_column(col=g3)",
+      "transform": {
+        "steps": [
+          {
+            "name": "sort_by",
+            "params": {
+              "by": [
+                "g3"
+              ],
+              "keep": [
+                "g2"
+              ]
+            }
+          }
+        ]
+      },
+      "null": {
+        "name": "permute_column",
+        "params": {
+          "col": "g3"
+        }
+      },
+      "explore_p": 2.2645661483089315e-06,
+      "explore_bits_saved": 30.39102960213131,
+      "heldout_p": 0.6153846153846154,
+      "heldout_z": 0.5057180682549957,
+      "heldout_bits_saved": 7.919610226213081,
+      "heldout_threshold": 0.0014285714285714286,
+      "rationale": ""
+    }
+  ],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table with 6 columns: three continuous Gaussian-like columns (g1, g2, g3; g2 has a heavy left tail), a heavy-tailed positive column (logn, lognormal-like), a 4-level categorical (cat) and a small integer (int). Likely structure: dependence between columns, such as correlations among g1/g2/g3, or cat/int shifting the means of continuous columns. Row order may carry structure like drift or blocks, but I expect little. I'll look for column-to-column links with permute_columns or permute_column nulls, sorting by cat or int, and clustering. I'll also test row-order structure with permute_rows. I'll keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "g1, g3 and g2 are linked. Sorting by g3 compresses g1 strongly, and sorting by g1 compresses g2 and g3. The link may be nonlinear, since the Gaussian columns could have a dependence beyond simple correlation. S23 suggests a cluster structure in (g3, cat, g1) that also separates logn, int and g2, which may be a mixture or regime. cat may also be linked to g1 (S18). Row order and logn look independent of the rest. The focused search should: (1) test g1-g3 and g1-g2 links with permute_columns and a sort on one column, to separate pairwise from joint dependence; (2) try clustering on g1, g3 and g2 with k=2 and k=3; (3) check whether cat shifts g1 or g3 by sorting on cat and keeping g3; (4) check whether the g2 heavy tail depends on g1 or g3. I'll keep the number of tests small.",
+    "focused": "g1 and g3 are clearly linked. The g1-g3 test reproduced the survey finding with a very small p. g2 also depends on g1 and g3, more weakly. cat has a weak or doubtful link to g1 and g3. logn, int and row order look independent.",
+    "report": "The data shows a confirmed dependence among the continuous columns. g1 is linked to g3 and g2, and the g1-g3 link is the strongest. There is also group-like structure across g3, cat and g1 that carries into logn, int and g2. The data does not show a confirmed link between g3 and g2 on its own, since that result failed on held-out data. It shows no clear row-order structure and no clear link between logn and the other columns. The cat and int effects are weak and unconfirmed."
+  },
+  "summary": "The data shows a confirmed dependence among the continuous columns. g1 is linked to g3 and g2, and the g1-g3 link is the strongest. There is also group-like structure across g3, cat and g1 that carries into logn, int and g2. The data does not show a confirmed link between g3 and g2 on its own, since that result failed on held-out data. It shows no clear row-order structure and no clear link between logn and the other columns. The cat and int effects are weak and unconfirmed."
+}

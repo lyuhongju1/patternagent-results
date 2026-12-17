@@ -1,0 +1,77 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "0401c4c05166efb6",
+    "explore_hash": "c06ecde52b7a5a48",
+    "heldout_hash": "7d5084fa580c95f1",
+    "n_explore": 1271,
+    "n_heldout": 545,
+    "created": 1797384650.956
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 2,
+  "nominated": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak association with row position in the table, meaning the values drift or cluster slightly along the file order. This could reflect how the file was ordered or how missing values were coded. It is a weak effect and not a substantive relationship between people's characteristics."
+    }
+  ],
+  "nomination_reason": "Only lead with a small p-value; likely marginal after correction.",
+  "confirmed": [
+    {
+      "id": "D7",
+      "origin": "screen",
+      "test": "dcor(__row__ ; mother_education)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "mother_education"
+      },
+      "explore_p": 0.0009617620687042887,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Mother's education shows a weak association with row position in the table, meaning the values drift or cluster slightly along the file order. This could reflect how the file was ordered or how missing values were coded. It is a weak effect and not a substantive relationship between people's characteristics."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Expect known survey-style relationships: height and weight depend strongly on sex (male); earn depends on male, education, age, height; mother and father education correlate with each other and with own education; tense and angry correlate; exercise and walk may be related. Possible joint or interaction effects: earn on male, age, and education; weight on height and male. Plan: look at survey results first, then use dependence tests for joint dependence (e.g. weight on height+male, earn on education+age+male), and avoid redundant tests. Row order is probably uninformative, so I will not test row-order structure beyond what the survey does. Missing values and the 99 codes in parental education are likely artifacts to treat with caution.",
+    "survey": "The data look nearly like noise: the survey is null, and the only screen hit is mother_education against row position (D7), which may be a real drift, for example from data ordering or missing-value coding such as 99 values. The strong known relationships (height with male, weight with height) are not even detected pairwise, which is odd and suggests the table may have been scrambled or the dcor tests have low power. The profile's joint effects are mostly small and likely selection noise. Focused tests: (1) re-test mother_education against row position; (2) joint earn on male and mother_education; (3) joint height on weight and male; (4) a few cheap joint tests of earn on male, age and education. Keep the number of tests small to protect the Bonferroni threshold.",
+    "focused": "No real structure found beyond possibly the mother_education row-position drift (D7). The joint tests I ran were null.",
+    "nomination": "Only candidate is mother_education drifting with row position; likely does not survive correction.",
+    "report": "The data are close to noise. The only confirmed finding is a weak link between mother's education and row position, which probably reflects file ordering and not a real relationship between the people's traits. The survey and the pairwise screen found nothing else, and the two joint tests I ran were null. The tests are low-powered for modest effects, so those cannot be ruled out. I used only a small part of the focused budget, so many joint and interaction effects were left unexplored."
+  },
+  "summary": "The data are close to noise. The only confirmed finding is a weak link between mother's education and row position, which probably reflects file ordering and not a real relationship between the people's traits. The survey and the pairwise screen found nothing else, and the two joint tests I ran were null. The tests are low-powered for modest effects, so those cannot be ruled out. I used only a small part of the focused budget, so many joint and interaction effects were left unexplored."
+}

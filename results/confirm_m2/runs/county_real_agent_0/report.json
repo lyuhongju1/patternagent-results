@@ -1,0 +1,171 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1c2248890b6e3617",
+    "explore_hash": "e3beceecac640ac5",
+    "heldout_hash": "f3b4870498d13546",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797243710.38
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "rank(state ; smoking_ban)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "state"
+        ],
+        "y": "smoking_ban"
+      },
+      "explore_p": 1.0583321160098814e-106,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 14.293010796952862,
+      "heldout_effect": 0.420221279593248,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Rank-based robustness check of the state to smoking_ban policy link.",
+      "description": "Smoking-ban policy varies by state: whether a county has no ban or a partial ban is essentially determined by which state it is in, and county-level characteristics such as education or income add nothing further. This is the one variable in the dataset that operates at the state rather than the county level."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, per_capita_income ; poverty)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "per_capita_income"
+        ],
+        "y": "poverty"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 52.1569857835595,
+      "heldout_effect": 0.7065003487428928,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether poverty is jointly determined by both income measures.",
+      "description": "A county's poverty rate depends jointly on its median household income and per-capita income together, more strongly than on either income measure alone \u2014 the two incomes carry complementary information about poverty."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "rank(median_edu, metro, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "median_edu",
+          "metro",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 20.91552477308179,
+      "heldout_effect": 0.5870437367991779,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Rank-based full joint dependence of household income on education, metro, unemployment.",
+      "description": "A county's median household income depends jointly on its education level, metropolitan status, and unemployment rate together, an interaction combining these three factors that no single pair of them captures on its own."
+    }
+  ],
+  "nomination_reason": "Three distinct confirmable structures, each the most complete version of its finding: (F16) smoking_ban depends on state \u2014 the state-level policy link, robust to rank transformation; (F15) poverty depends jointly on both income measures together, stronger than either pairwise income-poverty link; (F30) household income depends jointly on education, metro status, and unemployment \u2014 the rank-robust version of the interaction the pairwise screen could not see.",
+  "confirmed": [
+    {
+      "id": "F16",
+      "origin": "focused",
+      "test": "rank(state ; smoking_ban)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "state"
+        ],
+        "y": "smoking_ban"
+      },
+      "explore_p": 1.0583321160098814e-106,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 14.293010796952862,
+      "heldout_effect": 0.420221279593248,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Rank-based robustness check of the state to smoking_ban policy link.",
+      "description": "Smoking-ban policy varies by state: whether a county has no ban or a partial ban is essentially determined by which state it is in, and county-level characteristics such as education or income add nothing further. This is the one variable in the dataset that operates at the state rather than the county level."
+    },
+    {
+      "id": "F15",
+      "origin": "focused",
+      "test": "dcor(median_hh_income, per_capita_income ; poverty)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "median_hh_income",
+          "per_capita_income"
+        ],
+        "y": "poverty"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 52.1569857835595,
+      "heldout_effect": 0.7065003487428928,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether poverty is jointly determined by both income measures.",
+      "description": "A county's poverty rate depends jointly on its median household income and per-capita income together, more strongly than on either income measure alone \u2014 the two incomes carry complementary information about poverty."
+    },
+    {
+      "id": "F30",
+      "origin": "focused",
+      "test": "rank(median_edu, metro, unemployment_rate ; median_hh_income)",
+      "spec": {
+        "type": "dependence",
+        "kind": "rank",
+        "x": [
+          "median_edu",
+          "metro",
+          "unemployment_rate"
+        ],
+        "y": "median_hh_income"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 20.91552477308179,
+      "heldout_effect": 0.5870437367991779,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Rank-based full joint dependence of household income on education, metro, unemployment.",
+      "description": "A county's median household income depends jointly on its education level, metropolitan status, and unemployment rate together, an interaction combining these three factors that no single pair of them captures on its own."
+    }
+  ],
+  "api_calls": 13,
+  "hypotheses": {
+    "scoping": "This is a US counties dataset where population columns are nearly deterministic functions of each other, income/education/poverty form a strongly correlated socioeconomic block, metro drives housing structure, and smoking_ban is a state-level policy variable dependent mainly on the state column rather than county demographics.",
+    "survey": "The data is US counties with three near-identical population censuses, a coherent income-education-poverty gradient, and an urban-housing block. The genuinely interesting, non-obvious structures are: (1) smoking_ban is a state-level policy depending on state rather than county demographics, (2) pop_change is likely a deterministic function of two census population columns, and (3) income/poverty depend jointly on education and metro (or unemployment), an interaction pairwise tests miss.",
+    "focused": "Three confirmable structures: (1) smoking_ban is a state-level policy \u2014 it depends on state and county demographics add nothing beyond state (the one variable clearly operating at a different geographic level); (2) poverty depends jointly on both income measures together, beyond either alone; (3) household income depends jointly on education, metro status, and unemployment, an interaction the pairwise screen could not isolate. Population census columns are near-identical by construction and pop_change is not a clean deterministic function of them.",
+    "nomination": "Nominate F16 (state\u2192smoking_ban policy link), F15 (poverty jointly on both incomes), and F30 (income jointly on education+metro+unemployment), the three strongest and most complete structures, for held-out confirmation.",
+    "report": "This US counties dataset has three confirmed structures. First, smoking-ban policy is a state-level attribute: a county's ban status is determined by its state, with county demographics contributing nothing beyond state. Second, poverty is explained jointly by both income measures together \u2014 median household and per-capita income carry complementary information about the poverty rate. Third, median household income depends jointly on education, metropolitan status, and unemployment combined, an interaction no single pair captures. What the data does not show: the population census columns are trivially near-identical by construction rather than an interesting finding, and population change is not a clean deterministic function of the census population columns."
+  },
+  "summary": "This US counties dataset has three confirmed structures. First, smoking-ban policy is a state-level attribute: a county's ban status is determined by its state, with county demographics contributing nothing beyond state. Second, poverty is explained jointly by both income measures together \u2014 median household and per-capita income carry complementary information about the poverty rate. Third, median household income depends jointly on education, metropolitan status, and unemployment combined, an interaction no single pair captures. What the data does not show: the population census columns are trivially near-identical by construction rather than an interesting finding, and population change is not a clean deterministic function of the census population columns."
+}

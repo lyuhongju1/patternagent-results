@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "12d023849bd77f3f",
+    "explore_hash": "b222a8ed2cf59be9",
+    "heldout_hash": "a6a6196970615e74",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797233477.528
+  },
+  "n_survey": 50,
+  "n_screen": 45,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F22",
+      "origin": "focused",
+      "test": "linear(height ; rings)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "height"
+        ],
+        "y": "rings"
+      },
+      "explore_p": 0.0010942141396629366,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.4512900881967206,
+      "heldout_effect": -0.016100123234717642,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "Recheck the core height-to-rings linear signal.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The only replicated, focused-significant result is the linear dependence of rings on height (p~0.001, z~3.06 in four independent calls). Every other lead tested null. Nominating just this one test gives the best chance of clean confirmation.",
+  "confirmed": [],
+  "api_calls": 15,
+  "hypotheses": {
+    "scoping": "This looks like the abalone dataset: nine columns where `rings` is the response (age) and the others are physical/weight measurements plus a three-level categorical `sex`. I expect: (1) strong mutual correlations among the size/weight columns (length, diameter, height, and the three weight components), with whole_weight closely approximating the sum of shucked+viscera+shell weights; (2) rings depending on the size measurements \u2014 larger/heavier abalone have more rings \u2014 likely roughly linear; (3) sex potentially modifying the size-to-rings relationship (infants are small). I would first survey pairwise associations and compression against a full-permutation null, then focus on how well rings is predicted by the size/weight columns and whether sex interacts.",
+    "survey": "The clearest structure is (1) sex carries size information (infants smaller), and (2) size/weight jointly predict rings (age), weakly along any single column but possibly reveal strongly when the three linear dimensions or the three weight parts act together. I will focus the search on: joint dependence of rings on {length, diameter, height}, joint dependence of rings on the weight components {shucked, viscera, shell}, the near-identity whole_weight \u2248 shucked+viscera+shell (a 3-way linear relationship), and whether sex interacts with size in predicting rings.",
+    "focused": "Rings (age) depends on height, approximately linearly, and essentially nothing else in these columns survives focused testing \u2014 not the other dimensions/weights singly, not their joints, not sex, and not weight additivity. This is the one clean lead to confirm on the held-out part.",
+    "nomination": "Confirming the single robust lead: rings depends linearly on height.",
+    "report": "No finding survived confirmation. The exploration data suggested rings tracks height approximately linearly, but on the held-out part that signal did not reach the confirmation threshold. Beyond that single weak lead, this dataset shows no robust structure reachable with these tools: the size and weight columns are not strongly linked to each other or to rings, sex does not systematically separate size or age, and the weight measurements do not behave as an additive decomposition. In short, the data are largely flat \u2014 any apparent associations on the exploration half were consistent with chance and did not reproduce."
+  },
+  "summary": "No finding survived confirmation. The exploration data suggested rings tracks height approximately linearly, but on the held-out part that signal did not reach the confirmation threshold. Beyond that single weak lead, this dataset shows no robust structure reachable with these tools: the size and weight columns are not strongly linked to each other or to rings, sex does not systematically separate size or age, and the weight measurements do not behave as an additive decomposition. In short, the data are largely flat \u2014 any apparent associations on the exploration half were consistent with chance and did not reproduce."
+}

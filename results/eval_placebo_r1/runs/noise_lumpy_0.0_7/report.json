@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": true,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "a3f846daab09831c",
+    "explore_hash": "5772282066cc56ef",
+    "heldout_hash": "5a9428be88289f14",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796947490.501
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent columns with possible structure: \"int\" and \"logn\" are heavy-tailed count-like columns (logn max 226 suggests outliers/skew), \"cat\" is dominated by level a and b. g1, g2, g3 are continuous; g2 has wide range (heavy tails or a scale mixture), so it may depend on cat or int (e.g., variance differing by group). Look for: links between cat and the numeric columns, dependence among g1/g2/g3 (possibly nonlinear or via clusters), int/logn relationship, and row-order structure (drift or blocks) via sort or permute_rows nulls. Use few, targeted tests since each raises the multiple-testing bar.",
+    "survey": "The survey shows little convincing structure. The tiny p-values pair with negative or near-zero bits saved and small z, which looks like an artifact of the null's variance, not real signal. The few positive results with decent z are g2 sorted with cat kept (S19, z 3.8), g3 sorted with logn kept (S15), and g1 sorted with logn kept (S20, z 5.2 but p 0.19, so inconsistent). The most plausible lead is that g2 (heavy-tailed) or its scale is linked to cat, and possibly that logn is linked to g2 or g3. For the focused search I will run a small number of targeted tests: g2 against cat with permute_column on cat or g2 after sorting by cat; g2 magnitude against logn and int; and row-order drift in g2. I expect most to be null, so I will keep the test count low.",
+    "focused": "No evidence of a link between cat and g2. Data appear to be essentially unstructured; no confirmed findings expected.",
+    "report": "Nothing was confirmed. The survey and the few focused tests found no reliable structure beyond what the shuffles preserve. The links I checked between the categorical column and the wide-ranging continuous column showed no support. Apparent survey hits had little or negative compression gain, so they look like artifacts of the null's variance, not real patterns. The data look essentially unstructured, with the caveat that I ran only a small set of tests and cannot rule out weak effects."
+  },
+  "summary": "Nothing was confirmed. The survey and the few focused tests found no reliable structure beyond what the shuffles preserve. The links I checked between the categorical column and the wide-ranging continuous column showed no support. Apparent survey hits had little or negative compression gain, so they look like artifacts of the null's variance, not real patterns. The data look essentially unstructured, with the caveat that I ran only a small set of tests and cannot rule out weak effects."
+}

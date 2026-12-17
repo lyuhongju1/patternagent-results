@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "6bf569b54b00ce5d",
+    "explore_hash": "21ca2716315ac5b9",
+    "heldout_hash": "25148e926cc4f5dc",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955888.124
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed table with about 10% missing per column. g1 and g3 look like standard normals and may be correlated with each other. g2 has heavy tails, so it may be a scale mixture or depend on another column. logn looks log-normal or skewed and may depend on cat or int. cat and int are categorical, so I will check whether they shift the numeric columns' means or variances. Row order may carry structure such as drift or blocks, which I will check with permute_rows. I will look first at pairwise links between columns, using permute_all as the null. I will then look at cat or int effects using sort_by or cluster with column-level nulls.",
+    "survey": "The best lead is that cat is linked to g2. Sorting by cat and keeping only g2 gave the strongest survey result (p about 0.0008), probably through a scale (variance) difference by category, since g2 is heavy-tailed. This would be a mixture in which cat sets g2's spread. Weaker leads are row-order structure (identity vs permute_rows, p about 0.06) and a link between g2 and int. I will run a small number of targeted tests: (1) cat vs g2 with permute_column on cat, repeated with sort_by cat and keep g2 under different bins; (2) g2 vs int; (3) a row-order check with a sort_by variant. I will keep the number of tests small to keep the correction low. I expect g1, g3 and logn to be mostly independent noise.",
+    "focused": "The extra test did not support a cat-g2 link: sorting within cat gave no gain. The survey lead (cat with g2, p about 0.0008) is probably a weak or chance result and may not survive confirmation. I found nothing else solid, and I stopped to avoid raising the multiple-testing bar.",
+    "report": "No pattern was confirmed. The one lead from the survey was a possible link between the category column and g2. A follow-up test did not support it, and no candidate reached confirmation. The data are consistent with mostly independent columns and no clear row-order structure. This does not show that no structure exists. The tests were limited in number, and weak effects could be missed."
+  },
+  "summary": "No pattern was confirmed. The one lead from the survey was a possible link between the category column and g2. A follow-up test did not support it, and no candidate reached confirmation. The data are consistent with mostly independent columns and no clear row-order structure. This does not show that no structure exists. The tests were limited in number, and weak effects could be missed."
+}

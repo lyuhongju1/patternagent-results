@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "8fc8f78975bf5c37",
+    "explore_hash": "a65897fc4f058f2d",
+    "heldout_hash": "a85cf4af2c42cb71",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944280.709
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect mostly independent noise columns (g1, g2, g3 Gaussian-like; logn log-normal skewed; cat categorical with 4 levels; int with 5 levels). Possible structure: correlations or dependence between the Gaussian columns (g2 has wide spread, maybe a mixture or scale tied to cat), cat-dependent shifts in g/logn values, and int linked to cat or to the numeric columns. Row order is likely random, so I expect no row-order structure. I will look for column-to-column links via permute_all and permute_columns nulls, and cluster/sort_by by cat or int, while keeping the number of tests small to preserve the multiple-testing bar.",
+    "survey": "Survey is mostly null. The only hit near threshold is g3 sorted with cat kept (g3 linked to cat, e.g. cat-dependent mean or spread of g3); it is below the 0.01/26 bar only marginally, so it needs a targeted follow-up. Weaker hints: g2 to g1 link, and g1 to int. Plan: a few focused tests, such as sort_by cat keeping g3 under permute_column cat, select of cat and g3 under permute_columns, and g2 scale vs g1. Keep the number of tests small. Otherwise data looks like independent noise with no row-order structure.",
+    "focused": "The g3-to-cat link did not hold up: sorting by cat to look at g3 showed nothing, and the repeat of the g3-sorted test gave the same result, which does not clear the corrected threshold. Most likely there is no real structure and the data is independent noise.",
+    "report": "No pattern was confirmed. The data looks like independent columns with no row-order structure. One weak hint linked one numeric column to the category column. It did not clear the corrected threshold, and a reverse-direction test showed nothing. The data gives no evidence of real structure, but small effects cannot be ruled out."
+  },
+  "summary": "No pattern was confirmed. The data looks like independent columns with no row-order structure. One weak hint linked one numeric column to the category column. It did not clear the corrected threshold, and a reverse-direction test showed nothing. The data gives no evidence of real structure, but small effects cannot be ruled out."
+}

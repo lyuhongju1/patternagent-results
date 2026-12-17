@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "411f55904c9bb7cc",
+    "explore_hash": "b516bce53152e1e9",
+    "heldout_hash": "d68c60f0f2f01aa6",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796945256.577
+  },
+  "n_tests": 28,
+  "n_survey": 26,
+  "n_focused": 2,
+  "explore_threshold": 0.00035714285714285714,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: a categorical (cat, 4 levels, skewed), an integer 0-4 (int), three roughly Gaussian columns (g1, g2, g3; g2 has a wider spread and heavier left tail) and a skewed positive column (logn, probably log-normal). I expect possible links between columns, e.g. g1/g2/g3 correlated with each other, or cat/int shifting the means or variances of the continuous columns. Row order may carry structure (drift or blocks) if the rows are time-ordered, but I have no evidence for that yet. I will use permute_all as a baseline for any column dependence. I will then use permute_column or permute_columns to test specific links, such as cat against the g columns. I will use sort_by or cluster on cat or int to expose group structure, and permute_rows to check the row order. I will keep the number of tests small to protect the multiple-testing threshold.",
+    "survey": "Nothing in the survey is significant. The best results are cat sorted against g1 and int sorted against g2, both at p about 0.06, and they do not survive correction. The cat-to-g1 and int-to-g2 links are weak candidates, perhaps a mean or variance shift by group. Row order shows nothing, and the g1/g2/g3 clusters add nothing. The data may be mostly noise. In the focused search I will run only a few targeted tests. One is int against g2 with a finer or different sort, with permute_column on int. Another is cat against g1 with the same kind of null. A third is a g1-g2 relationship, such as sort_by g1 keeping g2, since g2's heavy tail may be linked to another column. I will keep the number of tests low to protect the threshold.",
+    "focused": "No evidence of structure. The two re-run candidates (int-g2 and cat-g1) reproduced their survey results at p about 0.06, which is not significant after correction. I'd expect no confirmed findings.",
+    "report": "No pattern was confirmed. Nothing in the survey or focused search passed the corrected threshold, so no candidates went to the held-out part. Two weak leads appeared: int against g2, and cat against g1. Re-running them only repeated the survey results, and neither was significant after correction. The data shows no reliable row-order structure, no group structure among the continuous columns, and no confirmed link between the categorical or integer columns and the others. This does not prove there is no structure. Any effect would be small for this sample size, and I tested only a narrow set of transforms."
+  },
+  "summary": "No pattern was confirmed. Nothing in the survey or focused search passed the corrected threshold, so no candidates went to the held-out part. Two weak leads appeared: int against g2, and cat against g1. Re-running them only repeated the survey results, and neither was significant after correction. The data shows no reliable row-order structure, no group structure among the continuous columns, and no confirmed link between the categorical or integer columns and the others. This does not prove there is no structure. Any effect would be small for this sample size, and I tested only a narrow set of transforms."
+}

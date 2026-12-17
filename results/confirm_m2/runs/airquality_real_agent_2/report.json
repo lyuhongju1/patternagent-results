@@ -1,0 +1,147 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "fd23ef1d483e6751",
+    "explore_hash": "d108e9f81b047cab",
+    "heldout_hash": "8747baf649db01ce",
+    "n_explore": 107,
+    "n_heldout": 46,
+    "created": 1797238240.076
+  },
+  "n_survey": 22,
+  "n_screen": 21,
+  "n_focused": 14,
+  "nominated": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.60875220434949,
+      "heldout_effect": 0.48810063555681144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether Temp+Wind alone capture most of Ozone's dependence.",
+      "description": "Ozone concentration depends jointly on temperature and wind, captured together rather than by either alone; these two weather factors jointly describe the bulk of Ozone's variation."
+    },
+    {
+      "id": "F8",
+      "origin": "focused",
+      "test": "dcor(Month ; Temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Month"
+        ],
+        "y": "Temp"
+      },
+      "explore_p": 1.2277035258483507e-32,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 1.3679428387207755,
+      "heldout_effect": 0.14243147524310634,
+      "threshold": 0.0033333333333333335,
+      "n_null": 15,
+      "rationale": "Confirm the seasonal dependence of Temp on Month.",
+      "description": null
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "linear(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.417120078372525e-21,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 4.73602328149935,
+      "heldout_effect": 0.5142466727370822,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether a linear model of Ozone on Temp+Wind captures the dependence.",
+      "description": "The joint dependence of Ozone on temperature and wind is essentially linear, so a linear combination of temperature and wind largely accounts for Ozone."
+    }
+  ],
+  "nomination_reason": "F2 (joint dcor of Ozone on Temp+Wind) is the parsimonious, complete description of Ozone's weather dependence; F8 (Month\u2192Temp) captures the seasonal structure; F10 (linear Temp+Wind\u2192Ozone) confirms the dependence is essentially linear. These are the strongest, most complete, and mutually complementary findings.",
+  "confirmed": [
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "dcor(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.4284787357135855e-75,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 9.60875220434949,
+      "heldout_effect": 0.48810063555681144,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether Temp+Wind alone capture most of Ozone's dependence.",
+      "description": "Ozone concentration depends jointly on temperature and wind, captured together rather than by either alone; these two weather factors jointly describe the bulk of Ozone's variation."
+    },
+    {
+      "id": "F10",
+      "origin": "focused",
+      "test": "linear(Temp, Wind ; Ozone)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "Temp",
+          "Wind"
+        ],
+        "y": "Ozone"
+      },
+      "explore_p": 1.417120078372525e-21,
+      "confirmed": true,
+      "heldout_p": 0.0016638935108153079,
+      "heldout_z": 4.73602328149935,
+      "heldout_effect": 0.5142466727370822,
+      "threshold": 0.0033333333333333335,
+      "n_null": 600,
+      "rationale": "Whether a linear model of Ozone on Temp+Wind captures the dependence.",
+      "description": "The joint dependence of Ozone on temperature and wind is essentially linear, so a linear combination of temperature and wind largely accounts for Ozone."
+    }
+  ],
+  "api_calls": 9,
+  "hypotheses": {
+    "scoping": "Ozone depends jointly on Temp, Solar_R and Wind (positive with temp/sun, negative with wind); Temp is seasonal via Month; Solar_R tracks Temp/Month; I will confirm these joint dependences with focused multi-column tests and nominate the strongest.",
+    "survey": "Real structure: Ozone depends on Temp, Wind, Solar_R (and jointly on them); Temp is seasonal (Month), and the row order carries date/seasonal structure. Pairwise dcor can't reveal whether these weather predictors act jointly or additively on Ozone, nor whether Solar_R adds beyond Temp/Wind. Focused search should test joint dependence (dcor/rank with multi-column x) of Ozone on {Temp,Wind}, {Temp,Solar_R}, {Temp,Wind,Solar_R}; seasonal Temp~Month; and whether Ozone's apparent links are dominated by one predictor. The huge row-order/identity and __row__~Month signals simply reflect data sorted by month/day, not a substantive dependence.",
+    "focused": "Ozone depends jointly (and essentially linearly) on Temp and Wind, jointly capturing the weather signal; adding Solar_R or Month does not improve it (Solar_R is redundant given Temp). Separately, Temp is strongly seasonal via Month. I will nominate the joint dcor(Temp,Wind;Ozone) and dcor(Month;Temp) tests.",
+    "nomination": "Three tests nominated for confirmation: joint dependence of Ozone on Temp and Wind (F2), its linear form (F10), and the seasonal dependence of Temp on Month (F8).",
+    "report": "The data show that Ozone pollution is jointly driven by temperature and wind, and that this dependence is essentially linear. The seasonal dependence of temperature on month, though strong in the exploration data, did not hold up on the held-out sample. Solar radiation's apparent link to Ozone is redundant given temperature, and no other structure was confirmed."
+  },
+  "summary": "The data show that Ozone pollution is jointly driven by temperature and wind, and that this dependence is essentially linear. The seasonal dependence of temperature on month, though strong in the exploration data, did not hold up on the held-out sample. Solar radiation's apparent link to Ozone is redundant given temperature, and no other structure was confirmed."
+}

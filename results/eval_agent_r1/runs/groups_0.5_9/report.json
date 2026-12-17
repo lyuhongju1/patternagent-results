@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "08e6cdfb2c1cb358",
+    "explore_hash": "51fd2a0a423d1903",
+    "heldout_hash": "d5172b85ca67c3df",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796944846.734
+  },
+  "n_tests": 29,
+  "n_survey": 26,
+  "n_focused": 3,
+  "explore_threshold": 0.0003448275862068966,
+  "alpha": 0.01,
+  "api_calls": 6,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Table with 6 columns: three Gaussian-like numerics (g1, g2, g3; g2 has a wider scale), a skewed positive column (logn, likely lognormal), a small-integer column (int, 0-4) and a 4-level categorical (cat). I don't know the row order is meaningful, so I expect little structure along rows. I would look for dependence between columns: correlations among g1/g2/g3, possible links of logn or g2 scale to cat or int (group-dependent mean or variance), and a possible link between int and cat. I would test these with column-permutation nulls and sorting or clustering by cat or int. I would also check for row-order drift with a row-permutation null.",
+    "survey": "Nothing in the survey is significant after correction. The strongest signals are weak: g3 sorted against g2 (S11), clustering on g3/logn/g2 (S25, S23), and int sorted against logn or cat (S13, S14). They are suggestive of a g3-g2 link, possibly a variance (heteroscedastic) link, and a link between int and logn/cat. There is no row-order structure (S1 is null) and cat shows no links. In the focused search I would test a few targeted hypotheses: g2 and g3 together (sorted by g3 keeping g2, with permute_column on g3, also with a coarser bin), the link between logn and int, and clustering on g3 and g2 only. I would keep the number of tests small to avoid raising the bar, and treat everything as probably noise if none of them clears the threshold.",
+    "focused": "Weak, possible g3-g2 link (g2 behaviour depends on g3, perhaps in scale). It did not clear the corrected threshold in exploration. The int-logn link is also unconfirmed. Probably mostly noise.",
+    "report": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. A possible link between g3 and g2 and a possible link between int and logn showed up as weak hints, but they are consistent with chance. The data show no sign of row-order structure and no sign that cat is linked to anything. The data neither support nor rule out weak dependencies between columns."
+  },
+  "summary": "Nothing was confirmed. No test cleared the corrected threshold, so no candidates went to the held-out part. A possible link between g3 and g2 and a possible link between int and logn showed up as weak hints, but they are consistent with chance. The data show no sign of row-order structure and no sign that cat is linked to anything. The data neither support nor rule out weak dependencies between columns."
+}

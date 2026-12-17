@@ -1,0 +1,319 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "cc723f2e9ab9a925",
+    "explore_hash": "57fb2ba32408cc8c",
+    "heldout_hash": "38840954048e1108",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797123959.581
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(c05, c10, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05",
+          "c10",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.75406086753094,
+      "heldout_effect": 0.5973714798396359,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "c07 on temp, c10, year",
+      "description": "The count column c07 depends jointly on the two temperature-like columns c05 and c10 and on the year indicator c12. Rentals rise with warmth and are higher in the later year."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 34.7261476918598,
+      "heldout_effect": 1469.6947780630808,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "Row order carries structure. The rows are in chronological order, with the year indicator changing in blocks, a trend in the count, and a seasonal cycle in several columns. Shuffling the rows destroys this."
+    },
+    {
+      "id": "D55",
+      "origin": "screen",
+      "test": "dcor(c05 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 35.01651006611129,
+      "heldout_effect": 0.8892716263088287,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "c05 and c10 are almost the same quantity, two closely related temperature measures that move together."
+    },
+    {
+      "id": "D71",
+      "origin": "screen",
+      "test": "dcor(c08 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 24.10765547488668,
+      "heldout_effect": 0.704327228424682,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Month (c08) and season (c11) are strongly tied, since each season covers a fixed set of months."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c04, c09 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04",
+          "c09"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 3.462312146778634e-128,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 21.388466570301414,
+      "heldout_effect": 0.4618217416924054,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "c03 from weather and wind",
+      "description": "c03, probably a humidity-like measure, depends jointly on the weather category c04 and on c09, probably wind speed. Worse weather categories go with different c03 levels."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.471413856282894,
+      "heldout_effect": 0.3676271717433163,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "workingday from weekday and holiday",
+      "description": "The working-day flag c06 is determined largely by the weekday c02 together with the holiday flag c01. It is a calendar rule rather than an independent signal."
+    }
+  ],
+  "nomination_reason": "Most complete, strongest tests: joint c07 dependence, row-order structure, temperature pair, month-season, joint c03 and c06 dependences.",
+  "confirmed": [
+    {
+      "id": "F7",
+      "origin": "focused",
+      "test": "dcor(c05, c10, c12 ; c07)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05",
+          "c10",
+          "c12"
+        ],
+        "y": "c07"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 26.75406086753094,
+      "heldout_effect": 0.5973714798396359,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "c07 on temp, c10, year",
+      "description": "The count column c07 depends jointly on the two temperature-like columns c05 and c10 and on the year indicator c12. Rentals rise with warmth and are higher in the later year."
+    },
+    {
+      "id": "S1",
+      "origin": "survey",
+      "test": "identity | permute_rows",
+      "spec": {
+        "type": "compression",
+        "transform": {
+          "steps": [
+            {
+              "name": "identity",
+              "params": {}
+            }
+          ]
+        },
+        "null": {
+          "name": "permute_rows",
+          "params": {}
+        }
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008329862557267805,
+      "heldout_z": 34.7261476918598,
+      "heldout_effect": 1469.6947780630808,
+      "threshold": 0.0016666666666666668,
+      "n_null": 2400,
+      "rationale": "",
+      "description": "Row order carries structure. The rows are in chronological order, with the year indicator changing in blocks, a trend in the count, and a seasonal cycle in several columns. Shuffling the rows destroys this."
+    },
+    {
+      "id": "D55",
+      "origin": "screen",
+      "test": "dcor(c05 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c05"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 35.01651006611129,
+      "heldout_effect": 0.8892716263088287,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "c05 and c10 are almost the same quantity, two closely related temperature measures that move together."
+    },
+    {
+      "id": "D71",
+      "origin": "screen",
+      "test": "dcor(c08 ; c11)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c08"
+        ],
+        "y": "c11"
+      },
+      "explore_p": 0.0,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 24.10765547488668,
+      "heldout_effect": 0.704327228424682,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "",
+      "description": "Month (c08) and season (c11) are strongly tied, since each season covers a fixed set of months."
+    },
+    {
+      "id": "F4",
+      "origin": "focused",
+      "test": "dcor(c04, c09 ; c03)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c04",
+          "c09"
+        ],
+        "y": "c03"
+      },
+      "explore_p": 3.462312146778634e-128,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 21.388466570301414,
+      "heldout_effect": 0.4618217416924054,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "c03 from weather and wind",
+      "description": "c03, probably a humidity-like measure, depends jointly on the weather category c04 and on c09, probably wind speed. Worse weather categories go with different c03 levels."
+    },
+    {
+      "id": "F3",
+      "origin": "focused",
+      "test": "dcor(c01, c02 ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c01",
+          "c02"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 7.706599819219275e-79,
+      "confirmed": true,
+      "heldout_p": 0.0008326394671107411,
+      "heldout_z": 12.471413856282894,
+      "heldout_effect": 0.3676271717433163,
+      "threshold": 0.0016666666666666668,
+      "n_null": 1200,
+      "rationale": "workingday from weekday and holiday",
+      "description": "The working-day flag c06 is determined largely by the weekday c02 together with the holiday flag c01. It is a calendar rule rather than an independent signal."
+    }
+  ],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "Likely bike-sharing-like data: strong c03-c05 link, c08-c11 link, c01/c06/c02 calendar links, c07 depending jointly on temperature, year and weather/humidity, plus possible row-order trend if chronological. Plan: survey, then joint dependence tests of c07 on 2-3 columns, and nominate few complete tests.",
+    "survey": "Chronological rows (year blocks, trend in c07, seasonal cycle). Test jointly: c07 ~ (c05,c12,c03)/(c05,c12,c04)/(c05,c10,c09); c06 ~ (c02,c01); c03 ~ (c04,c09); c04 ~ (c03,c09); c05 ~ (c08,c12); c10 vs c05 pair; row-order tests for c07 after detrending. Nominate the most complete few.",
+    "focused": "Strongest: c07 jointly on c05,c10,c12 (F7); row order (S1); c05-c10; c08-c11; c06 from c02,c01 (F3); c03 from c04,c09 (F4).",
+    "nomination": "Nominated six strongest, most complete tests.",
+    "report": "The table looks like chronological daily bike-rental data. Confirmed: calendar links (month-season, weekday-holiday-workingday), the near-duplicate temperature columns, a weather link between c03, c04 and c09, rental counts driven by temperature and year, and time-ordered structure. Not shown: any causal direction, or effects beyond these. Weaker pairwise links were not confirmed."
+  },
+  "summary": "The table looks like chronological daily bike-rental data. Confirmed: calendar links (month-season, weekday-holiday-workingday), the near-duplicate temperature columns, a weather link between c03, c04 and c09, rental counts driven by temperature and year, and time-ordered structure. Not shown: any causal direction, or effects beyond these. Weaker pairwise links were not confirmed."
+}

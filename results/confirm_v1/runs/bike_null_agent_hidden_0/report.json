@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "3e03401646c5d323",
+    "explore_hash": "3463f1e348a218e9",
+    "heldout_hash": "81849a72e5cb24a1",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797124057.707
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D40",
+      "origin": "screen",
+      "test": "dcor(c03 ; c10)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c03"
+        ],
+        "y": "c10"
+      },
+      "explore_p": 1.793383473077251e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 1.2744045949599911,
+      "heldout_effect": 0.020031333104085294,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D12",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c12)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c12"
+      },
+      "explore_p": 0.002223010822243794,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.6722064720225732,
+      "heldout_effect": -0.032528746665975876,
+      "threshold": 0.005,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "The two strongest leads: c03-c10 dependence and c12 versus row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "The columns look like a bike-sharing style table: c08 is probably month, c02 weekday, c01 holiday, c06 working day, c04 or c11 season or weather, c03, c05, c09 and c10 normalized weather values (temperature, apparent temperature, humidity, windspeed), c07 a count, and c12 maybe year. I expect these dependencies: temperature and apparent temperature strongly linked, month linked to season and temperature, count depending jointly on temperature, weather and year, and possibly row-order structure if the rows are in time order. Plan: run the survey, then use dependence tests for c07 against groups of 2 to 3 columns, pairwise links between the weather columns, and a row-order test on c07. Then nominate a small number of the strongest and most complete tests.",
+    "survey": "The leads are weak overall. The strongest are dcor(c03;c10) and the row-position link to c12 (c12 may drift with row order, for example a year split). The compression result S50 (c04 sorted, c11 kept) is also notable. The others (c05 with c07, the c02 links, the cluster results) are probably chance. Neither battery can see joint dependence, so the focused search should test: c07 against joint sets such as (c05, c03, c10), (c05, c08, c12) and (c05, c12, row); c03 and c10 jointly with c09 or c05; and c11 jointly with c04 and c08. I will also check c12 against row position with a rank statistic, and sharpen the c04-c11 link with a direct dependence test. I will nominate only the few that hold up.",
+    "focused": "Best leads: c03-c10 dependence (pairwise D40), and c12 drifting with row order (D12). The joint tests with c03, c05, c09 on c10 add little beyond the c03-c10 pair. Nothing else is convincing.",
+    "nomination": "c03 and c10 are dependent, and c12 varies with row position.",
+    "report": "Nothing was confirmed. Two leads, a link between c03 and c10 and a drift of c12 along the row order, looked promising in exploration. On the held-out part each reached a small p-value, just above the corrected threshold, so they count as suggestive only. The other survey, screen and joint-dependence results were consistent with chance. The data gives no firm evidence of structure. Both leads would need more data to settle."
+  },
+  "summary": "Nothing was confirmed. Two leads, a link between c03 and c10 and a drift of c12 along the row order, looked promising in exploration. On the held-out part each reached a small p-value, just above the corrected threshold, so they count as suggestive only. The other survey, screen and joint-dependence results were consistent with chance. The data gives no firm evidence of structure. Both leads would need more data to settle."
+}

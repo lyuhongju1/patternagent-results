@@ -1,0 +1,32 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "placebo": false,
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "29549a3e32f92223",
+    "explore_hash": "7e3f63496d952c99",
+    "heldout_hash": "acc5fb084894bfd8",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1796955753.145
+  },
+  "n_tests": 27,
+  "n_survey": 26,
+  "n_focused": 1,
+  "explore_threshold": 0.00037037037037037035,
+  "alpha": 0.01,
+  "api_calls": 5,
+  "confirmed": [],
+  "failed_confirmation": [],
+  "hypotheses": {
+    "scoping": "Expect a mixed-type table with about 10% missing values per column. Columns: int (ordinal 0-4), cat (4 levels), g1, g2, g3 (roughly Gaussian, g2 wider), logn (skewed, log-normal-like). I expect possible links between columns, such as g1/g2/g3 correlation or int/cat shifting the continuous columns, and the row order may carry structure (drift or blocks). I'll look for column-to-column dependence with permute_all as the null, then check row-order structure with permute_rows, and test cluster or sort_by transforms. Missingness may also be non-random. I'll keep the number of tests small to keep the significance bar low.",
+    "survey": "The survey shows nothing significant. The best result, S23, is a weak hint (p about 0.09) that a two-cluster split on int, g3 and g2 groups g1, cat and logn, which would mean a latent group structure. It would not survive correction. The most likely state is that the data is close to independent noise. In the focused search I will run only a few tests. First, a k=2 cluster on g2 and g3 with the other columns kept, against permute_columns. Second, logn sorted by cat or g2 as a possible heteroscedastic link. If neither is clearly significant I will report no confirmed pattern.",
+    "focused": "The targeted re-run of the only hint (a two-cluster split) reproduced the survey result at p about 0.09, which is not significant. I found no evidence of structure and I'm stopping to keep the correction threshold low.",
+    "report": "No pattern was confirmed. The survey and one follow-up test found no link between columns or along the row order that beat the shuffles after correcting for the number of tests. One weak hint of a two-group structure did not reach significance. The data looks consistent with independent noise in each column. This does not rule out weak effects that these tests were too coarse or underpowered to detect."
+  },
+  "summary": "No pattern was confirmed. The survey and one follow-up test found no link between columns or along the row order that beat the shuffles after correcting for the number of tests. One weak hint of a two-group structure did not reach significance. The data looks consistent with independent noise in each column. This does not rule out weak effects that these tests were too coarse or underpowered to detect."
+}

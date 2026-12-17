@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "587e6a126f6ff06a",
+    "explore_hash": "a3d7005a7e99ee51",
+    "heldout_hash": "9951be3c7ff07775",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797128467.545
+  },
+  "n_survey": 19,
+  "n_screen": 105,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D6",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c06)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c06"
+      },
+      "explore_p": 6.086150481068378e-05,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.8839144653055969,
+      "heldout_effect": 0.011780378292158902,
+      "threshold": 0.005,
+      "n_null": 18,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D38",
+      "origin": "screen",
+      "test": "dcor(c02 ; c13)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "c02"
+        ],
+        "y": "c13"
+      },
+      "explore_p": 0.0009396158986439724,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -0.8284380320834301,
+      "heldout_effect": -0.013294835210663769,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest leads: c06 vs row position, and c02 vs c13.",
+  "confirmed": [],
+  "api_calls": 7,
+  "hypotheses": {
+    "scoping": "The table looks like US county data. Columns are probably population (c03, c04, c08), income (c01, c11), a poverty or unemployment rate (c02, c12), and an education category (c09). c10 is the state and c13 is probably a percentage. I expect three kinds of structure. (1) Dependence between income, poverty and education columns, probably monotone and negative. (2) State-level clustering, where c10 shifts the other columns. (3) Possibly a link between the population columns c03, c04 and c08. I would check pairwise dependence first. Then I would run joint dependence tests of one column on two or three others, such as c11 on c01, c12 and c13. I would also run compression tests with permute_column on c10 and c05, and look at row-order structure with permute_rows. I will nominate only the few strongest and most complete results.",
+    "survey": "The leads are weak. The candidates are: (a) c06 drifts with row position (D6), which means the rows are ordered in some way, together with a weaker row-position link for c03 and the permute_rows survey result S1; (b) c02 depends on c13 (D38); (c) c08, and possibly c04, show sorted-order structure (S9, S5). c03, c04 and c08 are population-like heavy-tailed columns, so their structure may be driven by outliers or by row-order clustering. The focused search should check these in several ways. First, run row-position dependence for c06, c03, c08 and c04, using rank statistics to reduce the outlier influence. Second, run c02 against c13 with rank and linear statistics. Third, run joint dependence of c02 on (c13, c09, c06), of c11 on (c01, c12, c13), and of c06 on (row, c02, c03). Joint tests may find interactions that pairwise tests miss. Most of the rest is probably chance, so I will nominate only the few that hold up.",
+    "focused": "The best leads are c06 drifting with row position (D6, supported by the rank version F1) and a weak c02-c13 dependence (D38). The joint test on c02 was marginal. The c11 joint test and the c08 row-position test showed nothing. I will nominate D6 and perhaps D38.",
+    "nomination": "c06 drifts with row order, and c02 is weakly tied to c13.",
+    "report": "Nothing was confirmed. Two leads, c06 drifting with row position and a dependence between c02 and c13, came close on the held-out part but did not pass the corrected threshold. The rest was weak or null. The data show no reliable structure at this sample size."
+  },
+  "summary": "Nothing was confirmed. Two leads, c06 drifting with row position and a dependence between c02 and c13, came close on the held-out part but did not pass the corrected threshold. The rest was weak or null. The data show no reliable structure at this sample size."
+}

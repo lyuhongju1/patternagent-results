@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "5a87945232d0cec9",
+    "explore_hash": "0885d2679718dea1",
+    "heldout_hash": "221c5fdafe24620d",
+    "n_explore": 398,
+    "n_heldout": 171,
+    "created": 1797303717.348
+  },
+  "n_survey": 36,
+  "n_screen": 496,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D233",
+      "origin": "screen",
+      "test": "dcor(concavity_mean ; fractal_dimension_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concavity_mean"
+        ],
+        "y": "fractal_dimension_se"
+      },
+      "explore_p": 6.653641196492237e-09,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.3578143212953656,
+      "heldout_effect": -0.014205217768750847,
+      "threshold": 0.0033333333333333335,
+      "n_null": 6,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D250",
+      "origin": "screen",
+      "test": "dcor(concave_points_mean ; smoothness_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "concave_points_mean"
+        ],
+        "y": "smoothness_se"
+      },
+      "explore_p": 1.0865651815289411e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -2.0049473388016197,
+      "heldout_effect": -0.0394038187606955,
+      "threshold": 0.0033333333333333335,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D268",
+      "origin": "screen",
+      "test": "dcor(symmetry_mean ; texture_se)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "symmetry_mean"
+        ],
+        "y": "texture_se"
+      },
+      "explore_p": 7.309533068202346e-07,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.24537551571061128,
+      "heldout_effect": -0.0019324729246917027,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest screen results surviving multiplicity; pairwise versions had higher z than joint extensions for D233 and D268, and F2 is only marginally different from D250.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Expect strong redundancy among size features (radius/perimeter/area across mean/se/worst), correlated concavity/compactness features, and diagnosis M associated with larger size and concavity. Row order likely uninformative. Will test joint dependence of diagnosis on few columns and nominate few complete tests.",
+    "survey": "Table appears mostly decoupled (expected size/shape redundancy absent); a few weak cross-group dependences (concavity_mean~fractal_dimension_se, concave_points_mean~smoothness_se, symmetry_mean~texture_se) survive correction. Focus: re-test these with dcor, joint 2-3 column dcor on these y's (e.g. fractal_dimension_se on concavity_mean+smoothness_se etc.), diagnosis on area_mean+concave_points_worst, and the concavity_se sort lead.",
+    "focused": "Leads: smoothness_se depends on concave_points_mean (alone D250 strongest, joint with concavity_mean F2 similar); texture_se on symmetry_mean (D268); fractal_dimension_se on concavity_mean (D233). Diagnosis joint effects not supported. Nominate D233, D250, D268 (pairwise, simplest) or F2.",
+    "nomination": "Three weak cross-group dependences should replicate if real.",
+    "report": "Nothing was confirmed. The three nominated pairwise dependences, each between a mean-shape column and a standard-error column, looked strong on the exploration part. On the held-out part their p-values were all just short of the threshold, so they are not established. That leaves them as suggestive leads at most. The survey and the focused search found no reliable evidence of row-order structure, of diagnosis depending jointly on other columns, or of any other pattern. The data does not show the strong size and shape redundancy that would normally be expected here."
+  },
+  "summary": "Nothing was confirmed. The three nominated pairwise dependences, each between a mean-shape column and a standard-error column, looked strong on the exploration part. On the held-out part their p-values were all just short of the threshold, so they are not established. That leaves them as suggestive leads at most. The survey and the focused search found no reliable evidence of row-order structure, of diagnosis depending jointly on other columns, or of any other pattern. The data does not show the strong size and shape redundancy that would normally be expected here."
+}

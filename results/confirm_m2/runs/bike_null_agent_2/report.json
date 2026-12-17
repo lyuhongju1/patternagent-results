@@ -1,0 +1,98 @@
+{
+  "shape": "table",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797237105.488
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 30,
+  "nominated": [
+    {
+      "id": "F11",
+      "origin": "focused",
+      "test": "linear(atemp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "atemp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 3.227531281971343e-05,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": 0.8263101472726698,
+      "heldout_effect": 0.0272286033591405,
+      "threshold": 0.0033333333333333335,
+      "n_null": 5,
+      "rationale": "Test linear dependence of cnt on atemp.",
+      "description": null
+    },
+    {
+      "id": "F2",
+      "origin": "focused",
+      "test": "linear(temp ; cnt)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "temp"
+        ],
+        "y": "cnt"
+      },
+      "explore_p": 0.0020584163953005965,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.6327659670886289,
+      "heldout_effect": -0.013958576403316488,
+      "threshold": 0.0033333333333333335,
+      "n_null": 3,
+      "rationale": "Test linear dependence of cnt on temperature.",
+      "description": null
+    },
+    {
+      "id": "F19",
+      "origin": "focused",
+      "test": "linear(weekday ; temp)",
+      "spec": {
+        "type": "dependence",
+        "kind": "linear",
+        "x": [
+          "weekday"
+        ],
+        "y": "temp"
+      },
+      "explore_p": 7.528651077920778e-06,
+      "confirmed": false,
+      "heldout_p": 0.004991680532445923,
+      "heldout_z": -0.1974148595093214,
+      "heldout_effect": -0.0068018067485031836,
+      "threshold": 0.0033333333333333335,
+      "n_null": 4,
+      "rationale": "Check the weekday-temp screen hit with a linear statistic.",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Nominating the strongest, most interpretable linear dependencies found in the focused search: cnt depends linearly on atemp (z=4.0) and on temp (z=2.87), and weekday depends linearly on temp (z=4.33). These are clean marginal effects that pairwise dcor partly missed, and each is a plausible reproducible structure distinct from the permutation artifacts.",
+  "confirmed": [],
+  "api_calls": 10,
+  "hypotheses": {
+    "scoping": "This looks like the classic Bike Sharing dataset: daily records in chronological order, with cnt (bike rental count) as the outcome and predictors temp/atemp (temperature), season, weathersit, mnth, holiday/workingday/weekday, hum, windspeed, yr. I expect (1) cnt depends strongly on temperature (temp/atemp, which are nearly collinear), season/month, and weather; (2) strong row-order/temporal structure (seasonal cycles, yearly growth in yr); (3) cnt depends jointly on combinations like temp+weathersit or workingday+hour-of-day proxies. I would look for it with compression tests (sort_by on temp/season/mnth, cluster on temp-centric features) and dependence tests (linear/rank/dcor of cnt on individual and joint predictors).",
+    "survey": "Interpretation: (1) The compression survey has no individually significant result (all p\u22650.059); the high-z sort_by season/weathersit/weekday hits are mostly artifacts of sorting low-cardinality columns, which trivially compresses the sorted column itself. (2) The dcor screen's top hits (temp-hum z=3.18, weekday-temp z=3.02, row-yr z=2.53) sit right at the multiple-testing edge; temp-hum is the most credible. (3) A striking anomaly: temp and atemp are essentially independent (dcor\u22480.05) though they should be near-collinear, hinting at column-level perturbation or unusual encoding. (4) cnt's dependence on temperature is much weaker than real bike-share data (temp-cnt p=0.056, atemp-cnt p=0.22), so the effect may be nonlinear or joint/interaction that pairwise dcor misses. Focused search should test: cnt jointly on temp+season (and temp+mnth) for a season-moderated temperature effect; cnt jointly on temp+hum+windspeed and temp+weathersit (weather bundle); nonlinear/monotone cnt-temp via rank and linear statistics; whether temp-atemp and weekday-temp are genuine; and temporal (row-order) structure in cnt.",
+    "focused": "The focused search found strong, linear, reproducible structures: cnt depends linearly on atemp (z=4.0) and on temp (z=2.87); these two \"temperature\" columns are essentially independent of each other (linear/dcor/rank all ~0), so they are distinct predictors. There is also a very strong linear relationship between weekday and temp (z=4.33) but not between weekday and atemp, another sign of anomalous column encoding. Joint/interaction tests (cnt on temp+hum+windspeed, temp+season, temp+mnth, weekday+temp) add nothing beyond the marginal linear effects. The strongest, most interpretable leads to nominate are the linear dependencies cnt~atemp, cnt~temp, and weekday~temp.",
+    "nomination": "Confirm the three clean linear dependencies: cnt on atemp, cnt on temp, and weekday on temp (all passed strong z-scores on exploration and are marginal/interpretable rather than permutation artifacts).",
+    "report": "Despite exploratory signals, none of the nominated dependencies survived confirmation on held-out data: the apparent linear relationships between bike rentals (cnt) and the two temperature measures, and between weekday and temperature, all failed to replicate at the held-out threshold. The exploration phase found many low-to-moderate associations (temperature-humidity, weekday-temperature, and a small temperature-rentals effect), but none reached evidence. Strikingly, temp and atemp are essentially independent of each other despite being expected near-collinear, which suggests per-column perturbation rather than natural data. The overall conclusion is that this table shows no reliable, reproducible structure linking the predictors to rental counts; the exploratory hits were consistent with chance under the large number of tests run."
+  },
+  "summary": "Despite exploratory signals, none of the nominated dependencies survived confirmation on held-out data: the apparent linear relationships between bike rentals (cnt) and the two temperature measures, and between weekday and temperature, all failed to replicate at the held-out threshold. The exploration phase found many low-to-moderate associations (temperature-humidity, weekday-temperature, and a small temperature-rentals effect), but none reached evidence. Strikingly, temp and atemp are essentially independent of each other despite being expected near-collinear, which suggests per-column perturbation rather than natural data. The overall conclusion is that this table shows no reliable, reproducible structure linking the predictors to rental counts; the exploratory hits were consistent with chance under the large number of tests run."
+}

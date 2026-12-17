@@ -1,0 +1,121 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "1daf3a158ed16aa0",
+    "explore_hash": "a5461aef57b7cd03",
+    "heldout_hash": "dd731e3cdb395d2a",
+    "n_explore": 99,
+    "n_heldout": 42,
+    "created": 1797128685.255
+  },
+  "n_survey": 56,
+  "n_screen": 55,
+  "n_focused": 6,
+  "nominated": [
+    {
+      "id": "D38",
+      "origin": "screen",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Seller feedback count and starting price are statistically dependent. The link is not a simple straight line, and it was detected through distance correlation."
+    },
+    {
+      "id": "D50",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Seller feedback count differs across shipping speed options, so sellers who offer different shipping methods tend to have different experience levels."
+    }
+  ],
+  "nomination_reason": "Strongest leads: seller_rate vs start_pr and vs ship_sp. Others are weak or chance.",
+  "confirmed": [
+    {
+      "id": "D38",
+      "origin": "screen",
+      "test": "dcor(start_pr ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "start_pr"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0007450000965438456,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Seller feedback count and starting price are statistically dependent. The link is not a simple straight line, and it was detected through distance correlation."
+    },
+    {
+      "id": "D50",
+      "origin": "screen",
+      "test": "dcor(ship_sp ; seller_rate)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "ship_sp"
+        ],
+        "y": "seller_rate"
+      },
+      "explore_p": 0.0014675285036600532,
+      "confirmed": true,
+      "heldout_p": null,
+      "heldout_z": null,
+      "heldout_effect": null,
+      "threshold": null,
+      "n_null": null,
+      "rationale": "",
+      "description": "Seller feedback count differs across shipping speed options, so sellers who offer different shipping methods tend to have different experience levels."
+    }
+  ],
+  "api_calls": 8,
+  "hypotheses": {
+    "scoping": "Expect total_pr driven by wheels and cond (and possibly stock_photo/ship_pr); ship_pr linked to ship_sp; n_bids linked to start_pr/duration; no row-order structure. Test joint dependence of total_pr on 2-3 columns, and treat marginal p-values skeptically.",
+    "survey": "Leads: seller_rate links to start_pr, ship_sp and stock_photo (D38, D50, D53); ship_sp links to wheels (D52); S27 n_bids sorted vs stock_photo is a weak compression lead. The expected total_pr ~ wheels/cond links are NOT supported pairwise, so test joint dependence (total_pr on wheels+cond+ship_pr, seller_rate on start_pr+ship_sp+stock_photo, n_bids on start_pr+duration+cond, total_pr on start_pr+ship_pr+wheels) and re-check the leads with dcor. Most others look like chance.",
+    "focused": "Best lead: seller_rate depends on start_pr (F5/D38), with ship_sp adding little. Other leads are weak; joint tests for total_pr and n_bids show nothing.",
+    "nomination": "seller_rate depends on start_pr and ship_sp.",
+    "report": "Seller experience (feedback count) is related to the auction's starting price and to the shipping method chosen. The expected links of total price to wheels, condition and shipping showed no support here, and neither did any row-order structure or any joint dependence. Most of the other results look like chance in such a small sample."
+  },
+  "summary": "Seller experience (feedback count) is related to the auction's starting price and to the shipping method chosen. The expected links of total price to wheels, condition and shipping showed no support here, and neither did any row-order structure or any joint dependence. Most of the other results look like chance in such a small sample."
+}

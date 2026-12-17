@@ -1,0 +1,54 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "491552ce750723b9",
+    "explore_hash": "f55893bedde536f1",
+    "heldout_hash": "8ed4407c214917e3",
+    "n_explore": 140,
+    "n_heldout": 60,
+    "created": 1797126721.993
+  },
+  "n_survey": 11,
+  "n_screen": 10,
+  "n_focused": 8,
+  "nominated": [
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; c02)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "c02"
+      },
+      "explore_p": 0.041666666666666664,
+      "confirmed": false,
+      "heldout_p": 0.011976047904191617,
+      "heldout_z": -0.5168644130195327,
+      "heldout_effect": -0.036851248835666206,
+      "threshold": 0.01,
+      "n_null": 10,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Only weak lead: c02 vs row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Four numeric columns, 140 rows, no known semantics. I expect possible pairwise or joint nonlinear dependence among columns (e.g. c04 depending on c01-c03 jointly, perhaps an interaction), and possibly row-order structure. Plan: run the survey, then use focused dependence tests (dcor, with joint x sets for each y) and a few compression tests with permute_rows to check row order. Nominate only a few of the strongest, most complete tests.",
+    "survey": "Mostly null. The only lead is c02 drifting with row position (D2, weak, uncorrected p about 0.04). Everything else looks like chance. Pairwise tests cannot see joint dependence, so the focused search should test each column against the other three jointly with dcor (c04 on c01,c02,c03; c03 on c01,c02,c04; c01 on c02,c03,c04; c02 on c01,c03,c04). It should also test pairs of columns jointly (interactions) and sharpen the c02-vs-row trend with a rank or linear test. Nominate only what is strong.",
+    "focused": "Joint tests show nothing. Only weak lead: c02 vs row position (D2 p~0.04, rank p~0.06). Likely chance; nominate D2 at most.",
+    "nomination": "Nominated only c02 vs row position; likely null otherwise.",
+    "report": "Nothing was confirmed. The exploration data showed no reliable structure among the four columns, either pairwise or jointly, and no row-order structure. The one lead, a drift of c02 along row position, was weak in exploration. On the held-out rows it came close to the bar but did not pass it. It may be a faint real trend, but this data does not establish it. The data does not rule out small effects."
+  },
+  "summary": "Nothing was confirmed. The exploration data showed no reliable structure among the four columns, either pairwise or jointly, and no row-order structure. The one lead, a drift of c02 along row position, was weak in exploration. On the held-out rows it came close to the bar but did not pass it. It may be a faint real trend, but this data does not establish it. The data does not rule out small effects."
+}

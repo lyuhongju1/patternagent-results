@@ -1,0 +1,31 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "75c01c6221d7e2e0",
+    "explore_hash": "07f66d58d79f2027",
+    "heldout_hash": "2633e635ee34302a",
+    "n_explore": 1400,
+    "n_heldout": 600,
+    "created": 1797404645.591
+  },
+  "n_survey": 107,
+  "n_screen": 5253,
+  "n_focused": 3,
+  "nominated": [],
+  "nomination_reason": "No test shows structure that would survive Bonferroni correction over the 5363 logged tests. The best survey result, p about 0.001, and the pairwise screen hits are weak and consistent with chance. The focused tests on mechanistic hypotheses were null.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Esports match data with many derived columns (rates, diffs), block missingness by row type and league, and outcome (result) tied jointly to gold/xp diffs and team kills/deaths. Possible row-order structure by game. Plan: survey, then joint dependence tests, avoiding trivial identities.",
+    "survey": "Survey and screen show little that is clearly real. The survey's best result has p about 0.001 over 107 tests, which does not survive correction. The pairwise dcor hits are weak (statistics around 0.07) and come from 5253 tests. The ones involving sparse columns such as barons or dragons__type_unknown are likely small-sample artifacts. The joint-effect profile is dominated by dragons__type_unknown, which has about 120 non-missing rows, and by high-cardinality categoricals (champion, bans). That is overfitting and not evidence. Plan for focused search: (1) test the plausible mechanistic dependencies that dense columns allow, namely result on golddiffat15, xpdiffat15 and csdiffat15 jointly, and result on teamkills and teamdeaths; (2) test whether gamelength depends jointly on towers, kills and similar columns; (3) test whether damageshare depends on position and champion; (4) run a few row-order and game-grouping checks. Report only what survives. Expect few or no real findings, and say so honestly.",
+    "focused": "Three mechanistic tests found nothing. Result does not depend on early gold, xp or cs differences. It also does not depend on team kills and deaths. Damage share does not depend on role and champion. Real columns such as result and gold difference should be strongly linked, so these null results suggest the columns have been decoupled. I found no evidence of real structure and will nominate nothing, or only the weakest candidates.",
+    "nomination": "No real structure found; nothing nominated.",
+    "report": "I report no findings. The data looks like League of Legends match records, but the tests showed no structure that would survive correction for the very large number of tests logged. The survey's best results were weak, and the pairwise screen's best hits were small effects. Both are what chance would produce across thousands of comparisons. The joint-effect profile was driven by sparse or high-cardinality columns, which is an overfitting pattern. My focused tests on relationships that should exist in real match data were also null. Early-game gold, experience and cs differences did not predict the result. Team kills and deaths did not predict it either. Role and champion did not explain damage share. This suggests the columns were decoupled, so nothing here can be called real. I did not test every possible joint relationship, and I could only look at a small number of them in the focused search. Weak real effects may still exist, but this analysis cannot tell them apart from noise."
+  },
+  "summary": "I report no findings. The data looks like League of Legends match records, but the tests showed no structure that would survive correction for the very large number of tests logged. The survey's best results were weak, and the pairwise screen's best hits were small effects. Both are what chance would produce across thousands of comparisons. The joint-effect profile was driven by sparse or high-cardinality columns, which is an overfitting pattern. My focused tests on relationships that should exist in real match data were also null. Early-game gold, experience and cs differences did not predict the result. Team kills and deaths did not predict it either. Role and champion did not explain damage share. This suggests the columns were decoupled, so nothing here can be called real. I did not test every possible joint relationship, and I could only look at a small number of them in the focused search. Weak real effects may still exist, but this analysis cannot tell them apart from noise."
+}

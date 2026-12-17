@@ -1,0 +1,76 @@
+{
+  "shape": "table",
+  "model": "claude-sonnet-5-5",
+  "lock": {
+    "shape": "table",
+    "method": "random_rows",
+    "heldout_frac": 0.3,
+    "seed": 0,
+    "data_hash": "654637cff48ff24f",
+    "explore_hash": "f41f14a46e19c65f",
+    "heldout_hash": "50b0cfa243b4f3f3",
+    "n_explore": 512,
+    "n_heldout": 219,
+    "created": 1797406219.848
+  },
+  "n_survey": 83,
+  "n_screen": 78,
+  "n_focused": 5,
+  "nominated": [
+    {
+      "id": "D70",
+      "origin": "screen",
+      "test": "dcor(temp ; hum)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "temp"
+        ],
+        "y": "hum"
+      },
+      "explore_p": 0.0007351327997912633,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": 0.4916915665132012,
+      "heldout_effect": 0.011855370085125133,
+      "threshold": 0.005,
+      "n_null": 9,
+      "rationale": "",
+      "description": null
+    },
+    {
+      "id": "D2",
+      "origin": "screen",
+      "test": "dcor(__row__ ; yr)",
+      "spec": {
+        "type": "dependence",
+        "kind": "dcor",
+        "x": [
+          "__row__"
+        ],
+        "y": "yr"
+      },
+      "explore_p": 0.005624994923456257,
+      "confirmed": false,
+      "heldout_p": 0.005988023952095809,
+      "heldout_z": -3.2048849237905155,
+      "heldout_effect": -0.009413704105307223,
+      "threshold": 0.005,
+      "n_null": 2,
+      "rationale": "",
+      "description": null
+    }
+  ],
+  "nomination_reason": "Strongest exploration leads: temp~hum and yr~row position.",
+  "confirmed": [],
+  "api_calls": 6,
+  "hypotheses": {
+    "scoping": "Bike-share daily data. Expect: cnt driven by temp/atemp, yr (growth), season/mnth (non-monotonic), weathersit/hum; deterministic calendar links (season-mnth, workingday-weekday/holiday); temp~atemp; possible time-ordered rows. Look for joint dependence of cnt on (temp, yr, hum) and row-order structure.",
+    "survey": "Mostly weak/chance. Candidates: temp~hum, yr~row position (partial time order), cnt~temp. Test joint: cnt on (temp,yr,hum), cnt on (mnth,yr,weathersit), cnt on (temp,atemp), temp on (hum,windspeed,weathersit), yr on row. Nominate only what is strong; possibly few or none.",
+    "focused": "Joint cnt tests null. Leads: temp~hum (D70), yr~row position (D2/F4), temp on hum/windspeed/weathersit (F3, weaker than the pair). Nominate D70 and D2.",
+    "nomination": "temp~hum and yr drift along row order may be real; everything else looks like chance.",
+    "report": "Nothing was confirmed. The two nominated leads, a link between temperature and humidity and a drift of year along row order, were suggestive on held-out data. Both just missed the corrected threshold, so I can't call either one real. The survey, the screen and the joint tests turned up nothing else beyond what chance would produce. I saw no clear sign of the strong links I expected between count, temperature, season and weather. The data may have been shuffled or decoupled, or any real effects are too weak to detect at this sample size."
+  },
+  "summary": "Nothing was confirmed. The two nominated leads, a link between temperature and humidity and a drift of year along row order, were suggestive on held-out data. Both just missed the corrected threshold, so I can't call either one real. The survey, the screen and the joint tests turned up nothing else beyond what chance would produce. I saw no clear sign of the strong links I expected between count, temperature, season and weather. The data may have been shuffled or decoupled, or any real effects are too weak to detect at this sample size."
+}
